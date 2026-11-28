@@ -13,10 +13,17 @@
  *
  * The site key is public by design (Turnstile widget "local-guides-leads"; hostnames:
  * the six guide domains, memphisseniorcarehomes.com, theindustryguides.com).
+ * A Pages preview (<deploy>.<project>.pages.dev) is not on that list, so it renders
+ * Cloudflare's published always-pass TEST site key instead; the preview's server has the
+ * matching test secret and takes only TEST-marked leads (lib/lead_guard.mjs, 28 Nov 2026).
+ * Every other host, the bare <project>.pages.dev production alias included, gets the real key.
  */
 (function () {
   'use strict';
-  var SITEKEY = '0x4AAAAAAFx6PYhiV4u_BR22';
+  var LIVE_SITEKEY = '0x4AAAAAAFx6PYhiV4u_BR22';
+  var TEST_SITEKEY = '1x00000000000000000000AA';
+  var PREVIEW_HOST = /^[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev$/i; // same pattern as lib/lead_guard.mjs PREVIEW_HOST
+  var SITEKEY = PREVIEW_HOST.test(window.location.hostname) ? TEST_SITEKEY : LIVE_SITEKEY;
   var GUARDED = /^\/api\/(request-assistance|senior-lead)\/?$/;
   var FORMS = 'form[action="/api/request-assistance"], #senior-intake';
   var TIMEOUT_MS = 60000;

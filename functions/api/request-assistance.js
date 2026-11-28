@@ -44,6 +44,8 @@
 import { blockedDomainFor, logBlockedLead } from '../../lib/blocked_lead_domains.mjs';
 import { guardLead } from '../../lib/lead_guard.mjs';
 
+const TEST_NOTE = 'NOT A LEAD: TEST submission on a Pages preview (Cloudflare test bot-check keys).';
+
 const ALLOWED_PROVIDER_TYPES = new Set([
   'Personal Injury Attorney',
   'Dentist (Cosmetic, Implant, or General Care)',
@@ -188,7 +190,8 @@ async function writeToAirtable({ env, record, notesField = '' }) {
     if (notesSupported) {
       const carried = formatDroppedFields(dropped);
       if (carried) {
-        payload[notesField] = `Columns missing from this table:\n${carried}`;
+        const own = fields[notesField] ? `${fields[notesField]}\n` : '';
+        payload[notesField] = `${own}Columns missing from this table:\n${carried}`;
       }
     }
 
@@ -385,7 +388,9 @@ export async function onRequestPost(context) {
       sponsor_scope: sponsor_scope || '',
       campaign_slug: campaign_slug || '',
       lead_target: lead_target || '',
-      created_at: nowIso
+      created_at: nowIso,
+      // A preview post that passed on Cloudflare's test bot-check keys (lib/lead_guard.mjs).
+      ...(guard.test ? { Notes: TEST_NOTE } : {})
     };
 
     const at = await writeToAirtable({ env, record, notesField: 'Notes' });
