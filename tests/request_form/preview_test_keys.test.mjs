@@ -76,14 +76,15 @@ function cloudflare({ down = false } = {}) {
   const fetchImpl = async (url, init) => {
     calls.push(String(url));
     const u = String(url);
-    if (u.includes('challenges.cloudflare.com')) {
+    const host = new URL(u).hostname;
+    if (host === 'challenges.cloudflare.com') {
       if (down) throw new Error('siteverify unreachable');
       const f = new URLSearchParams(String(init.body || ''));
       const ok = f.get('secret') === TEST_SECRET || (f.get('secret') === REAL_SECRET && f.get('response') === 'real-pass');
       return new Response(JSON.stringify(ok ? { success: true } : { success: false, 'error-codes': ['invalid-input-response'] }));
     }
-    if (u.includes('airtable')) { calls.airtable = JSON.parse(init.body).records[0].fields; return new Response(JSON.stringify({ records: [{ id: 'recTEST' }] })); }
-    if (u.includes('resend')) return new Response(JSON.stringify({ id: 'em1' }));
+    if (host === 'api.airtable.com') { calls.airtable = JSON.parse(init.body).records[0].fields; return new Response(JSON.stringify({ records: [{ id: 'recTEST' }] })); }
+    if (host === 'api.resend.com') return new Response(JSON.stringify({ id: 'em1' }));
     throw new Error(`unexpected fetch ${u}`);
   };
   return { calls, fetchImpl };
@@ -107,8 +108,9 @@ async function post({ host, secret, email = 'test-token-cuts+TEST@example.com', 
     globalThis.fetch = real;
   }
 }
-const verified = (calls) => calls.some((u) => u.includes('siteverify'));
-const stored = (calls) => calls.some((u) => u.includes('airtable') || u.includes('resend'));
+const hostOf = (u) => new URL(u).hostname;
+const verified = (calls) => calls.some((u) => hostOf(u) === 'challenges.cloudflare.com');
+const stored = (calls) => calls.some((u) => ['api.airtable.com', 'api.resend.com'].includes(hostOf(u)));
 
 test('server: a test secret on a live host is refused 503 before siteverify, nothing stored', async () => {
   for (const host of ['dentistryguides.com', 'www.dentistryguides.com', 'local-guides-generator-dentistry.pages.dev']) {
