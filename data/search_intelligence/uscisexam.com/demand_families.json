@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-10-28..2026-11-24",
-  "gsc_collected_at": "2026-11-27T22:32:33+00:00",
+  "gsc_window": "2026-10-29..2026-11-25",
+  "gsc_collected_at": "2026-11-28T21:29:03+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,18 +17,18 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 53,
+      "impressions": 61,
       "status": "no_page"
     },
     {
       "rank": 2,
-      "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 2,
+      "family": "cost @ /",
+      "impressions": 3,
       "status": "below_impression_floor"
     },
     {
       "rank": 3,
-      "family": "cost @ /",
+      "family": "choose a provider @ /states/{STATE}/",
       "impressions": 2,
       "status": "below_impression_floor"
     },
@@ -53,41 +53,47 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 53,
+      "impressions": 61,
       "best_position": 69,
-      "weighted_position": 81.1,
+      "weighted_position": 80.8,
       "top_query": "uscis medical exam",
       "query_count": 18,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 8,
-          "position": 83.8
+          "impressions": 9,
+          "position": 84.3
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 7,
-          "position": 86.4
+          "impressions": 8,
+          "position": 84.4
+        },
+        {
+          "query": "uscis medical",
+          "route": "/",
+          "impressions": 6,
+          "position": 83.5
+        },
+        {
+          "query": "form i-693 doctor",
+          "route": "/",
+          "impressions": 5,
+          "position": 79.4
+        },
+        {
+          "query": "immigration medical exam form",
+          "route": "/",
+          "impressions": 5,
+          "position": 72.8
         },
         {
           "query": "uscis civil surgeon",
           "route": "/",
           "impressions": 5,
           "position": 72.8
-        },
-        {
-          "query": "form i-693 doctor",
-          "route": "/",
-          "impressions": 4,
-          "position": 81
-        },
-        {
-          "query": "immigration medical exam form",
-          "route": "/",
-          "impressions": 4,
-          "position": 73
         },
         {
           "query": "i 693 medical exam",
@@ -102,16 +108,16 @@
           "position": 76.3
         },
         {
-          "query": "uscis medical",
-          "route": "/",
-          "impressions": 3,
-          "position": 86.3
-        },
-        {
           "query": "uscis medical exam requirements",
           "route": "/",
           "impressions": 3,
           "position": 82
+        },
+        {
+          "query": "civil surgeon uscis",
+          "route": "/",
+          "impressions": 2,
+          "position": 77.5
         },
         {
           "query": "medical exam uscis form",
@@ -135,12 +141,6 @@
           "query": "uscis medical examination",
           "route": "/",
           "impressions": 2,
-          "position": 69
-        },
-        {
-          "query": "civil surgeon uscis",
-          "route": "/",
-          "impressions": 1,
           "position": 69
         },
         {
@@ -171,9 +171,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 53,
-          "page_impressions": 73,
-          "page_position": 75.1
+          "family_impressions": 61,
+          "page_impressions": 82,
+          "page_position": 75.5
         }
       ],
       "rank": 1,
@@ -184,6 +184,47 @@
       "strengthened_pages": [],
       "status": "no_page",
       "reason": "lands on / (hub); no guide or state hub serves \"hub\" there"
+    },
+    {
+      "family": "cost @ /",
+      "intent": "cost",
+      "head_term": "cost",
+      "page": "/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 3,
+      "best_position": 81,
+      "weighted_position": 86.7,
+      "top_query": "uscis medical exam cost",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "uscis medical exam cost",
+          "route": "/",
+          "impressions": 2,
+          "position": 81
+        },
+        {
+          "query": "i-693 exam cost",
+          "route": "/",
+          "impressions": 1,
+          "position": 98
+        }
+      ],
+      "pages": [
+        {
+          "route": "/",
+          "family_impressions": 3,
+          "page_impressions": 82,
+          "page_position": 75.5
+        }
+      ],
+      "rank": 2,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "below_impression_floor",
+      "reason": "3 impressions < 5"
     },
     {
       "family": "choose a provider @ /states/{STATE}/",
@@ -225,47 +266,6 @@
           "page_position": 77
         }
       ],
-      "rank": 2,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "below_impression_floor",
-      "reason": "2 impressions < 5"
-    },
-    {
-      "family": "cost @ /",
-      "intent": "cost",
-      "head_term": "cost",
-      "page": "/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 2,
-      "best_position": 88,
-      "weighted_position": 93,
-      "top_query": "i-693 exam cost",
-      "query_count": 2,
-      "queries": [
-        {
-          "query": "i-693 exam cost",
-          "route": "/",
-          "impressions": 1,
-          "position": 98
-        },
-        {
-          "query": "uscis medical exam cost",
-          "route": "/",
-          "impressions": 1,
-          "position": 88
-        }
-      ],
-      "pages": [
-        {
-          "route": "/",
-          "family_impressions": 2,
-          "page_impressions": 73,
-          "page_position": 75.1
-        }
-      ],
       "rank": 3,
       "basis": [],
       "qualifies": false,
@@ -297,8 +297,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 73,
-          "page_position": 75.1
+          "page_impressions": 82,
+          "page_position": 75.5
         }
       ],
       "rank": 4,
