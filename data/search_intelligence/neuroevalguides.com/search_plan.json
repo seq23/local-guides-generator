@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-10-28..2026-11-24",
+  "gsc_window": "2026-10-29..2026-11-25",
   "totals": {
-    "clicks": 7,
-    "impressions": 406,
-    "ctr": 0.0172,
-    "position": 19.4
+    "clicks": 8,
+    "impressions": 451,
+    "ctr": 0.0177,
+    "position": 18.6
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -30,11 +30,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 33,
+      "family_impressions": 35,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 23,
-      "clicks": 0,
-      "position": 18.8,
+      "impressions": 25,
+      "clicks": 1,
+      "position": 17.8,
       "strengthened": true
     },
     {
@@ -44,11 +44,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 33,
+      "family_impressions": 35,
       "source": "data/page_sets/examples/neuro_v1.json",
       "impressions": 8,
       "clicks": 0,
       "position": 2.1,
+      "strengthened": true
+    },
+    {
+      "route": "/states/MA/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 35,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 32,
+      "clicks": 0,
+      "position": 8.6,
       "strengthened": true
     },
     {
@@ -57,11 +71,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 13,
+      "family_impressions": 16,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-cost-by-state.json",
-      "impressions": 67,
+      "impressions": 80,
       "clicks": 4,
-      "position": 19.3,
+      "position": 19.2,
       "strengthened": true
     },
     {
@@ -81,14 +95,13 @@
       "route": "/guides/hospital-vs-private-neuropsych-testing/",
       "family": "comparison @ /guides/hospital-vs-private-neuropsych-testing/",
       "basis": [
-        "ranking_page",
-        "top_demand"
+        "ranking_page"
       ],
       "family_impressions": 9,
       "source": "data/page_sets/examples/neuro_global_pages/guides_hospital-vs-private-neuropsych-testing.json",
-      "impressions": 55,
+      "impressions": 61,
       "clicks": 0,
-      "position": 6.2,
+      "position": 6.7,
       "strengthened": true
     }
   ],
@@ -98,15 +111,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 72,
-      "Discovered - currently not indexed": 38,
+      "Discovered - currently not indexed": 36,
       "Submitted and indexed": 35,
-      "URL is unknown to Google": 51
+      "URL is unknown to Google": 53
     },
     "buckets": {
       "crawled_not_indexed": 72,
-      "discovered_not_indexed": 38,
+      "discovered_not_indexed": 36,
       "indexed": 35,
-      "unknown": 51
+      "unknown": 53
     }
   }
 }
