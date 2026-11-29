@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-10-29..2026-11-25",
+  "gsc_window": "2026-10-30..2026-11-26",
   "totals": {
     "clicks": 6,
-    "impressions": 2692,
-    "ctr": 0.0022,
-    "position": 45.4
+    "impressions": 2848,
+    "ctr": 0.0021,
+    "position": 49
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 13,
+      "family_impressions": 12,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json",
-      "impressions": 28,
+      "impressions": 26,
       "clicks": 0,
-      "position": 10.2,
+      "position": 10.5,
       "strengthened": true
     },
     {
@@ -31,38 +31,23 @@
       ],
       "family_impressions": 2,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json",
-      "impressions": 71,
+      "impressions": 72,
       "clicks": 3,
-      "position": 6.4,
+      "position": 6.2,
       "strengthened": true
-    },
-    {
-      "route": "/guides/tennessee-assisted-living-inspection-records/",
-      "family": "topic:tennessee-assisted-living-inspection-records @ /guides/tennessee-assisted-living-inspection-records/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 1,
-      "source": "data/page_sets/examples/senior_living_global_pages/guides_tennessee-assisted-living-inspection-records.json",
-      "impressions": 10,
-      "clicks": 0,
-      "position": 14,
-      "strengthened": false
     }
   ],
-  "not_yet_strengthened": [
-    "/guides/tennessee-assisted-living-inspection-records/"
-  ],
+  "not_yet_strengthened": [],
   "coverage": {
     "by_coverage_state": {
-      "Discovered - currently not indexed": 1,
+      "Discovered - currently not indexed": 2,
       "Submitted and indexed": 191,
-      "URL is unknown to Google": 2
+      "URL is unknown to Google": 1
     },
     "buckets": {
-      "discovered_not_indexed": 1,
+      "discovered_not_indexed": 2,
       "indexed": 191,
-      "unknown": 2
+      "unknown": 1
     }
   }
 }
