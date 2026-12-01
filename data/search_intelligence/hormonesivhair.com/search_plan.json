@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-10-30..2026-11-26",
+  "gsc_window": "2026-11-01..2026-11-28",
   "totals": {
     "clicks": 0,
-    "impressions": 311,
+    "impressions": 345,
     "ctr": 0,
-    "position": 61.8
+    "position": 62.5
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 224,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 73,
+      "impressions": 83,
       "clicks": 0,
-      "position": 69.4,
+      "position": 68.6,
       "strengthened": false
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 224,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 59,
+      "impressions": 67,
       "clicks": 0,
-      "position": 72,
+      "position": 72.8,
       "strengthened": false
     },
     {
@@ -42,11 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 224,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 29,
+      "impressions": 36,
       "clicks": 0,
-      "position": 71.1,
+      "position": 69.6,
       "strengthened": false
     },
     {
@@ -55,11 +55,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 224,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 14,
+      "impressions": 15,
       "clicks": 0,
-      "position": 65.7,
+      "position": 62.5,
       "strengthened": false
     },
     {
@@ -68,7 +68,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 224,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 17,
       "clicks": 0,
@@ -81,11 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 41,
+      "family_impressions": 46,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_does-insurance-cover-testosterone-therapy.json",
-      "impressions": 51,
+      "impressions": 56,
       "clicks": 0,
-      "position": 77.2,
+      "position": 77.9,
       "strengthened": false
     },
     {
@@ -94,11 +94,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 5,
+      "family_impressions": 6,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_hormone-therapy-cost-what-is-published.json",
-      "impressions": 14,
+      "impressions": 16,
       "clicks": 0,
-      "position": 20.8,
+      "position": 20.2,
       "strengthened": false
     },
     {
@@ -107,11 +107,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 2,
+      "family_impressions": 1,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_who-is-a-good-candidate-for-trt.json",
-      "impressions": 3,
+      "impressions": 2,
       "clicks": 0,
-      "position": 4.7,
+      "position": 2,
       "strengthened": true
     },
     {
@@ -140,15 +140,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 71,
-      "Discovered - currently not indexed": 43,
+      "Discovered - currently not indexed": 49,
       "Submitted and indexed": 34,
-      "URL is unknown to Google": 56
+      "URL is unknown to Google": 50
     },
     "buckets": {
       "crawled_not_indexed": 71,
-      "discovered_not_indexed": 43,
+      "discovered_not_indexed": 49,
       "indexed": 34,
-      "unknown": 56
+      "unknown": 50
     }
   }
 }
