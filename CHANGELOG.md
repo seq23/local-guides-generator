@@ -1,5 +1,9 @@
 # Changelog
 
+# 2026-12-01
+
+- Revalidated core contracts and inventories (rotating focus: Hormone Optimization Guides).
+- Updated Verification & Updates page and machine-readable snapshot.
 # 2026-11-29
 
 - Revalidated core contracts and inventories (rotating focus: The Accident Guides).
