@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-01..2026-11-28",
+  "gsc_window": "2026-11-02..2026-11-29",
   "totals": {
     "clicks": 5,
-    "impressions": 1059,
-    "ctr": 0.0047,
-    "position": 53.2
+    "impressions": 1093,
+    "ctr": 0.0046,
+    "position": 53
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,25 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 48,
+      "impressions": 50,
       "clicks": 0,
-      "position": 79.3,
-      "strengthened": true
-    },
-    {
-      "route": "/states/TX/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 195,
-      "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 51,
-      "clicks": 0,
-      "position": 53.3,
+      "position": 79.7,
       "strengthened": true
     },
     {
@@ -45,25 +31,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 43,
       "clicks": 0,
-      "position": 62.4,
+      "position": 60.6,
       "strengthened": true
     },
     {
-      "route": "/states/FL/",
+      "route": "/states/TX/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 34,
+      "impressions": 49,
       "clicks": 0,
-      "position": 37.9,
+      "position": 54.3,
       "strengthened": true
     },
     {
@@ -73,11 +59,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 49,
+      "impressions": 58,
       "clicks": 0,
-      "position": 36.1,
+      "position": 33.8,
+      "strengthened": true
+    },
+    {
+      "route": "/states/FL/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 196,
+      "source": "data/page_sets/examples/dentistry_v1.json",
+      "impressions": 37,
+      "clicks": 0,
+      "position": 41,
       "strengthened": true
     },
     {
@@ -87,11 +87,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 39,
+      "impressions": 38,
       "clicks": 0,
-      "position": 50.2,
+      "position": 49.4,
       "strengthened": true
     },
     {
@@ -101,7 +101,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 195,
+      "family_impressions": 196,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 17,
       "clicks": 1,
@@ -114,11 +114,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 123,
+      "family_impressions": 129,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 136,
+      "impressions": 143,
       "clicks": 0,
-      "position": 71.3,
+      "position": 70.1,
       "strengthened": true
     },
     {
@@ -127,11 +127,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 91,
+      "family_impressions": 89,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-implant-and-oral-surgery-cost.json",
-      "impressions": 99,
+      "impressions": 97,
       "clicks": 0,
-      "position": 58.6,
+      "position": 58.3,
       "strengthened": true
     },
     {
@@ -168,15 +168,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 12,
-      "Discovered - currently not indexed": 10,
+      "Discovered - currently not indexed": 4,
       "Submitted and indexed": 41,
-      "URL is unknown to Google": 3
+      "URL is unknown to Google": 9
     },
     "buckets": {
       "crawled_not_indexed": 12,
-      "discovered_not_indexed": 10,
+      "discovered_not_indexed": 4,
       "indexed": 41,
-      "unknown": 3
+      "unknown": 9
     }
   }
 }
