@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-11-01..2026-11-28",
-  "gsc_collected_at": "2026-12-01T04:18:06+00:00",
+  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_collected_at": "2026-12-02T12:08:54+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,13 +17,13 @@
     {
       "rank": 1,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 224,
+      "impressions": 242,
       "status": "not_strengthened"
     },
     {
       "rank": 2,
       "family": "topic:does-insurance-cover-testosterone-therapy @ /guides/does-insurance-cover-testosterone-therapy/",
-      "impressions": 46,
+      "impressions": 56,
       "status": "not_strengthened"
     },
     {
@@ -53,35 +53,41 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 224,
+      "impressions": 242,
       "best_position": 3,
-      "weighted_position": 71.7,
+      "weighted_position": 71.2,
       "top_query": "testosterone therapy sioux falls",
-      "query_count": 41,
+      "query_count": 44,
       "queries": [
         {
           "query": "testosterone therapy sioux falls",
           "route": "/states/SD/",
-          "impressions": 47,
-          "position": 78.3
+          "impressions": 50,
+          "position": 78.2
         },
         {
           "query": "hormone therapy in wyoming",
           "route": "/states/WY/",
-          "impressions": 21,
-          "position": 80.9
+          "impressions": 24,
+          "position": 80.2
         },
         {
           "query": "low testosterone treatment in wyoming",
           "route": "/states/WY/",
-          "impressions": 16,
-          "position": 62.9
+          "impressions": 17,
+          "position": 62.6
         },
         {
           "query": "personalized low testosterone treatments in wyoming",
           "route": "/states/WY/",
+          "impressions": 17,
+          "position": 68
+        },
+        {
+          "query": "low testosterone treatments in wyoming",
+          "route": "/states/WY/",
           "impressions": 16,
-          "position": 67.6
+          "position": 63
         },
         {
           "query": "testosterone optimization reston",
@@ -90,16 +96,10 @@
           "position": 71.5
         },
         {
-          "query": "low testosterone treatments in wyoming",
-          "route": "/states/WY/",
-          "impressions": 15,
-          "position": 63.1
-        },
-        {
           "query": "low testosterone treatment in sioux falls",
           "route": "/states/SD/",
-          "impressions": 14,
-          "position": 78.4
+          "impressions": 15,
+          "position": 78.3
         },
         {
           "query": "testosterone optimization warrenton",
@@ -110,8 +110,8 @@
         {
           "query": "low t treatment in wyoming",
           "route": "/states/WY/",
-          "impressions": 11,
-          "position": 59.5
+          "impressions": 12,
+          "position": 59.2
         },
         {
           "query": "testosterone california",
@@ -126,22 +126,16 @@
           "position": 89
         },
         {
+          "query": "low testosterone treatments in washington",
+          "route": "/states/WA/",
+          "impressions": 5,
+          "position": 67.4
+        },
+        {
           "query": "hrt solutions in wyoming",
           "route": "/states/WY/",
           "impressions": 4,
           "position": 76
-        },
-        {
-          "query": "low testosterone treatments in washington",
-          "route": "/states/WA/",
-          "impressions": 4,
-          "position": 66.8
-        },
-        {
-          "query": "hrt solutions in montana",
-          "route": "/states/MT/",
-          "impressions": 3,
-          "position": 75.7
         },
         {
           "query": "testosterone therapy chevy chase md",
@@ -150,10 +144,22 @@
           "position": 43.7
         },
         {
+          "query": "testosterone therapy sioux falls sd",
+          "route": "/states/SD/",
+          "impressions": 3,
+          "position": 72
+        },
+        {
           "query": "bioidentical hormone therapy for men in virginia",
           "route": "/states/VA/",
           "impressions": 2,
           "position": 91
+        },
+        {
+          "query": "hrt solutions in montana",
+          "route": "/states/MT/",
+          "impressions": 2,
+          "position": 69
         },
         {
           "query": "low t clinic baltimore",
@@ -162,8 +168,20 @@
           "position": 89
         },
         {
+          "query": "male infertility treatment in sioux falls",
+          "route": "/states/SD/",
+          "impressions": 2,
+          "position": 3
+        },
+        {
           "query": "testosterone maryland",
           "route": "/states/MD/",
+          "impressions": 2,
+          "position": 71
+        },
+        {
+          "query": "testosterone replacement therapy connecticut",
+          "route": "/states/CT/",
           "impressions": 2,
           "position": 71
         },
@@ -192,28 +210,22 @@
           "position": 72
         },
         {
-          "query": "male infertility treatment in sioux falls",
-          "route": "/states/SD/",
-          "impressions": 1,
-          "position": 3
-        },
-        {
           "query": "online testosterone replacement washington state",
           "route": "/states/WA/",
           "impressions": 1,
           "position": 67
         },
         {
-          "query": "testosterone replacement therapy connecticut",
-          "route": "/states/CT/",
-          "impressions": 1,
-          "position": 69
-        },
-        {
           "query": "testosterone replacement therapy des moines",
           "route": "/states/IA/",
           "impressions": 1,
           "position": 67
+        },
+        {
+          "query": "testosterone replacement therapy sioux falls sd",
+          "route": "/states/SD/",
+          "impressions": 1,
+          "position": 79
         },
         {
           "query": "testosterone replacement therapy towson md",
@@ -240,6 +252,12 @@
           "position": 80
         },
         {
+          "query": "testosterone therapy for men sioux falls sd",
+          "route": "/states/SD/",
+          "impressions": 1,
+          "position": 72
+        },
+        {
           "query": "testosterone therapy for women virginia",
           "route": "/states/VA/",
           "impressions": 1,
@@ -252,16 +270,16 @@
           "position": 74
         },
         {
-          "query": "testosterone therapy sioux falls sd",
-          "route": "/states/SD/",
-          "impressions": 1,
-          "position": 76
-        },
-        {
           "query": "testosterone therapy towson md",
           "route": "/states/MD/",
           "impressions": 1,
           "position": 73
+        },
+        {
+          "query": "trt connecticut",
+          "route": "/states/CT/",
+          "impressions": 1,
+          "position": 55
         },
         {
           "query": "trt dale city va",
@@ -309,15 +327,15 @@
       "pages": [
         {
           "route": "/states/WY/",
-          "family_impressions": 83,
-          "page_impressions": 83,
-          "page_position": 68.6
+          "family_impressions": 90,
+          "page_impressions": 90,
+          "page_position": 68.5
         },
         {
           "route": "/states/SD/",
-          "family_impressions": 63,
-          "page_impressions": 67,
-          "page_position": 72.8
+          "family_impressions": 72,
+          "page_impressions": 76,
+          "page_position": 72.1
         },
         {
           "route": "/states/VA/",
@@ -339,9 +357,15 @@
         },
         {
           "route": "/states/WA/",
-          "family_impressions": 9,
-          "page_impressions": 10,
-          "page_position": 61.5
+          "family_impressions": 10,
+          "page_impressions": 11,
+          "page_position": 62.3
+        },
+        {
+          "route": "/states/CT/",
+          "family_impressions": 3,
+          "page_impressions": 4,
+          "page_position": 71.5
         },
         {
           "route": "/states/IA/",
@@ -351,15 +375,9 @@
         },
         {
           "route": "/states/MT/",
-          "family_impressions": 3,
-          "page_impressions": 7,
-          "page_position": 35.9
-        },
-        {
-          "route": "/states/CT/",
-          "family_impressions": 1,
-          "page_impressions": 2,
-          "page_position": 79
+          "family_impressions": 2,
+          "page_impressions": 6,
+          "page_position": 27
         },
         {
           "route": "/states/KY/",
@@ -378,7 +396,8 @@
         "/states/SD/",
         "/states/VA/",
         "/states/MD/",
-        "/states/CA/"
+        "/states/CA/",
+        "/states/WA/"
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/trt_v1.json has no search_strengthening.state_hub template"
@@ -390,35 +409,35 @@
       "page": "/guides/does-insurance-cover-testosterone-therapy/",
       "page_kind": "guide",
       "page_intent": "topic:does-insurance-cover-testosterone-therapy",
-      "impressions": 46,
+      "impressions": 56,
       "best_position": 57.5,
-      "weighted_position": 86.9,
+      "weighted_position": 86.4,
       "top_query": "trt insurance coverage",
-      "query_count": 22,
+      "query_count": 25,
       "queries": [
         {
           "query": "trt insurance coverage",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 9,
-          "position": 87
+          "impressions": 10,
+          "position": 86.7
         },
         {
           "query": "is trt covered by insurance",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 6,
-          "position": 88.8
+          "impressions": 7,
+          "position": 88
+        },
+        {
+          "query": "does insurance cover trt",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 4,
+          "position": 84
         },
         {
           "query": "does insurance cover testosterone replacement therapy",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 3,
           "position": 94
-        },
-        {
-          "query": "does insurance cover trt",
-          "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 3,
-          "position": 84.7
         },
         {
           "query": "is testosterone replacement therapy covered by insurance",
@@ -433,6 +452,12 @@
           "position": 85.7
         },
         {
+          "query": "does insurance cover testosterone",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 2,
+          "position": 83
+        },
+        {
           "query": "does medicare cover low testosterone treatment",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 2,
@@ -445,16 +470,28 @@
           "position": 91.5
         },
         {
+          "query": "is testosterone covered by insurance",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 2,
+          "position": 87.5
+        },
+        {
           "query": "testosterone insurance",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 2,
           "position": 98.5
         },
         {
-          "query": "does insurance cover testosterone",
+          "query": "trt covered by insurance",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 1,
-          "position": 85
+          "impressions": 2,
+          "position": 91
+        },
+        {
+          "query": "trt through insurance",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 2,
+          "position": 88
         },
         {
           "query": "does medicare cover testosterone",
@@ -469,12 +506,6 @@
           "position": 78
         },
         {
-          "query": "is testosterone covered by insurance",
-          "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 1,
-          "position": 89
-        },
-        {
           "query": "is testosterone cream covered by insurance",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 1,
@@ -485,6 +516,12 @@
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 1,
           "position": 97
+        },
+        {
+          "query": "medicare rebate trt consultation",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 1,
+          "position": 69
         },
         {
           "query": "testosterone covered by insurance",
@@ -532,9 +569,9 @@
       "pages": [
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "family_impressions": 46,
-          "page_impressions": 56,
-          "page_position": 77.9
+          "family_impressions": 56,
+          "page_impressions": 67,
+          "page_position": 79.1
         }
       ],
       "rank": 2,
@@ -713,8 +750,8 @@
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "family_impressions": 3,
-          "page_impressions": 56,
-          "page_position": 77.9
+          "page_impressions": 67,
+          "page_position": 79.1
         }
       ],
       "rank": 6,
@@ -748,8 +785,8 @@
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "family_impressions": 2,
-          "page_impressions": 56,
-          "page_position": 77.9
+          "page_impressions": 67,
+          "page_position": 79.1
         }
       ],
       "rank": 7,
@@ -818,8 +855,8 @@
         {
           "route": "/guides/who-is-a-good-candidate-for-trt/",
           "family_impressions": 1,
-          "page_impressions": 2,
-          "page_position": 2
+          "page_impressions": 4,
+          "page_position": 5.5
         }
       ],
       "rank": 9,
