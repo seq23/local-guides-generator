@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-01..2026-11-28",
-  "gsc_collected_at": "2026-12-01T04:22:13+00:00",
+  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_collected_at": "2026-12-02T12:12:43+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,14 +17,14 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 68,
+      "impressions": 77,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 4,
-      "status": "below_impression_floor"
+      "impressions": 7,
+      "status": "no_page"
     },
     {
       "rank": 3,
@@ -53,11 +53,11 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 68,
-      "best_position": 69,
-      "weighted_position": 81,
+      "impressions": 77,
+      "best_position": 68,
+      "weighted_position": 80.5,
       "top_query": "uscis medical exam",
-      "query_count": 19,
+      "query_count": 22,
       "queries": [
         {
           "query": "uscis medical exam",
@@ -68,20 +68,20 @@
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 9,
-          "position": 82.8
+          "impressions": 10,
+          "position": 83.2
         },
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 6,
-          "position": 78.8
+          "impressions": 8,
+          "position": 76.8
         },
         {
           "query": "immigration medical exam form",
           "route": "/",
-          "impressions": 6,
-          "position": 75
+          "impressions": 7,
+          "position": 74.3
         },
         {
           "query": "uscis medical",
@@ -96,16 +96,16 @@
           "position": 72.8
         },
         {
+          "query": "i-693 medical exam",
+          "route": "/",
+          "impressions": 4,
+          "position": 79.5
+        },
+        {
           "query": "i 693 medical exam",
           "route": "/",
           "impressions": 3,
           "position": 83.7
-        },
-        {
-          "query": "i-693 medical exam",
-          "route": "/",
-          "impressions": 3,
-          "position": 76.3
         },
         {
           "query": "uscis medical exam requirements",
@@ -132,10 +132,22 @@
           "position": 94
         },
         {
+          "query": "uscis medical exam form",
+          "route": "/",
+          "impressions": 2,
+          "position": 86.5
+        },
+        {
           "query": "uscis medical examination",
           "route": "/",
           "impressions": 2,
           "position": 69
+        },
+        {
+          "query": "form i-693",
+          "route": "/",
+          "impressions": 1,
+          "position": 74
         },
         {
           "query": "us medical exam",
@@ -168,18 +180,24 @@
           "position": 91
         },
         {
-          "query": "uscis medical exam form",
+          "query": "uscis medical examination form",
           "route": "/",
           "impressions": 1,
-          "position": 90
+          "position": 68
+        },
+        {
+          "query": "uscis medical form",
+          "route": "/",
+          "impressions": 1,
+          "position": 76
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 68,
-          "page_impressions": 89,
-          "page_position": 76.6
+          "family_impressions": 77,
+          "page_impressions": 97,
+          "page_position": 76.5
         }
       ],
       "rank": 1,
@@ -198,17 +216,29 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 4,
+      "impressions": 7,
       "best_position": 67,
-      "weighted_position": 76.3,
-      "top_query": "green cards nh",
-      "query_count": 4,
+      "weighted_position": 76,
+      "top_query": "uscis vermont",
+      "query_count": 6,
       "queries": [
+        {
+          "query": "uscis vermont",
+          "route": "/states/VT/",
+          "impressions": 2,
+          "position": 73
+        },
         {
           "query": "green cards nh",
           "route": "/states/NH/",
           "impressions": 1,
           "position": 86
+        },
+        {
+          "query": "south carolina immigration office",
+          "route": "/states/SC/",
+          "impressions": 1,
+          "position": 81
         },
         {
           "query": "uscis charleston",
@@ -231,22 +261,22 @@
       ],
       "pages": [
         {
+          "route": "/states/VT/",
+          "family_impressions": 3,
+          "page_impressions": 3,
+          "page_position": 74.3
+        },
+        {
+          "route": "/states/SC/",
+          "family_impressions": 2,
+          "page_impressions": 2,
+          "page_position": 74
+        },
+        {
           "route": "/states/NH/",
           "family_impressions": 1,
           "page_impressions": 2,
           "page_position": 44
-        },
-        {
-          "route": "/states/SC/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 67
-        },
-        {
-          "route": "/states/VT/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 77
         },
         {
           "route": "/states/WA/",
@@ -256,11 +286,13 @@
         }
       ],
       "rank": 2,
-      "basis": [],
-      "qualifies": false,
+      "basis": [
+        "top_demand"
+      ],
+      "qualifies": true,
       "strengthened_pages": [],
-      "status": "below_impression_floor",
-      "reason": "4 impressions < 5"
+      "status": "no_page",
+      "reason": "no state page in the family has >= 10 impressions (largest 3 on /states/VT/)"
     },
     {
       "family": "cost @ /",
@@ -292,8 +324,8 @@
         {
           "route": "/",
           "family_impressions": 3,
-          "page_impressions": 89,
-          "page_position": 76.6
+          "page_impressions": 97,
+          "page_position": 76.5
         }
       ],
       "rank": 3,
@@ -327,8 +359,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 89,
-          "page_position": 76.6
+          "page_impressions": 97,
+          "page_position": 76.5
         }
       ],
       "rank": 4,
