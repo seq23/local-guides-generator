@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "theaccidentguides.com",
-  "gsc_window": "2026-11-01..2026-11-28",
+  "gsc_window": "2026-11-02..2026-11-29",
   "totals": {
     "clicks": 0,
-    "impressions": 5787,
+    "impressions": 5942,
     "ctr": 0,
-    "position": 61.9
+    "position": 61.7
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 1191,
+      "impressions": 1220,
       "clicks": 0,
-      "position": 62.1,
+      "position": 62.2,
       "strengthened": true
     },
     {
@@ -29,9 +29,9 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 777,
+      "impressions": 784,
       "clicks": 0,
       "position": 61.9,
       "strengthened": true
@@ -42,11 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 702,
+      "impressions": 724,
       "clicks": 0,
-      "position": 72.3,
+      "position": 72.1,
       "strengthened": true
     },
     {
@@ -55,9 +55,9 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 470,
+      "impressions": 471,
       "clicks": 0,
       "position": 62.4,
       "strengthened": true
@@ -68,11 +68,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 374,
+      "impressions": 398,
       "clicks": 0,
-      "position": 42.2,
+      "position": 41.5,
       "strengthened": true
     },
     {
@@ -81,24 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 300,
+      "impressions": 306,
       "clicks": 0,
-      "position": 56.6,
-      "strengthened": true
-    },
-    {
-      "route": "/states/MI/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 4952,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 179,
-      "clicks": 0,
-      "position": 66.8,
+      "position": 56.8,
       "strengthened": true
     },
     {
@@ -107,11 +94,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 177,
+      "impressions": 185,
       "clicks": 0,
-      "position": 67.6,
+      "position": 68,
+      "strengthened": true
+    },
+    {
+      "route": "/states/MI/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 5078,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 179,
+      "clicks": 0,
+      "position": 66.8,
       "strengthened": true
     },
     {
@@ -120,11 +120,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 140,
+      "impressions": 143,
       "clicks": 0,
-      "position": 62.9,
+      "position": 63.2,
       "strengthened": true
     },
     {
@@ -133,11 +133,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 134,
+      "impressions": 137,
       "clicks": 0,
-      "position": 53.5,
+      "position": 53.7,
       "strengthened": true
     },
     {
@@ -146,24 +146,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 115,
+      "impressions": 122,
       "clicks": 0,
-      "position": 52.9,
-      "strengthened": true
-    },
-    {
-      "route": "/states/WI/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 4952,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 86,
-      "clicks": 0,
-      "position": 64,
+      "position": 52.7,
       "strengthened": true
     },
     {
@@ -172,11 +159,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 81,
+      "impressions": 90,
       "clicks": 0,
-      "position": 53.7,
+      "position": 54.1,
+      "strengthened": true
+    },
+    {
+      "route": "/states/WI/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 5078,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 86,
+      "clicks": 0,
+      "position": 64,
       "strengthened": true
     },
     {
@@ -185,11 +185,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 72,
+      "impressions": 79,
       "clicks": 0,
-      "position": 68.6,
+      "position": 66.7,
       "strengthened": true
     },
     {
@@ -198,11 +198,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 68,
+      "impressions": 71,
       "clicks": 0,
-      "position": 55.7,
+      "position": 55.8,
       "strengthened": true
     },
     {
@@ -211,11 +211,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 50,
+      "impressions": 51,
       "clicks": 0,
-      "position": 62.2,
+      "position": 61.3,
       "strengthened": true
     },
     {
@@ -224,7 +224,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 40,
       "clicks": 0,
@@ -237,11 +237,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 20,
       "clicks": 0,
-      "position": 68.2,
+      "position": 70,
       "strengthened": true
     },
     {
@@ -250,7 +250,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 4952,
+      "family_impressions": 5078,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 21,
       "clicks": 0,
@@ -263,11 +263,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 252,
+      "family_impressions": 230,
       "source": "data/page_sets/examples/pi_global_pages/personal-injury-fees-explained.json",
-      "impressions": 317,
+      "impressions": 288,
       "clicks": 0,
       "position": 72.4,
+      "strengthened": true
+    },
+    {
+      "route": "/guides/evidence-checklist-after-an-accident/",
+      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 163,
+      "source": "data/page_sets/examples/pi_global_pages/evidence-checklist-after-an-accident.json",
+      "impressions": 185,
+      "clicks": 0,
+      "position": 43.2,
       "strengthened": true
     },
     {
@@ -276,25 +289,12 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 136,
+      "family_impressions": 151,
       "source": "data/page_sets/examples/pi_global_pages/questions-to-ask-a-personal-injury-lawyer.json",
-      "impressions": 147,
+      "impressions": 164,
       "clicks": 0,
-      "position": 84.4,
+      "position": 83.9,
       "strengthened": false
-    },
-    {
-      "route": "/guides/evidence-checklist-after-an-accident/",
-      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 130,
-      "source": "data/page_sets/examples/pi_global_pages/evidence-checklist-after-an-accident.json",
-      "impressions": 150,
-      "clicks": 0,
-      "position": 41.9,
-      "strengthened": true
     }
   ],
   "not_yet_strengthened": [
@@ -303,15 +303,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 144,
-      "Discovered - currently not indexed": 37,
-      "Submitted and indexed": 68,
-      "URL is unknown to Google": 11
+      "Discovered - currently not indexed": 38,
+      "Submitted and indexed": 69,
+      "URL is unknown to Google": 9
     },
     "buckets": {
       "crawled_not_indexed": 144,
-      "discovered_not_indexed": 37,
-      "indexed": 68,
-      "unknown": 11
+      "discovered_not_indexed": 38,
+      "indexed": 69,
+      "unknown": 9
     }
   }
 }
