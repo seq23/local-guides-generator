@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-11-01..2026-11-28",
-  "gsc_collected_at": "2026-12-01T04:26:34+00:00",
+  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_collected_at": "2026-12-02T12:16:37+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -12,36 +12,36 @@
     "ranking_position": 15,
     "ranking_min_impressions": 2
   },
-  "family_count": 73,
+  "family_count": 72,
   "top_families": [
     {
       "rank": 1,
       "family": "other @ /memory-care-memphis-tn/",
-      "impressions": 635,
+      "impressions": 839,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "hub @ /",
-      "impressions": 411,
+      "impressions": 393,
       "status": "no_page"
     },
     {
       "rank": 3,
       "family": "other @ /memphis-tn/",
-      "impressions": 251,
+      "impressions": 263,
       "status": "no_page"
     },
     {
       "rank": 4,
       "family": "choose a provider @ /memory-care-memphis-tn/",
-      "impressions": 226,
+      "impressions": 255,
       "status": "no_page"
     },
     {
       "rank": 5,
       "family": "other @ /germantown-tn/",
-      "impressions": 150,
+      "impressions": 155,
       "status": "no_page"
     }
   ],
@@ -53,71 +53,95 @@
       "page": "/memory-care-memphis-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 635,
+      "impressions": 839,
       "best_position": 22.7,
-      "weighted_position": 68.4,
+      "weighted_position": 69,
       "top_query": "memory care facility",
-      "query_count": 85,
+      "query_count": 96,
       "queries": [
         {
           "query": "memory care facility",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 68,
-          "position": 65.8
+          "impressions": 102,
+          "position": 67.3
         },
         {
           "query": "memory care facilities",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 59,
-          "position": 60.8
+          "impressions": 91,
+          "position": 60.9
         },
         {
           "query": "memory care center",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 45,
-          "position": 73
+          "impressions": 55,
+          "position": 73.3
         },
         {
           "query": "dementia care facilities",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 39,
-          "position": 63
-        },
-        {
-          "query": "memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 38,
-          "position": 55.1
+          "impressions": 46,
+          "position": 62.1
         },
         {
           "query": "memory care assisted living",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 27,
-          "position": 85.1
+          "impressions": 38,
+          "position": 84.9
+        },
+        {
+          "query": "memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 37,
+          "position": 56.2
         },
         {
           "query": "memory care homes",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 23,
-          "position": 63.9
+          "impressions": 35,
+          "position": 64.4
         },
         {
           "query": "memory care nursing homes",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 22,
-          "position": 74.6
+          "impressions": 31,
+          "position": 74.9
         },
         {
           "query": "memory care unit",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 16,
-          "position": 79.2
+          "impressions": 24,
+          "position": 76.3
         },
         {
           "query": "assisted living with memory care",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 15,
-          "position": 75.5
+          "impressions": 23,
+          "position": 71.1
+        },
+        {
+          "query": "assisted living and memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 21,
+          "position": 78.5
+        },
+        {
+          "query": "memory care living",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 19,
+          "position": 86.6
+        },
+        {
+          "query": "memory care units",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 14,
+          "position": 54.9
+        },
+        {
+          "query": "dementia care facility",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 13,
+          "position": 64.2
         },
         {
           "query": "memory care memphis",
@@ -126,40 +150,34 @@
           "position": 68.2
         },
         {
-          "query": "assisted living and memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 12,
-          "position": 81.1
-        },
-        {
-          "query": "memory care units",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 12,
-          "position": 55.2
-        },
-        {
-          "query": "dementia care facility",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 11,
-          "position": 64
-        },
-        {
-          "query": "memory care living",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 11,
-          "position": 84.4
-        },
-        {
           "query": "senior living memory care",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 11,
-          "position": 86.5
+          "impressions": 13,
+          "position": 85.8
+        },
+        {
+          "query": "memory care assisted living facilities",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 12,
+          "position": 70.6
         },
         {
           "query": "memory care centers",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 10,
-          "position": 53.4
+          "impressions": 12,
+          "position": 54.8
+        },
+        {
+          "query": "nursing homes with memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 12,
+          "position": 77
+        },
+        {
+          "query": "secure memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 11,
+          "position": 84.8
         },
         {
           "query": "memory care community",
@@ -168,16 +186,16 @@
           "position": 56.4
         },
         {
-          "query": "secure memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 9,
-          "position": 83
-        },
-        {
           "query": "secured memory care facility",
           "route": "/memory-care-memphis-tn/",
+          "impressions": 10,
+          "position": 55.7
+        },
+        {
+          "query": "assisted living memory care",
+          "route": "/memory-care-memphis-tn/",
           "impressions": 9,
-          "position": 55.2
+          "position": 85.9
         },
         {
           "query": "sycamore place alzheimer's special care center",
@@ -186,22 +204,16 @@
           "position": 82.3
         },
         {
-          "query": "assisted living memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 8,
-          "position": 85
-        },
-        {
-          "query": "memory care assisted living facilities",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 8,
-          "position": 70.5
-        },
-        {
           "query": "memory care memphis tn",
           "route": "/memory-care-memphis-tn/",
           "impressions": 8,
           "position": 66.4
+        },
+        {
+          "query": "dementia facilities",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 7,
+          "position": 77.9
         },
         {
           "query": "memory care for seniors",
@@ -210,16 +222,22 @@
           "position": 60.3
         },
         {
-          "query": "nursing homes with memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 7,
-          "position": 77.6
-        },
-        {
           "query": "secured memory care unit",
           "route": "/memory-care-memphis-tn/",
           "impressions": 7,
           "position": 91.9
+        },
+        {
+          "query": "memory care assisted living facility",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 6,
+          "position": 66
+        },
+        {
+          "query": "nursing homes memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 6,
+          "position": 75.3
         },
         {
           "query": "assisted living facilities in memphis tennessee",
@@ -234,10 +252,16 @@
           "position": 54.4
         },
         {
-          "query": "nursing homes memory care",
+          "query": "memory care nursing home",
           "route": "/memory-care-memphis-tn/",
           "impressions": 5,
-          "position": 77.2
+          "position": 60.4
+        },
+        {
+          "query": "assisted memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 4,
+          "position": 81
         },
         {
           "query": "care homes memory care facilities",
@@ -246,22 +270,10 @@
           "position": 52.5
         },
         {
-          "query": "dementia facilities",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 4,
-          "position": 78.2
-        },
-        {
           "query": "memory assisted living",
           "route": "/memory-care-memphis-tn/",
           "impressions": 4,
           "position": 91
-        },
-        {
-          "query": "memory care assisted living facility",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 4,
-          "position": 66.2
         },
         {
           "query": "memory care facilities memphis tn",
@@ -276,6 +288,12 @@
           "position": 62.8
         },
         {
+          "query": "senior memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 4,
+          "position": 74.5
+        },
+        {
           "query": "alzheimer's care facilities",
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
@@ -286,6 +304,30 @@
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
           "position": 22.7
+        },
+        {
+          "query": "assisted living facilities with memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 54
+        },
+        {
+          "query": "assisted living for memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 57.7
+        },
+        {
+          "query": "assisted living memphis tn",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 91.3
+        },
+        {
+          "query": "dementia care centers",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 73.7
         },
         {
           "query": "dementia care memphis",
@@ -318,22 +360,22 @@
           "position": 71.7
         },
         {
-          "query": "memory care nursing home",
+          "query": "memory care residence",
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
-          "position": 61.3
+          "position": 67.7
+        },
+        {
+          "query": "memory living care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 72.3
         },
         {
           "query": "secured memory care units",
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
           "position": 84.7
-        },
-        {
-          "query": "senior memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 3,
-          "position": 77
         },
         {
           "query": "alzheimer's care facility",
@@ -348,28 +390,22 @@
           "position": 76
         },
         {
+          "query": "asistant living with memory care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 2,
+          "position": 63
+        },
+        {
           "query": "assisted living facilities in memphis tn",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
           "position": 87.5
         },
         {
-          "query": "assisted living facilities with memory care",
+          "query": "locked memory care unit",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
-          "position": 45.5
-        },
-        {
-          "query": "assisted living for memory care",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 51.5
-        },
-        {
-          "query": "assisted living memphis tn",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 95.5
+          "position": 84
         },
         {
           "query": "memory care east memphis",
@@ -384,10 +420,22 @@
           "position": 94
         },
         {
+          "query": "memory care home",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 2,
+          "position": 60
+        },
+        {
           "query": "memory care in cordova",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
           "position": 85.5
+        },
+        {
+          "query": "memory care services",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 2,
+          "position": 90
         },
         {
           "query": "memphis memory care",
@@ -414,6 +462,12 @@
           "position": 40
         },
         {
+          "query": "apple grove memphis",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 82
+        },
+        {
           "query": "assisted living & memory care",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
@@ -432,16 +486,10 @@
           "position": 67
         },
         {
-          "query": "assisted memory care",
+          "query": "assisted living memphis tennessee",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
-          "position": 49
-        },
-        {
-          "query": "dementia care centers",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 78
+          "position": 94
         },
         {
           "query": "dementia care east memphis",
@@ -498,22 +546,28 @@
           "position": 75
         },
         {
+          "query": "memory care asssisted living",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 93
+        },
+        {
+          "query": "memory care care",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 94
+        },
+        {
+          "query": "memory care nearby",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 27
+        },
+        {
           "query": "memory care places",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
           "position": 41
-        },
-        {
-          "query": "memory care residence",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 52
-        },
-        {
-          "query": "memory care services",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 81
         },
         {
           "query": "memory care skilled nursing",
@@ -528,10 +582,22 @@
           "position": 62
         },
         {
+          "query": "memory support facility",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 54
+        },
+        {
           "query": "memorycare",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
           "position": 60
+        },
+        {
+          "query": "nursing home memory care unit",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 62
         },
         {
           "query": "residential memory care",
@@ -573,9 +639,9 @@
       "pages": [
         {
           "route": "/memory-care-memphis-tn/",
-          "family_impressions": 635,
-          "page_impressions": 867,
-          "page_position": 63.2
+          "family_impressions": 839,
+          "page_impressions": 1101,
+          "page_position": 64.7
         }
       ],
       "rank": 1,
@@ -594,35 +660,35 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 411,
+      "impressions": 393,
       "best_position": 8,
-      "weighted_position": 48.9,
+      "weighted_position": 50.8,
       "top_query": "assisted living",
-      "query_count": 75,
+      "query_count": 60,
       "queries": [
         {
           "query": "assisted living",
           "route": "/",
           "impressions": 46,
-          "position": 24.1
+          "position": 23.1
         },
         {
           "query": "memory care",
           "route": "/",
-          "impressions": 39,
-          "position": 26.9
+          "impressions": 40,
+          "position": 28.2
         },
         {
           "query": "care homes",
           "route": "/",
-          "impressions": 34,
-          "position": 11.6
+          "impressions": 36,
+          "position": 11.5
         },
         {
           "query": "care homes memphis",
           "route": "/",
-          "impressions": 32,
-          "position": 43
+          "impressions": 30,
+          "position": 42.6
         },
         {
           "query": "assisted living memphis",
@@ -639,7 +705,7 @@
         {
           "query": "assisted living memphis tn",
           "route": "/",
-          "impressions": 20,
+          "impressions": 21,
           "position": 85.5
         },
         {
@@ -649,16 +715,22 @@
           "position": 86.8
         },
         {
-          "query": "senior living facilities memphis",
-          "route": "/",
-          "impressions": 12,
-          "position": 78.3
-        },
-        {
           "query": "memory care facilities",
           "route": "/",
           "impressions": 11,
           "position": 18.6
+        },
+        {
+          "query": "memphis senior living",
+          "route": "/",
+          "impressions": 11,
+          "position": 80.6
+        },
+        {
+          "query": "senior living facilities memphis",
+          "route": "/",
+          "impressions": 11,
+          "position": 77.3
         },
         {
           "query": "memphis senior care",
@@ -667,10 +739,10 @@
           "position": 57.4
         },
         {
-          "query": "memphis senior living",
+          "query": "assisted living memphis tennessee",
           "route": "/",
-          "impressions": 10,
-          "position": 81.3
+          "impressions": 8,
+          "position": 79.1
         },
         {
           "query": "senior care nursing home",
@@ -683,12 +755,6 @@
           "route": "/",
           "impressions": 7,
           "position": 77.6
-        },
-        {
-          "query": "assisted living memphis tennessee",
-          "route": "/",
-          "impressions": 6,
-          "position": 77.8
         },
         {
           "query": "heritage at irene woods",
@@ -733,6 +799,12 @@
           "position": 85.8
         },
         {
+          "query": "senior living memphis",
+          "route": "/",
+          "impressions": 4,
+          "position": 69.5
+        },
+        {
           "query": "adult care home",
           "route": "/",
           "impressions": 3,
@@ -763,34 +835,10 @@
           "position": 83.3
         },
         {
-          "query": "senior living memphis",
-          "route": "/",
-          "impressions": 3,
-          "position": 66.3
-        },
-        {
-          "query": "assisted living facility",
-          "route": "/",
-          "impressions": 2,
-          "position": 26.5
-        },
-        {
-          "query": "assisted living home",
-          "route": "/",
-          "impressions": 2,
-          "position": 15.5
-        },
-        {
           "query": "assisted living in memphis",
           "route": "/",
           "impressions": 2,
           "position": 85
-        },
-        {
-          "query": "assisted living nursing home",
-          "route": "/",
-          "impressions": 2,
-          "position": 26.5
         },
         {
           "query": "assisted senior living",
@@ -817,12 +865,6 @@
           "position": 34.5
         },
         {
-          "query": "elderly care facility",
-          "route": "/",
-          "impressions": 2,
-          "position": 15.5
-        },
-        {
           "query": "elderly homes",
           "route": "/",
           "impressions": 2,
@@ -847,40 +889,16 @@
           "position": 80.5
         },
         {
-          "query": "private home assisted living",
-          "route": "/",
-          "impressions": 2,
-          "position": 28
-        },
-        {
-          "query": "residential care homes",
-          "route": "/",
-          "impressions": 2,
-          "position": 16.5
-        },
-        {
-          "query": "senior assisted living",
-          "route": "/",
-          "impressions": 2,
-          "position": 24.5
-        },
-        {
-          "query": "senior care facilities",
-          "route": "/",
-          "impressions": 2,
-          "position": 12
-        },
-        {
           "query": "senior care facility",
           "route": "/",
           "impressions": 2,
           "position": 11.5
         },
         {
-          "query": "senior care nursing",
+          "query": "senior living facilities memphis tn",
           "route": "/",
           "impressions": 2,
-          "position": 10
+          "position": 78
         },
         {
           "query": "assisted living facilities",
@@ -901,16 +919,16 @@
           "position": 72
         },
         {
+          "query": "assisted living home",
+          "route": "/",
+          "impressions": 1,
+          "position": 9
+        },
+        {
           "query": "assisted living homes",
           "route": "/",
           "impressions": 1,
           "position": 11
-        },
-        {
-          "query": "assisted living housing",
-          "route": "/",
-          "impressions": 1,
-          "position": 27
         },
         {
           "query": "assisted living in east memphis tn",
@@ -919,28 +937,10 @@
           "position": 93
         },
         {
-          "query": "assisted living senior care",
-          "route": "/",
-          "impressions": 1,
-          "position": 25
-        },
-        {
-          "query": "assisting living nursing home",
-          "route": "/",
-          "impressions": 1,
-          "position": 16
-        },
-        {
           "query": "care home",
           "route": "/",
           "impressions": 1,
           "position": 8
-        },
-        {
-          "query": "memory care assisted living",
-          "route": "/",
-          "impressions": 1,
-          "position": 10
         },
         {
           "query": "memory care east memphis tn",
@@ -997,28 +997,10 @@
           "position": 82
         },
         {
-          "query": "senior assisted living facilities",
-          "route": "/",
-          "impressions": 1,
-          "position": 25
-        },
-        {
-          "query": "senior assisted living homes",
-          "route": "/",
-          "impressions": 1,
-          "position": 27
-        },
-        {
           "query": "senior care in east memphis tn",
           "route": "/",
           "impressions": 1,
           "position": 91
-        },
-        {
-          "query": "senior living facilities memphis tn",
-          "route": "/",
-          "impressions": 1,
-          "position": 71
         },
         {
           "query": "senior living in memphis tennessee",
@@ -1031,12 +1013,6 @@
           "route": "/",
           "impressions": 1,
           "position": 67
-        },
-        {
-          "query": "small elderly care homes",
-          "route": "/",
-          "impressions": 1,
-          "position": 25
         },
         {
           "query": "state assisted living",
@@ -1054,9 +1030,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 411,
-          "page_impressions": 513,
-          "page_position": 43.2
+          "family_impressions": 393,
+          "page_impressions": 477,
+          "page_position": 45.5
         }
       ],
       "rank": 2,
@@ -1075,11 +1051,11 @@
       "page": "/memphis-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 251,
-      "best_position": 20,
-      "weighted_position": 79.6,
+      "impressions": 263,
+      "best_position": 30,
+      "weighted_position": 79.2,
       "top_query": "assisted living memphis",
-      "query_count": 62,
+      "query_count": 64,
       "queries": [
         {
           "query": "assisted living memphis",
@@ -1088,22 +1064,22 @@
           "position": 81.6
         },
         {
-          "query": "memory care memphis",
+          "query": "senior care home",
           "route": "/memphis-tn/",
-          "impressions": 18,
-          "position": 90.1
+          "impressions": 19,
+          "position": 56.7
         },
         {
           "query": "assisted living memphis tn",
           "route": "/memphis-tn/",
-          "impressions": 17,
-          "position": 79.9
+          "impressions": 18,
+          "position": 79.4
         },
         {
-          "query": "senior care home",
+          "query": "memory care memphis",
           "route": "/memphis-tn/",
-          "impressions": 17,
-          "position": 57.4
+          "impressions": 18,
+          "position": 90.1
         },
         {
           "query": "senior living in memphis tn",
@@ -1118,16 +1094,16 @@
           "position": 81.5
         },
         {
+          "query": "memphis senior living",
+          "route": "/memphis-tn/",
+          "impressions": 10,
+          "position": 87.8
+        },
+        {
           "query": "heritage at irene woods",
           "route": "/memphis-tn/",
           "impressions": 9,
           "position": 72.3
-        },
-        {
-          "query": "memphis senior living",
-          "route": "/memphis-tn/",
-          "impressions": 9,
-          "position": 87.8
         },
         {
           "query": "memory care memphis tn",
@@ -1148,16 +1124,22 @@
           "position": 84.9
         },
         {
+          "query": "assisted living memphis tennessee",
+          "route": "/memphis-tn/",
+          "impressions": 7,
+          "position": 84.4
+        },
+        {
+          "query": "senior living facilities memphis",
+          "route": "/memphis-tn/",
+          "impressions": 7,
+          "position": 78.4
+        },
+        {
           "query": "assisted living facilities memphis",
           "route": "/memphis-tn/",
           "impressions": 6,
           "position": 84.7
-        },
-        {
-          "query": "assisted living memphis tennessee",
-          "route": "/memphis-tn/",
-          "impressions": 6,
-          "position": 83.5
         },
         {
           "query": "memphis assisted living",
@@ -1166,10 +1148,10 @@
           "position": 82.7
         },
         {
-          "query": "senior living facilities memphis",
+          "query": "senior living facilities memphis tn",
           "route": "/memphis-tn/",
           "impressions": 6,
-          "position": 78.3
+          "position": 75
         },
         {
           "query": "memory care facilities memphis tn",
@@ -1194,12 +1176,6 @@
           "route": "/memphis-tn/",
           "impressions": 4,
           "position": 75.8
-        },
-        {
-          "query": "senior living facilities memphis tn",
-          "route": "/memphis-tn/",
-          "impressions": 4,
-          "position": 72.8
         },
         {
           "query": "trezevant manor",
@@ -1238,6 +1214,12 @@
           "position": 55.7
         },
         {
+          "query": "assisted living",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 50
+        },
+        {
           "query": "assisted living facilities in east memphis tennessee",
           "route": "/memphis-tn/",
           "impressions": 2,
@@ -1260,6 +1242,12 @@
           "route": "/memphis-tn/",
           "impressions": 2,
           "position": 82
+        },
+        {
+          "query": "care homes",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 33
         },
         {
           "query": "memory care apartments",
@@ -1292,12 +1280,6 @@
           "position": 84
         },
         {
-          "query": "assisted living",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 50
-        },
-        {
           "query": "assisted living facilities memphis tn",
           "route": "/memphis-tn/",
           "impressions": 1,
@@ -1322,6 +1304,12 @@
           "position": 80
         },
         {
+          "query": "care home for seniors",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 81
+        },
+        {
           "query": "care homes for the elderly",
           "route": "/memphis-tn/",
           "impressions": 1,
@@ -1340,10 +1328,10 @@
           "position": 55
         },
         {
-          "query": "house for old people",
+          "query": "kirby pines memphis",
           "route": "/memphis-tn/",
           "impressions": 1,
-          "position": 20
+          "position": 64
         },
         {
           "query": "memorial living center",
@@ -1457,9 +1445,9 @@
       "pages": [
         {
           "route": "/memphis-tn/",
-          "family_impressions": 251,
-          "page_impressions": 332,
-          "page_position": 75
+          "family_impressions": 263,
+          "page_impressions": 352,
+          "page_position": 74.6
         }
       ],
       "rank": 3,
@@ -1478,23 +1466,29 @@
       "page": "/memory-care-memphis-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 226,
-      "best_position": 24,
-      "weighted_position": 48.3,
+      "impressions": 255,
+      "best_position": 27,
+      "weighted_position": 50.3,
       "top_query": "memory care near me",
-      "query_count": 68,
+      "query_count": 70,
       "queries": [
         {
           "query": "memory care near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 45,
-          "position": 44.9
+          "impressions": 46,
+          "position": 46.8
         },
         {
           "query": "memory care facilities near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 20,
-          "position": 55.7
+          "impressions": 24,
+          "position": 56.1
+        },
+        {
+          "query": "memory care units near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 12,
+          "position": 44.2
         },
         {
           "query": "assisted living memory care near me",
@@ -1505,38 +1499,38 @@
         {
           "query": "dementia care facilities near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 9,
-          "position": 44.6
-        },
-        {
-          "query": "memory care units near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 8,
-          "position": 40.2
+          "impressions": 10,
+          "position": 46.9
         },
         {
           "query": "assisted living with memory care near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 7,
-          "position": 61.3
+          "impressions": 8,
+          "position": 62.4
         },
         {
           "query": "memory care centers near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 7,
-          "position": 49.3
+          "impressions": 8,
+          "position": 49.6
         },
         {
           "query": "memory care facility near me",
           "route": "/memory-care-memphis-tn/",
-          "impressions": 7,
-          "position": 43.7
+          "impressions": 8,
+          "position": 43.8
         },
         {
           "query": "memory care unit near me",
           "route": "/memory-care-memphis-tn/",
+          "impressions": 7,
+          "position": 44.1
+        },
+        {
+          "query": "memory care center near me",
+          "route": "/memory-care-memphis-tn/",
           "impressions": 6,
-          "position": 43.5
+          "position": 50.3
         },
         {
           "query": "alzheimer's care facility near me",
@@ -1557,12 +1551,6 @@
           "position": 67.2
         },
         {
-          "query": "memory care center near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 5,
-          "position": 48.2
-        },
-        {
           "query": "memory care home near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 5,
@@ -1572,7 +1560,25 @@
           "query": "alzheimer's care facilities near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 4,
-          "position": 34
+          "position": 41
+        },
+        {
+          "query": "alzheimer's care near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 4,
+          "position": 62
+        },
+        {
+          "query": "how to find memory care facility",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 4,
+          "position": 57.2
+        },
+        {
+          "query": "nursing homes with memory care units near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 4,
+          "position": 47.5
         },
         {
           "query": "alzheimer care facilities near me",
@@ -1581,16 +1587,34 @@
           "position": 51.7
         },
         {
+          "query": "assisted living and memory care near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 66
+        },
+        {
           "query": "how to find a memory care facility",
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
           "position": 41
         },
         {
-          "query": "nursing homes with memory care units near me",
+          "query": "memory care assisted living facilities near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 3,
-          "position": 47.7
+          "position": 64.7
+        },
+        {
+          "query": "nursing homes memory care near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 43.3
+        },
+        {
+          "query": "nursing homes with memory care near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 3,
+          "position": 52.3
         },
         {
           "query": "senior memory care facilities near me",
@@ -1611,34 +1635,10 @@
           "position": 52.5
         },
         {
-          "query": "alzheimer's care near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 47.5
-        },
-        {
           "query": "alzheimer's facilities near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
           "position": 60.5
-        },
-        {
-          "query": "alzheimer's nursing home near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 24.5
-        },
-        {
-          "query": "alzheimers care facilities near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 27.5
-        },
-        {
-          "query": "assisted living and memory care near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 62
         },
         {
           "query": "assisted living for dementia near me",
@@ -1659,16 +1659,10 @@
           "position": 36.5
         },
         {
-          "query": "dementia care near me",
+          "query": "dementia assisted living near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
-          "position": 25
-        },
-        {
-          "query": "dementia center near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 2,
-          "position": 27
+          "position": 37
         },
         {
           "query": "homes for dementia patients near me",
@@ -1677,16 +1671,22 @@
           "position": 29.5
         },
         {
-          "query": "how to find memory care facility",
+          "query": "long term memory care facilities near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
-          "position": 66.5
+          "position": 57.5
         },
         {
-          "query": "memory care assisted living facilities near me",
+          "query": "memory care living near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
-          "position": 64
+          "position": 49
+        },
+        {
+          "query": "memory care places near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 2,
+          "position": 29
         },
         {
           "query": "memory care residence near me",
@@ -1695,10 +1695,16 @@
           "position": 27.5
         },
         {
-          "query": "nursing homes memory care near me",
+          "query": "memory care services near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 2,
-          "position": 40
+          "position": 35
+        },
+        {
+          "query": "senior living memory care near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 2,
+          "position": 66.5
         },
         {
           "query": "affordable memory care facilities near me",
@@ -1719,10 +1725,10 @@
           "position": 57
         },
         {
-          "query": "alzheimers facilities near me",
+          "query": "alzheimers care facilities near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
-          "position": 24
+          "position": 32
         },
         {
           "query": "assisted living and memory care facilities near me",
@@ -1743,16 +1749,28 @@
           "position": 38
         },
         {
+          "query": "assisted living memory care facilities near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 44
+        },
+        {
           "query": "assisted living residence near me,assisted living options,memory care",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
           "position": 69
         },
         {
-          "query": "dementia assisted living near me",
+          "query": "care homes and memory care near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
-          "position": 28
+          "position": 43
+        },
+        {
+          "query": "care homes memory care facilities near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 44
         },
         {
           "query": "dementia facilities near me",
@@ -1765,12 +1783,6 @@
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
           "position": 54
-        },
-        {
-          "query": "facilities for dementia patients near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 26
         },
         {
           "query": "find memory care",
@@ -1827,6 +1839,12 @@
           "position": 38
         },
         {
+          "query": "memory care for low-income seniors near me",
+          "route": "/memory-care-memphis-tn/",
+          "impressions": 1,
+          "position": 27
+        },
+        {
           "query": "memory care homes near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
@@ -1869,36 +1887,18 @@
           "position": 56
         },
         {
-          "query": "nursing homes for dementia patients near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 28
-        },
-        {
-          "query": "nursing homes with memory care near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 44
-        },
-        {
           "query": "private memory care homes near me",
           "route": "/memory-care-memphis-tn/",
           "impressions": 1,
           "position": 51
-        },
-        {
-          "query": "senior living memory care near me",
-          "route": "/memory-care-memphis-tn/",
-          "impressions": 1,
-          "position": 67
         }
       ],
       "pages": [
         {
           "route": "/memory-care-memphis-tn/",
-          "family_impressions": 226,
-          "page_impressions": 867,
-          "page_position": 63.2
+          "family_impressions": 255,
+          "page_impressions": 1101,
+          "page_position": 64.7
         }
       ],
       "rank": 4,
@@ -1917,11 +1917,11 @@
       "page": "/germantown-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 150,
+      "impressions": 155,
       "best_position": 11,
-      "weighted_position": 62.1,
+      "weighted_position": 62.7,
       "top_query": "memory care germantown",
-      "query_count": 45,
+      "query_count": 47,
       "queries": [
         {
           "query": "memory care germantown",
@@ -1972,10 +1972,22 @@
           "position": 25.8
         },
         {
+          "query": "nursing homes in germantown",
+          "route": "/germantown-tn/",
+          "impressions": 5,
+          "position": 78.2
+        },
+        {
           "query": "senior care centers germantown",
           "route": "/germantown-tn/",
           "impressions": 5,
           "position": 80
+        },
+        {
+          "query": "senior living germantown",
+          "route": "/germantown-tn/",
+          "impressions": 5,
+          "position": 58.2
         },
         {
           "query": "senior living germantown tn",
@@ -2014,12 +2026,6 @@
           "position": 28
         },
         {
-          "query": "senior living germantown",
-          "route": "/germantown-tn/",
-          "impressions": 4,
-          "position": 54
-        },
-        {
           "query": "assisted living facilities in germantown tn",
           "route": "/germantown-tn/",
           "impressions": 3,
@@ -2054,12 +2060,6 @@
           "route": "/germantown-tn/",
           "impressions": 3,
           "position": 89.3
-        },
-        {
-          "query": "nursing homes in germantown",
-          "route": "/germantown-tn/",
-          "impressions": 3,
-          "position": 83.7
         },
         {
           "query": "summit of germantown",
@@ -2107,7 +2107,7 @@
           "query": "germantown nursing home",
           "route": "/germantown-tn/",
           "impressions": 2,
-          "position": 57
+          "position": 54
         },
         {
           "query": "memory care community",
@@ -2138,6 +2138,12 @@
           "route": "/germantown-tn/",
           "impressions": 1,
           "position": 81
+        },
+        {
+          "query": "assisted living in bartlett tn",
+          "route": "/germantown-tn/",
+          "impressions": 1,
+          "position": 100
         },
         {
           "query": "care home",
@@ -2176,6 +2182,12 @@
           "position": 64
         },
         {
+          "query": "story point germantown",
+          "route": "/germantown-tn/",
+          "impressions": 1,
+          "position": 95
+        },
+        {
           "query": "storypoint germantown",
           "route": "/germantown-tn/",
           "impressions": 1,
@@ -2197,9 +2209,9 @@
       "pages": [
         {
           "route": "/germantown-tn/",
-          "family_impressions": 150,
-          "page_impressions": 164,
-          "page_position": 59.1
+          "family_impressions": 155,
+          "page_impressions": 169,
+          "page_position": 59.6
         }
       ],
       "rank": 5,
@@ -2218,11 +2230,11 @@
       "page": "/bartlett-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 148,
+      "impressions": 150,
       "best_position": 23.2,
-      "weighted_position": 59.1,
+      "weighted_position": 59.5,
       "top_query": "retirement communities bartlett",
-      "query_count": 29,
+      "query_count": 31,
       "queries": [
         {
           "query": "retirement communities bartlett",
@@ -2233,14 +2245,14 @@
         {
           "query": "memory care bartlett",
           "route": "/bartlett-tn/",
-          "impressions": 23,
-          "position": 43.2
+          "impressions": 22,
+          "position": 43.1
         },
         {
           "query": "care homes bartlett",
           "route": "/bartlett-tn/",
           "impressions": 20,
-          "position": 45.3
+          "position": 45.5
         },
         {
           "query": "assisted living",
@@ -2253,6 +2265,12 @@
           "route": "/bartlett-tn/",
           "impressions": 6,
           "position": 69.3
+        },
+        {
+          "query": "robinwood retirement resort",
+          "route": "/bartlett-tn/",
+          "impressions": 6,
+          "position": 89
         },
         {
           "query": "independent living bartlett",
@@ -2271,12 +2289,6 @@
           "route": "/bartlett-tn/",
           "impressions": 5,
           "position": 86.4
-        },
-        {
-          "query": "robinwood retirement resort",
-          "route": "/bartlett-tn/",
-          "impressions": 5,
-          "position": 89
         },
         {
           "query": "affordable assisted living options bartlett",
@@ -2375,6 +2387,12 @@
           "position": 92
         },
         {
+          "query": "assisted living in bartlett tn",
+          "route": "/bartlett-tn/",
+          "impressions": 1,
+          "position": 59
+        },
+        {
           "query": "ave maria bartlett",
           "route": "/bartlett-tn/",
           "impressions": 1,
@@ -2397,14 +2415,20 @@
           "route": "/bartlett-tn/",
           "impressions": 1,
           "position": 84
+        },
+        {
+          "query": "nursing home bartlett tn",
+          "route": "/bartlett-tn/",
+          "impressions": 1,
+          "position": 72
         }
       ],
       "pages": [
         {
           "route": "/bartlett-tn/",
-          "family_impressions": 148,
-          "page_impressions": 165,
-          "page_position": 54.9
+          "family_impressions": 150,
+          "page_impressions": 167,
+          "page_position": 55.3
         }
       ],
       "rank": 6,
@@ -2412,7 +2436,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 6 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 6 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /parkway-village-memphis-tn/",
@@ -2421,11 +2445,11 @@
       "page": "/parkway-village-memphis-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 127,
+      "impressions": 130,
       "best_position": 1,
-      "weighted_position": 76.2,
+      "weighted_position": 76.1,
       "top_query": "memory care memphis",
-      "query_count": 30,
+      "query_count": 31,
       "queries": [
         {
           "query": "memory care memphis",
@@ -2442,20 +2466,20 @@
         {
           "query": "care homes memphis",
           "route": "/parkway-village-memphis-tn/",
-          "impressions": 9,
-          "position": 55.4
+          "impressions": 10,
+          "position": 54.6
+        },
+        {
+          "query": "assisted living memphis tn",
+          "route": "/parkway-village-memphis-tn/",
+          "impressions": 8,
+          "position": 77.6
         },
         {
           "query": "memory care memphis tn",
           "route": "/parkway-village-memphis-tn/",
           "impressions": 8,
           "position": 80.9
-        },
-        {
-          "query": "assisted living memphis tn",
-          "route": "/parkway-village-memphis-tn/",
-          "impressions": 7,
-          "position": 77.4
         },
         {
           "query": "memory care facilities memphis",
@@ -2560,6 +2584,12 @@
           "position": 10
         },
         {
+          "query": "apple grove memphis",
+          "route": "/parkway-village-memphis-tn/",
+          "impressions": 1,
+          "position": 88
+        },
+        {
           "query": "assisted living facilities memphis",
           "route": "/parkway-village-memphis-tn/",
           "impressions": 1,
@@ -2611,9 +2641,9 @@
       "pages": [
         {
           "route": "/parkway-village-memphis-tn/",
-          "family_impressions": 127,
-          "page_impressions": 160,
-          "page_position": 63.1
+          "family_impressions": 130,
+          "page_impressions": 164,
+          "page_position": 63.3
         }
       ],
       "rank": 7,
@@ -2621,7 +2651,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 7 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 7 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /collierville-tn/",
@@ -2630,23 +2660,23 @@
       "page": "/collierville-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 109,
+      "impressions": 107,
       "best_position": 11,
-      "weighted_position": 71.8,
-      "top_query": "assisted living collierville tn",
-      "query_count": 33,
+      "weighted_position": 72.8,
+      "top_query": "memory care collierville",
+      "query_count": 32,
       "queries": [
+        {
+          "query": "memory care collierville",
+          "route": "/collierville-tn/",
+          "impressions": 11,
+          "position": 69
+        },
         {
           "query": "assisted living collierville tn",
           "route": "/collierville-tn/",
           "impressions": 10,
           "position": 76.8
-        },
-        {
-          "query": "memory care collierville",
-          "route": "/collierville-tn/",
-          "impressions": 10,
-          "position": 71.2
         },
         {
           "query": "independent living collierville",
@@ -2669,8 +2699,8 @@
         {
           "query": "care homes collierville",
           "route": "/collierville-tn/",
-          "impressions": 6,
-          "position": 53.3
+          "impressions": 5,
+          "position": 56.2
         },
         {
           "query": "collierville senior living",
@@ -2769,12 +2799,6 @@
           "position": 60
         },
         {
-          "query": "retirement home",
-          "route": "/collierville-tn/",
-          "impressions": 2,
-          "position": 18
-        },
-        {
           "query": "senior living in collierville tn",
           "route": "/collierville-tn/",
           "impressions": 2,
@@ -2838,9 +2862,9 @@
       "pages": [
         {
           "route": "/collierville-tn/",
-          "family_impressions": 109,
-          "page_impressions": 128,
-          "page_position": 65.4
+          "family_impressions": 107,
+          "page_impressions": 125,
+          "page_position": 66.5
         }
       ],
       "rank": 8,
@@ -2848,7 +2872,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 8 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 8 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "when to call @ /guides/memory-care-when-is-it-time/",
@@ -2857,23 +2881,29 @@
       "page": "/guides/memory-care-when-is-it-time/",
       "page_kind": "guide",
       "page_intent": "when_to_call",
-      "impressions": 98,
+      "impressions": 106,
       "best_position": 27,
-      "weighted_position": 57.9,
+      "weighted_position": 57.6,
       "top_query": "memory care",
       "query_count": 12,
       "queries": [
         {
           "query": "memory care",
           "route": "/guides/memory-care-when-is-it-time/",
-          "impressions": 61,
-          "position": 49.8
+          "impressions": 64,
+          "position": 48.8
         },
         {
           "query": "when is it time for a memory care facility",
           "route": "/guides/memory-care-when-is-it-time/",
+          "impressions": 9,
+          "position": 89.7
+        },
+        {
+          "query": "secured memory care unit",
+          "route": "/guides/memory-care-when-is-it-time/",
           "impressions": 8,
-          "position": 89.8
+          "position": 72.2
         },
         {
           "query": "locked memory care unit",
@@ -2886,12 +2916,6 @@
           "route": "/guides/memory-care-when-is-it-time/",
           "impressions": 7,
           "position": 80.6
-        },
-        {
-          "query": "secured memory care unit",
-          "route": "/guides/memory-care-when-is-it-time/",
-          "impressions": 4,
-          "position": 79
         },
         {
           "query": "transitional memory care",
@@ -2939,9 +2963,9 @@
       "pages": [
         {
           "route": "/guides/memory-care-when-is-it-time/",
-          "family_impressions": 98,
-          "page_impressions": 106,
-          "page_position": 55.8
+          "family_impressions": 106,
+          "page_impressions": 114,
+          "page_position": 56.2
         }
       ],
       "rank": 9,
@@ -2949,7 +2973,180 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 9 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 9 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /memphis-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/memphis-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 78,
+      "best_position": 17,
+      "weighted_position": 61.6,
+      "top_query": "senior care near me",
+      "query_count": 24,
+      "queries": [
+        {
+          "query": "senior care near me",
+          "route": "/memphis-tn/",
+          "impressions": 24,
+          "position": 64.4
+        },
+        {
+          "query": "assisted living with memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 7,
+          "position": 63.9
+        },
+        {
+          "query": "assisted living memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 6,
+          "position": 75.8
+        },
+        {
+          "query": "memory care assisted living near me",
+          "route": "/memphis-tn/",
+          "impressions": 6,
+          "position": 74.3
+        },
+        {
+          "query": "assisted living and memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 5,
+          "position": 47.8
+        },
+        {
+          "query": "residential assisted living near me",
+          "route": "/memphis-tn/",
+          "impressions": 3,
+          "position": 54.7
+        },
+        {
+          "query": "senior living memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 3,
+          "position": 82.7
+        },
+        {
+          "query": "independent living facilities with memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 41.5
+        },
+        {
+          "query": "memory care assisted living facilities near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 71.5
+        },
+        {
+          "query": "memory care facilities that accept medicare near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 30.5
+        },
+        {
+          "query": "memory care homes near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 58.5
+        },
+        {
+          "query": "memory care living near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 52
+        },
+        {
+          "query": "senior memory care near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 72.5
+        },
+        {
+          "query": "senior residential care homes near me",
+          "route": "/memphis-tn/",
+          "impressions": 2,
+          "position": 47.5
+        },
+        {
+          "query": "assisted living residence near me,assisted living options,memory care",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 47
+        },
+        {
+          "query": "elderly care facilities near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 52
+        },
+        {
+          "query": "independent living and memory care facilities near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 42
+        },
+        {
+          "query": "memory care apartments near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 34
+        },
+        {
+          "query": "memory care communities near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 48
+        },
+        {
+          "query": "memory care facilities near me that accept medicare",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 82
+        },
+        {
+          "query": "memory care home near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 63
+        },
+        {
+          "query": "memory care nursing homes near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "memory care residences near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 58
+        },
+        {
+          "query": "senior care homes near me",
+          "route": "/memphis-tn/",
+          "impressions": 1,
+          "position": 17
+        }
+      ],
+      "pages": [
+        {
+          "route": "/memphis-tn/",
+          "family_impressions": 78,
+          "page_impressions": 352,
+          "page_position": 74.6
+        }
+      ],
+      "rank": 10,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 10 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "hub @ /guides/",
@@ -2958,17 +3155,17 @@
       "page": "/guides/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 83,
+      "impressions": 77,
       "best_position": 26,
-      "weighted_position": 37,
+      "weighted_position": 37.9,
       "top_query": "memory care memphis",
-      "query_count": 13,
+      "query_count": 14,
       "queries": [
         {
           "query": "memory care memphis",
           "route": "/guides/",
-          "impressions": 36,
-          "position": 35.6
+          "impressions": 32,
+          "position": 36.8
         },
         {
           "query": "memory care memphis tn",
@@ -2979,14 +3176,14 @@
         {
           "query": "memory care facilities memphis",
           "route": "/guides/",
-          "impressions": 11,
-          "position": 36.5
+          "impressions": 9,
+          "position": 39.4
         },
         {
           "query": "laurel glen at memphis assisted living & memory care",
           "route": "/guides/",
-          "impressions": 5,
-          "position": 40.4
+          "impressions": 4,
+          "position": 42.5
         },
         {
           "query": "carriage court of memphis",
@@ -3031,6 +3228,12 @@
           "position": 26
         },
         {
+          "query": "memory care",
+          "route": "/guides/",
+          "impressions": 1,
+          "position": 27
+        },
+        {
           "query": "memory care in east memphis",
           "route": "/guides/",
           "impressions": 1,
@@ -3046,164 +3249,9 @@
       "pages": [
         {
           "route": "/guides/",
-          "family_impressions": 83,
-          "page_impressions": 96,
-          "page_position": 33.7
-        }
-      ],
-      "rank": 10,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 10 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 78,
-      "best_position": 6,
-      "weighted_position": 18.9,
-      "top_query": "memory care near me",
-      "query_count": 21,
-      "queries": [
-        {
-          "query": "memory care near me",
-          "route": "/",
-          "impressions": 25,
-          "position": 23.3
-        },
-        {
-          "query": "care homes near me",
-          "route": "/",
-          "impressions": 15,
-          "position": 11
-        },
-        {
-          "query": "assisted living near me",
-          "route": "/",
-          "impressions": 6,
-          "position": 25.5
-        },
-        {
-          "query": "best memory care near me",
-          "route": "/",
-          "impressions": 5,
-          "position": 23.4
-        },
-        {
-          "query": "senior care near me",
-          "route": "/",
-          "impressions": 4,
-          "position": 14.2
-        },
-        {
-          "query": "care home near me",
-          "route": "/",
-          "impressions": 3,
-          "position": 8.7
-        },
-        {
-          "query": "memory care homes near me",
-          "route": "/",
-          "impressions": 3,
-          "position": 17.3
-        },
-        {
-          "query": "alzheimer's nursing home near me",
-          "route": "/",
-          "impressions": 2,
-          "position": 12
-        },
-        {
-          "query": "dementia assisted living near me",
-          "route": "/",
-          "impressions": 2,
-          "position": 19
-        },
-        {
-          "query": "dementia care homes near me",
-          "route": "/",
-          "impressions": 2,
-          "position": 13
-        },
-        {
-          "query": "alzheimer's care near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 16
-        },
-        {
-          "query": "alzheimers care facilities near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 29
-        },
-        {
-          "query": "dementia care facilities near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 26
-        },
-        {
-          "query": "dementia care facilities near me that accept medicaid",
-          "route": "/",
-          "impressions": 1,
-          "position": 6
-        },
-        {
-          "query": "dementia care near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 20
-        },
-        {
-          "query": "memory care centers near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 21
-        },
-        {
-          "query": "memory care facilities near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 23
-        },
-        {
-          "query": "memory care facility near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 18
-        },
-        {
-          "query": "memory care units near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 27
-        },
-        {
-          "query": "nursing homes for dementia patients near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 17
-        },
-        {
-          "query": "residential care homes near me",
-          "route": "/",
-          "impressions": 1,
-          "position": 28
-        }
-      ],
-      "pages": [
-        {
-          "route": "/",
-          "family_impressions": 78,
-          "page_impressions": 513,
-          "page_position": 43.2
+          "family_impressions": 77,
+          "page_impressions": 88,
+          "page_position": 34.9
         }
       ],
       "rank": 11,
@@ -3211,7 +3259,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 11 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 11 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "when to call @ /guides/when-a-parent-refuses-to-move/",
@@ -3236,7 +3284,7 @@
           "query": "how to move a parent to assisted living when they refuse",
           "route": "/guides/when-a-parent-refuses-to-move/",
           "impressions": 23,
-          "position": 83.7
+          "position": 83.6
         },
         {
           "query": "elderly parent refuses to go to assisted living",
@@ -3280,7 +3328,7 @@
           "route": "/guides/when-a-parent-refuses-to-move/",
           "family_impressions": 74,
           "page_impressions": 83,
-          "page_position": 72.9
+          "page_position": 72.8
         }
       ],
       "rank": 12,
@@ -3288,180 +3336,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 12 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /memphis-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/memphis-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 71,
-      "best_position": 17,
-      "weighted_position": 61.5,
-      "top_query": "senior care near me",
-      "query_count": 24,
-      "queries": [
-        {
-          "query": "senior care near me",
-          "route": "/memphis-tn/",
-          "impressions": 20,
-          "position": 68.2
-        },
-        {
-          "query": "assisted living with memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 7,
-          "position": 63.9
-        },
-        {
-          "query": "assisted living memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 6,
-          "position": 75.8
-        },
-        {
-          "query": "memory care assisted living near me",
-          "route": "/memphis-tn/",
-          "impressions": 6,
-          "position": 74.3
-        },
-        {
-          "query": "assisted living and memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 5,
-          "position": 47.8
-        },
-        {
-          "query": "residential assisted living near me",
-          "route": "/memphis-tn/",
-          "impressions": 3,
-          "position": 54.7
-        },
-        {
-          "query": "independent living facilities with memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 41.5
-        },
-        {
-          "query": "memory care assisted living facilities near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 71.5
-        },
-        {
-          "query": "memory care facilities that accept medicare near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 30.5
-        },
-        {
-          "query": "memory care homes near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 58.5
-        },
-        {
-          "query": "senior living memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 83.5
-        },
-        {
-          "query": "senior memory care near me",
-          "route": "/memphis-tn/",
-          "impressions": 2,
-          "position": 72.5
-        },
-        {
-          "query": "alzheimers care facilities near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 21
-        },
-        {
-          "query": "assisted living residence near me,assisted living options,memory care",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 47
-        },
-        {
-          "query": "elderly care facilities near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 52
-        },
-        {
-          "query": "facilities for dementia patients near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 24
-        },
-        {
-          "query": "memory care apartments near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 34
-        },
-        {
-          "query": "memory care communities near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 48
-        },
-        {
-          "query": "memory care facilities near me that accept medicare",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 82
-        },
-        {
-          "query": "memory care living near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 45
-        },
-        {
-          "query": "memory care nursing homes near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 67
-        },
-        {
-          "query": "memory care residences near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 58
-        },
-        {
-          "query": "senior care homes near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 17
-        },
-        {
-          "query": "senior residential care homes near me",
-          "route": "/memphis-tn/",
-          "impressions": 1,
-          "position": 41
-        }
-      ],
-      "pages": [
-        {
-          "route": "/memphis-tn/",
-          "family_impressions": 71,
-          "page_impressions": 332,
-          "page_position": 75
-        }
-      ],
-      "rank": 13,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 13 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 12 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /midtown-memphis-tn/",
@@ -3589,8 +3464,85 @@
         {
           "route": "/midtown-memphis-tn/",
           "family_impressions": 62,
-          "page_impressions": 70,
-          "page_position": 75.4
+          "page_impressions": 71,
+          "page_position": 76
+        }
+      ],
+      "rank": 13,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 13 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 59,
+      "best_position": 6,
+      "weighted_position": 18.3,
+      "top_query": "memory care near me",
+      "query_count": 8,
+      "queries": [
+        {
+          "query": "memory care near me",
+          "route": "/",
+          "impressions": 21,
+          "position": 22.8
+        },
+        {
+          "query": "care homes near me",
+          "route": "/",
+          "impressions": 17,
+          "position": 11.8
+        },
+        {
+          "query": "assisted living near me",
+          "route": "/",
+          "impressions": 7,
+          "position": 25.3
+        },
+        {
+          "query": "best memory care near me",
+          "route": "/",
+          "impressions": 5,
+          "position": 23.4
+        },
+        {
+          "query": "senior care near me",
+          "route": "/",
+          "impressions": 4,
+          "position": 14.2
+        },
+        {
+          "query": "care home near me",
+          "route": "/",
+          "impressions": 3,
+          "position": 8.7
+        },
+        {
+          "query": "dementia care facilities near me that accept medicaid",
+          "route": "/",
+          "impressions": 1,
+          "position": 6
+        },
+        {
+          "query": "memory care homes near me",
+          "route": "/",
+          "impressions": 1,
+          "position": 17
+        }
+      ],
+      "pages": [
+        {
+          "route": "/",
+          "family_impressions": 59,
+          "page_impressions": 477,
+          "page_position": 45.5
         }
       ],
       "rank": 14,
@@ -3598,7 +3550,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 14 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 14 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /downtown-memphis-tn/",
@@ -3714,7 +3666,7 @@
         {
           "route": "/downtown-memphis-tn/",
           "family_impressions": 57,
-          "page_impressions": 62,
+          "page_impressions": 63,
           "page_position": 81.6
         }
       ],
@@ -3723,7 +3675,186 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 15 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 15 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "other @ /east-memphis-tn/",
+      "intent": "other",
+      "head_term": "other",
+      "page": "/east-memphis-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 57,
+      "best_position": 10,
+      "weighted_position": 71.8,
+      "top_query": "assisted living east memphis",
+      "query_count": 25,
+      "queries": [
+        {
+          "query": "assisted living east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 7,
+          "position": 66
+        },
+        {
+          "query": "assisted living east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 5,
+          "position": 84
+        },
+        {
+          "query": "retirement living east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 4,
+          "position": 68.5
+        },
+        {
+          "query": "senior living east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 4,
+          "position": 81.8
+        },
+        {
+          "query": "independent living east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 3,
+          "position": 96.7
+        },
+        {
+          "query": "retirement homes east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 3,
+          "position": 69
+        },
+        {
+          "query": "senior care in east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 3,
+          "position": 74.3
+        },
+        {
+          "query": "1045 lansdowne manor ln e",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 10
+        },
+        {
+          "query": "assisted living facilities in east memphis tennessee",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 60
+        },
+        {
+          "query": "elder care east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 35
+        },
+        {
+          "query": "elderly care in east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 62
+        },
+        {
+          "query": "memory care east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 62
+        },
+        {
+          "query": "memory care east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 68
+        },
+        {
+          "query": "memory care facilities memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 90.5
+        },
+        {
+          "query": "memory care memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 98.5
+        },
+        {
+          "query": "opus east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 77
+        },
+        {
+          "query": "senior living east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 2,
+          "position": 81
+        },
+        {
+          "query": "apple grove memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 96
+        },
+        {
+          "query": "assisted living in east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 69
+        },
+        {
+          "query": "elder care east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 54
+        },
+        {
+          "query": "memory care facilities memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 86
+        },
+        {
+          "query": "memory care in east memphis",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 61
+        },
+        {
+          "query": "memory care memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 91
+        },
+        {
+          "query": "memphis memory care",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 90
+        },
+        {
+          "query": "senior living in east memphis tn",
+          "route": "/east-memphis-tn/",
+          "impressions": 1,
+          "position": 52
+        }
+      ],
+      "pages": [
+        {
+          "route": "/east-memphis-tn/",
+          "family_impressions": 57,
+          "page_impressions": 67,
+          "page_position": 64.3
+        }
+      ],
+      "rank": 16,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 16 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /memory-care-arlington-tn/",
@@ -3809,181 +3940,8 @@
         {
           "route": "/memory-care-arlington-tn/",
           "family_impressions": 56,
-          "page_impressions": 58,
-          "page_position": 84.1
-        }
-      ],
-      "rank": 16,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 16 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /east-memphis-tn/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/east-memphis-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 55,
-      "best_position": 10,
-      "weighted_position": 72.4,
-      "top_query": "assisted living east memphis",
-      "query_count": 24,
-      "queries": [
-        {
-          "query": "assisted living east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 7,
-          "position": 66
-        },
-        {
-          "query": "assisted living east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 5,
-          "position": 84
-        },
-        {
-          "query": "retirement living east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 4,
-          "position": 68.5
-        },
-        {
-          "query": "senior living east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 4,
-          "position": 81.8
-        },
-        {
-          "query": "independent living east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 3,
-          "position": 96.7
-        },
-        {
-          "query": "retirement homes east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 3,
-          "position": 69
-        },
-        {
-          "query": "senior care in east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 3,
-          "position": 74.3
-        },
-        {
-          "query": "assisted living facilities in east memphis tennessee",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 60
-        },
-        {
-          "query": "elder care east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 35
-        },
-        {
-          "query": "elderly care in east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 62
-        },
-        {
-          "query": "memory care east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 62
-        },
-        {
-          "query": "memory care east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 68
-        },
-        {
-          "query": "memory care facilities memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 90.5
-        },
-        {
-          "query": "memory care memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 98.5
-        },
-        {
-          "query": "opus east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 77
-        },
-        {
-          "query": "senior living east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 2,
-          "position": 81
-        },
-        {
-          "query": "1045 lansdowne manor ln e",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 10
-        },
-        {
-          "query": "assisted living in east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 69
-        },
-        {
-          "query": "elder care east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 54
-        },
-        {
-          "query": "memory care facilities memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 86
-        },
-        {
-          "query": "memory care in east memphis",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 61
-        },
-        {
-          "query": "memory care memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 91
-        },
-        {
-          "query": "memphis memory care",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 90
-        },
-        {
-          "query": "senior living in east memphis tn",
-          "route": "/east-memphis-tn/",
-          "impressions": 1,
-          "position": 52
-        }
-      ],
-      "pages": [
-        {
-          "route": "/east-memphis-tn/",
-          "family_impressions": 55,
-          "page_impressions": 63,
-          "page_position": 65.3
+          "page_impressions": 59,
+          "page_position": 83.3
         }
       ],
       "rank": 17,
@@ -3991,7 +3949,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 17 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 17 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /cordova-tn/",
@@ -4000,11 +3958,11 @@
       "page": "/cordova-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 53,
+      "impressions": 54,
       "best_position": 16,
-      "weighted_position": 60.5,
+      "weighted_position": 60,
       "top_query": "independent living cordova tn",
-      "query_count": 27,
+      "query_count": 28,
       "queries": [
         {
           "query": "independent living cordova tn",
@@ -4103,6 +4061,12 @@
           "position": 16
         },
         {
+          "query": "1600 appling rd",
+          "route": "/cordova-tn/",
+          "impressions": 1,
+          "position": 35
+        },
+        {
           "query": "elderly care cordova tn",
           "route": "/cordova-tn/",
           "impressions": 1,
@@ -4172,9 +4136,9 @@
       "pages": [
         {
           "route": "/cordova-tn/",
-          "family_impressions": 53,
-          "page_impressions": 60,
-          "page_position": 55.6
+          "family_impressions": 54,
+          "page_impressions": 61,
+          "page_position": 55.3
         }
       ],
       "rank": 18,
@@ -4182,7 +4146,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 18 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 18 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /olive-branch-ms/",
@@ -4191,17 +4155,17 @@
       "page": "/olive-branch-ms/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 51,
+      "impressions": 52,
       "best_position": 5,
-      "weighted_position": 51.4,
+      "weighted_position": 52.7,
       "top_query": "assisted living",
-      "query_count": 21,
+      "query_count": 22,
       "queries": [
         {
           "query": "assisted living",
           "route": "/olive-branch-ms/",
-          "impressions": 8,
-          "position": 21.4
+          "impressions": 7,
+          "position": 22.7
         },
         {
           "query": "culpepper place olive branch",
@@ -4218,8 +4182,8 @@
         {
           "query": "senior housing options olive branch ms",
           "route": "/olive-branch-ms/",
-          "impressions": 4,
-          "position": 80.8
+          "impressions": 5,
+          "position": 82.8
         },
         {
           "query": "senior living",
@@ -4228,16 +4192,16 @@
           "position": 15
         },
         {
-          "query": "senior living communities olive branch ms",
-          "route": "/olive-branch-ms/",
-          "impressions": 4,
-          "position": 78.8
-        },
-        {
           "query": "assisted living olive branch",
           "route": "/olive-branch-ms/",
-          "impressions": 2,
-          "position": 72.5
+          "impressions": 3,
+          "position": 66.7
+        },
+        {
+          "query": "senior living apartments olive branch ms",
+          "route": "/olive-branch-ms/",
+          "impressions": 3,
+          "position": 90
         },
         {
           "query": "olive branch ms independent senior living apartment",
@@ -4258,16 +4222,22 @@
           "position": 81.5
         },
         {
-          "query": "senior living apartments olive branch ms",
+          "query": "senior living communities olive branch ms",
           "route": "/olive-branch-ms/",
           "impressions": 2,
-          "position": 93.5
+          "position": 76
         },
         {
           "query": "senior living in olive branch ms",
           "route": "/olive-branch-ms/",
           "impressions": 2,
           "position": 82
+        },
+        {
+          "query": "apple grove memphis",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 65
         },
         {
           "query": "assisted living facility",
@@ -4327,9 +4297,9 @@
       "pages": [
         {
           "route": "/olive-branch-ms/",
-          "family_impressions": 51,
-          "page_impressions": 73,
-          "page_position": 40.9
+          "family_impressions": 52,
+          "page_impressions": 76,
+          "page_position": 43.4
         }
       ],
       "rank": 19,
@@ -4337,7 +4307,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 19 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 19 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "licence lookup @ /guides/levels-of-care-tennessee/",
@@ -4346,11 +4316,11 @@
       "page": "/guides/levels-of-care-tennessee/",
       "page_kind": "guide",
       "page_intent": "license_lookup",
-      "impressions": 43,
+      "impressions": 44,
       "best_position": 9,
-      "weighted_position": 72.7,
+      "weighted_position": 73.3,
       "top_query": "tennessee assisted living regulations",
-      "query_count": 11,
+      "query_count": 12,
       "queries": [
         {
           "query": "tennessee assisted living regulations",
@@ -4413,6 +4383,12 @@
           "position": 9
         },
         {
+          "query": "levels of nursing homes",
+          "route": "/guides/levels-of-care-tennessee/",
+          "impressions": 1,
+          "position": 97
+        },
+        {
           "query": "type b assisted living facility",
           "route": "/guides/levels-of-care-tennessee/",
           "impressions": 1,
@@ -4422,9 +4398,9 @@
       "pages": [
         {
           "route": "/guides/levels-of-care-tennessee/",
-          "family_impressions": 43,
-          "page_impressions": 78,
-          "page_position": 45.1
+          "family_impressions": 44,
+          "page_impressions": 80,
+          "page_position": 46.2
         }
       ],
       "rank": 20,
@@ -4432,7 +4408,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 20 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 20 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /faq/",
@@ -4441,17 +4417,17 @@
       "page": "/faq/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 42,
-      "best_position": 66.3,
-      "weighted_position": 81.7,
+      "impressions": 40,
+      "best_position": 72.5,
+      "weighted_position": 84.9,
       "top_query": "memory care",
       "query_count": 6,
       "queries": [
         {
           "query": "memory care",
           "route": "/faq/",
-          "impressions": 18,
-          "position": 66.3
+          "impressions": 16,
+          "position": 72.5
         },
         {
           "query": "memory care memphis",
@@ -4487,9 +4463,9 @@
       "pages": [
         {
           "route": "/faq/",
-          "family_impressions": 42,
-          "page_impressions": 52,
-          "page_position": 68.7
+          "family_impressions": 40,
+          "page_impressions": 50,
+          "page_position": 70.7
         }
       ],
       "rank": 21,
@@ -4497,7 +4473,156 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 21 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 21 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "other @ /memory-care-germantown-tn/",
+      "intent": "other",
+      "head_term": "other",
+      "page": "/memory-care-germantown-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 36,
+      "best_position": 1,
+      "weighted_position": 43.8,
+      "top_query": "dementia care facilities",
+      "query_count": 20,
+      "queries": [
+        {
+          "query": "dementia care facilities",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 8,
+          "position": 11.1
+        },
+        {
+          "query": "summit of germantown",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 4,
+          "position": 83.5
+        },
+        {
+          "query": "alzheimer's facility",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 3,
+          "position": 12.7
+        },
+        {
+          "query": "memory care community",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 3,
+          "position": 13
+        },
+        {
+          "query": "memory care",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 2,
+          "position": 57
+        },
+        {
+          "query": "memory care facility",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 2,
+          "position": 11
+        },
+        {
+          "query": "apple grove memphis",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 91
+        },
+        {
+          "query": "memory care center",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 17
+        },
+        {
+          "query": "memory care facilities",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 1
+        },
+        {
+          "query": "memory care facilities memphis",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 88
+        },
+        {
+          "query": "memory care facilities memphis tn",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 70
+        },
+        {
+          "query": "memory care germantown",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 56
+        },
+        {
+          "query": "memory care germantown tn",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "memory care living",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 12
+        },
+        {
+          "query": "memory care memphis",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 100
+        },
+        {
+          "query": "memory care memphis tn",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 100
+        },
+        {
+          "query": "memphis memory care",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 91
+        },
+        {
+          "query": "nursing homes in germantown tn",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "senior living in germantown tn",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 92
+        },
+        {
+          "query": "story point germantown",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 1,
+          "position": 88
+        }
+      ],
+      "pages": [
+        {
+          "route": "/memory-care-germantown-tn/",
+          "family_impressions": 36,
+          "page_impressions": 45,
+          "page_position": 41
+        }
+      ],
+      "rank": 22,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 22 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /memory-care-lakeland-tn/",
@@ -4569,131 +4694,166 @@
           "page_position": 67.7
         }
       ],
-      "rank": 22,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 22 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /memory-care-germantown-tn/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/memory-care-germantown-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 26,
-      "best_position": 11,
-      "weighted_position": 47.2,
-      "top_query": "dementia care facilities",
-      "query_count": 15,
-      "queries": [
-        {
-          "query": "dementia care facilities",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 7,
-          "position": 11.1
-        },
-        {
-          "query": "summit of germantown",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 4,
-          "position": 83.5
-        },
-        {
-          "query": "alzheimer's facility",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 2,
-          "position": 11
-        },
-        {
-          "query": "memory care community",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 2,
-          "position": 14
-        },
-        {
-          "query": "memory care",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 98
-        },
-        {
-          "query": "memory care center",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 17
-        },
-        {
-          "query": "memory care facilities memphis",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 88
-        },
-        {
-          "query": "memory care facilities memphis tn",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 70
-        },
-        {
-          "query": "memory care facility",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 11
-        },
-        {
-          "query": "memory care germantown",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 56
-        },
-        {
-          "query": "memory care germantown tn",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 67
-        },
-        {
-          "query": "memory care memphis",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 100
-        },
-        {
-          "query": "memory care memphis tn",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 100
-        },
-        {
-          "query": "memphis memory care",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 91
-        },
-        {
-          "query": "nursing homes in germantown tn",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 1,
-          "position": 67
-        }
-      ],
-      "pages": [
-        {
-          "route": "/memory-care-germantown-tn/",
-          "family_impressions": 26,
-          "page_impressions": 32,
-          "page_position": 43.4
-        }
-      ],
       "rank": 23,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 23 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 23 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "other @ /saint-francis-hospital-park-avenue/",
+      "intent": "other",
+      "head_term": "other",
+      "page": "/saint-francis-hospital-park-avenue/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 25,
+      "best_position": 4,
+      "weighted_position": 73.9,
+      "top_query": "harborchase of germantown",
+      "query_count": 12,
+      "queries": [
+        {
+          "query": "harborchase of germantown",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 7,
+          "position": 86.6
+        },
+        {
+          "query": "memory care in memphis",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 4,
+          "position": 94
+        },
+        {
+          "query": "nursing home on park avenue",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 3,
+          "position": 4
+        },
+        {
+          "query": "memory care east memphis",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 2,
+          "position": 94
+        },
+        {
+          "query": "saint francis hospital park",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 2,
+          "position": 75
+        },
+        {
+          "query": "apple grove memphis",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "memory care facilities memphis",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 96
+        },
+        {
+          "query": "memory care facilities memphis tn",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 87
+        },
+        {
+          "query": "memory care memphis",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "st francis hospital park",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 57
+        },
+        {
+          "query": "st francis on park",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 42
+        },
+        {
+          "query": "st francis park avenue",
+          "route": "/saint-francis-hospital-park-avenue/",
+          "impressions": 1,
+          "position": 37
+        }
+      ],
+      "pages": [
+        {
+          "route": "/saint-francis-hospital-park-avenue/",
+          "family_impressions": 25,
+          "page_impressions": 42,
+          "page_position": 49.7
+        }
+      ],
+      "rank": 24,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 24 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /lakeland-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/lakeland-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 23,
+      "best_position": 5,
+      "weighted_position": 27,
+      "top_query": "care homes communities near me",
+      "query_count": 4,
+      "queries": [
+        {
+          "query": "care homes communities near me",
+          "route": "/lakeland-tn/",
+          "impressions": 13,
+          "position": 29.8
+        },
+        {
+          "query": "care homes locations near me",
+          "route": "/lakeland-tn/",
+          "impressions": 7,
+          "position": 30.3
+        },
+        {
+          "query": "senior care near me",
+          "route": "/lakeland-tn/",
+          "impressions": 2,
+          "position": 5
+        },
+        {
+          "query": "retirement home near me",
+          "route": "/lakeland-tn/",
+          "impressions": 1,
+          "position": 12
+        }
+      ],
+      "pages": [
+        {
+          "route": "/lakeland-tn/",
+          "family_impressions": 23,
+          "page_impressions": 47,
+          "page_position": 34.1
+        }
+      ],
+      "rank": 25,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 25 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /assisted-living-southaven-ms/",
@@ -4702,9 +4862,9 @@
       "page": "/assisted-living-southaven-ms/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 24,
+      "impressions": 22,
       "best_position": 8,
-      "weighted_position": 60.1,
+      "weighted_position": 65.5,
       "top_query": "the goldton at southaven",
       "query_count": 12,
       "queries": [
@@ -4715,22 +4875,22 @@
           "position": 68.8
         },
         {
-          "query": "assisted living",
-          "route": "/assisted-living-southaven-ms/",
-          "impressions": 3,
-          "position": 26
-        },
-        {
-          "query": "assisted living homes",
-          "route": "/assisted-living-southaven-ms/",
-          "impressions": 3,
-          "position": 26.3
-        },
-        {
           "query": "nursing homes in southaven ms",
           "route": "/assisted-living-southaven-ms/",
           "impressions": 3,
           "position": 93.7
+        },
+        {
+          "query": "assisted living",
+          "route": "/assisted-living-southaven-ms/",
+          "impressions": 2,
+          "position": 43.5
+        },
+        {
+          "query": "assisted living homes",
+          "route": "/assisted-living-southaven-ms/",
+          "impressions": 2,
+          "position": 34
         },
         {
           "query": "senior care southaven ms",
@@ -4784,151 +4944,9 @@
       "pages": [
         {
           "route": "/assisted-living-southaven-ms/",
-          "family_impressions": 24,
-          "page_impressions": 28,
-          "page_position": 57.9
-        }
-      ],
-      "rank": 24,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 24 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /saint-francis-hospital-park-avenue/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/saint-francis-hospital-park-avenue/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 24,
-      "best_position": 5.2,
-      "weighted_position": 71.5,
-      "top_query": "harborchase of germantown",
-      "query_count": 10,
-      "queries": [
-        {
-          "query": "harborchase of germantown",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 7,
-          "position": 86.6
-        },
-        {
-          "query": "memory care in memphis",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 4,
-          "position": 94
-        },
-        {
-          "query": "nursing home on park avenue",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 4,
-          "position": 5.2
-        },
-        {
-          "query": "memory care east memphis",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 2,
-          "position": 94
-        },
-        {
-          "query": "saint francis hospital park",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 2,
-          "position": 75
-        },
-        {
-          "query": "memory care facilities memphis",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 1,
-          "position": 96
-        },
-        {
-          "query": "memory care facilities memphis tn",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 1,
-          "position": 87
-        },
-        {
-          "query": "memory care memphis",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 1,
-          "position": 98
-        },
-        {
-          "query": "st francis hospital park",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 1,
-          "position": 57
-        },
-        {
-          "query": "st francis park avenue",
-          "route": "/saint-francis-hospital-park-avenue/",
-          "impressions": 1,
-          "position": 37
-        }
-      ],
-      "pages": [
-        {
-          "route": "/saint-francis-hospital-park-avenue/",
-          "family_impressions": 24,
-          "page_impressions": 40,
-          "page_position": 47
-        }
-      ],
-      "rank": 25,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 25 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /lakeland-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/lakeland-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 20,
-      "best_position": 5,
-      "weighted_position": 26.6,
-      "top_query": "care homes communities near me",
-      "query_count": 4,
-      "queries": [
-        {
-          "query": "care homes communities near me",
-          "route": "/lakeland-tn/",
-          "impressions": 12,
-          "position": 30
-        },
-        {
-          "query": "care homes locations near me",
-          "route": "/lakeland-tn/",
-          "impressions": 5,
-          "position": 29.8
-        },
-        {
-          "query": "senior care near me",
-          "route": "/lakeland-tn/",
-          "impressions": 2,
-          "position": 5
-        },
-        {
-          "query": "retirement home near me",
-          "route": "/lakeland-tn/",
-          "impressions": 1,
-          "position": 12
-        }
-      ],
-      "pages": [
-        {
-          "route": "/lakeland-tn/",
-          "family_impressions": 20,
-          "page_impressions": 42,
-          "page_position": 35.5
+          "family_impressions": 22,
+          "page_impressions": 26,
+          "page_position": 62.3
         }
       ],
       "rank": 26,
@@ -4936,7 +4954,108 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 26 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 26 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "other @ /southaven-ms/",
+      "intent": "other",
+      "head_term": "other",
+      "page": "/southaven-ms/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 21,
+      "best_position": 6,
+      "weighted_position": 59.8,
+      "top_query": "nursing homes in southaven ms",
+      "query_count": 12,
+      "queries": [
+        {
+          "query": "nursing homes in southaven ms",
+          "route": "/southaven-ms/",
+          "impressions": 4,
+          "position": 90.8
+        },
+        {
+          "query": "memory care facilities",
+          "route": "/southaven-ms/",
+          "impressions": 3,
+          "position": 12
+        },
+        {
+          "query": "diversicare of southaven southaven ms",
+          "route": "/southaven-ms/",
+          "impressions": 2,
+          "position": 72
+        },
+        {
+          "query": "senior care southaven ms",
+          "route": "/southaven-ms/",
+          "impressions": 2,
+          "position": 80
+        },
+        {
+          "query": "the goldton at southaven",
+          "route": "/southaven-ms/",
+          "impressions": 2,
+          "position": 56
+        },
+        {
+          "query": "the pinnacle of southaven",
+          "route": "/southaven-ms/",
+          "impressions": 2,
+          "position": 61.5
+        },
+        {
+          "query": "assisted living facilities",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 12
+        },
+        {
+          "query": "assisted living for seniors",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 8
+        },
+        {
+          "query": "assisted living in southaven ms",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 99
+        },
+        {
+          "query": "assisted living memory care",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 6
+        },
+        {
+          "query": "independent living southaven",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 99
+        },
+        {
+          "query": "senior living southaven ms",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 94
+        }
+      ],
+      "pages": [
+        {
+          "route": "/southaven-ms/",
+          "family_impressions": 21,
+          "page_impressions": 33,
+          "page_position": 43.9
+        }
+      ],
+      "rank": 27,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 27 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /hernando-ms/",
@@ -4947,7 +5066,7 @@
       "page_intent": "other",
       "impressions": 20,
       "best_position": 6,
-      "weighted_position": 55.2,
+      "weighted_position": 51.9,
       "top_query": "bellewood grove hernando",
       "query_count": 12,
       "queries": [
@@ -4958,10 +5077,10 @@
           "position": 53.6
         },
         {
-          "query": "assisted living",
+          "query": "assisted living homes",
           "route": "/hernando-ms/",
           "impressions": 2,
-          "position": 83
+          "position": 50.5
         },
         {
           "query": "senior living in hernando",
@@ -4970,10 +5089,10 @@
           "position": 65
         },
         {
-          "query": "assisted living homes",
+          "query": "assisted living",
           "route": "/hernando-ms/",
           "impressions": 1,
-          "position": 82
+          "position": 81
         },
         {
           "query": "assisted living memory care",
@@ -5029,15 +5148,15 @@
           "route": "/hernando-ms/",
           "family_impressions": 20,
           "page_impressions": 44,
-          "page_position": 31.5
+          "page_position": 30.1
         }
       ],
-      "rank": 27,
+      "rank": 28,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 27 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 28 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /memory-care-millington-tn/",
@@ -5091,12 +5210,12 @@
           "page_position": 84.2
         }
       ],
-      "rank": 28,
+      "rank": 29,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 28 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 29 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /senatobia-ms/",
@@ -5162,113 +5281,12 @@
           "page_position": 67.9
         }
       ],
-      "rank": 29,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 29 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /southaven-ms/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/southaven-ms/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 20,
-      "best_position": 6,
-      "weighted_position": 62.3,
-      "top_query": "nursing homes in southaven ms",
-      "query_count": 12,
-      "queries": [
-        {
-          "query": "nursing homes in southaven ms",
-          "route": "/southaven-ms/",
-          "impressions": 4,
-          "position": 90.8
-        },
-        {
-          "query": "diversicare of southaven southaven ms",
-          "route": "/southaven-ms/",
-          "impressions": 2,
-          "position": 72
-        },
-        {
-          "query": "memory care facilities",
-          "route": "/southaven-ms/",
-          "impressions": 2,
-          "position": 12.5
-        },
-        {
-          "query": "senior care southaven ms",
-          "route": "/southaven-ms/",
-          "impressions": 2,
-          "position": 80
-        },
-        {
-          "query": "the goldton at southaven",
-          "route": "/southaven-ms/",
-          "impressions": 2,
-          "position": 56
-        },
-        {
-          "query": "the pinnacle of southaven",
-          "route": "/southaven-ms/",
-          "impressions": 2,
-          "position": 61.5
-        },
-        {
-          "query": "assisted living facilities",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 12
-        },
-        {
-          "query": "assisted living for seniors",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 8
-        },
-        {
-          "query": "assisted living in southaven ms",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 99
-        },
-        {
-          "query": "assisted living memory care",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 6
-        },
-        {
-          "query": "independent living southaven",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 99
-        },
-        {
-          "query": "senior living southaven ms",
-          "route": "/southaven-ms/",
-          "impressions": 1,
-          "position": 94
-        }
-      ],
-      "pages": [
-        {
-          "route": "/southaven-ms/",
-          "family_impressions": 20,
-          "page_impressions": 31,
-          "page_position": 46
-        }
-      ],
       "rank": 30,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 30 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 30 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /guides/how-to-choose-a-senior-care-home-memphis/",
@@ -5277,23 +5295,23 @@
       "page": "/guides/how-to-choose-a-senior-care-home-memphis/",
       "page_kind": "guide",
       "page_intent": "choose_provider",
-      "impressions": 16,
+      "impressions": 18,
       "best_position": 1,
-      "weighted_position": 51.1,
+      "weighted_position": 51.4,
       "top_query": "care home placement",
       "query_count": 6,
       "queries": [
         {
           "query": "care home placement",
           "route": "/guides/how-to-choose-a-senior-care-home-memphis/",
-          "impressions": 5,
-          "position": 68
+          "impressions": 6,
+          "position": 70.7
         },
         {
           "query": "choose home",
           "route": "/guides/how-to-choose-a-senior-care-home-memphis/",
-          "impressions": 3,
-          "position": 35
+          "impressions": 4,
+          "position": 32
         },
         {
           "query": "choosing the right care home",
@@ -5323,9 +5341,9 @@
       "pages": [
         {
           "route": "/guides/how-to-choose-a-senior-care-home-memphis/",
-          "family_impressions": 16,
-          "page_impressions": 27,
-          "page_position": 39
+          "family_impressions": 18,
+          "page_impressions": 29,
+          "page_position": 40
         }
       ],
       "rank": 31,
@@ -5333,141 +5351,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 31 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /memory-care-lakeland-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/memory-care-lakeland-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 15,
-      "best_position": 5,
-      "weighted_position": 37.5,
-      "top_query": "care homes and memory care near me",
-      "query_count": 4,
-      "queries": [
-        {
-          "query": "care homes and memory care near me",
-          "route": "/memory-care-lakeland-tn/",
-          "impressions": 9,
-          "position": 41.8
-        },
-        {
-          "query": "care homes and memory care facilities near me",
-          "route": "/memory-care-lakeland-tn/",
-          "impressions": 4,
-          "position": 43.2
-        },
-        {
-          "query": "memory care facilities near me",
-          "route": "/memory-care-lakeland-tn/",
-          "impressions": 1,
-          "position": 8
-        },
-        {
-          "query": "memory care units near me",
-          "route": "/memory-care-lakeland-tn/",
-          "impressions": 1,
-          "position": 5
-        }
-      ],
-      "pages": [
-        {
-          "route": "/memory-care-lakeland-tn/",
-          "family_impressions": 15,
-          "page_impressions": 44,
-          "page_position": 67.7
-        }
-      ],
-      "rank": 32,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 32 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "cost @ /guides/assisted-living-cost-memphis/",
-      "intent": "cost",
-      "head_term": "cost",
-      "page": "/guides/assisted-living-cost-memphis/",
-      "page_kind": "guide",
-      "page_intent": "cost",
-      "impressions": 13,
-      "best_position": 5,
-      "weighted_position": 8.5,
-      "top_query": "cost of assisted living",
-      "query_count": 8,
-      "queries": [
-        {
-          "query": "cost of assisted living",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 4,
-          "position": 11
-        },
-        {
-          "query": "assisted living cost",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 2,
-          "position": 10
-        },
-        {
-          "query": "cost of assisted living near me",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 2,
-          "position": 6
-        },
-        {
-          "query": "average cost of assisted living for a single person",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 1,
-          "position": 5
-        },
-        {
-          "query": "how much do assisted living facilities cost per month",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 1,
-          "position": 6
-        },
-        {
-          "query": "how much does assisted living cost near me",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 1,
-          "position": 6
-        },
-        {
-          "query": "how much does assisted living cost near me?",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 1,
-          "position": 8
-        },
-        {
-          "query": "how much is assisted living per month",
-          "route": "/guides/assisted-living-cost-memphis/",
-          "impressions": 1,
-          "position": 10
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/assisted-living-cost-memphis/",
-          "family_impressions": 13,
-          "page_impressions": 27,
-          "page_position": 10.5
-        }
-      ],
-      "rank": 33,
-      "basis": [
-        "ranking_page"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [
-        "/guides/assisted-living-cost-memphis/"
-      ],
-      "status": "strengthened",
-      "reason": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json search_strengthening"
+      "reason": "rank 31 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /hickory-hill-memphis-tn/",
@@ -5476,12 +5360,18 @@
       "page": "/hickory-hill-memphis-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 13,
-      "best_position": 70,
-      "weighted_position": 84.4,
-      "top_query": "hickory hills alzheimer's special care center",
-      "query_count": 8,
+      "impressions": 17,
+      "best_position": 69,
+      "weighted_position": 80.8,
+      "top_query": "kirby pines memphis",
+      "query_count": 9,
       "queries": [
+        {
+          "query": "kirby pines memphis",
+          "route": "/hickory-hill-memphis-tn/",
+          "impressions": 4,
+          "position": 69
+        },
         {
           "query": "hickory hills alzheimer's special care center",
           "route": "/hickory-hill-memphis-tn/",
@@ -5534,9 +5424,107 @@
       "pages": [
         {
           "route": "/hickory-hill-memphis-tn/",
-          "family_impressions": 13,
-          "page_impressions": 16,
-          "page_position": 72.8
+          "family_impressions": 17,
+          "page_impressions": 20,
+          "page_position": 72
+        }
+      ],
+      "rank": 32,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 32 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "when to call @ /guides/when-the-money-runs-out-tenncare-choices/",
+      "intent": "when_to_call",
+      "head_term": "when to call",
+      "page": "/guides/when-the-money-runs-out-tenncare-choices/",
+      "page_kind": "guide",
+      "page_intent": "when_to_call",
+      "impressions": 17,
+      "best_position": 5.8,
+      "weighted_position": 11.2,
+      "top_query": "how to spend down proceeds from your car while on choices tn",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "how to spend down proceeds from your car while on choices tn",
+          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
+          "impressions": 16,
+          "position": 5.8
+        },
+        {
+          "query": "tn medicaid nursing home rules",
+          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
+          "impressions": 1,
+          "position": 98
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
+          "family_impressions": 17,
+          "page_impressions": 98,
+          "page_position": 6.3
+        }
+      ],
+      "rank": 33,
+      "basis": [
+        "ranking_page"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [
+        "/guides/when-the-money-runs-out-tenncare-choices/"
+      ],
+      "status": "strengthened",
+      "reason": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json search_strengthening"
+    },
+    {
+      "family": "choose a provider @ /memory-care-lakeland-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/memory-care-lakeland-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 15,
+      "best_position": 5,
+      "weighted_position": 37.5,
+      "top_query": "care homes and memory care near me",
+      "query_count": 4,
+      "queries": [
+        {
+          "query": "care homes and memory care near me",
+          "route": "/memory-care-lakeland-tn/",
+          "impressions": 9,
+          "position": 41.8
+        },
+        {
+          "query": "care homes and memory care facilities near me",
+          "route": "/memory-care-lakeland-tn/",
+          "impressions": 4,
+          "position": 43.2
+        },
+        {
+          "query": "memory care facilities near me",
+          "route": "/memory-care-lakeland-tn/",
+          "impressions": 1,
+          "position": 8
+        },
+        {
+          "query": "memory care units near me",
+          "route": "/memory-care-lakeland-tn/",
+          "impressions": 1,
+          "position": 5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/memory-care-lakeland-tn/",
+          "family_impressions": 15,
+          "page_impressions": 44,
+          "page_position": 67.7
         }
       ],
       "rank": 34,
@@ -5544,7 +5532,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 34 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 34 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /bartlett-tn/",
@@ -5582,8 +5570,8 @@
         {
           "route": "/bartlett-tn/",
           "family_impressions": 11,
-          "page_impressions": 165,
-          "page_position": 54.9
+          "page_impressions": 167,
+          "page_position": 55.3
         }
       ],
       "rank": 35,
@@ -5591,7 +5579,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 35 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 35 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /assisted-living-lakeland-tn/",
@@ -5650,7 +5638,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 36 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 36 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /lakeland-tn/",
@@ -5712,8 +5700,8 @@
         {
           "route": "/lakeland-tn/",
           "family_impressions": 11,
-          "page_impressions": 42,
-          "page_position": 35.5
+          "page_impressions": 47,
+          "page_position": 34.1
         }
       ],
       "rank": 37,
@@ -5721,7 +5709,82 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 37 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 37 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "cost @ /guides/assisted-living-cost-memphis/",
+      "intent": "cost",
+      "head_term": "cost",
+      "page": "/guides/assisted-living-cost-memphis/",
+      "page_kind": "guide",
+      "page_intent": "cost",
+      "impressions": 10,
+      "best_position": 3,
+      "weighted_position": 8.1,
+      "top_query": "cost of assisted living",
+      "query_count": 7,
+      "queries": [
+        {
+          "query": "cost of assisted living",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 3,
+          "position": 12.3
+        },
+        {
+          "query": "average cost of assisted living for a single person",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 2,
+          "position": 3
+        },
+        {
+          "query": "assisted living cost",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 1,
+          "position": 8
+        },
+        {
+          "query": "how much do assisted living facilities cost per month",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 1,
+          "position": 6
+        },
+        {
+          "query": "how much does assisted living cost near me",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 1,
+          "position": 6
+        },
+        {
+          "query": "how much does assisted living cost near me?",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 1,
+          "position": 8
+        },
+        {
+          "query": "how much is assisted living per month",
+          "route": "/guides/assisted-living-cost-memphis/",
+          "impressions": 1,
+          "position": 10
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/assisted-living-cost-memphis/",
+          "family_impressions": 10,
+          "page_impressions": 23,
+          "page_position": 10.8
+        }
+      ],
+      "rank": 38,
+      "basis": [
+        "ranking_page"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [
+        "/guides/assisted-living-cost-memphis/"
+      ],
+      "status": "strengthened",
+      "reason": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json search_strengthening"
     },
     {
       "family": "choose a provider @ /collierville-tn/",
@@ -5730,29 +5793,29 @@
       "page": "/collierville-tn/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 10,
+      "impressions": 9,
       "best_position": 7,
-      "weighted_position": 16.3,
+      "weighted_position": 13.8,
       "top_query": "memory care near me",
       "query_count": 5,
       "queries": [
         {
           "query": "memory care near me",
           "route": "/collierville-tn/",
-          "impressions": 4,
-          "position": 13.8
+          "impressions": 3,
+          "position": 13
         },
         {
           "query": "assisted living near me",
           "route": "/collierville-tn/",
-          "impressions": 3,
-          "position": 24.7
+          "impressions": 2,
+          "position": 25.5
         },
         {
-          "query": "best memory care facility near me",
+          "query": "residential care homes near me",
           "route": "/collierville-tn/",
-          "impressions": 1,
-          "position": 17
+          "impressions": 2,
+          "position": 8.5
         },
         {
           "query": "old age home near me",
@@ -5770,17 +5833,17 @@
       "pages": [
         {
           "route": "/collierville-tn/",
-          "family_impressions": 10,
-          "page_impressions": 128,
-          "page_position": 65.4
+          "family_impressions": 9,
+          "page_impressions": 125,
+          "page_position": 66.5
         }
       ],
-      "rank": 38,
+      "rank": 39,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 38 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 39 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /memory-care-horn-lake-ms/",
@@ -5840,83 +5903,12 @@
           "page_position": 61.2
         }
       ],
-      "rank": 39,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 39 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /olive-branch-ms/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/olive-branch-ms/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 8,
-      "best_position": 8,
-      "weighted_position": 9.5,
-      "top_query": "nursing homes near me",
-      "query_count": 7,
-      "queries": [
-        {
-          "query": "nursing homes near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 2,
-          "position": 9
-        },
-        {
-          "query": "dementia care facilities near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 10
-        },
-        {
-          "query": "medicaid assisted living near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 8
-        },
-        {
-          "query": "nursing home near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 9
-        },
-        {
-          "query": "retirement home near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 9
-        },
-        {
-          "query": "retirement homes near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 12
-        },
-        {
-          "query": "senior care facilities near me",
-          "route": "/olive-branch-ms/",
-          "impressions": 1,
-          "position": 10
-        }
-      ],
-      "pages": [
-        {
-          "route": "/olive-branch-ms/",
-          "family_impressions": 8,
-          "page_impressions": 73,
-          "page_position": 40.9
-        }
-      ],
       "rank": 40,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 40 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 40 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /memory-care-atoka-tn/",
@@ -5969,58 +5961,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 41 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "when to call @ /guides/when-the-money-runs-out-tenncare-choices/",
-      "intent": "when_to_call",
-      "head_term": "when to call",
-      "page": "/guides/when-the-money-runs-out-tenncare-choices/",
-      "page_kind": "guide",
-      "page_intent": "when_to_call",
-      "impressions": 8,
-      "best_position": 4,
-      "weighted_position": 16.5,
-      "top_query": "how to spend down proceeds from your car while on choices tn",
-      "query_count": 3,
-      "queries": [
-        {
-          "query": "how to spend down proceeds from your car while on choices tn",
-          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
-          "impressions": 6,
-          "position": 5
-        },
-        {
-          "query": "tn",
-          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
-          "impressions": 1,
-          "position": 4
-        },
-        {
-          "query": "tn medicaid nursing home rules",
-          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
-          "impressions": 1,
-          "position": 98
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/when-the-money-runs-out-tenncare-choices/",
-          "family_impressions": 8,
-          "page_impressions": 91,
-          "page_position": 6.3
-        }
-      ],
-      "rank": 42,
-      "basis": [
-        "ranking_page"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [
-        "/guides/when-the-money-runs-out-tenncare-choices/"
-      ],
-      "status": "strengthened",
-      "reason": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json search_strengthening"
+      "reason": "rank 41 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /hernando-ms/",
@@ -6029,9 +5970,9 @@
       "page": "/hernando-ms/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 6,
+      "impressions": 7,
       "best_position": 6,
-      "weighted_position": 7,
+      "weighted_position": 7.1,
       "top_query": "assisted living near me",
       "query_count": 5,
       "queries": [
@@ -6040,6 +5981,12 @@
           "route": "/hernando-ms/",
           "impressions": 2,
           "position": 7
+        },
+        {
+          "query": "retirement home near me",
+          "route": "/hernando-ms/",
+          "impressions": 2,
+          "position": 8.5
         },
         {
           "query": "memory care assisted living near me",
@@ -6058,20 +6005,79 @@
           "route": "/hernando-ms/",
           "impressions": 1,
           "position": 6
-        },
-        {
-          "query": "retirement home near me",
-          "route": "/hernando-ms/",
-          "impressions": 1,
-          "position": 9
         }
       ],
       "pages": [
         {
           "route": "/hernando-ms/",
-          "family_impressions": 6,
+          "family_impressions": 7,
           "page_impressions": 44,
-          "page_position": 31.5
+          "page_position": 30.1
+        }
+      ],
+      "rank": 42,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 42 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /olive-branch-ms/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/olive-branch-ms/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 7,
+      "best_position": 8,
+      "weighted_position": 9.4,
+      "top_query": "nursing homes near me",
+      "query_count": 6,
+      "queries": [
+        {
+          "query": "nursing homes near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 2,
+          "position": 9
+        },
+        {
+          "query": "dementia care facilities near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 10
+        },
+        {
+          "query": "medicaid assisted living near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 8
+        },
+        {
+          "query": "nursing home near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "query": "retirement home near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "query": "retirement homes near me",
+          "route": "/olive-branch-ms/",
+          "impressions": 1,
+          "position": 12
+        }
+      ],
+      "pages": [
+        {
+          "route": "/olive-branch-ms/",
+          "family_impressions": 7,
+          "page_impressions": 76,
+          "page_position": 43.4
         }
       ],
       "rank": 43,
@@ -6079,7 +6085,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 43 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 43 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /southaven-ms/",
@@ -6088,11 +6094,11 @@
       "page": "/southaven-ms/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 6,
+      "impressions": 7,
       "best_position": 7,
-      "weighted_position": 9.7,
+      "weighted_position": 10,
       "top_query": "assisted living near me",
-      "query_count": 5,
+      "query_count": 6,
       "queries": [
         {
           "query": "assisted living near me",
@@ -6113,6 +6119,12 @@
           "position": 10
         },
         {
+          "query": "memory care facility near me",
+          "route": "/southaven-ms/",
+          "impressions": 1,
+          "position": 12
+        },
+        {
           "query": "senior care near me",
           "route": "/southaven-ms/",
           "impressions": 1,
@@ -6128,9 +6140,9 @@
       "pages": [
         {
           "route": "/southaven-ms/",
-          "family_impressions": 6,
-          "page_impressions": 31,
-          "page_position": 46
+          "family_impressions": 7,
+          "page_impressions": 33,
+          "page_position": 43.9
         }
       ],
       "rank": 44,
@@ -6138,7 +6150,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 44 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 44 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /baptist-memorial-hospital-memphis/",
@@ -6147,11 +6159,11 @@
       "page": "/baptist-memorial-hospital-memphis/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 6,
-      "best_position": 84,
-      "weighted_position": 91.3,
+      "impressions": 7,
+      "best_position": 69,
+      "weighted_position": 88.1,
       "top_query": "memory care facilities memphis",
-      "query_count": 4,
+      "query_count": 5,
       "queries": [
         {
           "query": "memory care facilities memphis",
@@ -6176,14 +6188,20 @@
           "route": "/baptist-memorial-hospital-memphis/",
           "impressions": 1,
           "position": 100
+        },
+        {
+          "query": "story point germantown",
+          "route": "/baptist-memorial-hospital-memphis/",
+          "impressions": 1,
+          "position": 69
         }
       ],
       "pages": [
         {
           "route": "/baptist-memorial-hospital-memphis/",
-          "family_impressions": 6,
-          "page_impressions": 12,
-          "page_position": 49.1
+          "family_impressions": 7,
+          "page_impressions": 13,
+          "page_position": 50.6
         }
       ],
       "rank": 45,
@@ -6191,40 +6209,58 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 45 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 45 of 72 by impressions; no page at position <= 15"
     },
     {
-      "family": "choose a provider @ /germantown-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/germantown-tn/",
+      "family": "other @ /saint-francis-hospital-bartlett/",
+      "intent": "other",
+      "head_term": "other",
+      "page": "/saint-francis-hospital-bartlett/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 5,
-      "best_position": 11,
-      "weighted_position": 19.8,
-      "top_query": "memory care facilities near me",
-      "query_count": 2,
+      "impressions": 6,
+      "best_position": 60,
+      "weighted_position": 78,
+      "top_query": "assisted living bartlett tn",
+      "query_count": 5,
       "queries": [
         {
-          "query": "memory care facilities near me",
-          "route": "/germantown-tn/",
-          "impressions": 4,
-          "position": 22
+          "query": "assisted living bartlett tn",
+          "route": "/saint-francis-hospital-bartlett/",
+          "impressions": 2,
+          "position": 87.5
         },
         {
-          "query": "alzheimer's facility near me",
-          "route": "/germantown-tn/",
+          "query": "assisted living in bartlett tn",
+          "route": "/saint-francis-hospital-bartlett/",
           "impressions": 1,
-          "position": 11
+          "position": 90
+        },
+        {
+          "query": "ave maria bartlett tn",
+          "route": "/saint-francis-hospital-bartlett/",
+          "impressions": 1,
+          "position": 81
+        },
+        {
+          "query": "quail ridge transitional assisted living and memory care",
+          "route": "/saint-francis-hospital-bartlett/",
+          "impressions": 1,
+          "position": 62
+        },
+        {
+          "query": "st francis bartlett",
+          "route": "/saint-francis-hospital-bartlett/",
+          "impressions": 1,
+          "position": 60
         }
       ],
       "pages": [
         {
-          "route": "/germantown-tn/",
-          "family_impressions": 5,
-          "page_impressions": 164,
-          "page_position": 59.1
+          "route": "/saint-francis-hospital-bartlett/",
+          "family_impressions": 6,
+          "page_impressions": 8,
+          "page_position": 60.1
         }
       ],
       "rank": 46,
@@ -6232,7 +6268,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 46 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 46 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "topic:how-families-pay-for-assisted-living @ /guides/how-families-pay-for-assisted-living/",
@@ -6279,7 +6315,89 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 47 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 47 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /germantown-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/germantown-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 4,
+      "best_position": 11,
+      "weighted_position": 19.8,
+      "top_query": "memory care facilities near me",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "memory care facilities near me",
+          "route": "/germantown-tn/",
+          "impressions": 3,
+          "position": 22.7
+        },
+        {
+          "query": "alzheimer's facility near me",
+          "route": "/germantown-tn/",
+          "impressions": 1,
+          "position": 11
+        }
+      ],
+      "pages": [
+        {
+          "route": "/germantown-tn/",
+          "family_impressions": 4,
+          "page_impressions": 169,
+          "page_position": 59.6
+        }
+      ],
+      "rank": 48,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 48 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /guides/memory-care-when-is-it-time/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/guides/memory-care-when-is-it-time/",
+      "page_kind": "guide",
+      "page_intent": "when_to_call",
+      "impressions": 4,
+      "best_position": 39.5,
+      "weighted_position": 49.3,
+      "top_query": "find memory care",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "find memory care",
+          "route": "/guides/memory-care-when-is-it-time/",
+          "impressions": 2,
+          "position": 59
+        },
+        {
+          "query": "find memory care memphis",
+          "route": "/guides/memory-care-when-is-it-time/",
+          "impressions": 2,
+          "position": 39.5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/memory-care-when-is-it-time/",
+          "family_impressions": 4,
+          "page_impressions": 114,
+          "page_position": 56.2
+        }
+      ],
+      "rank": 49,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 49 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /horn-lake-ms/",
@@ -6321,7 +6439,7 @@
           "page_position": 7.6
         }
       ],
-      "rank": 48,
+      "rank": 50,
       "basis": [
         "ranking_page"
       ],
@@ -6329,6 +6447,82 @@
       "strengthened_pages": [],
       "status": "no_page",
       "reason": "lands on /horn-lake-ms/ (other); no guide or state hub serves \"choose a provider\" there"
+    },
+    {
+      "family": "choose a provider @ /memory-care-germantown-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/memory-care-germantown-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 4,
+      "best_position": 18.2,
+      "weighted_position": 18.2,
+      "top_query": "memory care facilities near me",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "memory care facilities near me",
+          "route": "/memory-care-germantown-tn/",
+          "impressions": 4,
+          "position": 18.2
+        }
+      ],
+      "pages": [
+        {
+          "route": "/memory-care-germantown-tn/",
+          "family_impressions": 4,
+          "page_impressions": 45,
+          "page_position": 41
+        }
+      ],
+      "rank": 51,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 51 of 72 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /midtown-memphis-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/midtown-memphis-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 4,
+      "best_position": 40,
+      "weighted_position": 52,
+      "top_query": "memory care near me",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "memory care near me",
+          "route": "/midtown-memphis-tn/",
+          "impressions": 3,
+          "position": 56
+        },
+        {
+          "query": "care homes near me",
+          "route": "/midtown-memphis-tn/",
+          "impressions": 1,
+          "position": 40
+        }
+      ],
+      "pages": [
+        {
+          "route": "/midtown-memphis-tn/",
+          "family_impressions": 4,
+          "page_impressions": 71,
+          "page_position": 76
+        }
+      ],
+      "rank": 52,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 52 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /west-memphis-ar/",
@@ -6370,59 +6564,12 @@
           "page_position": 17.2
         }
       ],
-      "rank": 49,
+      "rank": 53,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 49 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /assisted-living-olive-branch-ms/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/assisted-living-olive-branch-ms/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 4,
-      "best_position": 12,
-      "weighted_position": 68.8,
-      "top_query": "senior living communities olive branch ms",
-      "query_count": 3,
-      "queries": [
-        {
-          "query": "senior living communities olive branch ms",
-          "route": "/assisted-living-olive-branch-ms/",
-          "impressions": 2,
-          "position": 87
-        },
-        {
-          "query": "assisted living",
-          "route": "/assisted-living-olive-branch-ms/",
-          "impressions": 1,
-          "position": 12
-        },
-        {
-          "query": "senior housing options olive branch ms",
-          "route": "/assisted-living-olive-branch-ms/",
-          "impressions": 1,
-          "position": 89
-        }
-      ],
-      "pages": [
-        {
-          "route": "/assisted-living-olive-branch-ms/",
-          "family_impressions": 4,
-          "page_impressions": 4,
-          "page_position": 68.8
-        }
-      ],
-      "rank": 50,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 50 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 53 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /marion-ar/",
@@ -6458,7 +6605,7 @@
           "page_position": 8
         }
       ],
-      "rank": 51,
+      "rank": 54,
       "basis": [
         "ranking_page"
       ],
@@ -6466,129 +6613,6 @@
       "strengthened_pages": [],
       "status": "no_page",
       "reason": "lands on /marion-ar/ (other); no guide or state hub serves \"other\" there"
-    },
-    {
-      "family": "other @ /saint-francis-hospital-bartlett/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/saint-francis-hospital-bartlett/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 4,
-      "best_position": 62,
-      "weighted_position": 79.5,
-      "top_query": "assisted living bartlett tn",
-      "query_count": 3,
-      "queries": [
-        {
-          "query": "assisted living bartlett tn",
-          "route": "/saint-francis-hospital-bartlett/",
-          "impressions": 2,
-          "position": 87.5
-        },
-        {
-          "query": "ave maria bartlett tn",
-          "route": "/saint-francis-hospital-bartlett/",
-          "impressions": 1,
-          "position": 81
-        },
-        {
-          "query": "quail ridge transitional assisted living and memory care",
-          "route": "/saint-francis-hospital-bartlett/",
-          "impressions": 1,
-          "position": 62
-        }
-      ],
-      "pages": [
-        {
-          "route": "/saint-francis-hospital-bartlett/",
-          "family_impressions": 4,
-          "page_impressions": 6,
-          "page_position": 55.2
-        }
-      ],
-      "rank": 52,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 52 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /guides/memory-care-when-is-it-time/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/guides/memory-care-when-is-it-time/",
-      "page_kind": "guide",
-      "page_intent": "when_to_call",
-      "impressions": 3,
-      "best_position": 39.5,
-      "weighted_position": 47.7,
-      "top_query": "find memory care memphis",
-      "query_count": 2,
-      "queries": [
-        {
-          "query": "find memory care memphis",
-          "route": "/guides/memory-care-when-is-it-time/",
-          "impressions": 2,
-          "position": 39.5
-        },
-        {
-          "query": "find memory care",
-          "route": "/guides/memory-care-when-is-it-time/",
-          "impressions": 1,
-          "position": 64
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/memory-care-when-is-it-time/",
-          "family_impressions": 3,
-          "page_impressions": 106,
-          "page_position": 55.8
-        }
-      ],
-      "rank": 53,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 53 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /memory-care-germantown-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/memory-care-germantown-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 3,
-      "best_position": 17.7,
-      "weighted_position": 17.7,
-      "top_query": "memory care facilities near me",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "memory care facilities near me",
-          "route": "/memory-care-germantown-tn/",
-          "impressions": 3,
-          "position": 17.7
-        }
-      ],
-      "pages": [
-        {
-          "route": "/memory-care-germantown-tn/",
-          "family_impressions": 3,
-          "page_impressions": 32,
-          "page_position": 43.4
-        }
-      ],
-      "rank": 54,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 54 of 73 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /millington-tn/",
@@ -6635,48 +6659,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 55 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /assisted-living-atoka-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/assisted-living-atoka-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 2,
-      "best_position": 6,
-      "weighted_position": 7.5,
-      "top_query": "assisted living near me",
-      "query_count": 2,
-      "queries": [
-        {
-          "query": "assisted living near me",
-          "route": "/assisted-living-atoka-tn/",
-          "impressions": 1,
-          "position": 6
-        },
-        {
-          "query": "retirement homes near me",
-          "route": "/assisted-living-atoka-tn/",
-          "impressions": 1,
-          "position": 9
-        }
-      ],
-      "pages": [
-        {
-          "route": "/assisted-living-atoka-tn/",
-          "family_impressions": 2,
-          "page_impressions": 6,
-          "page_position": 38.5
-        }
-      ],
-      "rank": 56,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 56 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 55 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /memory-care-atoka-tn/",
@@ -6712,12 +6695,12 @@
           "page_position": 64.2
         }
       ],
-      "rank": 57,
+      "rank": 56,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 57 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 56 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /millington-tn/",
@@ -6753,12 +6736,12 @@
           "page_position": 29.8
         }
       ],
-      "rank": 58,
+      "rank": 57,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 58 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 57 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /senatobia-ms/",
@@ -6788,12 +6771,12 @@
           "page_position": 67.9
         }
       ],
-      "rank": 59,
+      "rank": 58,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 59 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 58 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /assisted-living-atoka-tn/",
@@ -6819,16 +6802,16 @@
         {
           "route": "/assisted-living-atoka-tn/",
           "family_impressions": 2,
-          "page_impressions": 6,
-          "page_position": 38.5
+          "page_impressions": 5,
+          "page_position": 44.4
         }
       ],
-      "rank": 60,
+      "rank": 59,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 60 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 59 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /assisted-living-horn-lake-ms/",
@@ -6864,7 +6847,7 @@
           "page_position": 10
         }
       ],
-      "rank": 61,
+      "rank": 60,
       "basis": [
         "ranking_page"
       ],
@@ -6872,6 +6855,41 @@
       "strengthened_pages": [],
       "status": "no_page",
       "reason": "lands on /assisted-living-horn-lake-ms/ (other); no guide or state hub serves \"other\" there"
+    },
+    {
+      "family": "choose a provider @ /assisted-living-atoka-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/assisted-living-atoka-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 1,
+      "best_position": 6,
+      "weighted_position": 6,
+      "top_query": "assisted living near me",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "assisted living near me",
+          "route": "/assisted-living-atoka-tn/",
+          "impressions": 1,
+          "position": 6
+        }
+      ],
+      "pages": [
+        {
+          "route": "/assisted-living-atoka-tn/",
+          "family_impressions": 1,
+          "page_impressions": 5,
+          "page_position": 44.4
+        }
+      ],
+      "rank": 61,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 61 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /assisted-living-horn-lake-ms/",
@@ -6911,6 +6929,41 @@
       "reason": "lands on /assisted-living-horn-lake-ms/ (other); no guide or state hub serves \"choose a provider\" there"
     },
     {
+      "family": "choose a provider @ /assisted-living-millington-tn/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/assisted-living-millington-tn/",
+      "page_kind": "other",
+      "page_intent": "other",
+      "impressions": 1,
+      "best_position": 10,
+      "weighted_position": 10,
+      "top_query": "senior living near me",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "senior living near me",
+          "route": "/assisted-living-millington-tn/",
+          "impressions": 1,
+          "position": 10
+        }
+      ],
+      "pages": [
+        {
+          "route": "/assisted-living-millington-tn/",
+          "family_impressions": 1,
+          "page_impressions": 4,
+          "page_position": 22.2
+        }
+      ],
+      "rank": 63,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 63 of 72 by impressions; no page at position <= 15"
+    },
+    {
       "family": "choose a provider @ /marion-ar/",
       "intent": "choose_provider",
       "head_term": "choose a provider",
@@ -6938,7 +6991,7 @@
           "page_position": 8
         }
       ],
-      "rank": 63,
+      "rank": 64,
       "basis": [
         "ranking_page"
       ],
@@ -6975,47 +7028,12 @@
           "page_position": 84.2
         }
       ],
-      "rank": 64,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 64 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /midtown-memphis-tn/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/midtown-memphis-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 1,
-      "best_position": 69,
-      "weighted_position": 69,
-      "top_query": "memory care near me",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "memory care near me",
-          "route": "/midtown-memphis-tn/",
-          "impressions": 1,
-          "position": 69
-        }
-      ],
-      "pages": [
-        {
-          "route": "/midtown-memphis-tn/",
-          "family_impressions": 1,
-          "page_impressions": 70,
-          "page_position": 75.4
-        }
-      ],
       "rank": 65,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 65 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 65 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "cost @ /guides/hospital-discharge-to-assisted-living-memphis/",
@@ -7041,8 +7059,8 @@
         {
           "route": "/guides/hospital-discharge-to-assisted-living-memphis/",
           "family_impressions": 1,
-          "page_impressions": 32,
-          "page_position": 8.4
+          "page_impressions": 31,
+          "page_position": 8.5
         }
       ],
       "rank": 66,
@@ -7080,8 +7098,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 513,
-          "page_position": 43.2
+          "page_impressions": 477,
+          "page_position": 45.5
         }
       ],
       "rank": 67,
@@ -7089,7 +7107,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 67 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 67 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "licence lookup @ /memphis-tn/",
@@ -7115,8 +7133,8 @@
         {
           "route": "/memphis-tn/",
           "family_impressions": 1,
-          "page_impressions": 332,
-          "page_position": 75
+          "page_impressions": 352,
+          "page_position": 74.6
         }
       ],
       "rank": 68,
@@ -7124,42 +7142,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 68 of 73 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "other @ /assisted-living-bartlett-tn/",
-      "intent": "other",
-      "head_term": "other",
-      "page": "/assisted-living-bartlett-tn/",
-      "page_kind": "other",
-      "page_intent": "other",
-      "impressions": 1,
-      "best_position": 18,
-      "weighted_position": 18,
-      "top_query": "\"foxbridge\" \"bartlett\"",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "\"foxbridge\" \"bartlett\"",
-          "route": "/assisted-living-bartlett-tn/",
-          "impressions": 1,
-          "position": 18
-        }
-      ],
-      "pages": [
-        {
-          "route": "/assisted-living-bartlett-tn/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 18
-        }
-      ],
-      "rank": 69,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 69 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 68 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /assisted-living-millington-tn/",
@@ -7185,16 +7168,16 @@
         {
           "route": "/assisted-living-millington-tn/",
           "family_impressions": 1,
-          "page_impressions": 3,
-          "page_position": 26.3
+          "page_impressions": 4,
+          "page_position": 22.2
         }
       ],
-      "rank": 70,
+      "rank": 69,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 70 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 69 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /byhalia-ms/",
@@ -7224,7 +7207,7 @@
           "page_position": 6.7
         }
       ],
-      "rank": 71,
+      "rank": 70,
       "basis": [
         "ranking_page"
       ],
@@ -7261,12 +7244,12 @@
           "page_position": 38
         }
       ],
-      "rank": 72,
+      "rank": 71,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 72 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 71 of 72 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /west-memphis-ar/",
@@ -7296,12 +7279,12 @@
           "page_position": 17.2
         }
       ],
-      "rank": 73,
+      "rank": 72,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 73 of 73 by impressions; no page at position <= 15"
+      "reason": "rank 72 of 72 by impressions; no page at position <= 15"
     }
   ]
 }
