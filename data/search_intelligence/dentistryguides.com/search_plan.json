@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_window": "2026-11-03..2026-11-30",
   "totals": {
-    "clicks": 5,
-    "impressions": 1093,
-    "ctr": 0.0046,
-    "position": 53
+    "clicks": 6,
+    "impressions": 1137,
+    "ctr": 0.0053,
+    "position": 52.3
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 50,
+      "impressions": 57,
       "clicks": 0,
-      "position": 79.7,
+      "position": 75.8,
       "strengthened": true
     },
     {
@@ -31,11 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 43,
+      "impressions": 44,
       "clicks": 0,
-      "position": 60.6,
+      "position": 59.8,
       "strengthened": true
     },
     {
@@ -45,11 +45,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 49,
+      "impressions": 50,
       "clicks": 0,
-      "position": 54.3,
+      "position": 53.6,
       "strengthened": true
     },
     {
@@ -59,11 +59,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 58,
+      "impressions": 64,
       "clicks": 0,
-      "position": 33.8,
+      "position": 33,
       "strengthened": true
     },
     {
@@ -73,11 +73,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 37,
+      "impressions": 40,
       "clicks": 0,
-      "position": 41,
+      "position": 41.6,
       "strengthened": true
     },
     {
@@ -87,7 +87,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 38,
       "clicks": 0,
@@ -101,7 +101,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 196,
+      "family_impressions": 206,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 17,
       "clicks": 1,
@@ -114,11 +114,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 129,
+      "family_impressions": 134,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 143,
+      "impressions": 150,
       "clicks": 0,
-      "position": 70.1,
+      "position": 68.7,
       "strengthened": true
     },
     {
@@ -127,25 +127,12 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 89,
+      "family_impressions": 87,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-implant-and-oral-surgery-cost.json",
       "impressions": 97,
       "clicks": 0,
-      "position": 58.3,
+      "position": 57.1,
       "strengthened": true
-    },
-    {
-      "route": "/guides/ocala-dental-new-patient-specials-compared/",
-      "family": "topic:ocala-dental-new-patient-specials-compared @ /guides/ocala-dental-new-patient-specials-compared/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 2,
-      "source": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json",
-      "impressions": 24,
-      "clicks": 0,
-      "position": 7.2,
-      "strengthened": false
     },
     {
       "route": "/guides/billings-new-patient-dental-exam-prices/",
@@ -159,24 +146,37 @@
       "clicks": 1,
       "position": 13.9,
       "strengthened": false
+    },
+    {
+      "route": "/guides/ocala-dental-new-patient-specials-compared/",
+      "family": "topic:ocala-dental-new-patient-specials-compared @ /guides/ocala-dental-new-patient-specials-compared/",
+      "basis": [
+        "ranking_page"
+      ],
+      "family_impressions": 1,
+      "source": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json",
+      "impressions": 22,
+      "clicks": 0,
+      "position": 7,
+      "strengthened": false
     }
   ],
   "not_yet_strengthened": [
-    "/guides/ocala-dental-new-patient-specials-compared/",
-    "/guides/billings-new-patient-dental-exam-prices/"
+    "/guides/billings-new-patient-dental-exam-prices/",
+    "/guides/ocala-dental-new-patient-specials-compared/"
   ],
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 12,
-      "Discovered - currently not indexed": 4,
+      "Discovered - currently not indexed": 9,
       "Submitted and indexed": 41,
-      "URL is unknown to Google": 9
+      "URL is unknown to Google": 4
     },
     "buckets": {
       "crawled_not_indexed": 12,
-      "discovered_not_indexed": 4,
+      "discovered_not_indexed": 9,
       "indexed": 41,
-      "unknown": 9
+      "unknown": 4
     }
   }
 }
