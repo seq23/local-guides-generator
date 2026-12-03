@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-02..2026-11-29",
-  "gsc_collected_at": "2026-12-02T12:12:43+00:00",
+  "gsc_window": "2026-11-03..2026-11-30",
+  "gsc_collected_at": "2026-12-03T16:17:29+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 77,
+      "impressions": 83,
       "status": "no_page"
     },
     {
@@ -53,17 +53,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 77,
+      "impressions": 83,
       "best_position": 68,
-      "weighted_position": 80.5,
+      "weighted_position": 81,
       "top_query": "uscis medical exam",
       "query_count": 22,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 13,
-          "position": 85.7
+          "impressions": 17,
+          "position": 86.8
         },
         {
           "query": "uscis immigration medical exam",
@@ -74,8 +74,8 @@
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 8,
-          "position": 76.8
+          "impressions": 9,
+          "position": 75.8
         },
         {
           "query": "immigration medical exam form",
@@ -102,16 +102,16 @@
           "position": 79.5
         },
         {
+          "query": "uscis medical exam requirements",
+          "route": "/",
+          "impressions": 4,
+          "position": 84
+        },
+        {
           "query": "i 693 medical exam",
           "route": "/",
           "impressions": 3,
           "position": 83.7
-        },
-        {
-          "query": "uscis medical exam requirements",
-          "route": "/",
-          "impressions": 3,
-          "position": 82
         },
         {
           "query": "civil surgeon uscis",
@@ -195,9 +195,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 77,
-          "page_impressions": 97,
-          "page_position": 76.5
+          "family_impressions": 83,
+          "page_impressions": 104,
+          "page_position": 76.9
         }
       ],
       "rank": 1,
@@ -324,8 +324,8 @@
         {
           "route": "/",
           "family_impressions": 3,
-          "page_impressions": 97,
-          "page_position": 76.5
+          "page_impressions": 104,
+          "page_position": 76.9
         }
       ],
       "rank": 3,
@@ -359,8 +359,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 97,
-          "page_position": 76.5
+          "page_impressions": 104,
+          "page_position": 76.9
         }
       ],
       "rank": 4,
