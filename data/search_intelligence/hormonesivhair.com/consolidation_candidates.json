@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
   "status": "LEDGER_ONLY_NO_REDIRECTS",
-  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_window": "2026-11-03..2026-11-30",
   "rule": "Guide page with 0 impressions in the window and fewer than 600 words of source text; fold_into is the guide with impressions sharing the most topic words, else /guides/.",
   "guide_count": 30,
-  "candidate_count": 3,
+  "candidate_count": 2,
   "candidates": [
     {
       "route": "/guides/copper-peptides-hair/",
@@ -24,15 +24,6 @@
       "coverage_state": "Submitted and indexed",
       "fold_into": "/guides/greenville-testosterone-therapy-costs/",
       "fold_basis": "shares 2 topic words with a guide that has impressions"
-    },
-    {
-      "route": "/guides/trt-vs-iv-hydration/",
-      "source": "data/page_sets/examples/trt_global_pages/guides_trt_trt-vs-iv-hydration.json",
-      "words": 383,
-      "impressions_28d": 0,
-      "coverage_state": "Submitted and indexed",
-      "fold_into": "/guides/greenville-testosterone-therapy-costs/",
-      "fold_basis": "shares 1 topic words with a guide that has impressions"
     }
   ],
   "folded_note": "Guides already folded and 301d (pack legacyRedirects). Carried forward by build_search_plan.mjs on every regeneration; checked by site_hygiene_registry_contract.js against the pack redirects.",
