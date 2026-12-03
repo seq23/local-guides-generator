@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-11-02..2026-11-29",
+  "gsc_window": "2026-11-03..2026-11-30",
   "totals": {
-    "clicks": 4,
-    "impressions": 3719,
-    "ctr": 0.0011,
-    "position": 54.2
+    "clicks": 5,
+    "impressions": 4175,
+    "ctr": 0.0012,
+    "position": 54.9
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 17,
+      "family_impressions": 33,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json",
-      "impressions": 98,
+      "impressions": 116,
       "clicks": 3,
-      "position": 6.3,
+      "position": 6.2,
       "strengthened": true
     },
     {
@@ -31,9 +31,9 @@
       ],
       "family_impressions": 10,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json",
-      "impressions": 23,
+      "impressions": 25,
       "clicks": 0,
-      "position": 10.8,
+      "position": 10.6,
       "strengthened": true
     },
     {
@@ -46,7 +46,7 @@
       "source": "data/page_sets/examples/senior_living_global_pages/guides_hospital-discharge-to-assisted-living-memphis.json",
       "impressions": 31,
       "clicks": 0,
-      "position": 8.5,
+      "position": 8.3,
       "strengthened": false
     }
   ],
