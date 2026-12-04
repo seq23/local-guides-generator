@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-03..2026-11-30",
+  "gsc_window": "2026-11-04..2026-12-01",
   "totals": {
-    "clicks": 8,
-    "impressions": 555,
-    "ctr": 0.0144,
+    "clicks": 7,
+    "impressions": 592,
+    "ctr": 0.0118,
     "position": 19.9
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 50,
+      "family_impressions": 51,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 65,
+      "impressions": 66,
       "clicks": 0,
-      "position": 24.1,
+      "position": 23.7,
       "strengthened": true
     },
     {
@@ -31,11 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 50,
+      "family_impressions": 51,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 32,
+      "impressions": 33,
       "clicks": 1,
-      "position": 17.5,
+      "position": 18.2,
       "strengthened": true
     },
     {
@@ -45,11 +45,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 50,
+      "family_impressions": 51,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 13,
+      "impressions": 14,
       "clicks": 0,
-      "position": 1.7,
+      "position": 1.6,
       "strengthened": true
     },
     {
@@ -59,11 +59,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 50,
+      "family_impressions": 51,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 40,
+      "impressions": 45,
       "clicks": 0,
-      "position": 10,
+      "position": 11.8,
       "strengthened": true
     },
     {
@@ -72,11 +72,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 41,
+      "family_impressions": 36,
       "source": "data/page_sets/examples/neuro_global_pages/guides_fayetteville-adhd-evaluation-testing-options.json",
-      "impressions": 44,
+      "impressions": 39,
       "clicks": 0,
-      "position": 46.9,
+      "position": 43.9,
       "strengthened": false
     },
     {
@@ -85,12 +85,25 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 27,
+      "family_impressions": 31,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-cost-by-state.json",
-      "impressions": 106,
-      "clicks": 5,
-      "position": 22.5,
+      "impressions": 117,
+      "clicks": 4,
+      "position": 22.9,
       "strengthened": true
+    },
+    {
+      "route": "/guides/neuropsych-testing-overview/",
+      "family": "topic:neuropsych-testing-overview @ /guides/neuropsych-testing-overview/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 19,
+      "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-overview.json",
+      "impressions": 31,
+      "clicks": 0,
+      "position": 53.5,
+      "strengthened": false
     },
     {
       "route": "/guides/hospital-vs-private-neuropsych-testing/",
@@ -100,9 +113,9 @@
       ],
       "family_impressions": 15,
       "source": "data/page_sets/examples/neuro_global_pages/guides_hospital-vs-private-neuropsych-testing.json",
-      "impressions": 73,
+      "impressions": 75,
       "clicks": 0,
-      "position": 7.9,
+      "position": 7.8,
       "strengthened": true
     },
     {
@@ -111,11 +124,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 9,
+      "family_impressions": 10,
       "source": "data/page_sets/examples/neuro_global_pages/guides_huntsville-adhd-testing-prices.json",
-      "impressions": 21,
+      "impressions": 24,
       "clicks": 0,
-      "position": 13.1,
+      "position": 12.5,
       "strengthened": true
     },
     {
@@ -134,20 +147,21 @@
   ],
   "not_yet_strengthened": [
     "/guides/fayetteville-adhd-evaluation-testing-options/",
+    "/guides/neuropsych-testing-overview/",
     "/guides/how-to-choose-a-neuro-evaluation-provider/"
   ],
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 70,
-      "Discovered - currently not indexed": 30,
+      "Discovered - currently not indexed": 36,
       "Submitted and indexed": 36,
-      "URL is unknown to Google": 60
+      "URL is unknown to Google": 54
     },
     "buckets": {
       "crawled_not_indexed": 70,
-      "discovered_not_indexed": 30,
+      "discovered_not_indexed": 36,
       "indexed": 36,
-      "unknown": 60
+      "unknown": 54
     }
   }
 }
