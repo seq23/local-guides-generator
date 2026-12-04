@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-11-03..2026-11-30",
+  "gsc_window": "2026-11-04..2026-12-01",
   "totals": {
     "clicks": 0,
-    "impressions": 398,
+    "impressions": 420,
     "ctr": 0,
-    "position": 63.5
+    "position": 62.9
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 270,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 96,
+      "impressions": 101,
       "clicks": 0,
-      "position": 68.1,
+      "position": 68,
       "strengthened": false
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 270,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 79,
+      "impressions": 84,
       "clicks": 0,
-      "position": 72.2,
+      "position": 72.3,
       "strengthened": false
     },
     {
@@ -42,24 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 270,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 36,
       "clicks": 0,
       "position": 69.6,
-      "strengthened": false
-    },
-    {
-      "route": "/states/MD/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 257,
-      "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 15,
-      "clicks": 0,
-      "position": 62.5,
       "strengthened": false
     },
     {
@@ -68,11 +55,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 270,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 14,
+      "impressions": 15,
       "clicks": 0,
-      "position": 63.6,
+      "position": 64.1,
+      "strengthened": false
+    },
+    {
+      "route": "/states/MD/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 270,
+      "source": "data/page_sets/examples/trt_v1.json",
+      "impressions": 19,
+      "clicks": 0,
+      "position": 52.6,
       "strengthened": false
     },
     {
@@ -81,7 +81,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 270,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 18,
       "clicks": 0,
@@ -94,11 +94,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 62,
+      "family_impressions": 64,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_does-insurance-cover-testosterone-therapy.json",
-      "impressions": 75,
+      "impressions": 77,
       "clicks": 0,
-      "position": 78.5,
+      "position": 78.7,
       "strengthened": false
     },
     {
@@ -122,9 +122,9 @@
       ],
       "family_impressions": 1,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_who-is-a-good-candidate-for-trt.json",
-      "impressions": 4,
+      "impressions": 5,
       "clicks": 0,
-      "position": 6,
+      "position": 5.4,
       "strengthened": true
     },
     {
@@ -145,8 +145,8 @@
     "/states/WY/",
     "/states/SD/",
     "/states/VA/",
-    "/states/MD/",
     "/states/WA/",
+    "/states/MD/",
     "/states/CA/",
     "/guides/does-insurance-cover-testosterone-therapy/",
     "/guides/hormone-therapy-cost-what-is-published/"
@@ -154,15 +154,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 70,
-      "Discovered - currently not indexed": 33,
+      "Discovered - currently not indexed": 43,
       "Submitted and indexed": 35,
-      "URL is unknown to Google": 66
+      "URL is unknown to Google": 56
     },
     "buckets": {
       "crawled_not_indexed": 70,
-      "discovered_not_indexed": 33,
+      "discovered_not_indexed": 43,
       "indexed": 35,
-      "unknown": 66
+      "unknown": 56
     }
   }
 }
