@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-03..2026-11-30",
+  "gsc_window": "2026-11-04..2026-12-01",
   "totals": {
     "clicks": 6,
-    "impressions": 1137,
-    "ctr": 0.0053,
-    "position": 52.3
+    "impressions": 1167,
+    "ctr": 0.0051,
+    "position": 52
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 57,
+      "impressions": 58,
       "clicks": 0,
-      "position": 75.8,
+      "position": 76,
       "strengthened": true
     },
     {
@@ -31,25 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 44,
+      "impressions": 45,
       "clicks": 0,
-      "position": 59.8,
-      "strengthened": true
-    },
-    {
-      "route": "/states/TX/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 206,
-      "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 50,
-      "clicks": 0,
-      "position": 53.6,
+      "position": 58.6,
       "strengthened": true
     },
     {
@@ -59,11 +45,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 64,
+      "impressions": 67,
       "clicks": 0,
-      "position": 33,
+      "position": 32.7,
+      "strengthened": true
+    },
+    {
+      "route": "/states/TX/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 211,
+      "source": "data/page_sets/examples/dentistry_v1.json",
+      "impressions": 49,
+      "clicks": 0,
+      "position": 54.8,
       "strengthened": true
     },
     {
@@ -73,11 +73,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 40,
+      "impressions": 44,
       "clicks": 0,
-      "position": 41.6,
+      "position": 44.9,
       "strengthened": true
     },
     {
@@ -87,11 +87,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 38,
+      "impressions": 39,
       "clicks": 0,
-      "position": 49.4,
+      "position": 48.3,
       "strengthened": true
     },
     {
@@ -101,11 +101,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 206,
+      "family_impressions": 211,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 17,
+      "impressions": 19,
       "clicks": 1,
-      "position": 11.1,
+      "position": 10.3,
       "strengthened": true
     },
     {
@@ -114,11 +114,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 134,
+      "family_impressions": 140,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 150,
+      "impressions": 158,
       "clicks": 0,
-      "position": 68.7,
+      "position": 68.1,
       "strengthened": true
     },
     {
@@ -127,11 +127,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 87,
+      "family_impressions": 78,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-implant-and-oral-surgery-cost.json",
-      "impressions": 97,
+      "impressions": 88,
       "clicks": 0,
-      "position": 57.1,
+      "position": 55.8,
       "strengthened": true
     },
     {
@@ -142,28 +142,14 @@
       ],
       "family_impressions": 1,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_billings-new-patient-dental-exam-prices.json",
-      "impressions": 8,
+      "impressions": 10,
       "clicks": 1,
-      "position": 13.9,
-      "strengthened": false
-    },
-    {
-      "route": "/guides/ocala-dental-new-patient-specials-compared/",
-      "family": "topic:ocala-dental-new-patient-specials-compared @ /guides/ocala-dental-new-patient-specials-compared/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 1,
-      "source": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json",
-      "impressions": 22,
-      "clicks": 0,
-      "position": 7,
+      "position": 12.4,
       "strengthened": false
     }
   ],
   "not_yet_strengthened": [
-    "/guides/billings-new-patient-dental-exam-prices/",
-    "/guides/ocala-dental-new-patient-specials-compared/"
+    "/guides/billings-new-patient-dental-exam-prices/"
   ],
   "coverage": {
     "by_coverage_state": {
