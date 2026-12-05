@@ -1,0 +1,8 @@
+{
+  "allow": [
+    { "glob": "config/llm_routing.json", "group": "R", "reason": "the $0 routing policy the free router reads; its models come from the plan" },
+    { "glob": "scripts/lib/free_llm_router.mjs", "group": "R", "reason": "thin reader over search-loop/free-reader: kind 4 lanes from chains.json" },
+    { "glob": "scripts/lib/zero_paid_llm_check.js", "group": "D", "reason": "the zero-paid guard: its patterns name provider endpoints" },
+    { "glob": "tests/llm_router/*.test.mjs", "group": "D", "reason": "router tests with stub plans and fake model ids" }
+  ]
+}
