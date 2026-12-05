@@ -57,7 +57,7 @@
     "test:structured-data": "node --test tests/schema/structured_data_vocab.test.mjs",
     "test:trt-affiliates": "node --test tests/trt/trt_affiliates.test.mjs",
     "validate": "node scripts/validate_tbs.js",
-    "validate:all": "npm run validate:tier:hard-fail",
+    "validate:all": "npm run validate:tier:hard-fail && node node_modules/search-loop/bin/model-call-check.mjs",
     "validate:dist": "rm -rf dist && node scripts/build_all_packs.js && LKG_VALIDATE_DIST=1 npm run validate:all",
     "validate:lastmod-ledger-currency": "node scripts/validation/lastmod_ledger_currency_contract.js",
     "validate:lastmod-date-invariant": "node scripts/validation/lastmod_date_invariant_contract.js",
@@ -80,7 +80,7 @@
     "binders:check": "node scripts/generate_binders.js --check"
   },
   "dependencies": {
-    "search-loop": "github:seq23/search-loop#v1.18.0"
+    "search-loop": "github:seq23/search-loop#v1.19.1"
   },
   "engines": {
     "node": ">=20",
