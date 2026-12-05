@@ -15,8 +15,8 @@ No other paid call exists: the only other provider string in this repo is the Ge
 ## What it is now
 
 - **Probe: off the schedule.** `rotating_refresh.yml` no longer runs it. It is dispatch-only in `.github/workflows/citation_probe.yml`, behind `confirm_paid` (boolean, default false; anything else is a NAMED STOP and nothing starts).
-- **Even a confirmed run is free.** The probe reaches models only through `scripts/lib/free_llm_router.mjs`, in knowledge mode, on the $0 models in `config/llm_routing.json`. Grounded mode (web plugin / `:online`, billed per request) is refused by the router.
+- **Even a confirmed run is free.** The probe reaches models only through `scripts/lib/free_llm_router.mjs`, in knowledge mode, on the model plan's $0 OpenRouter models (boss-os `src/shared/models/chains.json`, `models.openrouter_free`); the guides and refresh questions read the plan's kind 4 through the shared reader `search-loop/free-reader`. `config/llm_routing.json` holds only the $0 policy. Grounded mode (web plugin / `:online`, billed per request) is refused by the router.
 - **Router rules:** `max_cost_usd: 0`; only listed $0 models; no paid fallback; a reported non-zero `usage.cost` fails the run; no answer = named stop; a disabled or invalid key = named stop "OpenRouter key disabled or invalid; free routing needs an enabled key with a $0 limit".
-- **Daily receipt:** `rotating_refresh.yml` runs `node scripts/lib/free_llm_router.mjs --ping` (one $0 call) and prints `LLM ROUTER RECEIPT`.
+- **Daily receipt:** `rotating_refresh.yml` runs `node scripts/lib/free_llm_router.mjs --ping` (the keyless plan check, then one marked TEST $0 read) and prints `LLM ROUTER RECEIPT`.
 - **Guard:** `scripts/validation/zero_paid_llm_contract.js` (hard_fail tier, registered in `data/contracts/site_hygiene_registry.json`) checks scheduled workflows, the routing config and the probe workflow, and replays eight hostile fixtures every run.
-- **Refresh the free list:** `node scripts/lib/free_llm_router.mjs --refresh` (keyless). A snapshot older than 30 days is a warning.
+- **The free list is the model plan's:** change models in boss-os `src/shared/models/chains.json`, never here. `node scripts/lib/free_llm_router.mjs --check` (keyless) proves the plan reads and its OpenRouter models are still $0.

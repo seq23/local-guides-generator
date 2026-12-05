@@ -79,7 +79,9 @@
     "binders:generate": "node scripts/generate_binders.js",
     "binders:check": "node scripts/generate_binders.js --check"
   },
-  "dependencies": {},
+  "dependencies": {
+    "search-loop": "github:seq23/search-loop#v1.18.0"
+  },
   "engines": {
     "node": ">=20",
     "npm": ">=10"

@@ -11,8 +11,10 @@ Read `~/Brains/spry.md` before any work (business facts, priorities, voice, sett
 ## Nothing paid
 
 **Nothing paid.** No model call, probe, API or scheduled job in this repository may cost money.
-Every model call goes through the free router (`scripts/lib/free_llm_router.mjs`) against the
-`$0` models in `config/llm_routing.json`, with `max_cost_usd` at `0`; citation probes are
+Every model call goes through the free router (`scripts/lib/free_llm_router.mjs`). Which models
+run is the model plan (boss-os `src/shared/models/chains.json`), read by the shared reader
+`search-loop/free-reader`, kind 4, `$0` lanes only; `config/llm_routing.json` holds the policy
+(`max_cost_usd` at `0`) and no model list (the router refuses one); citation probes are
 dispatch-only behind a `confirm_paid` input that defaults to false.
 
 The reasoning, what used to be paid, and the receipts are in

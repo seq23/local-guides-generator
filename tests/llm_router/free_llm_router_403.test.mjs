@@ -1,111 +1,111 @@
-// Pins: a 403/404 for ONE model is that model's refusal (try the next $0 model);
-// only 401, 402, a key-shaped message, or a failed key check stops the route as a
-// credential. 16 Oct 2026: thinkingmachines/inkling:free answered 403 "only
-// available on agentic harnesses" on a live key and the old router stopped the
-// whole route as "key disabled or invalid".
+// Pins for scripts/lib/free_llm_router.mjs, the shared-reader path, on a stub model
+// plan and a stubbed fetch (no network, no key). chatFree is a thin call to
+// search-loop/free-reader (the model plan's kind 4): these run the REAL reader and
+// prove every outage ends in a named stop and every cost or off-plan model throws.
+// (The 16 Oct 2026 per-model 403 fall-through now lives in the shared reader.)
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadRouting, freeModelIds, chatFree, chatOnce, CostViolation, KEY_REFUSED_STOP, NO_FREE_MODEL_STOP } from '../../scripts/lib/free_llm_router.mjs';
+import { resetFreeReader } from 'search-loop/free-reader';
+import {
+  loadRouting, policyErrors, withPlan, freeModelIds, readPanelSync, chatFree, chatOnce, checkPlan, keyRefused, receipt, PING,
+  PolicyError, PaidCallRefused, CostViolation, PaidCostError, PLAN_KIND,
+} from '../../scripts/lib/free_llm_router.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const cfg = loadRouting(ROOT);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const FREE = 'test/free-model:free';
+const FREE2 = 'test/second-model:free';
+const plan = {
+  version: 1, cooldownMinutes: 1, geminiKeyPool: ['ZP_TEST_GEMINI_KEY'],
+  models: { gemini_free: ['gemini-test'], openrouter_free: [FREE, FREE2], workers_ai: '@cf/test' },
+  lanes: { gemini_free: { pay: 'free' }, openrouter_free: { pay: 'free' }, claude_api: { pay: 'capped' } },
+  kinds: { 4: { name: 'public_bulk', order: [{ lane: 'gemini_free' }, { lane: 'openrouter_free' }, { lane: 'claude_api' }] } },
+};
+const base = loadRouting(ROOT);
+const cfg = withPlan(loadRouting(ROOT), plan);
 const ids = freeModelIds(cfg);
-const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+const msg = [{ role: 'user', content: 'x' }];
+const env = { OPENROUTER_API_KEY: 'k' };
+const quiet = () => {};
 
-let n = 0;
-const freshKey = () => `sk-or-test-${process.pid}-${++n}`; // the key check is memoised per key
 
-/** chat: model id -> {status, body}; auth: {status, body}. Records every call. */
-function mockFetch({ chat, auth = { status: 200, body: { data: { label: 'test', limit: 0, usage: 0 } } } }) {
+// ---------------------------------------------------------------- the shared reader
+const reply = (status, body) => ({ ok: status < 300, status, headers: new Headers(), json: async () => body, text: async () => JSON.stringify(body) });
+const viaReader = async (o) => { resetFreeReader(); return chatFree(cfg, { messages: msg, plan, env, read: (a) => import('search-loop/free-reader').then((m) => m.freeRead({ ...a, log: quiet })), ...o }); };
+
+test('the routing config carries no model list, and the router refuses one', () => {
+  assert.equal('models' in base, false, 'config/llm_routing.json still lists models');
+  assert.deepEqual(policyErrors(base), []);
+  assert.match(policyErrors({ ...base, models: [{ id: 'openai/gpt-4o-mini' }] }).join(), /model plan .* is the only model list/);
+  assert.equal(PLAN_KIND, 4);
+});
+
+test('a non-$0 policy or a model list is refused before any call', async () => {
+  for (const bad of [{ ...base, policy: { ...base.policy, max_cost_usd: 0.01 } }, { ...base, policy: { ...base.policy, paid_fallback: true } }, { ...base, policy: { ...base.policy, web_plugin_allowed: true } }, { ...base, models: [{ id: FREE }] }]) {
+    let fetched = false;
+    await assert.rejects(chatFree(bad, { messages: msg, plan, env, fetchImpl: async () => { fetched = true; return reply(200, {}); } }), PolicyError);
+    assert.equal(fetched, false);
+  }
+});
+
+test('every free lane down is NAMED STOP NO_FREE_MODEL, and only the plan\'s $0 lane is called', async () => {
   const calls = [];
-  globalThis.fetch = async (url, init = {}) => {
-    const u = String(url);
-    if (u.endsWith('/auth/key')) { calls.push({ kind: 'auth' }); return new Response(JSON.stringify(auth.body), { status: auth.status }); }
-    const model = JSON.parse(init.body).model;
-    calls.push({ kind: 'chat', model });
-    const r = chat(model);
-    return new Response(JSON.stringify(r.body), { status: r.status });
-  };
-  return calls;
-}
-const answer = (model) => ({ status: 200, body: { id: 'gen-1', model, choices: [{ message: { content: 'ok' } }], usage: { cost: 0 } } });
-const harness403 = { status: 403, body: { error: { code: 403, message: 'This model is only available on agentic harnesses' } } };
-const msgs = [{ role: 'user', content: 'ping' }];
-
-test('roster has at least two models (fall-through is testable) and inkling is not in it', () => {
-  assert.ok(ids.length >= 2);
-  assert.ok(!ids.some((id) => /inkling/i.test(id)), 'thinkingmachines/inkling:free must not be in config/llm_routing.json');
+  const r = await viaReader({ fetchImpl: async (url) => { calls.push(String(url)); return reply(503, { error: { message: 'down' } }); } });
+  assert.equal(r.ok, false); assert.equal(r.stop, 'NO_FREE_MODEL', JSON.stringify(r));
+  assert.ok(calls.length > 0 && calls.every((u) => u.includes('openrouter.ai')), calls.join(', '));
 });
 
-test('a 403 with a model-scoped message falls through to the next model and answers', async () => {
-  const calls = mockFetch({ chat: (m) => (m === ids[0] ? harness403 : answer(m)) });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.ok, true);
-  assert.equal(r.model, ids[1]);
-  assert.equal(r.cost, 0);
-  assert.deepEqual(r.attempts, [{ model: ids[0], error: harness403.body.error.message, status: 403 }]);
-  assert.equal(calls.filter((c) => c.kind === 'auth').length, 1, 'the 403 is confirmed against the key exactly once');
+test('no key is FREE_MODEL_KEY_MISSING with no network call', async () => {
+  let fetched = false;
+  const r = await viaReader({ env: {}, fetchImpl: async () => { fetched = true; return reply(200, {}); } });
+  assert.equal(r.stop, 'FREE_MODEL_KEY_MISSING', JSON.stringify(r)); assert.equal(fetched, false);
 });
 
-test('a 404 for one model falls through the same way', async () => {
-  mockFetch({ chat: (m) => (m === ids[0] ? { status: 404, body: { error: { message: 'No endpoints found for this model' } } } : answer(m)) });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.ok, true);
-  assert.equal(r.model, ids[1]);
+test('an unreadable model plan is MODEL_PLAN_UNREADABLE, nothing generated', async () => {
+  resetFreeReader({ plan: true });
+  const r = await chatFree(cfg, { messages: msg, env, fetchImpl: async () => { throw new Error('offline'); } });
+  assert.equal(r.ok, false); assert.equal(r.stop, 'MODEL_PLAN_UNREADABLE', JSON.stringify(r));
 });
 
-test('every model 403 on a live key is NO_FREE_MODEL_STOP, not a credential stop, with one key check', async () => {
-  const calls = mockFetch({ chat: () => harness403 });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.ok, false);
-  assert.equal(r.stop, NO_FREE_MODEL_STOP);
-  assert.equal(r.attempts.length, ids.length);
-  assert.equal(calls.filter((c) => c.kind === 'auth').length, 1);
+test('a reported cost throws PaidCostError', async () => {
+  await assert.rejects(viaReader({ fetchImpl: async () => reply(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0.0003 } }) }), PaidCostError);
 });
 
-test('a 401 still stops the whole route as a credential stop after one attempt', async () => {
-  const calls = mockFetch({ chat: () => ({ status: 401, body: { error: { message: 'No cookie auth credentials found' } } }) });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.ok, false);
-  assert.equal(r.stop, KEY_REFUSED_STOP);
-  assert.equal(r.attempts.length, 1);
-  assert.equal(calls.filter((c) => c.kind === 'chat').length, 1, 'no further model is tried after a 401');
+test('an answer from a model off the plan throws PaidCostError', async () => {
+  await assert.rejects(viaReader({ fetchImpl: async () => reply(200, { model: 'openai/gpt-4o-mini', choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) }), PaidCostError);
 });
 
-test('a 402 stops as a credential stop', async () => {
-  mockFetch({ chat: () => ({ status: 402, body: { error: { message: 'Insufficient credits' } } }) });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.stop, KEY_REFUSED_STOP);
-  assert.equal(r.attempts.length, 1);
+test('a $0 answer from the plan comes back with its lane and model', async () => {
+  const r = await viaReader({ fetchImpl: async () => reply(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) });
+  assert.equal(r.ok, true); assert.equal(r.lane, 'openrouter_free'); assert.equal(r.model, FREE); assert.equal(r.content, 'hi');
 });
 
-test('a 403 with a key-shaped message stops without needing the key check', async () => {
-  const calls = mockFetch({ chat: () => ({ status: 403, body: { error: { message: 'Key limit exceeded' } } }) });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.stop, KEY_REFUSED_STOP);
-  assert.equal(r.attempts.length, 1);
-  assert.equal(calls.filter((c) => c.kind === 'auth').length, 0);
+test('a pricing check that cannot be read is FAIL, never free', async () => {
+  assert.equal((await checkPlan({ check: async () => { throw new Error('offline'); } })).state, 'FAIL');
+  assert.equal((await checkPlan({ check: async () => ({ ok: false, problems: ['test/free-model:free: OpenRouter lists pricing.prompt=0.1, not $0'] }) })).state, 'FAIL');
+  assert.equal((await checkPlan({ check: async () => undefined })).state, 'FAIL');
 });
 
-test('a 403 whose key check also fails is a credential stop (fail closed)', async () => {
-  mockFetch({ chat: () => harness403, auth: { status: 401, body: { error: { message: 'User not found' } } } });
-  const r = await chatFree(cfg, { messages: msgs, key: freshKey() });
-  assert.equal(r.stop, KEY_REFUSED_STOP);
-  assert.equal(r.attempts.length, 1);
+test('--ping asks a marked TEST prompt with a realistic budget (max_tokens 5 is always empty on a reasoning model)', () => {
+  assert.ok(PING.max_tokens >= 100, `--ping max_tokens is ${PING.max_tokens}`);
+  assert.match(PING.messages[0].content, /^TEST /);
 });
 
-test('chatOnce marks a live-key 403 as model_refused, not credential_refused (the probe path)', async () => {
-  mockFetch({ chat: () => harness403 });
-  const r = await chatOnce(cfg, { model: ids[0], messages: msgs, key: freshKey() });
-  assert.equal(r.ok, false);
-  assert.equal(r.credential_refused, false);
-  assert.equal(r.model_refused, true);
+test('CLI offline: --ping is a NAMED STOP line and exit 0 (the lane keeps running), --check exits 1; no model is called', () => {
+  const offline = 'data:text/javascript,globalThis.fetch=async()=>{throw new Error("offline")}';
+  const run = (flag) => spawnSync(process.execPath, ['--import', offline, 'scripts/lib/free_llm_router.mjs', flag], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, OPENROUTER_API_KEY: 'k' } });
+  const ping = run('--ping');
+  assert.equal(ping.status, 0, ping.stderr); assert.match(ping.stdout, /^NAMED STOP FREE_MODEL_CHECK: .*no model was called$/m);
+  assert.doesNotMatch(ping.stdout, /FREE MODEL ANSWERED/);
+  const check = run('--check');
+  assert.equal(check.status, 1); assert.match(check.stderr, /::error::NAMED STOP FREE_MODEL_CHECK/);
 });
 
-test('$0 guarantee intact: a non-zero reported cost after a fall-through still throws', async () => {
-  mockFetch({ chat: (m) => (m === ids[0] ? harness403 : { status: 200, body: { choices: [{ message: { content: 'x' } }], usage: { cost: 0.0001 } } }) });
-  await assert.rejects(chatFree(cfg, { messages: msgs, key: freshKey() }), CostViolation);
+
+test('chatFree hands the caller\'s budgets to the reader (one request: timeoutMs; the whole read: totalBudgetMs)', async () => {
+  let seen;
+  await chatFree(cfg, { messages: msg, timeoutMs: 180000, totalBudgetMs: 540000, read: async (a) => { seen = a; return { ok: true, text: 'x', lane: 'openrouter_free', model: FREE, kind: '4', attempts: [] }; } });
+  assert.equal(seen.kind, 4); assert.equal(seen.timeoutMs, 180000); assert.equal(seen.callMs, 540000);
 });
