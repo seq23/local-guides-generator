@@ -1,149 +1,121 @@
-// Pins: an empty answer is never an answer. 16 Oct 2026, WPP-llm #42/#43 (same
-// router shape): a timeout that fired while the BODY downloaded was swallowed
-// into ok:true content '', nemotron :free spent max_tokens on its reasoning trace
-// and answered '', and the --ping selftest asked with max_tokens 5, which a
-// reasoning model always answers empty. Each test replays one failure on a
-// stubbed fetch and fails on the pre-fix router.
+// Pins for chatOnce, the dispatch-only citation probe's per-model call, on the
+// plan's model names and a stubbed fetch. An empty answer is never an answer
+// (16 Oct 2026, WPP-llm #42/#43: a swallowed body timeout and a reasoning trace
+// eating max_tokens both looked like empty answers), and every $0 guarantee holds.
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadRouting, freeModelIds, chatFree, chatOnce, CostViolation, NO_FREE_MODEL_STOP } from '../../scripts/lib/free_llm_router.mjs';
+import { resetFreeReader } from 'search-loop/free-reader';
+import {
+  loadRouting, policyErrors, withPlan, freeModelIds, readPanelSync, chatFree, chatOnce, checkPlan, keyRefused, receipt, PING,
+  PolicyError, PaidCallRefused, CostViolation, PaidCostError, PLAN_KIND,
+} from '../../scripts/lib/free_llm_router.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const cfg = loadRouting(ROOT);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const FREE = 'test/free-model:free';
+const FREE2 = 'test/second-model:free';
+const plan = {
+  version: 1, cooldownMinutes: 1, geminiKeyPool: ['ZP_TEST_GEMINI_KEY'],
+  models: { gemini_free: ['gemini-test'], openrouter_free: [FREE, FREE2], workers_ai: '@cf/test' },
+  lanes: { gemini_free: { pay: 'free' }, openrouter_free: { pay: 'free' }, claude_api: { pay: 'capped' } },
+  kinds: { 4: { name: 'public_bulk', order: [{ lane: 'gemini_free' }, { lane: 'openrouter_free' }, { lane: 'claude_api' }] } },
+};
+const base = loadRouting(ROOT);
+const cfg = withPlan(loadRouting(ROOT), plan);
 const ids = freeModelIds(cfg);
+const msg = [{ role: 'user', content: 'x' }];
+const env = { OPENROUTER_API_KEY: 'k' };
+const quiet = () => {};
+
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
-const res = (status, body, headers = {}) => ({ ok: status >= 200 && status < 300, status, headers: { get: (n) => headers[n.toLowerCase()] ?? null }, json: async () => body });
-const answer = (content, finish_reason = 'stop') => res(200, { choices: [{ message: { content }, finish_reason }], usage: { cost: 0 } });
-// Headers arrive, then the body read hangs until the router's own abort fires.
-const bodyHangs = (init) => ({ ok: true, status: 200, headers: { get: () => null }, json: () => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('This operation was aborted'), { name: 'AbortError' })))) });
+// ---------------------------------------------------- the probes' panel (chatOnce)
+test('the probe panel is the plan\'s $0 OpenRouter list, and the receipt names the plan, not a list', () => {
+  assert.deepEqual(ids, [FREE, FREE2]);
+  const rc = receipt(cfg);
+  assert.equal('free_models' in rc, false); assert.match(rc.models, /chains\.json/);
+});
 
-/** handler(model, body, init, nthCallForModel) -> response. Records every request body. */
-function stub(handler) {
+test('an unreadable plan gives the probes no panel (PolicyError), never a default list', () => {
+  assert.throws(() => readPanelSync({ planUrl: 'http://127.0.0.1:9/chains.json', timeoutMs: 15000 }), (e) => e instanceof PolicyError && /MODEL_PLAN_UNREADABLE/.test(e.message));
+});
+
+const res = (status, body, headers = {}) => ({ ok: status >= 200 && status < 300, status, headers: { get: (k) => headers[k.toLowerCase()] ?? null }, json: async () => body });
+const answer = (content, finish_reason = 'stop', cost = 0) => res(200, { choices: [{ message: { content }, finish_reason }], usage: { cost } });
+const bodyHangs = (init) => ({ ok: true, status: 200, headers: { get: () => null }, json: () => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('This operation was aborted'), { name: 'AbortError' })))) });
+function stubBodies(handler) {
   const bodies = [];
-  const per = new Map();
-  globalThis.fetch = async (url, init) => {
-    if (String(url).endsWith('/auth/key')) return res(200, { data: { label: 't', limit: 0, usage: 0 } });
-    const body = JSON.parse(init.body);
-    bodies.push(body);
-    per.set(body.model, (per.get(body.model) || 0) + 1);
-    return handler(body.model, body, init, per.get(body.model));
-  };
+  globalThis.fetch = async (url, init) => { const body = JSON.parse(init.body); bodies.push(body); return handler(body, init, bodies.length); };
   return bodies;
 }
-const opts = { messages: [{ role: 'user', content: 'ping' }], key: 'sk-or-test-empty' };
+const once = (o = {}) => chatOnce(cfg, { model: ids[0], messages: msg, key: 'sk-test', ...o });
 
-test('body read times out after headers: an error with elapsed ms, never an empty answer; next model answers', async () => {
-  stub((m, b, init) => (m === ids[0] ? bodyHangs(init) : answer('ok')));
-  const r = await chatFree(cfg, { ...opts, timeoutMs: 50 });
-  assert.equal(r.ok, true);
-  assert.equal(r.model, ids[1]);
-  assert.equal(r.content, 'ok');
-  assert.match(r.attempts[0].error, /^timeout after \d+ ms reading the response body/);
-  const once = await chatOnce(cfg, { ...opts, model: ids[0], timeoutMs: 50 });
-  assert.equal(once.ok, false, 'chatOnce must not report ok:true for a body that never arrived');
+test('pure: a per-model 403/404 is not a credential refusal; 401, 402 and key-shaped messages are', () => {
+  const HARNESS = 'This model is only available on agentic harnesses';
+  assert.equal(keyRefused(403, HARNESS), false);
+  assert.equal(keyRefused(404, 'No endpoints found for this model'), false);
+  assert.equal(keyRefused(403, 'model disabled by provider'), false);
+  assert.equal(keyRefused(401, 'whatever'), true);
+  assert.equal(keyRefused(402, 'Insufficient credits'), true);
+  for (const m of ['API key is disabled', 'Invalid API key', 'Key limit exceeded', 'Unauthorized', 'User not found.']) assert.equal(keyRefused(403, m), true, m);
 });
 
-test('a 2xx with an unreadable body is an error, not an empty answer', async () => {
-  stub((m) => (m === ids[0] ? { ok: true, status: 200, headers: { get: () => null }, json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } } : answer('ok')));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.model, ids[1]);
-  assert.match(r.attempts[0].error, /^unreadable response body after \d+ ms/);
+test('chatOnce: a per-model 403 is that model\'s refusal; a 401 is the credential', async () => {
+  stubBodies(() => res(403, { error: { message: 'This model is only available on agentic harnesses' } }));
+  assert.equal((await once()).credential_refused, false);
+  stubBodies(() => res(401, { error: { message: 'No auth credentials found' } }));
+  assert.equal((await once()).credential_refused, true);
 });
 
-test('200 with no choices is no_choices and falls through', async () => {
-  stub((m) => (m === ids[0] ? res(200, { usage: { cost: 0 } }) : answer('ok')));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.ok, true);
-  assert.equal(r.model, ids[1]);
-  assert.deepEqual(r.attempts, [{ model: ids[0], error: 'no_choices', status: 200 }]);
-});
-
-test('reasoning is requested low; an empty length-cut answer is retried once with reasoning off on the same model', async () => {
-  const bodies = stub((m, b, init, n) => (m === ids[0] && n === 1 ? answer('', 'length') : answer('ok')));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.ok, true);
-  assert.equal(r.model, ids[0]);
-  assert.equal(bodies.length, 2);
-  assert.equal(bodies[0].reasoning?.effort, 'low');
-  assert.deepEqual(bodies[1].reasoning, { enabled: false });
-  assert.equal(bodies[1].model, ids[0]);
-});
-
-test('empty twice on one model: exactly one retry, then the next model, not an ok:true empty answer', async () => {
-  const bodies = stub((m) => (m === ids[0] ? answer('', 'length') : answer('ok')));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.model, ids[1]);
-  assert.equal(bodies.filter((b) => b.model === ids[0]).length, 2);
-  assert.equal(r.attempts[0].error, 'empty');
-});
-
-test('empty with finish_reason stop is not retried; it falls through', async () => {
-  const bodies = stub((m) => (m === ids[0] ? answer('   ', 'stop') : answer('ok')));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.model, ids[1]);
-  assert.equal(bodies.filter((b) => b.model === ids[0]).length, 1);
-});
-
-test('every model empty is the named stop, never ok:true', async () => {
-  stub(() => answer('', 'stop'));
-  const r = await chatFree(cfg, opts);
-  assert.equal(r.ok, false);
-  assert.equal(r.stop, NO_FREE_MODEL_STOP);
-  assert.equal(r.attempts.length, ids.length);
-});
-
-test('429 with Retry-After <= 30 s is waited out once on the same model', async () => {
-  const waits = [];
-  stub((m, b, init, n) => (m === ids[0] && n === 1 ? res(429, { error: { message: 'Rate limit exceeded' } }, { 'retry-after': '2' }) : answer('ok')));
-  const r = await chatFree(cfg, { ...opts, sleep: async (ms) => { waits.push(ms); } });
-  assert.equal(r.model, ids[0]);
-  assert.deepEqual(waits, [2000]);
-});
-
-test('429 Retry-After in OpenRouter error metadata is honoured; a second 429 moves on', async () => {
-  const waits = [];
-  const bodies = stub((m) => (m === ids[0] ? res(429, { error: { message: 'rate limited upstream', metadata: { headers: { 'Retry-After': '1' } } } }) : answer('ok')));
-  const r = await chatFree(cfg, { ...opts, sleep: async (ms) => { waits.push(ms); } });
-  assert.equal(r.model, ids[1]);
-  assert.deepEqual(waits, [1000], 'waited exactly once for the model');
-  assert.equal(bodies.filter((b) => b.model === ids[0]).length, 2);
-});
-
-test('429 Retry-After over 30 s, or past the route budget, is not waited', async () => {
-  const waits = [];
-  stub((m) => (m === ids[0] ? res(429, { error: { message: 'Rate limit exceeded' } }, { 'retry-after': '45' }) : answer('ok')));
-  let r = await chatFree(cfg, { ...opts, sleep: async (ms) => { waits.push(ms); } });
-  assert.equal(r.model, ids[1]);
-  stub((m) => (m === ids[0] ? res(429, { error: { message: 'Rate limit exceeded' } }, { 'retry-after': '20' }) : answer('ok')));
-  r = await chatFree(cfg, { ...opts, totalBudgetMs: 5000, sleep: async (ms) => { waits.push(ms); } });
-  assert.equal(r.model, ids[1]);
-  assert.deepEqual(waits, []);
-});
-
-test('a spent total budget sends nothing and is the named stop', async () => {
-  const bodies = stub(() => answer('ok'));
-  const r = await chatFree(cfg, { ...opts, totalBudgetMs: 0 });
-  assert.equal(r.ok, false);
-  assert.equal(r.stop, NO_FREE_MODEL_STOP);
+test('chatOnce: a name off the plan, :online or a plugin is refused before a request; no key sends nothing', async () => {
+  const bodies = stubBodies(() => { throw new Error('no request may be sent'); });
+  await assert.rejects(once({ model: 'thinkingmachines/inkling:free' }), PaidCallRefused);
+  await assert.rejects(once({ model: 'openai/gpt-4o-mini' }), PaidCallRefused);
+  await assert.rejects(once({ model: `${ids[0]}:online` }), PaidCallRefused);
+  await assert.rejects(once({ plugins: [{ id: 'web' }] }), PaidCallRefused);
+  const nokey = await once({ key: '' });
+  assert.equal(nokey.ok, false); assert.equal(nokey.credential_refused, true);
   assert.equal(bodies.length, 0);
-  assert.ok(r.attempts.every((a) => /budget/.test(a.error)));
 });
 
-test('$0 guarantees hold on the retry path: listed models only, no plugins, a non-zero cost on the retry throws', async () => {
-  const bodies = stub((m, b, init, n) => (n === 1 ? answer('', 'length') : res(200, { choices: [{ message: { content: 'ok' } }], usage: { cost: 0.001 } })));
-  await assert.rejects(chatFree(cfg, opts), CostViolation);
+test('chatOnce: a non-zero reported cost throws CostViolation', async () => {
+  stubBodies(() => answer('x', 'stop', 0.0001));
+  await assert.rejects(once(), CostViolation);
+});
+
+test('chatOnce: a body read that times out after headers is an error with elapsed ms, never an empty answer', async () => {
+  stubBodies((b, init) => bodyHangs(init));
+  const r = await once({ timeoutMs: 50 });
+  assert.equal(r.ok, false); assert.match(r.error, /^timeout after \d+ ms reading the response body/);
+});
+
+test('chatOnce: a 2xx with an unreadable body is an error, not an empty answer', async () => {
+  stubBodies(() => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } }));
+  const r = await once();
+  assert.equal(r.ok, false); assert.match(r.error, /^unreadable response body after \d+ ms/);
+});
+
+test('chatOnce: 200 with no choices is no_choices', async () => {
+  stubBodies(() => res(200, { usage: { cost: 0 } }));
+  const r = await once();
+  assert.equal(r.ok, false); assert.equal(r.error, 'no_choices');
+});
+
+test('chatOnce: reasoning is asked low; an empty length-cut answer is retried once with reasoning off on the same model', async () => {
+  const bodies = stubBodies((b, init, k) => (k === 1 ? answer('', 'length') : answer('ok')));
+  const r = await once();
+  assert.equal(r.content, 'ok'); assert.equal(bodies.length, 2);
+  assert.equal(bodies[0].reasoning?.effort, 'low'); assert.deepEqual(bodies[1].reasoning, { enabled: false }); assert.equal(bodies[1].model, ids[0]);
+  const plain = stubBodies(() => answer('  ', 'stop'));
+  assert.equal((await once()).content.trim(), ''); assert.equal(plain.length, 1, 'an empty answer without length is not retried');
+});
+
+test('chatOnce: the reasoning retry keeps the $0 guarantees (plan model, no plugins, a cost throws)', async () => {
+  const bodies = stubBodies((b, init, k) => (k === 1 ? answer('', 'length') : answer('ok', 'stop', 0.001)));
+  await assert.rejects(once(), CostViolation);
   assert.ok(bodies.every((b) => ids.includes(b.model) && !b.plugins));
 });
 
-test('--ping asks with a realistic budget (max_tokens 5 is always empty on a reasoning model)', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'scripts/lib/free_llm_router.mjs'), 'utf8');
-  const ping = src.slice(src.indexOf("argv.includes('--ping')"));
-  const m = ping.match(/chatFree\(cfg, \{[^}]*\}\], max_tokens: (\d+)/);
-  assert.ok(m, 'the --ping chatFree call is found');
-  assert.ok(Number(m[1]) >= 100, `--ping max_tokens is ${m[1]}`);
-});

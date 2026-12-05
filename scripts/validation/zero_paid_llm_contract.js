@@ -5,8 +5,8 @@
  * data/contracts/site_hygiene_registry.json (validators.zero_paid_llm and the
  * zero_paid_llm block). The rules live in scripts/lib/zero_paid_llm_check.js:
  *   (a) no scheduled workflow reaches a model except through the free router;
- *   (b) config/llm_routing.json holds only $0 models and max_cost_usd 0
- *       (a stale pricing snapshot is a warning, not a blocker);
+ *   (b) config/llm_routing.json holds max_cost_usd 0 and no model list (models
+ *       come from the model plan, boss-os chains.json, through search-loop/free-reader);
  *   (c) probe workflows are dispatch-only behind confirm_paid.
  * Every run also replays the hostile fixtures (selfTest): if any one of them
  * stops being caught, this contract fails - the negative proof never goes stale.
@@ -26,4 +26,4 @@ if (failures.length) {
   failures.forEach((f) => console.error(` - ${f}`));
   process.exit(1);
 }
-console.log(`ZERO-PAID LLM CONTRACT PASS: ${stats.scheduled_workflows} scheduled workflow(s) reach no paid model, ${stats.probe_workflows} probe workflow(s) dispatch-only behind confirm_paid, ${stats.models} $0 model(s), ${stats.scripts_scanned} scripts scanned, ${proof.cases} negative proofs caught`);
+console.log(`ZERO-PAID LLM CONTRACT PASS: ${stats.scheduled_workflows} scheduled workflow(s) reach no paid model, ${stats.probe_workflows} probe workflow(s) dispatch-only behind confirm_paid, models from the ${stats.models}, ${stats.scripts_scanned} scripts scanned, ${proof.cases} negative proofs caught`);
