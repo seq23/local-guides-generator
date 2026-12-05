@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-04..2026-12-01",
-  "gsc_collected_at": "2026-12-04T21:52:07+00:00",
+  "gsc_window": "2026-11-05..2026-12-02",
+  "gsc_collected_at": "2026-12-05T21:44:09+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 84,
+      "impressions": 87,
       "status": "no_page"
     },
     {
@@ -53,7 +53,7 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 84,
+      "impressions": 87,
       "best_position": 68,
       "weighted_position": 81,
       "top_query": "uscis medical exam",
@@ -62,14 +62,14 @@
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 17,
-          "position": 86.8
+          "impressions": 18,
+          "position": 85.8
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 11,
-          "position": 83.7
+          "impressions": 12,
+          "position": 83.8
         },
         {
           "query": "form i-693 doctor",
@@ -96,6 +96,12 @@
           "position": 72.8
         },
         {
+          "query": "i 693 medical exam",
+          "route": "/",
+          "impressions": 4,
+          "position": 84.5
+        },
+        {
           "query": "i-693 medical exam",
           "route": "/",
           "impressions": 4,
@@ -106,12 +112,6 @@
           "route": "/",
           "impressions": 4,
           "position": 84
-        },
-        {
-          "query": "i 693 medical exam",
-          "route": "/",
-          "impressions": 3,
-          "position": 83.7
         },
         {
           "query": "civil surgeon uscis",
@@ -195,9 +195,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 84,
-          "page_impressions": 106,
-          "page_position": 77.2
+          "family_impressions": 87,
+          "page_impressions": 109,
+          "page_position": 77.8
         }
       ],
       "rank": 1,
@@ -330,8 +330,8 @@
         {
           "route": "/",
           "family_impressions": 4,
-          "page_impressions": 106,
-          "page_position": 77.2
+          "page_impressions": 109,
+          "page_position": 77.8
         }
       ],
       "rank": 3,
@@ -365,8 +365,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 106,
-          "page_position": 77.2
+          "page_impressions": 109,
+          "page_position": 77.8
         }
       ],
       "rank": 4,
