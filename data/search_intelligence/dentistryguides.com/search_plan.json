@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-04..2026-12-01",
+  "gsc_window": "2026-11-05..2026-12-02",
   "totals": {
     "clicks": 6,
-    "impressions": 1167,
-    "ctr": 0.0051,
-    "position": 52
+    "impressions": 1195,
+    "ctr": 0.005,
+    "position": 51.4
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -14,24 +14,22 @@
       "route": "/states/VA/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 58,
+      "impressions": 59,
       "clicks": 0,
-      "position": 76,
+      "position": 75.5,
       "strengthened": true
     },
     {
       "route": "/states/CA/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 45,
       "clicks": 0,
@@ -42,70 +40,52 @@
       "route": "/states/NC/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 67,
+      "impressions": 68,
       "clicks": 0,
-      "position": 32.7,
+      "position": 31.2,
       "strengthened": true
     },
     {
       "route": "/states/TX/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 49,
+      "impressions": 48,
       "clicks": 0,
-      "position": 54.8,
+      "position": 54.6,
       "strengthened": true
     },
     {
       "route": "/states/FL/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 44,
+      "impressions": 43,
       "clicks": 0,
-      "position": 44.9,
+      "position": 45.4,
       "strengthened": true
     },
     {
       "route": "/states/OH/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 211,
+      "family_impressions": 217,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 39,
+      "impressions": 41,
       "clicks": 0,
-      "position": 48.3,
-      "strengthened": true
-    },
-    {
-      "route": "/states/AZ/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 211,
-      "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 19,
-      "clicks": 1,
-      "position": 10.3,
+      "position": 47.9,
       "strengthened": true
     },
     {
@@ -114,55 +94,42 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 140,
+      "family_impressions": 150,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 158,
+      "impressions": 170,
       "clicks": 0,
-      "position": 68.1,
+      "position": 67.7,
       "strengthened": true
     },
     {
-      "route": "/guides/dental-implant-and-oral-surgery-cost/",
-      "family": "cost @ /guides/dental-implant-and-oral-surgery-cost/",
+      "route": "/guides/dental-procedure-cost-comparison/",
+      "family": "cost @ /guides/dental-procedure-cost-comparison/",
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 78,
-      "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-implant-and-oral-surgery-cost.json",
-      "impressions": 88,
+      "family_impressions": 71,
+      "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json",
+      "impressions": 79,
       "clicks": 0,
-      "position": 55.8,
-      "strengthened": true
-    },
-    {
-      "route": "/guides/billings-new-patient-dental-exam-prices/",
-      "family": "cost @ /guides/billings-new-patient-dental-exam-prices/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 1,
-      "source": "data/page_sets/examples/dentistry_global_pages/guides_billings-new-patient-dental-exam-prices.json",
-      "impressions": 10,
-      "clicks": 1,
-      "position": 12.4,
+      "position": 44.9,
       "strengthened": false
     }
   ],
   "not_yet_strengthened": [
-    "/guides/billings-new-patient-dental-exam-prices/"
+    "/guides/dental-procedure-cost-comparison/"
   ],
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 12,
-      "Discovered - currently not indexed": 9,
+      "Discovered - currently not indexed": 8,
       "Submitted and indexed": 41,
-      "URL is unknown to Google": 4
+      "URL is unknown to Google": 5
     },
     "buckets": {
       "crawled_not_indexed": 12,
-      "discovered_not_indexed": 9,
+      "discovered_not_indexed": 8,
       "indexed": 41,
-      "unknown": 4
+      "unknown": 5
     }
   }
 }
