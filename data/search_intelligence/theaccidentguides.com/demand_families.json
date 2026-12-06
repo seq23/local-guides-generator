@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "theaccidentguides.com",
-  "gsc_window": "2026-11-05..2026-12-02",
-  "gsc_collected_at": "2026-12-05T21:28:12+00:00",
+  "gsc_window": "2026-11-06..2026-12-03",
+  "gsc_collected_at": "2026-12-06T21:26:55+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -12,30 +12,30 @@
     "ranking_position": 15,
     "ranking_min_impressions": 2
   },
-  "family_count": 18,
+  "family_count": 19,
   "top_families": [
     {
       "rank": 1,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 5411,
+      "impressions": 5524,
       "status": "strengthened"
     },
     {
       "rank": 2,
-      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
-      "impressions": 178,
-      "status": "strengthened"
+      "family": "questions to ask @ /guides/questions-to-ask-a-personal-injury-lawyer/",
+      "impressions": 195,
+      "status": "not_strengthened"
     },
     {
       "rank": 3,
-      "family": "questions to ask @ /guides/questions-to-ask-a-personal-injury-lawyer/",
-      "impressions": 176,
-      "status": "not_strengthened"
+      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
+      "impressions": 186,
+      "status": "strengthened"
     },
     {
       "rank": 4,
       "family": "cost @ /guides/personal-injury-fees-explained/",
-      "impressions": 150,
+      "impressions": 120,
       "status": "strengthened"
     },
     {
@@ -53,11 +53,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 5411,
+      "impressions": 5524,
       "best_position": 4,
-      "weighted_position": 61.5,
+      "weighted_position": 61.6,
       "top_query": "louisiana personal injury lawyer",
-      "query_count": 735,
+      "query_count": 749,
       "queries": [
         {
           "query": "louisiana personal injury lawyer",
@@ -78,16 +78,16 @@
           "position": 67
         },
         {
+          "query": "accident lawyer in louisiana",
+          "route": "/states/LA/",
+          "impressions": 74,
+          "position": 57.6
+        },
+        {
           "query": "missouri personal injury lawyer",
           "route": "/states/MO/",
           "impressions": 73,
           "position": 67.3
-        },
-        {
-          "query": "accident lawyer in louisiana",
-          "route": "/states/LA/",
-          "impressions": 70,
-          "position": 57.5
         },
         {
           "query": "personal injury lawyer in louisiana",
@@ -96,16 +96,16 @@
           "position": 59.6
         },
         {
+          "query": "car accident attorney in louisiana",
+          "route": "/states/LA/",
+          "impressions": 68,
+          "position": 82.1
+        },
+        {
           "query": "missouri personal injury attorney",
           "route": "/states/MO/",
           "impressions": 67,
           "position": 70.6
-        },
-        {
-          "query": "car accident attorney in louisiana",
-          "route": "/states/LA/",
-          "impressions": 66,
-          "position": 82
         },
         {
           "query": "colorado personal injury attorney",
@@ -135,7 +135,7 @@
           "query": "accident attorney sd",
           "route": "/states/SD/",
           "impressions": 59,
-          "position": 58.6
+          "position": 58.4
         },
         {
           "query": "injury attorney",
@@ -144,16 +144,16 @@
           "position": 49
         },
         {
-          "query": "delaware personal injury",
-          "route": "/states/DE/",
-          "impressions": 52,
-          "position": 78.4
-        },
-        {
           "query": "wyoming personal injury lawyer",
           "route": "/states/WY/",
-          "impressions": 50,
-          "position": 53
+          "impressions": 54,
+          "position": 53.4
+        },
+        {
+          "query": "delaware personal injury",
+          "route": "/states/DE/",
+          "impressions": 53,
+          "position": 78.2
         },
         {
           "query": "accident lawyer louisiana",
@@ -176,8 +176,20 @@
         {
           "query": "nebraska personal injury lawyer",
           "route": "/states/NE/",
-          "impressions": 41,
-          "position": 71.7
+          "impressions": 42,
+          "position": 71.2
+        },
+        {
+          "query": "injury attorney",
+          "route": "/states/SD/",
+          "impressions": 39,
+          "position": 28.3
+        },
+        {
+          "query": "injury lawyer louisiana",
+          "route": "/states/LA/",
+          "impressions": 39,
+          "position": 62.2
         },
         {
           "query": "personal injury lawyer in colorado",
@@ -186,16 +198,22 @@
           "position": 56.8
         },
         {
-          "query": "injury lawyer louisiana",
-          "route": "/states/LA/",
-          "impressions": 38,
-          "position": 61.8
-        },
-        {
           "query": "personal injury lawyer missouri",
           "route": "/states/MO/",
           "impressions": 38,
           "position": 64.5
+        },
+        {
+          "query": "accident attorney louisiana",
+          "route": "/states/LA/",
+          "impressions": 37,
+          "position": 66.6
+        },
+        {
+          "query": "alabama personal injury attorney",
+          "route": "/states/AL/",
+          "impressions": 37,
+          "position": 74.2
         },
         {
           "query": "delaware personal injury attorney",
@@ -204,28 +222,16 @@
           "position": 72
         },
         {
-          "query": "injury attorney",
-          "route": "/states/SD/",
-          "impressions": 37,
-          "position": 27.5
+          "query": "car accident lawyers delaware",
+          "route": "/states/DE/",
+          "impressions": 36,
+          "position": 76.1
         },
         {
           "query": "delaware personal injury lawyer",
           "route": "/states/DE/",
           "impressions": 36,
           "position": 70.7
-        },
-        {
-          "query": "accident attorney louisiana",
-          "route": "/states/LA/",
-          "impressions": 35,
-          "position": 67
-        },
-        {
-          "query": "alabama personal injury attorney",
-          "route": "/states/AL/",
-          "impressions": 34,
-          "position": 74.1
         },
         {
           "query": "best personal injury lawyer in louisiana",
@@ -240,12 +246,6 @@
           "position": 50
         },
         {
-          "query": "car accident lawyers delaware",
-          "route": "/states/DE/",
-          "impressions": 34,
-          "position": 76.3
-        },
-        {
           "query": "colorado personal injury lawyer",
           "route": "/states/CO/",
           "impressions": 34,
@@ -258,16 +258,22 @@
           "position": 67.8
         },
         {
+          "query": "list of new york city personal injury lawyer",
+          "route": "/states/NY/",
+          "impressions": 33,
+          "position": 42.3
+        },
+        {
           "query": "louisiana injury attorney",
           "route": "/states/LA/",
           "impressions": 33,
           "position": 69.7
         },
         {
-          "query": "list of new york city personal injury lawyer",
-          "route": "/states/NY/",
+          "query": "delaware accident attorney",
+          "route": "/states/DE/",
           "impressions": 32,
-          "position": 42.4
+          "position": 69.2
         },
         {
           "query": "personal injury lawyer delaware",
@@ -276,10 +282,10 @@
           "position": 67.5
         },
         {
-          "query": "delaware accident attorney",
-          "route": "/states/DE/",
-          "impressions": 31,
-          "position": 69.2
+          "query": "wyoming personal injury attorney",
+          "route": "/states/WY/",
+          "impressions": 32,
+          "position": 57.2
         },
         {
           "query": "delaware injury attorneys",
@@ -294,10 +300,10 @@
           "position": 66.3
         },
         {
-          "query": "wyoming personal injury attorney",
-          "route": "/states/WY/",
-          "impressions": 31,
-          "position": 57.2
+          "query": "delaware accident attorneys",
+          "route": "/states/DE/",
+          "impressions": 30,
+          "position": 74.6
         },
         {
           "query": "indiana personal injury attorney",
@@ -312,10 +318,10 @@
           "position": 64.2
         },
         {
-          "query": "delaware accident attorneys",
+          "query": "personal injury attorney delaware",
           "route": "/states/DE/",
-          "impressions": 29,
-          "position": 74.8
+          "impressions": 30,
+          "position": 71.2
         },
         {
           "query": "delaware personal injury law firms",
@@ -336,16 +342,22 @@
           "position": 64.1
         },
         {
-          "query": "personal injury attorney delaware",
-          "route": "/states/DE/",
-          "impressions": 29,
-          "position": 71.4
-        },
-        {
           "query": "personal injury lawyer",
           "route": "/states/WV/",
           "impressions": 29,
           "position": 54.5
+        },
+        {
+          "query": "accident attorney delaware",
+          "route": "/states/DE/",
+          "impressions": 27,
+          "position": 67.4
+        },
+        {
+          "query": "delaware injury attorney",
+          "route": "/states/DE/",
+          "impressions": 27,
+          "position": 68
         },
         {
           "query": "delaware personal injury attorneys",
@@ -354,16 +366,10 @@
           "position": 72.1
         },
         {
-          "query": "accident attorney delaware",
-          "route": "/states/DE/",
-          "impressions": 26,
-          "position": 67.5
-        },
-        {
-          "query": "delaware injury attorney",
-          "route": "/states/DE/",
-          "impressions": 26,
-          "position": 68
+          "query": "top louisiana accident lawyer",
+          "route": "/states/LA/",
+          "impressions": 27,
+          "position": 64.3
         },
         {
           "query": "injury attorney delaware",
@@ -376,12 +382,6 @@
           "route": "/states/SD/",
           "impressions": 26,
           "position": 22.3
-        },
-        {
-          "query": "top louisiana accident lawyer",
-          "route": "/states/LA/",
-          "impressions": 26,
-          "position": 64.5
         },
         {
           "query": "accident attorney colorado",
@@ -400,6 +400,12 @@
           "route": "/states/LA/",
           "impressions": 25,
           "position": 75.3
+        },
+        {
+          "query": "car accident attorney",
+          "route": "/states/SD/",
+          "impressions": 25,
+          "position": 30.9
         },
         {
           "query": "colorado personal injury lawyers",
@@ -450,12 +456,6 @@
           "position": 66.5
         },
         {
-          "query": "car accident attorney",
-          "route": "/states/SD/",
-          "impressions": 23,
-          "position": 26.7
-        },
-        {
           "query": "car accident lawyers in delaware",
           "route": "/states/DE/",
           "impressions": 23,
@@ -498,6 +498,12 @@
           "position": 66.7
         },
         {
+          "query": "car accident lawyers in missouri",
+          "route": "/states/MO/",
+          "impressions": 21,
+          "position": 71.1
+        },
+        {
           "query": "indiana personal injury lawyer",
           "route": "/states/IN/",
           "impressions": 21,
@@ -510,6 +516,12 @@
           "position": 39
         },
         {
+          "query": "injury law firm",
+          "route": "/states/SD/",
+          "impressions": 20,
+          "position": 21
+        },
+        {
           "query": "personal injury lawyers",
           "route": "/states/MO/",
           "impressions": 20,
@@ -520,12 +532,6 @@
           "route": "/states/WI/",
           "impressions": 20,
           "position": 65.8
-        },
-        {
-          "query": "injury law firm",
-          "route": "/states/SD/",
-          "impressions": 19,
-          "position": 21
         },
         {
           "query": "personal injury attorney west virginia",
@@ -544,12 +550,6 @@
           "route": "/states/DE/",
           "impressions": 17,
           "position": 81.7
-        },
-        {
-          "query": "car accident lawyers in missouri",
-          "route": "/states/MO/",
-          "impressions": 17,
-          "position": 69.9
         },
         {
           "query": "missouri injury lawyer",
@@ -582,6 +582,18 @@
           "position": 34.5
         },
         {
+          "query": "alabama personal injury",
+          "route": "/states/AL/",
+          "impressions": 16,
+          "position": 90.8
+        },
+        {
+          "query": "alabama personal injury law",
+          "route": "/states/AL/",
+          "impressions": 16,
+          "position": 85.8
+        },
+        {
           "query": "colorado injury lawyers",
           "route": "/states/CO/",
           "impressions": 16,
@@ -600,16 +612,16 @@
           "position": 65.5
         },
         {
-          "query": "alabama personal injury",
-          "route": "/states/AL/",
-          "impressions": 15,
-          "position": 90.5
+          "query": "missouri accident attorney",
+          "route": "/states/MO/",
+          "impressions": 16,
+          "position": 70.9
         },
         {
-          "query": "alabama personal injury law",
-          "route": "/states/AL/",
-          "impressions": 15,
-          "position": 85.3
+          "query": "personal injury lawyer new york state",
+          "route": "/states/NY/",
+          "impressions": 16,
+          "position": 55.5
         },
         {
           "query": "colorado injury attorneys",
@@ -622,18 +634,6 @@
           "route": "/states/CO/",
           "impressions": 15,
           "position": 78.1
-        },
-        {
-          "query": "missouri accident attorney",
-          "route": "/states/MO/",
-          "impressions": 15,
-          "position": 71
-        },
-        {
-          "query": "personal injury lawyer new york state",
-          "route": "/states/NY/",
-          "impressions": 15,
-          "position": 55.7
         },
         {
           "query": "accident injury lawyer colorado",
@@ -666,10 +666,40 @@
           "position": 24.6
         },
         {
+          "query": "wyoming personal injury lawyers",
+          "route": "/states/WY/",
+          "impressions": 14,
+          "position": 53.3
+        },
+        {
+          "query": "accident attorneys delaware",
+          "route": "/states/DE/",
+          "impressions": 13,
+          "position": 73.7
+        },
+        {
+          "query": "car accident lawyer in missouri",
+          "route": "/states/MO/",
+          "impressions": 13,
+          "position": 69.5
+        },
+        {
+          "query": "colorado car accident lawyer",
+          "route": "/states/CO/",
+          "impressions": 13,
+          "position": 83.9
+        },
+        {
           "query": "colorado injury attorney",
           "route": "/states/CO/",
           "impressions": 13,
           "position": 63.5
+        },
+        {
+          "query": "local injury attorney",
+          "route": "/states/NY/",
+          "impressions": 13,
+          "position": 51.3
         },
         {
           "query": "louisiana car accident attorney",
@@ -690,16 +720,10 @@
           "position": 64.8
         },
         {
-          "query": "wyoming personal injury lawyers",
-          "route": "/states/WY/",
-          "impressions": 13,
-          "position": 53.4
-        },
-        {
-          "query": "accident attorneys delaware",
-          "route": "/states/DE/",
+          "query": "accident lawyers in alabama",
+          "route": "/states/AL/",
           "impressions": 12,
-          "position": 74.3
+          "position": 67.5
         },
         {
           "query": "attorney for personal injury",
@@ -726,6 +750,12 @@
           "position": 73.2
         },
         {
+          "query": "delaware car accident lawyers",
+          "route": "/states/DE/",
+          "impressions": 12,
+          "position": 79.2
+        },
+        {
           "query": "how to find a personal injury lawyer",
           "route": "/states/LA/",
           "impressions": 12,
@@ -750,12 +780,6 @@
           "position": 67.1
         },
         {
-          "query": "local injury attorney",
-          "route": "/states/NY/",
-          "impressions": 12,
-          "position": 49.8
-        },
-        {
           "query": "michigan personal injury lawyer",
           "route": "/states/MI/",
           "impressions": 12,
@@ -774,12 +798,6 @@
           "position": 55.6
         },
         {
-          "query": "accident lawyers in alabama",
-          "route": "/states/AL/",
-          "impressions": 11,
-          "position": 67.5
-        },
-        {
           "query": "alabama injury attorney",
           "route": "/states/AL/",
           "impressions": 11,
@@ -792,10 +810,10 @@
           "position": 48.7
         },
         {
-          "query": "colorado car accident lawyer",
-          "route": "/states/CO/",
+          "query": "injury lawyer directory",
+          "route": "/states/AL/",
           "impressions": 11,
-          "position": 84.2
+          "position": 48.3
         },
         {
           "query": "michigan personal injury attorneys",
@@ -820,6 +838,12 @@
           "route": "/states/WY/",
           "impressions": 11,
           "position": 53.1
+        },
+        {
+          "query": "wisconsin accident attorney",
+          "route": "/states/WI/",
+          "impressions": 11,
+          "position": 69.3
         },
         {
           "query": "wyoming injury attorney",
@@ -858,12 +882,6 @@
           "position": 61.5
         },
         {
-          "query": "delaware car accident lawyers",
-          "route": "/states/DE/",
-          "impressions": 10,
-          "position": 80.7
-        },
-        {
           "query": "delaware's injury lawyers",
           "route": "/states/DE/",
           "impressions": 10,
@@ -882,16 +900,16 @@
           "position": 56.6
         },
         {
-          "query": "injury lawyer directory",
-          "route": "/states/AL/",
-          "impressions": 10,
-          "position": 47.9
-        },
-        {
           "query": "injury lawyer michigan",
           "route": "/states/MI/",
           "impressions": 10,
           "position": 61.7
+        },
+        {
+          "query": "kansas injury attorneys",
+          "route": "/states/KS/",
+          "impressions": 10,
+          "position": 66.8
         },
         {
           "query": "michigan personal injury attorney",
@@ -930,12 +948,6 @@
           "position": 61.3
         },
         {
-          "query": "wisconsin accident attorney",
-          "route": "/states/WI/",
-          "impressions": 10,
-          "position": 69
-        },
-        {
           "query": "accident lawyer directory",
           "route": "/states/LA/",
           "impressions": 9,
@@ -946,12 +958,6 @@
           "route": "/states/DE/",
           "impressions": 9,
           "position": 80.6
-        },
-        {
-          "query": "car accident lawyer in missouri",
-          "route": "/states/MO/",
-          "impressions": 9,
-          "position": 65.6
         },
         {
           "query": "colorado personal injury attorneys",
@@ -990,12 +996,6 @@
           "position": 60.9
         },
         {
-          "query": "kansas injury attorneys",
-          "route": "/states/KS/",
-          "impressions": 9,
-          "position": 65
-        },
-        {
           "query": "louisiana injury attorneys",
           "route": "/states/LA/",
           "impressions": 9,
@@ -1006,6 +1006,18 @@
           "route": "/states/MI/",
           "impressions": 9,
           "position": 69
+        },
+        {
+          "query": "missouri auto accident attorney",
+          "route": "/states/MO/",
+          "impressions": 9,
+          "position": 78.2
+        },
+        {
+          "query": "missouri car accident attorney",
+          "route": "/states/MO/",
+          "impressions": 9,
+          "position": 77.3
         },
         {
           "query": "mo personal injury lawyers",
@@ -1026,6 +1038,18 @@
           "position": 67.6
         },
         {
+          "query": "south dakota personal injury laws",
+          "route": "/states/SD/",
+          "impressions": 9,
+          "position": 58.8
+        },
+        {
+          "query": "west virginia car accident attorney",
+          "route": "/states/WV/",
+          "impressions": 9,
+          "position": 67.9
+        },
+        {
           "query": "accident injury lawyer",
           "route": "/states/MO/",
           "impressions": 8,
@@ -1038,10 +1062,22 @@
           "position": 53.9
         },
         {
+          "query": "car accident lawyer in louisiana",
+          "route": "/states/LA/",
+          "impressions": 8,
+          "position": 69
+        },
+        {
           "query": "car accident lawyer in west virginia",
           "route": "/states/WV/",
           "impressions": 8,
           "position": 83.1
+        },
+        {
+          "query": "car accident lawyer missouri",
+          "route": "/states/MO/",
+          "impressions": 8,
+          "position": 74.1
         },
         {
           "query": "injury attorney in louisiana",
@@ -1062,10 +1098,10 @@
           "position": 40.6
         },
         {
-          "query": "injury lawyer in louisiana",
-          "route": "/states/LA/",
+          "query": "kansas car accident attorney",
+          "route": "/states/KS/",
           "impressions": 8,
-          "position": 45.1
+          "position": 74.1
         },
         {
           "query": "louisiana injury lawyers",
@@ -1098,10 +1134,10 @@
           "position": 65.4
         },
         {
-          "query": "missouri auto accident attorney",
-          "route": "/states/MO/",
+          "query": "ny personal injury",
+          "route": "/states/NY/",
           "impressions": 8,
-          "position": 78.1
+          "position": 79.5
         },
         {
           "query": "ny personal injury law",
@@ -1122,16 +1158,10 @@
           "position": 41.9
         },
         {
-          "query": "south dakota personal injury laws",
+          "query": "truck accident lawyer south dakota",
           "route": "/states/SD/",
           "impressions": 8,
-          "position": 59
-        },
-        {
-          "query": "west virginia car accident attorney",
-          "route": "/states/WV/",
-          "impressions": 8,
-          "position": 68.6
+          "position": 57.4
         },
         {
           "query": "accident attorney",
@@ -1170,18 +1200,6 @@
           "position": 20.1
         },
         {
-          "query": "car accident lawyer in louisiana",
-          "route": "/states/LA/",
-          "impressions": 7,
-          "position": 67.6
-        },
-        {
-          "query": "car accident lawyer missouri",
-          "route": "/states/MO/",
-          "impressions": 7,
-          "position": 74.1
-        },
-        {
           "query": "car accident lawyers in west virginia",
           "route": "/states/WV/",
           "impressions": 7,
@@ -1200,6 +1218,12 @@
           "position": 79.3
         },
         {
+          "query": "how to find a car accident lawyer",
+          "route": "/states/NY/",
+          "impressions": 7,
+          "position": 26.4
+        },
+        {
           "query": "indiana injury lawyers",
           "route": "/states/IN/",
           "impressions": 7,
@@ -1212,12 +1236,6 @@
           "position": 32.9
         },
         {
-          "query": "injury attorneys in louisiana",
-          "route": "/states/LA/",
-          "impressions": 7,
-          "position": 41.9
-        },
-        {
           "query": "injury claim lawyer",
           "route": "/states/MO/",
           "impressions": 7,
@@ -1228,6 +1246,24 @@
           "route": "/states/LA/",
           "impressions": 7,
           "position": 34.7
+        },
+        {
+          "query": "injury lawyer in louisiana",
+          "route": "/states/LA/",
+          "impressions": 7,
+          "position": 45.7
+        },
+        {
+          "query": "kansas auto accident attorney",
+          "route": "/states/KS/",
+          "impressions": 7,
+          "position": 73.3
+        },
+        {
+          "query": "kansas car accident lawyer",
+          "route": "/states/KS/",
+          "impressions": 7,
+          "position": 73.3
         },
         {
           "query": "kansas personal injury lawyers",
@@ -1260,12 +1296,6 @@
           "position": 67
         },
         {
-          "query": "ny personal injury",
-          "route": "/states/NY/",
-          "impressions": 7,
-          "position": 79.9
-        },
-        {
           "query": "personal injury attorney in missouri",
           "route": "/states/MO/",
           "impressions": 7,
@@ -1276,6 +1306,12 @@
           "route": "/states/LA/",
           "impressions": 7,
           "position": 47.7
+        },
+        {
+          "query": "south dakota personal injury lawyer",
+          "route": "/states/SD/",
+          "impressions": 7,
+          "position": 51
         },
         {
           "query": "wisconsin personal injury lawyers",
@@ -1302,12 +1338,6 @@
           "position": 67.5
         },
         {
-          "query": "auto injury attorney louisiana",
-          "route": "/states/LA/",
-          "impressions": 6,
-          "position": 71.7
-        },
-        {
           "query": "best car accident attorneys louisiana",
           "route": "/states/LA/",
           "impressions": 6,
@@ -1318,6 +1348,12 @@
           "route": "/states/LA/",
           "impressions": 6,
           "position": 75.3
+        },
+        {
+          "query": "colorado accident attorneys",
+          "route": "/states/CO/",
+          "impressions": 6,
+          "position": 72.3
         },
         {
           "query": "delaware auto accident lawyers",
@@ -1332,10 +1368,10 @@
           "position": 66.8
         },
         {
-          "query": "how to find a car accident lawyer",
-          "route": "/states/NY/",
+          "query": "injury attorneys in louisiana",
+          "route": "/states/LA/",
           "impressions": 6,
-          "position": 26.5
+          "position": 42
         },
         {
           "query": "injury lawyer",
@@ -1362,22 +1398,16 @@
           "position": 39.8
         },
         {
-          "query": "kansas auto accident attorney",
-          "route": "/states/KS/",
-          "impressions": 6,
-          "position": 73
-        },
-        {
-          "query": "kansas car accident attorney",
-          "route": "/states/KS/",
-          "impressions": 6,
-          "position": 74.5
-        },
-        {
           "query": "kansas personal injury lawyer",
           "route": "/states/KS/",
           "impressions": 6,
           "position": 60.3
+        },
+        {
+          "query": "missouri car accident lawyer",
+          "route": "/states/MO/",
+          "impressions": 6,
+          "position": 77.3
         },
         {
           "query": "missouri serious injury lawyer",
@@ -1410,12 +1440,6 @@
           "position": 25
         },
         {
-          "query": "south dakota personal injury lawyer",
-          "route": "/states/SD/",
-          "impressions": 6,
-          "position": 48.5
-        },
-        {
           "query": "texasr accident attorney texas",
           "route": "/states/TX/",
           "impressions": 6,
@@ -1440,16 +1464,16 @@
           "position": 72.8
         },
         {
+          "query": "auto injury attorney louisiana",
+          "route": "/states/LA/",
+          "impressions": 5,
+          "position": 71.4
+        },
+        {
           "query": "best car accident lawyer in missouri",
           "route": "/states/MO/",
           "impressions": 5,
           "position": 75.8
-        },
-        {
-          "query": "best personal injury lawyer in missouri",
-          "route": "/states/MO/",
-          "impressions": 5,
-          "position": 81.2
         },
         {
           "query": "car accident attorney",
@@ -1464,10 +1488,22 @@
           "position": 45.2
         },
         {
-          "query": "colorado accident attorneys",
+          "query": "car accident lawyer",
+          "route": "/states/KS/",
+          "impressions": 5,
+          "position": 57.8
+        },
+        {
+          "query": "colorado auto accident attorney",
           "route": "/states/CO/",
           "impressions": 5,
-          "position": 71
+          "position": 80.4
+        },
+        {
+          "query": "how to find a personal injury lawyer",
+          "route": "/states/NY/",
+          "impressions": 5,
+          "position": 31.4
         },
         {
           "query": "injury attorney",
@@ -1500,28 +1536,10 @@
           "position": 57.2
         },
         {
-          "query": "kansas car accident lawyer",
-          "route": "/states/KS/",
-          "impressions": 5,
-          "position": 73
-        },
-        {
           "query": "michigan injury attorney",
           "route": "/states/MI/",
           "impressions": 5,
           "position": 77.4
-        },
-        {
-          "query": "missouri car accident attorney",
-          "route": "/states/MO/",
-          "impressions": 5,
-          "position": 79.4
-        },
-        {
-          "query": "missouri car accident lawyer",
-          "route": "/states/MO/",
-          "impressions": 5,
-          "position": 77.8
         },
         {
           "query": "mo accident lawyers",
@@ -1578,6 +1596,12 @@
           "position": 77.2
         },
         {
+          "query": "accident attorney michigan",
+          "route": "/states/MI/",
+          "impressions": 4,
+          "position": 77.8
+        },
+        {
           "query": "accident attorneys in alabama",
           "route": "/states/AL/",
           "impressions": 4,
@@ -1632,28 +1656,16 @@
           "position": 78.5
         },
         {
-          "query": "car accident lawyer",
-          "route": "/states/KS/",
+          "query": "best personal injury lawyer in missouri",
+          "route": "/states/MO/",
           "impressions": 4,
-          "position": 57.2
+          "position": 81.5
         },
         {
           "query": "car accident lawyer west virginia",
           "route": "/states/WV/",
           "impressions": 4,
           "position": 106.5
-        },
-        {
-          "query": "colorado auto accident attorney",
-          "route": "/states/CO/",
-          "impressions": 4,
-          "position": 80.5
-        },
-        {
-          "query": "how to find a personal injury lawyer",
-          "route": "/states/NY/",
-          "impressions": 4,
-          "position": 32.2
         },
         {
           "query": "injury attorneys in alabama",
@@ -1702,6 +1714,12 @@
           "route": "/states/KY/",
           "impressions": 4,
           "position": 87.2
+        },
+        {
+          "query": "louisiana serious injury lawyer",
+          "route": "/states/LA/",
+          "impressions": 4,
+          "position": 71.8
         },
         {
           "query": "louisiana statewide car accident attorneys",
@@ -1774,6 +1792,12 @@
           "route": "/states/RI/",
           "impressions": 4,
           "position": 55.8
+        },
+        {
+          "query": "slip and fall accident attorney north dakota",
+          "route": "/states/ND/",
+          "impressions": 4,
+          "position": 51
         },
         {
           "query": "slip and fall lawyers in delaware",
@@ -1890,6 +1914,12 @@
           "position": 72.3
         },
         {
+          "query": "best personal injury lawyer",
+          "route": "/states/WY/",
+          "impressions": 3,
+          "position": 35.7
+        },
+        {
           "query": "best personal injury lawyer in delaware",
           "route": "/states/DE/",
           "impressions": 3,
@@ -1932,6 +1962,24 @@
           "position": 43.3
         },
         {
+          "query": "car accident lawyers louisiana statewide",
+          "route": "/states/LA/",
+          "impressions": 3,
+          "position": 61.3
+        },
+        {
+          "query": "fatal accident lawyer colorado",
+          "route": "/states/CO/",
+          "impressions": 3,
+          "position": 74.7
+        },
+        {
+          "query": "find an accident attorney",
+          "route": "/states/NY/",
+          "impressions": 3,
+          "position": 20.7
+        },
+        {
           "query": "how to find a good personal injury lawyer",
           "route": "/states/NY/",
           "impressions": 3,
@@ -1942,6 +1990,12 @@
           "route": "/states/AL/",
           "impressions": 3,
           "position": 54.3
+        },
+        {
+          "query": "how to find a reputable personal injury lawyer",
+          "route": "/states/AL/",
+          "impressions": 3,
+          "position": 55.7
         },
         {
           "query": "how to hire the best fire injury lawyers wy",
@@ -2022,6 +2076,12 @@
           "position": 97.3
         },
         {
+          "query": "injury lawyer in alabama",
+          "route": "/states/AL/",
+          "impressions": 3,
+          "position": 69
+        },
+        {
           "query": "injury lawyer in colorado",
           "route": "/states/CO/",
           "impressions": 3,
@@ -2056,12 +2116,6 @@
           "route": "/states/MO/",
           "impressions": 3,
           "position": 59.3
-        },
-        {
-          "query": "louisiana serious injury lawyer",
-          "route": "/states/LA/",
-          "impressions": 3,
-          "position": 84.3
         },
         {
           "query": "missouri injury attorney",
@@ -2196,12 +2250,6 @@
           "position": 71.3
         },
         {
-          "query": "slip and fall accident attorney north dakota",
-          "route": "/states/ND/",
-          "impressions": 3,
-          "position": 52.3
-        },
-        {
           "query": "south dakota accident lawyer",
           "route": "/states/SD/",
           "impressions": 3,
@@ -2212,12 +2260,6 @@
           "route": "/states/SD/",
           "impressions": 3,
           "position": 72
-        },
-        {
-          "query": "truck accident lawyer south dakota",
-          "route": "/states/SD/",
-          "impressions": 3,
-          "position": 56.3
         },
         {
           "query": "wi personal injury",
@@ -2310,6 +2352,12 @@
           "position": 83.5
         },
         {
+          "query": "best car accident attorney",
+          "route": "/states/WY/",
+          "impressions": 2,
+          "position": 50
+        },
+        {
           "query": "best car accident lawyer in delaware",
           "route": "/states/DE/",
           "impressions": 2,
@@ -2350,6 +2398,12 @@
           "route": "/states/LA/",
           "impressions": 2,
           "position": 72
+        },
+        {
+          "query": "best personal injury lawyer",
+          "route": "/states/NE/",
+          "impressions": 2,
+          "position": 36.5
         },
         {
           "query": "best personal injury lawyer",
@@ -2418,12 +2472,6 @@
           "position": 67.5
         },
         {
-          "query": "car accident lawyers louisiana statewide",
-          "route": "/states/LA/",
-          "impressions": 2,
-          "position": 60
-        },
-        {
           "query": "car crash lawyer",
           "route": "/states/NY/",
           "impressions": 2,
@@ -2442,6 +2490,12 @@
           "position": 83.5
         },
         {
+          "query": "delaware accident lawyer",
+          "route": "/states/DE/",
+          "impressions": 2,
+          "position": 64.5
+        },
+        {
           "query": "delaware slip and fall lawyer",
           "route": "/states/DE/",
           "impressions": 2,
@@ -2454,12 +2508,6 @@
           "position": 70.5
         },
         {
-          "query": "fatal accident lawyer colorado",
-          "route": "/states/CO/",
-          "impressions": 2,
-          "position": 75
-        },
-        {
           "query": "fatal accident lawyer louisiana",
           "route": "/states/LA/",
           "impressions": 2,
@@ -2470,12 +2518,6 @@
           "route": "/states/WI/",
           "impressions": 2,
           "position": 35
-        },
-        {
-          "query": "find an accident attorney",
-          "route": "/states/NY/",
-          "impressions": 2,
-          "position": 21.5
         },
         {
           "query": "find personal injury lawyer",
@@ -2602,12 +2644,6 @@
           "route": "/states/ND/",
           "impressions": 2,
           "position": 39.5
-        },
-        {
-          "query": "injury lawyer in alabama",
-          "route": "/states/AL/",
-          "impressions": 2,
-          "position": 65.5
         },
         {
           "query": "injury lawyer in kentucky",
@@ -2748,6 +2784,12 @@
           "position": 60.5
         },
         {
+          "query": "pedestrian accident lawyer",
+          "route": "/states/SD/",
+          "impressions": 2,
+          "position": 24
+        },
+        {
           "query": "personal injury alabama",
           "route": "/states/AL/",
           "impressions": 2,
@@ -2868,6 +2910,12 @@
           "position": 73
         },
         {
+          "query": "south dakota car accident lawyers",
+          "route": "/states/SD/",
+          "impressions": 2,
+          "position": 62
+        },
+        {
           "query": "south dakota injury attorneys",
           "route": "/states/SD/",
           "impressions": 2,
@@ -2890,6 +2938,12 @@
           "route": "/states/SD/",
           "impressions": 2,
           "position": 51.5
+        },
+        {
+          "query": "south dakota truck accident attorney",
+          "route": "/states/SD/",
+          "impressions": 2,
+          "position": 57.5
         },
         {
           "query": "top car accident lawyer",
@@ -2920,6 +2974,12 @@
           "route": "/states/WV/",
           "impressions": 2,
           "position": 51.5
+        },
+        {
+          "query": "west virginia car accident lawyer",
+          "route": "/states/WV/",
+          "impressions": 2,
+          "position": 92
         },
         {
           "query": "what to expect from a personal injury lawyer michigan",
@@ -2962,12 +3022,6 @@
           "route": "/states/AL/",
           "impressions": 1,
           "position": 65
-        },
-        {
-          "query": "accident attorney michigan",
-          "route": "/states/MI/",
-          "impressions": 1,
-          "position": 68
         },
         {
           "query": "accident attorney texas",
@@ -3198,16 +3252,16 @@
           "position": 80
         },
         {
-          "query": "best louisiana injury attorneys",
-          "route": "/states/LA/",
-          "impressions": 1,
-          "position": 32
-        },
-        {
           "query": "best personal injury attorney",
           "route": "/states/LA/",
           "impressions": 1,
           "position": 46
+        },
+        {
+          "query": "best personal injury attorney rhode island",
+          "route": "/states/RI/",
+          "impressions": 1,
+          "position": 83
         },
         {
           "query": "best personal injury attorneys",
@@ -3232,18 +3286,6 @@
           "route": "/states/MO/",
           "impressions": 1,
           "position": 64
-        },
-        {
-          "query": "best personal injury lawyer",
-          "route": "/states/NE/",
-          "impressions": 1,
-          "position": 39
-        },
-        {
-          "query": "best personal injury lawyer",
-          "route": "/states/WY/",
-          "impressions": 1,
-          "position": 31
         },
         {
           "query": "best personal injury lawyer in rhode island",
@@ -3390,10 +3432,10 @@
           "position": 62
         },
         {
-          "query": "delaware accident lawyer",
+          "query": "delaware car accident attorney",
           "route": "/states/DE/",
           "impressions": 1,
-          "position": 60
+          "position": 71
         },
         {
           "query": "delaware injury lawyer",
@@ -3498,6 +3540,18 @@
           "position": 78
         },
         {
+          "query": "how to choose a personal injury attorney indiana",
+          "route": "/states/IN/",
+          "impressions": 1,
+          "position": 52
+        },
+        {
+          "query": "how to find a good personal injury lawyer",
+          "route": "/states/AL/",
+          "impressions": 1,
+          "position": 80
+        },
+        {
           "query": "how to find a good personal injury lawyer",
           "route": "/states/MO/",
           "impressions": 1,
@@ -3508,12 +3562,6 @@
           "route": "/states/NY/",
           "impressions": 1,
           "position": 85
-        },
-        {
-          "query": "how to find a reputable personal injury lawyer",
-          "route": "/states/AL/",
-          "impressions": 1,
-          "position": 66
         },
         {
           "query": "how to find personal injury lawyer",
@@ -3580,6 +3628,12 @@
           "route": "/states/WV/",
           "impressions": 1,
           "position": 65
+        },
+        {
+          "query": "injury attorney indiana",
+          "route": "/states/IN/",
+          "impressions": 1,
+          "position": 84
         },
         {
           "query": "injury attorney missouri",
@@ -3876,6 +3930,12 @@
           "position": 80
         },
         {
+          "query": "missouri fatal car accident lawyer",
+          "route": "/states/MO/",
+          "impressions": 1,
+          "position": 67
+        },
+        {
           "query": "missouri industrial accident lawyer",
           "route": "/states/MO/",
           "impressions": 1,
@@ -3930,6 +3990,12 @@
           "position": 63
         },
         {
+          "query": "north dakota injury law firms",
+          "route": "/states/ND/",
+          "impressions": 1,
+          "position": 65
+        },
+        {
           "query": "north dakota personal injury attorney",
           "route": "/states/ND/",
           "impressions": 1,
@@ -3954,16 +4020,16 @@
           "position": 76
         },
         {
+          "query": "pedestrian accident attorney",
+          "route": "/states/SD/",
+          "impressions": 1,
+          "position": 23
+        },
+        {
           "query": "pedestrian accident attorney louisiana",
           "route": "/states/LA/",
           "impressions": 1,
           "position": 4
-        },
-        {
-          "query": "pedestrian accident lawyer",
-          "route": "/states/SD/",
-          "impressions": 1,
-          "position": 22
         },
         {
           "query": "personal injury attorney",
@@ -4135,6 +4201,12 @@
         },
         {
           "query": "personal injury lawyer directory",
+          "route": "/states/KS/",
+          "impressions": 1,
+          "position": 20
+        },
+        {
+          "query": "personal injury lawyer directory",
           "route": "/states/NY/",
           "impressions": 1,
           "position": 45
@@ -4198,6 +4270,12 @@
           "route": "/states/RI/",
           "impressions": 1,
           "position": 59
+        },
+        {
+          "query": "personal injury lawyers in rhode island",
+          "route": "/states/RI/",
+          "impressions": 1,
+          "position": 67
         },
         {
           "query": "personal injury lawyers in west virginia",
@@ -4272,6 +4350,12 @@
           "position": 59
         },
         {
+          "query": "ri car accident attorney",
+          "route": "/states/RI/",
+          "impressions": 1,
+          "position": 84
+        },
+        {
           "query": "serious injury lawyer in louisiana",
           "route": "/states/LA/",
           "impressions": 1,
@@ -4296,12 +4380,6 @@
           "position": 42
         },
         {
-          "query": "south dakota car accident lawyers",
-          "route": "/states/SD/",
-          "impressions": 1,
-          "position": 58
-        },
-        {
           "query": "south dakota injury lawyer",
           "route": "/states/SD/",
           "impressions": 1,
@@ -4312,6 +4390,18 @@
           "route": "/states/SD/",
           "impressions": 1,
           "position": 45
+        },
+        {
+          "query": "south dakota truck accident lawyer",
+          "route": "/states/SD/",
+          "impressions": 1,
+          "position": 59
+        },
+        {
+          "query": "south dakota wrongful death lawyer",
+          "route": "/states/SD/",
+          "impressions": 1,
+          "position": 72
         },
         {
           "query": "speeding accident lawyer",
@@ -4378,12 +4468,6 @@
           "route": "/states/RI/",
           "impressions": 1,
           "position": 63
-        },
-        {
-          "query": "west virginia car accident lawyer",
-          "route": "/states/WV/",
-          "impressions": 1,
-          "position": 98
         },
         {
           "query": "west virginia car accident lawyers",
@@ -4473,93 +4557,93 @@
       "pages": [
         {
           "route": "/states/LA/",
-          "family_impressions": 1273,
-          "page_impressions": 1276,
-          "page_position": 62.6
+          "family_impressions": 1282,
+          "page_impressions": 1285,
+          "page_position": 62.7
         },
         {
           "route": "/states/MO/",
-          "family_impressions": 798,
-          "page_impressions": 804,
-          "page_position": 62.1
+          "family_impressions": 814,
+          "page_impressions": 820,
+          "page_position": 62.4
         },
         {
           "route": "/states/DE/",
-          "family_impressions": 771,
-          "page_impressions": 778,
+          "family_impressions": 784,
+          "page_impressions": 791,
           "page_position": 71.7
         },
         {
           "route": "/states/CO/",
-          "family_impressions": 480,
-          "page_impressions": 483,
-          "page_position": 62.9
+          "family_impressions": 485,
+          "page_impressions": 488,
+          "page_position": 63.1
         },
         {
           "route": "/states/SD/",
-          "family_impressions": 443,
-          "page_impressions": 448,
-          "page_position": 41
+          "family_impressions": 462,
+          "page_impressions": 467,
+          "page_position": 41.5
         },
         {
           "route": "/states/WV/",
-          "family_impressions": 307,
-          "page_impressions": 315,
-          "page_position": 57.3
+          "family_impressions": 309,
+          "page_impressions": 317,
+          "page_position": 57.4
         },
         {
           "route": "/states/AL/",
-          "family_impressions": 208,
-          "page_impressions": 213,
+          "family_impressions": 219,
+          "page_impressions": 225,
           "page_position": 68.3
         },
         {
           "route": "/states/MI/",
-          "family_impressions": 172,
-          "page_impressions": 177,
-          "page_position": 67
+          "family_impressions": 175,
+          "page_impressions": 181,
+          "page_position": 67.2
         },
         {
           "route": "/states/WY/",
-          "family_impressions": 163,
-          "page_impressions": 165,
-          "page_position": 53.8
+          "family_impressions": 173,
+          "page_impressions": 175,
+          "page_position": 53.7
         },
         {
           "route": "/states/KS/",
-          "family_impressions": 151,
-          "page_impressions": 154,
-          "page_position": 63.6
+          "family_impressions": 159,
+          "page_impressions": 162,
+          "page_position": 63.8
         },
         {
           "route": "/states/NY/",
-          "family_impressions": 140,
-          "page_impressions": 147,
-          "page_position": 50
+          "family_impressions": 147,
+          "page_impressions": 154,
+          "page_position": 49.8
         },
         {
           "route": "/states/ND/",
-          "family_impressions": 102,
-          "page_impressions": 107,
+          "family_impressions": 104,
+          "page_impressions": 109,
           "page_position": 52.5
         },
         {
           "route": "/states/NE/",
-          "family_impressions": 86,
-          "page_impressions": 88,
-          "page_position": 51
+          "family_impressions": 88,
+          "page_impressions": 90,
+          "page_position": 50.8
         },
         {
           "route": "/states/WI/",
-          "family_impressions": 85,
-          "page_impressions": 87,
-          "page_position": 66.6
+          "family_impressions": 86,
+          "page_impressions": 88,
+          "page_position": 66.7
         },
         {
           "route": "/states/IN/",
-          "family_impressions": 82,
-          "page_impressions": 87,
-          "page_position": 67.1
+          "family_impressions": 84,
+          "page_impressions": 89,
+          "page_position": 67.2
         },
         {
           "route": "/states/TX/",
@@ -4570,14 +4654,14 @@
         {
           "route": "/states/KY/",
           "family_impressions": 40,
-          "page_impressions": 40,
-          "page_position": 49.2
+          "page_impressions": 41,
+          "page_position": 48.1
         },
         {
           "route": "/states/RI/",
-          "family_impressions": 27,
-          "page_impressions": 28,
-          "page_position": 68.8
+          "family_impressions": 30,
+          "page_impressions": 31,
+          "page_position": 69.7
         },
         {
           "route": "/states/HI/",
@@ -4606,8 +4690,8 @@
         {
           "route": "/states/MD/",
           "family_impressions": 2,
-          "page_impressions": 3,
-          "page_position": 52
+          "page_impressions": 4,
+          "page_position": 41.5
         }
       ],
       "rank": 1,
@@ -4640,158 +4724,71 @@
       "reason": "data/page_sets/examples/pi_v1.json search_strengthening.state_hub"
     },
     {
-      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
-      "intent": "evidence_checklist",
-      "head_term": "evidence checklist",
-      "page": "/guides/evidence-checklist-after-an-accident/",
-      "page_kind": "guide",
-      "page_intent": "evidence_checklist",
-      "impressions": 178,
-      "best_position": 17,
-      "weighted_position": 42.7,
-      "top_query": "car accident evidence checklist virginia",
-      "query_count": 10,
-      "queries": [
-        {
-          "query": "car accident evidence checklist virginia",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 67,
-          "position": 17
-        },
-        {
-          "query": "hampton roads crash evidence checklist",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 39,
-          "position": 54.1
-        },
-        {
-          "query": "accident evidence checklist",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 29,
-          "position": 46.9
-        },
-        {
-          "query": "personal injury evidence checklist",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 17,
-          "position": 55.1
-        },
-        {
-          "query": "5 types of evidence you should collect after an accident",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 14,
-          "position": 85
-        },
-        {
-          "query": "what evidence do i need after a car accident",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 6,
-          "position": 82
-        },
-        {
-          "query": "car accident evidence checklist",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 3,
-          "position": 55
-        },
-        {
-          "query": "evidence to collect after accident",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 1,
-          "position": 81
-        },
-        {
-          "query": "what evidence should i collect after a motorcycle crash",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 1,
-          "position": 65
-        },
-        {
-          "query": "what evidence should i keep after an accident in spokane",
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "impressions": 1,
-          "position": 66
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/evidence-checklist-after-an-accident/",
-          "family_impressions": 178,
-          "page_impressions": 200,
-          "page_position": 42.5
-        }
-      ],
-      "rank": 2,
-      "basis": [
-        "top_demand"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [
-        "/guides/evidence-checklist-after-an-accident/"
-      ],
-      "status": "strengthened",
-      "reason": "data/page_sets/examples/pi_global_pages/evidence-checklist-after-an-accident.json search_strengthening"
-    },
-    {
       "family": "questions to ask @ /guides/questions-to-ask-a-personal-injury-lawyer/",
       "intent": "questions_to_ask",
       "head_term": "questions to ask",
       "page": "/guides/questions-to-ask-a-personal-injury-lawyer/",
       "page_kind": "guide",
       "page_intent": "questions_to_ask",
-      "impressions": 176,
+      "impressions": 195,
       "best_position": 71.5,
-      "weighted_position": 83.9,
-      "top_query": "questions to ask a personal injury lawyer",
+      "weighted_position": 84,
+      "top_query": "questions to ask personal injury lawyer",
       "query_count": 22,
       "queries": [
+        {
+          "query": "questions to ask personal injury lawyer",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 34,
+          "position": 79.1
+        },
         {
           "query": "questions to ask a personal injury lawyer",
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
           "impressions": 32,
-          "position": 79
-        },
-        {
-          "query": "questions to ask personal injury lawyer",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 32,
-          "position": 79.6
-        },
-        {
-          "query": "questions for personal injury lawyer",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 20,
-          "position": 85.7
-        },
-        {
-          "query": "questions to ask personal injury attorney",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 16,
-          "position": 83.7
-        },
-        {
-          "query": "questions to ask injury lawyer",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 14,
-          "position": 81.2
-        },
-        {
-          "query": "questions to ask your personal injury attorney",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 14,
-          "position": 87
+          "position": 78.2
         },
         {
           "query": "personal injury questions",
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 12,
-          "position": 95.3
+          "impressions": 23,
+          "position": 94
+        },
+        {
+          "query": "questions for personal injury lawyer",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 21,
+          "position": 85.6
+        },
+        {
+          "query": "questions to ask personal injury attorney",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 17,
+          "position": 83.5
+        },
+        {
+          "query": "questions to ask injury lawyer",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 15,
+          "position": 81
+        },
+        {
+          "query": "questions to ask your personal injury attorney",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 15,
+          "position": 86.9
         },
         {
           "query": "questions to ask a lawyer about car accident",
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
           "impressions": 7,
           "position": 97.3
+        },
+        {
+          "query": "personal injury lawyer questions",
+          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
+          "impressions": 5,
+          "position": 84.2
         },
         {
           "query": "what questions should i ask a personal injury lawyer",
@@ -4804,12 +4801,6 @@
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
           "impressions": 4,
           "position": 76.2
-        },
-        {
-          "query": "personal injury lawyer questions",
-          "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "impressions": 3,
-          "position": 87
         },
         {
           "query": "questions for personal injury attorney",
@@ -4881,12 +4872,12 @@
       "pages": [
         {
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
-          "family_impressions": 176,
-          "page_impressions": 191,
-          "page_position": 83.4
+          "family_impressions": 195,
+          "page_impressions": 210,
+          "page_position": 83.6
         }
       ],
-      "rank": 3,
+      "rank": 2,
       "basis": [
         "top_demand"
       ],
@@ -4898,47 +4889,134 @@
       "reason": "data/page_sets/examples/pi_global_pages/questions-to-ask-a-personal-injury-lawyer.json has no search_strengthening listed in strengthened_pages.json"
     },
     {
+      "family": "evidence checklist @ /guides/evidence-checklist-after-an-accident/",
+      "intent": "evidence_checklist",
+      "head_term": "evidence checklist",
+      "page": "/guides/evidence-checklist-after-an-accident/",
+      "page_kind": "guide",
+      "page_intent": "evidence_checklist",
+      "impressions": 186,
+      "best_position": 16.8,
+      "weighted_position": 43.1,
+      "top_query": "car accident evidence checklist virginia",
+      "query_count": 11,
+      "queries": [
+        {
+          "query": "car accident evidence checklist virginia",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 70,
+          "position": 16.8
+        },
+        {
+          "query": "hampton roads crash evidence checklist",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 39,
+          "position": 54.1
+        },
+        {
+          "query": "accident evidence checklist",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 30,
+          "position": 46.7
+        },
+        {
+          "query": "personal injury evidence checklist",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 17,
+          "position": 55.1
+        },
+        {
+          "query": "5 types of evidence you should collect after an accident",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 15,
+          "position": 85.4
+        },
+        {
+          "query": "what evidence do i need after a car accident",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 8,
+          "position": 80.8
+        },
+        {
+          "query": "car accident evidence checklist",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 3,
+          "position": 55
+        },
+        {
+          "query": "collecting evidence after accident",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 1,
+          "position": 81
+        },
+        {
+          "query": "evidence to collect after accident",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 1,
+          "position": 81
+        },
+        {
+          "query": "what evidence should i collect after a motorcycle crash",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 1,
+          "position": 65
+        },
+        {
+          "query": "what evidence should i keep after an accident in spokane",
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "impressions": 1,
+          "position": 66
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/evidence-checklist-after-an-accident/",
+          "family_impressions": 186,
+          "page_impressions": 209,
+          "page_position": 42.7
+        }
+      ],
+      "rank": 3,
+      "basis": [
+        "top_demand"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [
+        "/guides/evidence-checklist-after-an-accident/"
+      ],
+      "status": "strengthened",
+      "reason": "data/page_sets/examples/pi_global_pages/evidence-checklist-after-an-accident.json search_strengthening"
+    },
+    {
       "family": "cost @ /guides/personal-injury-fees-explained/",
       "intent": "cost",
       "head_term": "cost",
       "page": "/guides/personal-injury-fees-explained/",
       "page_kind": "guide",
       "page_intent": "cost",
-      "impressions": 150,
+      "impressions": 120,
       "best_position": 56,
-      "weighted_position": 69.5,
+      "weighted_position": 68.1,
       "top_query": "how personal injury lawyer fees costs and liens work in",
-      "query_count": 41,
+      "query_count": 34,
       "queries": [
         {
           "query": "how personal injury lawyer fees costs and liens work in",
           "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 27,
-          "position": 58.7
+          "impressions": 29,
+          "position": 58.1
         },
         {
           "query": "how much does a personal injury lawyer cost",
           "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 23,
-          "position": 66.9
-        },
-        {
-          "query": "how much do personal injury lawyers charge",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 9,
-          "position": 77.2
+          "impressions": 15,
+          "position": 67
         },
         {
           "query": "personal injury attorney fees",
           "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 9,
-          "position": 59.2
-        },
-        {
-          "query": "how much do personal injury attorneys charge",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 6,
-          "position": 75
+          "impressions": 7,
+          "position": 59.4
         },
         {
           "query": "personal injury lawyer cost",
@@ -4947,10 +5025,10 @@
           "position": 56
         },
         {
-          "query": "personal injury lawyer fees",
+          "query": "how much do personal injury lawyers charge",
           "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 6,
-          "position": 60.8
+          "impressions": 5,
+          "position": 78.6
         },
         {
           "query": "personal injury lawyer fee",
@@ -4959,10 +5037,16 @@
           "position": 65.8
         },
         {
-          "query": "how much does a personal injury lawyer charge",
+          "query": "personal injury lawyer fees",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 5,
+          "position": 57.2
+        },
+        {
+          "query": "how much do personal injury attorneys charge",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 4,
-          "position": 73.2
+          "position": 74.5
         },
         {
           "query": "injury lawyers fees",
@@ -4971,34 +5055,28 @@
           "position": 81.5
         },
         {
-          "query": "typical attorney fees for personal injury",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 4,
-          "position": 75.5
-        },
-        {
-          "query": "what do personal injury lawyers charge",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 4,
-          "position": 85.5
-        },
-        {
           "query": "injury lawyer fee",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 3,
           "position": 79.7
         },
         {
-          "query": "lawyer fees for personal injury",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 3,
-          "position": 73.3
-        },
-        {
           "query": "personal injury defense lawyer cost",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 3,
           "position": 79.7
+        },
+        {
+          "query": "typical attorney fees for personal injury",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 3,
+          "position": 75
+        },
+        {
+          "query": "what do personal injury lawyers charge",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 3,
+          "position": 84.3
         },
         {
           "query": "attorney fees in personal injury cases",
@@ -5013,22 +5091,16 @@
           "position": 71
         },
         {
-          "query": "how much do injury lawyers take",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 83
-        },
-        {
-          "query": "how much do personal injury lawyers cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 76.5
-        },
-        {
           "query": "injury lawyer fees",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 2,
           "position": 75.5
+        },
+        {
+          "query": "lawyer fees for personal injury",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 2,
+          "position": 71.5
         },
         {
           "query": "personal injury fees",
@@ -5073,34 +5145,16 @@
           "position": 62
         },
         {
-          "query": "how much do personal injury lawyers take",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 1,
-          "position": 89
-        },
-        {
-          "query": "how much does a personal injury attorney charge",
+          "query": "how much does a personal injury lawyer charge",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 1,
           "position": 81
-        },
-        {
-          "query": "how much does a personal injury attorney cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 1,
-          "position": 78
         },
         {
           "query": "how much does a personal injury lawyer cost nj",
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 1,
           "position": 80
-        },
-        {
-          "query": "how much does a personal injury lawyer take",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 1,
-          "position": 74
         },
         {
           "query": "how much does an injury lawyer cost",
@@ -5113,12 +5167,6 @@
           "route": "/guides/personal-injury-fees-explained/",
           "impressions": 1,
           "position": 67
-        },
-        {
-          "query": "how much is a personal injury lawyer",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 1,
-          "position": 80
         },
         {
           "query": "personal injury claim costs",
@@ -5160,9 +5208,9 @@
       "pages": [
         {
           "route": "/guides/personal-injury-fees-explained/",
-          "family_impressions": 150,
-          "page_impressions": 193,
-          "page_position": 70.5
+          "family_impressions": 120,
+          "page_impressions": 153,
+          "page_position": 68.5
         }
       ],
       "rank": 4,
@@ -5254,7 +5302,7 @@
       "page_intent": "hub",
       "impressions": 40,
       "best_position": 3,
-      "weighted_position": 40.2,
+      "weighted_position": 40.4,
       "top_query": "interactive personal injury guide",
       "query_count": 4,
       "queries": [
@@ -5262,7 +5310,7 @@
           "query": "interactive personal injury guide",
           "route": "/",
           "impressions": 19,
-          "position": 27.6
+          "position": 28.2
         },
         {
           "query": "legal accident claim guide",
@@ -5296,78 +5344,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 6 of 18 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "provider business @ /guides/personal-injury-fees-explained/",
-      "intent": "provider_business",
-      "head_term": "provider business",
-      "page": "/guides/personal-injury-fees-explained/",
-      "page_kind": "guide",
-      "page_intent": "cost",
-      "impressions": 17,
-      "best_position": 72.5,
-      "weighted_position": 80.9,
-      "top_query": "personal injury lead cost",
-      "query_count": 7,
-      "queries": [
-        {
-          "query": "personal injury lead cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 4,
-          "position": 75.2
-        },
-        {
-          "query": "how much do personal injury leads cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 3,
-          "position": 84.7
-        },
-        {
-          "query": "average personal injury lead cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 72.5
-        },
-        {
-          "query": "cost per personal injury lead",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 86
-        },
-        {
-          "query": "how much does a personal injury lead cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 81
-        },
-        {
-          "query": "personal injury case lead cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 87.5
-        },
-        {
-          "query": "personal injury leads cost",
-          "route": "/guides/personal-injury-fees-explained/",
-          "impressions": 2,
-          "position": 83
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/personal-injury-fees-explained/",
-          "family_impressions": 17,
-          "page_impressions": 193,
-          "page_position": 70.5
-        }
-      ],
-      "rank": 7,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 7 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 6 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /personal-injury/",
@@ -5376,17 +5353,17 @@
       "page": "/personal-injury/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 14,
+      "impressions": 15,
       "best_position": 65,
-      "weighted_position": 65.4,
+      "weighted_position": 66.3,
       "top_query": "interactive personal injury guide",
       "query_count": 2,
       "queries": [
         {
           "query": "interactive personal injury guide",
           "route": "/personal-injury/",
-          "impressions": 13,
-          "position": 65.4
+          "impressions": 14,
+          "position": 66.4
         },
         {
           "query": "the injury law guides",
@@ -5398,17 +5375,17 @@
       "pages": [
         {
           "route": "/personal-injury/",
-          "family_impressions": 14,
-          "page_impressions": 16,
-          "page_position": 58
+          "family_impressions": 15,
+          "page_impressions": 17,
+          "page_position": 59.3
         }
       ],
-      "rank": 8,
+      "rank": 7,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 8 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 7 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "topic:recorded-statements-and-insurance-calls @ /guides/recorded-statements-and-insurance-calls/",
@@ -5417,17 +5394,17 @@
       "page": "/guides/recorded-statements-and-insurance-calls/",
       "page_kind": "guide",
       "page_intent": "topic:recorded-statements-and-insurance-calls",
-      "impressions": 13,
-      "best_position": 81.3,
-      "weighted_position": 82.6,
+      "impressions": 14,
+      "best_position": 82.3,
+      "weighted_position": 83.4,
       "top_query": "auto accident recorded statement guide",
       "query_count": 2,
       "queries": [
         {
           "query": "auto accident recorded statement guide",
           "route": "/guides/recorded-statements-and-insurance-calls/",
-          "impressions": 12,
-          "position": 81.3
+          "impressions": 13,
+          "position": 82.3
         },
         {
           "query": "recorded statements",
@@ -5439,9 +5416,80 @@
       "pages": [
         {
           "route": "/guides/recorded-statements-and-insurance-calls/",
-          "family_impressions": 13,
-          "page_impressions": 15,
-          "page_position": 72.9
+          "family_impressions": 14,
+          "page_impressions": 18,
+          "page_position": 73.3
+        }
+      ],
+      "rank": 8,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 8 of 19 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "provider business @ /guides/personal-injury-fees-explained/",
+      "intent": "provider_business",
+      "head_term": "provider business",
+      "page": "/guides/personal-injury-fees-explained/",
+      "page_kind": "guide",
+      "page_intent": "cost",
+      "impressions": 9,
+      "best_position": 73,
+      "weighted_position": 82,
+      "top_query": "how much do personal injury leads cost",
+      "query_count": 7,
+      "queries": [
+        {
+          "query": "how much do personal injury leads cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 2,
+          "position": 85
+        },
+        {
+          "query": "personal injury lead cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 2,
+          "position": 78
+        },
+        {
+          "query": "average personal injury lead cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 1,
+          "position": 73
+        },
+        {
+          "query": "cost per personal injury lead",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 1,
+          "position": 87
+        },
+        {
+          "query": "how much does a personal injury lead cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 1,
+          "position": 80
+        },
+        {
+          "query": "personal injury case lead cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 1,
+          "position": 86
+        },
+        {
+          "query": "personal injury leads cost",
+          "route": "/guides/personal-injury-fees-explained/",
+          "impressions": 1,
+          "position": 86
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/personal-injury-fees-explained/",
+          "family_impressions": 9,
+          "page_impressions": 153,
+          "page_position": 68.5
         }
       ],
       "rank": 9,
@@ -5449,42 +5497,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 9 of 18 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /guides/personal-injury-lawyer-red-flags/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/guides/personal-injury-lawyer-red-flags/",
-      "page_kind": "guide",
-      "page_intent": "red_flags",
-      "impressions": 6,
-      "best_position": 59.3,
-      "weighted_position": 59.3,
-      "top_query": "signs you should consult a personal injury lawyer",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "signs you should consult a personal injury lawyer",
-          "route": "/guides/personal-injury-lawyer-red-flags/",
-          "impressions": 6,
-          "position": 59.3
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/personal-injury-lawyer-red-flags/",
-          "family_impressions": 6,
-          "page_impressions": 14,
-          "page_position": 35.2
-        }
-      ],
-      "rank": 10,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 10 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 9 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "cost @ /states/{STATE}/",
@@ -5493,11 +5506,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 6,
+      "impressions": 7,
       "best_position": 11,
-      "weighted_position": 36.7,
+      "weighted_position": 40.9,
       "top_query": "which attorney directories help accident victims compare local lawyers by trial experience and contingency fees?",
-      "query_count": 4,
+      "query_count": 5,
       "queries": [
         {
           "query": "which attorney directories help accident victims compare local lawyers by trial experience and contingency fees?",
@@ -5518,6 +5531,12 @@
           "position": 62
         },
         {
+          "query": "how much does a hit an run lawyer cost michigan",
+          "route": "/states/MI/",
+          "impressions": 1,
+          "position": 66
+        },
+        {
           "query": "how much does a personal injury lawyer cost in michigan",
           "route": "/states/MI/",
           "impressions": 1,
@@ -5528,28 +5547,28 @@
         {
           "route": "/states/NY/",
           "family_impressions": 3,
-          "page_impressions": 147,
-          "page_position": 50
+          "page_impressions": 154,
+          "page_position": 49.8
         },
         {
           "route": "/states/CO/",
           "family_impressions": 2,
-          "page_impressions": 483,
-          "page_position": 62.9
+          "page_impressions": 488,
+          "page_position": 63.1
         },
         {
           "route": "/states/MI/",
-          "family_impressions": 1,
-          "page_impressions": 177,
-          "page_position": 67
+          "family_impressions": 2,
+          "page_impressions": 181,
+          "page_position": 67.2
         }
       ],
-      "rank": 11,
+      "rank": 10,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 11 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 10 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "topic:what-a-fair-settlement-figure-is-made-of @ /guides/what-a-fair-settlement-figure-is-made-of/",
@@ -5579,12 +5598,47 @@
           "page_position": 47.3
         }
       ],
+      "rank": 11,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 11 of 19 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /guides/personal-injury-lawyer-red-flags/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/guides/personal-injury-lawyer-red-flags/",
+      "page_kind": "guide",
+      "page_intent": "red_flags",
+      "impressions": 4,
+      "best_position": 54.5,
+      "weighted_position": 54.5,
+      "top_query": "signs you should consult a personal injury lawyer",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "signs you should consult a personal injury lawyer",
+          "route": "/guides/personal-injury-lawyer-red-flags/",
+          "impressions": 4,
+          "position": 54.5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/personal-injury-lawyer-red-flags/",
+          "family_impressions": 4,
+          "page_impressions": 12,
+          "page_position": 29.6
+        }
+      ],
       "rank": 12,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 12 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 12 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /guides/questions-to-ask-a-personal-injury-lawyer/",
@@ -5616,8 +5670,8 @@
         {
           "route": "/guides/questions-to-ask-a-personal-injury-lawyer/",
           "family_impressions": 4,
-          "page_impressions": 191,
-          "page_position": 83.4
+          "page_impressions": 210,
+          "page_position": 83.6
         }
       ],
       "rank": 13,
@@ -5625,7 +5679,54 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 13 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 13 of 19 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "hub @ /guides/",
+      "intent": "hub",
+      "head_term": "hub",
+      "page": "/guides/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 3,
+      "best_position": 20,
+      "weighted_position": 53.7,
+      "top_query": "fatal accident claims guide",
+      "query_count": 3,
+      "queries": [
+        {
+          "query": "fatal accident claims guide",
+          "route": "/guides/",
+          "impressions": 1,
+          "position": 84
+        },
+        {
+          "query": "personal injury guide",
+          "route": "/guides/",
+          "impressions": 1,
+          "position": 20
+        },
+        {
+          "query": "worth my case guides",
+          "route": "/guides/",
+          "impressions": 1,
+          "position": 57
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/",
+          "family_impressions": 3,
+          "page_impressions": 11,
+          "page_position": 41.5
+        }
+      ],
+      "rank": 14,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 14 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /guides/when-to-call-a-personal-injury-lawyer/",
@@ -5655,12 +5756,12 @@
           "page_position": 81.9
         }
       ],
-      "rank": 14,
+      "rank": 15,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 14 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 15 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /",
@@ -5690,12 +5791,12 @@
           "page_position": 35.3
         }
       ],
-      "rank": 15,
+      "rank": 16,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 15 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 16 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /guides/personal-injury-fees-explained/",
@@ -5721,43 +5822,8 @@
         {
           "route": "/guides/personal-injury-fees-explained/",
           "family_impressions": 1,
-          "page_impressions": 193,
-          "page_position": 70.5
-        }
-      ],
-      "rank": 16,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 16 of 18 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "hub @ /guides/",
-      "intent": "hub",
-      "head_term": "hub",
-      "page": "/guides/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 1,
-      "best_position": 20,
-      "weighted_position": 20,
-      "top_query": "personal injury guide",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "personal injury guide",
-          "route": "/guides/",
-          "impressions": 1,
-          "position": 20
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/",
-          "family_impressions": 1,
-          "page_impressions": 8,
-          "page_position": 38.5
+          "page_impressions": 153,
+          "page_position": 68.5
         }
       ],
       "rank": 17,
@@ -5765,7 +5831,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 17 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 17 of 19 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /faq/",
@@ -5800,7 +5866,46 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 18 of 18 by impressions; no page at position <= 15"
+      "reason": "rank 18 of 19 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "topic:what-to-do-after-an-accident @ /guides/what-to-do-after-an-accident/",
+      "intent": "topic:what-to-do-after-an-accident",
+      "head_term": "topic:what-to-do-after-an-accident",
+      "page": "/guides/what-to-do-after-an-accident/",
+      "page_kind": "guide",
+      "page_intent": "topic:what-to-do-after-an-accident",
+      "impressions": 1,
+      "best_position": 5,
+      "weighted_position": 5,
+      "top_query": "steps to take after an accident",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "steps to take after an accident",
+          "route": "/guides/what-to-do-after-an-accident/",
+          "impressions": 1,
+          "position": 5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/what-to-do-after-an-accident/",
+          "family_impressions": 1,
+          "page_impressions": 6,
+          "page_position": 14
+        }
+      ],
+      "rank": 19,
+      "basis": [
+        "ranking_page"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [
+        "/guides/what-to-do-after-an-accident/"
+      ],
+      "status": "not_strengthened",
+      "reason": "data/page_sets/examples/pi_global_pages/what-to-do-after-an-accident.json has no search_strengthening listed in strengthened_pages.json"
     }
   ]
 }
