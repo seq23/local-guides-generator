@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-11-05..2026-12-02",
+  "gsc_window": "2026-11-06..2026-12-03",
   "totals": {
     "clicks": 5,
-    "impressions": 6116,
-    "ctr": 0.0008,
-    "position": 55.4
+    "impressions": 7188,
+    "ctr": 0.0007,
+    "position": 55.5
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 47,
+      "family_impressions": 53,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json",
-      "impressions": 120,
+      "impressions": 129,
       "clicks": 1,
-      "position": 6,
+      "position": 5.9,
       "strengthened": true
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 8,
+      "family_impressions": 9,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json",
-      "impressions": 24,
+      "impressions": 27,
       "clicks": 0,
-      "position": 9.9,
+      "position": 9.5,
       "strengthened": true
     },
     {
@@ -55,12 +55,14 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Discovered - currently not indexed": 3,
-      "Submitted and indexed": 191
+      "Discovered - currently not indexed": 2,
+      "Submitted and indexed": 191,
+      "URL is unknown to Google": 1
     },
     "buckets": {
-      "discovered_not_indexed": 3,
-      "indexed": 191
+      "discovered_not_indexed": 2,
+      "indexed": 191,
+      "unknown": 1
     }
   }
 }
