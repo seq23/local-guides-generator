@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-05..2026-12-02",
-  "gsc_collected_at": "2026-12-05T21:44:09+00:00",
+  "gsc_window": "2026-11-06..2026-12-03",
+  "gsc_collected_at": "2026-12-06T21:41:51+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,13 +17,13 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 87,
+      "impressions": 93,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 8,
+      "impressions": 10,
       "status": "no_page"
     },
     {
@@ -53,29 +53,29 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 87,
+      "impressions": 93,
       "best_position": 68,
-      "weighted_position": 81,
+      "weighted_position": 81.2,
       "top_query": "uscis medical exam",
-      "query_count": 22,
+      "query_count": 24,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 18,
-          "position": 85.8
+          "impressions": 19,
+          "position": 86
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 12,
-          "position": 83.8
+          "impressions": 13,
+          "position": 84.1
         },
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 9,
-          "position": 75.8
+          "impressions": 10,
+          "position": 76.3
         },
         {
           "query": "immigration medical exam form",
@@ -90,16 +90,16 @@
           "position": 83.5
         },
         {
+          "query": "i 693 medical exam",
+          "route": "/",
+          "impressions": 5,
+          "position": 84.2
+        },
+        {
           "query": "uscis civil surgeon",
           "route": "/",
           "impressions": 5,
           "position": 72.8
-        },
-        {
-          "query": "i 693 medical exam",
-          "route": "/",
-          "impressions": 4,
-          "position": 84.5
         },
         {
           "query": "i-693 medical exam",
@@ -144,10 +144,22 @@
           "position": 69
         },
         {
+          "query": "civil surgeon exam jamaica",
+          "route": "/",
+          "impressions": 1,
+          "position": 68
+        },
+        {
           "query": "form i-693",
           "route": "/",
           "impressions": 1,
           "position": 74
+        },
+        {
+          "query": "i 693 medical examination",
+          "route": "/",
+          "impressions": 1,
+          "position": 90
         },
         {
           "query": "us medical exam",
@@ -195,9 +207,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 87,
-          "page_impressions": 109,
-          "page_position": 77.8
+          "family_impressions": 93,
+          "page_impressions": 114,
+          "page_position": 78.2
         }
       ],
       "rank": 1,
@@ -216,17 +228,23 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 8,
+      "impressions": 10,
       "best_position": 67,
-      "weighted_position": 77.3,
+      "weighted_position": 76.4,
       "top_query": "uscis vermont",
-      "query_count": 7,
+      "query_count": 9,
       "queries": [
         {
           "query": "uscis vermont",
           "route": "/states/VT/",
           "impressions": 2,
           "position": 73
+        },
+        {
+          "query": "501 pennsylvania ave greer sc",
+          "route": "/states/SC/",
+          "impressions": 1,
+          "position": 68
         },
         {
           "query": "green cards nh",
@@ -259,6 +277,12 @@
           "position": 75
         },
         {
+          "query": "vermont uscis",
+          "route": "/states/VT/",
+          "impressions": 1,
+          "position": 78
+        },
+        {
           "query": "vermont uscis center",
           "route": "/states/VT/",
           "impressions": 1,
@@ -268,15 +292,15 @@
       "pages": [
         {
           "route": "/states/VT/",
-          "family_impressions": 3,
-          "page_impressions": 3,
-          "page_position": 74.3
+          "family_impressions": 4,
+          "page_impressions": 4,
+          "page_position": 75.2
         },
         {
           "route": "/states/SC/",
-          "family_impressions": 2,
-          "page_impressions": 2,
-          "page_position": 74
+          "family_impressions": 3,
+          "page_impressions": 3,
+          "page_position": 72
         },
         {
           "route": "/states/WA/",
@@ -298,7 +322,7 @@
       "qualifies": true,
       "strengthened_pages": [],
       "status": "no_page",
-      "reason": "no state page in the family has >= 10 impressions (largest 3 on /states/VT/)"
+      "reason": "no state page in the family has >= 10 impressions (largest 4 on /states/VT/)"
     },
     {
       "family": "cost @ /",
@@ -330,8 +354,8 @@
         {
           "route": "/",
           "family_impressions": 4,
-          "page_impressions": 109,
-          "page_position": 77.8
+          "page_impressions": 114,
+          "page_position": 78.2
         }
       ],
       "rank": 3,
@@ -365,8 +389,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 109,
-          "page_position": 77.8
+          "page_impressions": 114,
+          "page_position": 78.2
         }
       ],
       "rank": 4,
