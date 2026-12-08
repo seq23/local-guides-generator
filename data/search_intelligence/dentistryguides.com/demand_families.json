@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-06..2026-12-03",
-  "gsc_collected_at": "2026-12-06T21:30:58+00:00",
+  "gsc_window": "2026-11-08..2026-12-05",
+  "gsc_collected_at": "2026-12-08T03:11:16+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,31 +17,31 @@
     {
       "rank": 1,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 217,
+      "impressions": 221,
       "status": "strengthened"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /guides/how-to-choose/",
-      "impressions": 161,
+      "impressions": 176,
       "status": "strengthened"
     },
     {
       "rank": 3,
       "family": "hub @ /",
-      "impressions": 92,
+      "impressions": 94,
       "status": "no_page"
     },
     {
       "rank": 4,
       "family": "licence lookup @ /states/{STATE}/",
-      "impressions": 78,
+      "impressions": 81,
       "status": "intent_mismatch"
     },
     {
       "rank": 5,
       "family": "cost @ /guides/dental-procedure-cost-comparison/",
-      "impressions": 74,
+      "impressions": 78,
       "status": "not_strengthened"
     }
   ],
@@ -53,11 +53,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 217,
+      "impressions": 221,
       "best_position": 4,
-      "weighted_position": 59.7,
+      "weighted_position": 59.8,
       "top_query": "number of general dentists in arlington county va 2024",
-      "query_count": 58,
+      "query_count": 62,
       "queries": [
         {
           "query": "number of general dentists in arlington county va 2024",
@@ -74,20 +74,20 @@
         {
           "query": "dentist finder guide",
           "route": "/states/FL/",
-          "impressions": 14,
-          "position": 57.1
-        },
-        {
-          "query": "dental texas",
-          "route": "/states/TX/",
-          "impressions": 12,
-          "position": 39.9
+          "impressions": 13,
+          "position": 59.8
         },
         {
           "query": "dentist finder guide",
           "route": "/states/OH/",
+          "impressions": 11,
+          "position": 62.9
+        },
+        {
+          "query": "dental texas",
+          "route": "/states/TX/",
           "impressions": 10,
-          "position": 60.9
+          "position": 40.4
         },
         {
           "query": "dentist finder guide",
@@ -120,16 +120,16 @@
           "position": 34.3
         },
         {
-          "query": "evaluating dental services",
-          "route": "/states/NC/",
-          "impressions": 7,
-          "position": 95.3
-        },
-        {
           "query": "north carolina dental health",
           "route": "/states/NC/",
-          "impressions": 6,
+          "impressions": 7,
           "position": 10
+        },
+        {
+          "query": "evaluating dental services",
+          "route": "/states/NC/",
+          "impressions": 6,
+          "position": 94.5
         },
         {
           "query": "dentist finder guide",
@@ -162,12 +162,6 @@
           "position": 11.2
         },
         {
-          "query": "how do i choose the right dental provider",
-          "route": "/states/CA/",
-          "impressions": 4,
-          "position": 77.8
-        },
-        {
           "query": "texas dental",
           "route": "/states/TX/",
           "impressions": 4,
@@ -186,10 +180,22 @@
           "position": 46
         },
         {
+          "query": "dentist finder guide",
+          "route": "/states/VA/",
+          "impressions": 3,
+          "position": 46.7
+        },
+        {
           "query": "evaluating dental services",
           "route": "/states/CA/",
           "impressions": 3,
           "position": 95
+        },
+        {
+          "query": "how do i choose the right dental provider",
+          "route": "/states/CA/",
+          "impressions": 3,
+          "position": 75.3
         },
         {
           "query": "tooth health ohio",
@@ -210,16 +216,22 @@
           "position": 13.5
         },
         {
-          "query": "dentist finder guide",
-          "route": "/states/VA/",
-          "impressions": 2,
-          "position": 46.5
-        },
-        {
           "query": "dentist mailing list pennsylvania",
           "route": "/states/PA/",
           "impressions": 2,
           "position": 28.5
+        },
+        {
+          "query": "dentist selection guide",
+          "route": "/states/TX/",
+          "impressions": 2,
+          "position": 85
+        },
+        {
+          "query": "dentist selection guide",
+          "route": "/states/VA/",
+          "impressions": 2,
+          "position": 91
         },
         {
           "query": "florida dds",
@@ -240,10 +252,22 @@
           "position": 24
         },
         {
+          "query": "budget dental greenacres fl guide",
+          "route": "/states/FL/",
+          "impressions": 1,
+          "position": 32
+        },
+        {
           "query": "choosing a dental home florida",
           "route": "/states/FL/",
           "impressions": 1,
           "position": 7
+        },
+        {
+          "query": "dds florida",
+          "route": "/states/FL/",
+          "impressions": 1,
+          "position": 71
         },
         {
           "query": "dds nc",
@@ -264,6 +288,12 @@
           "position": 65
         },
         {
+          "query": "dentist in california",
+          "route": "/states/CA/",
+          "impressions": 1,
+          "position": 33
+        },
+        {
           "query": "dentist referrals",
           "route": "/states/CA/",
           "impressions": 1,
@@ -274,12 +304,6 @@
           "route": "/states/AZ/",
           "impressions": 1,
           "position": 87
-        },
-        {
-          "query": "dentist selection guide",
-          "route": "/states/TX/",
-          "impressions": 1,
-          "position": 82
         },
         {
           "query": "dentist selection guide lehigh acres",
@@ -411,45 +435,45 @@
       "pages": [
         {
           "route": "/states/VA/",
-          "family_impressions": 56,
-          "page_impressions": 60,
+          "family_impressions": 59,
+          "page_impressions": 63,
           "page_position": 75.6
         },
         {
           "route": "/states/CA/",
           "family_impressions": 35,
-          "page_impressions": 47,
-          "page_position": 56.3
+          "page_impressions": 48,
+          "page_position": 54.5
         },
         {
           "route": "/states/NC/",
           "family_impressions": 33,
-          "page_impressions": 69,
-          "page_position": 30.9
+          "page_impressions": 70,
+          "page_position": 29.7
         },
         {
           "route": "/states/TX/",
-          "family_impressions": 30,
-          "page_impressions": 48,
-          "page_position": 55.7
+          "family_impressions": 29,
+          "page_impressions": 44,
+          "page_position": 55.3
         },
         {
           "route": "/states/FL/",
-          "family_impressions": 26,
-          "page_impressions": 43,
-          "page_position": 46.1
+          "family_impressions": 27,
+          "page_impressions": 45,
+          "page_position": 45.7
         },
         {
           "route": "/states/OH/",
-          "family_impressions": 21,
-          "page_impressions": 40,
-          "page_position": 47
+          "family_impressions": 22,
+          "page_impressions": 43,
+          "page_position": 48.3
         },
         {
           "route": "/states/PA/",
           "family_impressions": 7,
-          "page_impressions": 22,
-          "page_position": 34.5
+          "page_impressions": 24,
+          "page_position": 35.6
         },
         {
           "route": "/states/AZ/",
@@ -460,14 +484,14 @@
         {
           "route": "/states/WA/",
           "family_impressions": 2,
-          "page_impressions": 11,
-          "page_position": 41.2
+          "page_impressions": 13,
+          "page_position": 41.3
         },
         {
           "route": "/states/CO/",
           "family_impressions": 1,
-          "page_impressions": 43,
-          "page_position": 50
+          "page_impressions": 41,
+          "page_position": 49.2
         },
         {
           "route": "/states/GA/",
@@ -499,41 +523,41 @@
       "page": "/guides/how-to-choose/",
       "page_kind": "guide",
       "page_intent": "choose_provider",
-      "impressions": 161,
-      "best_position": 54,
-      "weighted_position": 68.7,
-      "top_query": "choosing it for dentists",
-      "query_count": 12,
+      "impressions": 176,
+      "best_position": 54.3,
+      "weighted_position": 67.9,
+      "top_query": "dentist selection guide",
+      "query_count": 14,
       "queries": [
-        {
-          "query": "choosing it for dentists",
-          "route": "/guides/how-to-choose/",
-          "impressions": 56,
-          "position": 78.3
-        },
         {
           "query": "dentist selection guide",
           "route": "/guides/how-to-choose/",
-          "impressions": 53,
-          "position": 54
+          "impressions": 59,
+          "position": 54.3
+        },
+        {
+          "query": "choosing it for dentists",
+          "route": "/guides/how-to-choose/",
+          "impressions": 57,
+          "position": 76.6
         },
         {
           "query": "best dental practice selection guide",
           "route": "/guides/how-to-choose/",
-          "impressions": 17,
-          "position": 65.8
+          "impressions": 19,
+          "position": 65.2
         },
         {
           "query": "dentist selection tips",
           "route": "/guides/how-to-choose/",
-          "impressions": 14,
-          "position": 77.2
+          "impressions": 16,
+          "position": 78.4
         },
         {
           "query": "dental practice selection",
           "route": "/guides/how-to-choose/",
-          "impressions": 10,
-          "position": 69.1
+          "impressions": 11,
+          "position": 68.5
         },
         {
           "query": "dentist selection criteria",
@@ -544,7 +568,7 @@
         {
           "query": "dentist selection guide lehigh acres",
           "route": "/guides/how-to-choose/",
-          "impressions": 2,
+          "impressions": 3,
           "position": 61
         },
         {
@@ -566,10 +590,22 @@
           "position": 97
         },
         {
+          "query": "how to choose a dentist",
+          "route": "/guides/how-to-choose/",
+          "impressions": 1,
+          "position": 85
+        },
+        {
           "query": "how to select a dentist",
           "route": "/guides/how-to-choose/",
           "impressions": 1,
           "position": 91
+        },
+        {
+          "query": "tips choosing your dentist",
+          "route": "/guides/how-to-choose/",
+          "impressions": 1,
+          "position": 66
         },
         {
           "query": "what to look for in a dentist",
@@ -581,9 +617,9 @@
       "pages": [
         {
           "route": "/guides/how-to-choose/",
-          "family_impressions": 161,
-          "page_impressions": 182,
-          "page_position": 67.9
+          "family_impressions": 176,
+          "page_impressions": 200,
+          "page_position": 67.4
         }
       ],
       "rank": 2,
@@ -604,29 +640,29 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 92,
+      "impressions": 94,
       "best_position": 1,
-      "weighted_position": 52.9,
+      "weighted_position": 52.4,
       "top_query": "comprehensive dental guide",
       "query_count": 8,
       "queries": [
         {
           "query": "comprehensive dental guide",
           "route": "/",
-          "impressions": 40,
-          "position": 53.4
+          "impressions": 44,
+          "position": 53
         },
         {
           "query": "dental treatment guide",
           "route": "/",
-          "impressions": 20,
-          "position": 63.4
+          "impressions": 19,
+          "position": 61.9
         },
         {
           "query": "detailed dental pricing guide",
           "route": "/",
           "impressions": 17,
-          "position": 53
+          "position": 51.6
         },
         {
           "query": "dental guides",
@@ -641,16 +677,16 @@
           "position": 27.7
         },
         {
-          "query": "intitle:\"budget dental\" guide -filetype:pdf",
-          "route": "/",
-          "impressions": 3,
-          "position": 18.3
-        },
-        {
           "query": "dental guide",
           "route": "/",
           "impressions": 2,
           "position": 28
+        },
+        {
+          "query": "intitle:\"budget dental\" guide -filetype:pdf",
+          "route": "/",
+          "impressions": 2,
+          "position": 15.5
         },
         {
           "query": "\"dental market\" guide -filetype:pdf",
@@ -662,9 +698,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 92,
-          "page_impressions": 139,
-          "page_position": 46.3
+          "family_impressions": 94,
+          "page_impressions": 146,
+          "page_position": 45.9
         }
       ],
       "rank": 3,
@@ -683,11 +719,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 78,
-      "best_position": 10,
-      "weighted_position": 51.7,
+      "impressions": 81,
+      "best_position": 3,
+      "weighted_position": 50.9,
       "top_query": "colorado dental license requirements",
-      "query_count": 41,
+      "query_count": 43,
       "queries": [
         {
           "query": "colorado dental license requirements",
@@ -720,6 +756,12 @@
           "position": 61.8
         },
         {
+          "query": "nc dental license lookup",
+          "route": "/states/NC/",
+          "impressions": 4,
+          "position": 33.2
+        },
+        {
           "query": "colorado dental license lookup",
           "route": "/states/CO/",
           "impressions": 3,
@@ -730,12 +772,6 @@
           "route": "/states/GA/",
           "impressions": 3,
           "position": 63.3
-        },
-        {
-          "query": "nc dental license lookup",
-          "route": "/states/NC/",
-          "impressions": 3,
-          "position": 41.7
         },
         {
           "query": "ny dental license lookup",
@@ -828,10 +864,10 @@
           "position": 11
         },
         {
-          "query": "florida dental credentialing",
+          "query": "florida board of dentistry license",
           "route": "/states/FL/",
           "impressions": 1,
-          "position": 16
+          "position": 3
         },
         {
           "query": "ga dental license",
@@ -862,6 +898,18 @@
           "route": "/states/KS/",
           "impressions": 1,
           "position": 41
+        },
+        {
+          "query": "kansas dentist license lookup",
+          "route": "/states/KS/",
+          "impressions": 1,
+          "position": 38
+        },
+        {
+          "query": "nc dental board license lookup",
+          "route": "/states/NC/",
+          "impressions": 1,
+          "position": 56
         },
         {
           "query": "nc dental license verification",
@@ -940,14 +988,14 @@
         {
           "route": "/states/CO/",
           "family_impressions": 26,
-          "page_impressions": 43,
-          "page_position": 50
+          "page_impressions": 41,
+          "page_position": 49.2
         },
         {
           "route": "/states/NC/",
-          "family_impressions": 10,
-          "page_impressions": 69,
-          "page_position": 30.9
+          "family_impressions": 12,
+          "page_impressions": 70,
+          "page_position": 29.7
         },
         {
           "route": "/states/GA/",
@@ -964,8 +1012,8 @@
         {
           "route": "/states/OH/",
           "family_impressions": 8,
-          "page_impressions": 40,
-          "page_position": 47
+          "page_impressions": 43,
+          "page_position": 48.3
         },
         {
           "route": "/states/MI/",
@@ -976,38 +1024,38 @@
         {
           "route": "/states/PA/",
           "family_impressions": 3,
-          "page_impressions": 22,
-          "page_position": 34.5
+          "page_impressions": 24,
+          "page_position": 35.6
         },
         {
           "route": "/states/TX/",
           "family_impressions": 3,
-          "page_impressions": 48,
-          "page_position": 55.7
+          "page_impressions": 44,
+          "page_position": 55.3
         },
         {
           "route": "/states/FL/",
           "family_impressions": 2,
-          "page_impressions": 43,
-          "page_position": 46.1
+          "page_impressions": 45,
+          "page_position": 45.7
+        },
+        {
+          "route": "/states/KS/",
+          "family_impressions": 2,
+          "page_impressions": 5,
+          "page_position": 35
         },
         {
           "route": "/states/TN/",
           "family_impressions": 2,
-          "page_impressions": 16,
-          "page_position": 17.2
+          "page_impressions": 18,
+          "page_position": 16.5
         },
         {
           "route": "/states/IN/",
           "family_impressions": 1,
           "page_impressions": 21,
           "page_position": 19.3
-        },
-        {
-          "route": "/states/KS/",
-          "family_impressions": 1,
-          "page_impressions": 3,
-          "page_position": 45.3
         }
       ],
       "rank": 4,
@@ -1026,23 +1074,23 @@
       "page": "/guides/dental-procedure-cost-comparison/",
       "page_kind": "guide",
       "page_intent": "cost",
-      "impressions": 74,
+      "impressions": 78,
       "best_position": 9,
-      "weighted_position": 46.1,
+      "weighted_position": 45.5,
       "top_query": "dental procedure cost comparison",
       "query_count": 14,
       "queries": [
         {
           "query": "dental procedure cost comparison",
           "route": "/guides/dental-procedure-cost-comparison/",
-          "impressions": 24,
-          "position": 58.9
+          "impressions": 25,
+          "position": 57.5
         },
         {
           "query": "dental care treatment comparison",
           "route": "/guides/dental-procedure-cost-comparison/",
-          "impressions": 18,
-          "position": 66.3
+          "impressions": 19,
+          "position": 67.1
         },
         {
           "query": "list of dental procedures and prices",
@@ -1051,16 +1099,16 @@
           "position": 24.1
         },
         {
+          "query": "costs of dental procedures",
+          "route": "/guides/dental-procedure-cost-comparison/",
+          "impressions": 5,
+          "position": 15.8
+        },
+        {
           "query": "dental procedures cost list",
           "route": "/guides/dental-procedure-cost-comparison/",
           "impressions": 5,
           "position": 23.4
-        },
-        {
-          "query": "dental price guide",
-          "route": "/guides/dental-procedure-cost-comparison/",
-          "impressions": 3,
-          "position": 21
         },
         {
           "query": "how much is a dental guide",
@@ -1081,16 +1129,16 @@
           "position": 33.5
         },
         {
-          "query": "costs of dental procedures",
-          "route": "/guides/dental-procedure-cost-comparison/",
-          "impressions": 2,
-          "position": 14
-        },
-        {
           "query": "dental price comparison",
           "route": "/guides/dental-procedure-cost-comparison/",
           "impressions": 2,
           "position": 45
+        },
+        {
+          "query": "dental price guide",
+          "route": "/guides/dental-procedure-cost-comparison/",
+          "impressions": 2,
+          "position": 22.5
         },
         {
           "query": "dental procedure costs",
@@ -1120,9 +1168,9 @@
       "pages": [
         {
           "route": "/guides/dental-procedure-cost-comparison/",
-          "family_impressions": 74,
-          "page_impressions": 82,
-          "page_position": 44.1
+          "family_impressions": 78,
+          "page_impressions": 85,
+          "page_position": 44.2
         }
       ],
       "rank": 5,
@@ -1137,17 +1185,82 @@
       "reason": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json has no search_strengthening listed in strengthened_pages.json"
     },
     {
+      "family": "hub @ /guides/",
+      "intent": "hub",
+      "head_term": "hub",
+      "page": "/guides/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 72,
+      "best_position": 67,
+      "weighted_position": 81.2,
+      "top_query": "comprehensive dental guide",
+      "query_count": 6,
+      "queries": [
+        {
+          "query": "comprehensive dental guide",
+          "route": "/guides/",
+          "impressions": 31,
+          "position": 84.4
+        },
+        {
+          "query": "dental treatment guide",
+          "route": "/guides/",
+          "impressions": 19,
+          "position": 79.6
+        },
+        {
+          "query": "dental reconstruction guide",
+          "route": "/guides/",
+          "impressions": 10,
+          "position": 71.6
+        },
+        {
+          "query": "understanding dental treatment recommendations",
+          "route": "/guides/",
+          "impressions": 7,
+          "position": 84.4
+        },
+        {
+          "query": "dental guides",
+          "route": "/guides/",
+          "impressions": 4,
+          "position": 86.8
+        },
+        {
+          "query": "dental procedure guide",
+          "route": "/guides/",
+          "impressions": 1,
+          "position": 67
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/",
+          "family_impressions": 72,
+          "page_impressions": 112,
+          "page_position": 71.6
+        }
+      ],
+      "rank": 6,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 6 of 21 by impressions; no page at position <= 15"
+    },
+    {
       "family": "cost @ /guides/dental-implant-and-oral-surgery-cost/",
       "intent": "cost",
       "head_term": "cost",
       "page": "/guides/dental-implant-and-oral-surgery-cost/",
       "page_kind": "guide",
       "page_intent": "cost",
-      "impressions": 73,
+      "impressions": 68,
       "best_position": 10,
-      "weighted_position": 57.2,
+      "weighted_position": 56.3,
       "top_query": "average cost of oral surgery",
-      "query_count": 21,
+      "query_count": 18,
       "queries": [
         {
           "query": "average cost of oral surgery",
@@ -1156,16 +1269,16 @@
           "position": 38.2
         },
         {
-          "query": "implant pricing guide",
-          "route": "/guides/dental-implant-and-oral-surgery-cost/",
-          "impressions": 10,
-          "position": 68.2
-        },
-        {
           "query": "oral surgery costs",
           "route": "/guides/dental-implant-and-oral-surgery-cost/",
           "impressions": 10,
           "position": 71.7
+        },
+        {
+          "query": "implant pricing guide",
+          "route": "/guides/dental-implant-and-oral-surgery-cost/",
+          "impressions": 8,
+          "position": 61.8
         },
         {
           "query": "oral surgery prices",
@@ -1216,22 +1329,10 @@
           "position": 57.5
         },
         {
-          "query": "cost breakdown laser implant",
-          "route": "/guides/dental-implant-and-oral-surgery-cost/",
-          "impressions": 1,
-          "position": 57
-        },
-        {
           "query": "cost dental surgery",
           "route": "/guides/dental-implant-and-oral-surgery-cost/",
           "impressions": 1,
           "position": 23
-        },
-        {
-          "query": "d6010 dental code cost",
-          "route": "/guides/dental-implant-and-oral-surgery-cost/",
-          "impressions": 1,
-          "position": 62
         },
         {
           "query": "dental implant removal cost",
@@ -1264,12 +1365,6 @@
           "position": 72
         },
         {
-          "query": "surgical guide implant cost",
-          "route": "/guides/dental-implant-and-oral-surgery-cost/",
-          "impressions": 1,
-          "position": 43
-        },
-        {
           "query": "what is the average estimated cost of a dental procedure?",
           "route": "/guides/dental-implant-and-oral-surgery-cost/",
           "impressions": 1,
@@ -1279,74 +1374,9 @@
       "pages": [
         {
           "route": "/guides/dental-implant-and-oral-surgery-cost/",
-          "family_impressions": 73,
-          "page_impressions": 85,
-          "page_position": 51.7
-        }
-      ],
-      "rank": 6,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 6 of 21 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "hub @ /guides/",
-      "intent": "hub",
-      "head_term": "hub",
-      "page": "/guides/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 69,
-      "best_position": 67,
-      "weighted_position": 81.6,
-      "top_query": "comprehensive dental guide",
-      "query_count": 6,
-      "queries": [
-        {
-          "query": "comprehensive dental guide",
-          "route": "/guides/",
-          "impressions": 32,
-          "position": 84.3
-        },
-        {
-          "query": "dental treatment guide",
-          "route": "/guides/",
-          "impressions": 18,
-          "position": 81.6
-        },
-        {
-          "query": "dental reconstruction guide",
-          "route": "/guides/",
-          "impressions": 10,
-          "position": 71.6
-        },
-        {
-          "query": "understanding dental treatment recommendations",
-          "route": "/guides/",
-          "impressions": 5,
-          "position": 84.8
-        },
-        {
-          "query": "dental guides",
-          "route": "/guides/",
-          "impressions": 3,
-          "position": 85
-        },
-        {
-          "query": "dental procedure guide",
-          "route": "/guides/",
-          "impressions": 1,
-          "position": 67
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/",
-          "family_impressions": 69,
-          "page_impressions": 110,
-          "page_position": 71.6
+          "family_impressions": 68,
+          "page_impressions": 80,
+          "page_position": 50.5
         }
       ],
       "rank": 7,
@@ -1363,53 +1393,47 @@
       "page": "/houston-tx/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 49,
-      "best_position": 26.4,
-      "weighted_position": 54,
+      "impressions": 37,
+      "best_position": 25.5,
+      "weighted_position": 53.1,
       "top_query": "comprehensive dental guide houston",
-      "query_count": 18,
+      "query_count": 15,
       "queries": [
         {
           "query": "comprehensive dental guide houston",
           "route": "/houston-tx/",
-          "impressions": 7,
-          "position": 26.4
-        },
-        {
-          "query": "oral health evaluation houston",
-          "route": "/houston-tx/",
-          "impressions": 7,
-          "position": 38.7
+          "impressions": 8,
+          "position": 25.5
         },
         {
           "query": "dental services houston tx",
           "route": "/houston-tx/",
-          "impressions": 6,
-          "position": 53.5
+          "impressions": 4,
+          "position": 52.5
         },
         {
           "query": "dental services in houston",
           "route": "/houston-tx/",
-          "impressions": 5,
-          "position": 52.4
+          "impressions": 4,
+          "position": 51.2
+        },
+        {
+          "query": "oral health evaluation houston",
+          "route": "/houston-tx/",
+          "impressions": 4,
+          "position": 41.8
         },
         {
           "query": "dental care options houston",
           "route": "/houston-tx/",
-          "impressions": 3,
-          "position": 56.7
+          "impressions": 2,
+          "position": 56
         },
         {
           "query": "dental exams houston",
           "route": "/houston-tx/",
-          "impressions": 3,
-          "position": 85.3
-        },
-        {
-          "query": "dental services houston",
-          "route": "/houston-tx/",
-          "impressions": 3,
-          "position": 50.3
+          "impressions": 2,
+          "position": 85
         },
         {
           "query": "dental exams in denver harbor",
@@ -1418,28 +1442,22 @@
           "position": 54
         },
         {
+          "query": "dental services houston",
+          "route": "/houston-tx/",
+          "impressions": 2,
+          "position": 47
+        },
+        {
           "query": "info dental",
           "route": "/houston-tx/",
           "impressions": 2,
           "position": 56.5
         },
         {
-          "query": "teeth care houston",
-          "route": "/houston-tx/",
-          "impressions": 2,
-          "position": 87.5
-        },
-        {
           "query": "west houston dental exam",
           "route": "/houston-tx/",
           "impressions": 2,
           "position": 94.5
-        },
-        {
-          "query": "dds in houston",
-          "route": "/houston-tx/",
-          "impressions": 1,
-          "position": 72
         },
         {
           "query": "dental checkup houston",
@@ -1460,30 +1478,24 @@
           "position": 46
         },
         {
-          "query": "dental in houston tx",
-          "route": "/houston-tx/",
-          "impressions": 1,
-          "position": 37
-        },
-        {
           "query": "get dental info",
           "route": "/houston-tx/",
           "impressions": 1,
           "position": 75
         },
         {
-          "query": "houston texas dental",
+          "query": "teeth care houston",
           "route": "/houston-tx/",
           "impressions": 1,
-          "position": 42
+          "position": 97
         }
       ],
       "pages": [
         {
           "route": "/houston-tx/",
-          "family_impressions": 49,
-          "page_impressions": 71,
-          "page_position": 51.3
+          "family_impressions": 37,
+          "page_impressions": 53,
+          "page_position": 50.3
         }
       ],
       "rank": 8,
@@ -1500,17 +1512,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 20,
+      "impressions": 21,
       "best_position": 6,
-      "weighted_position": 50,
+      "weighted_position": 52.9,
       "top_query": "comprehensive dentistry guide",
       "query_count": 3,
       "queries": [
         {
           "query": "comprehensive dentistry guide",
           "route": "/",
-          "impressions": 16,
-          "position": 51.4
+          "impressions": 17,
+          "position": 54.9
         },
         {
           "query": "dentist selection guide",
@@ -1528,9 +1540,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 20,
-          "page_impressions": 139,
-          "page_position": 46.3
+          "family_impressions": 21,
+          "page_impressions": 146,
+          "page_position": 45.9
         }
       ],
       "rank": 9,
@@ -1547,18 +1559,12 @@
       "page": "/houston-tx/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 18,
+      "impressions": 13,
       "best_position": 32.5,
-      "weighted_position": 45.4,
-      "top_query": "choosing the right dentist houston",
-      "query_count": 7,
+      "weighted_position": 43.2,
+      "top_query": "comparing dentists houston",
+      "query_count": 6,
       "queries": [
-        {
-          "query": "choosing the right dentist houston",
-          "route": "/houston-tx/",
-          "impressions": 4,
-          "position": 34.2
-        },
         {
           "query": "comparing dentists houston",
           "route": "/houston-tx/",
@@ -1566,22 +1572,22 @@
           "position": 32.5
         },
         {
+          "query": "choosing the right dentist houston",
+          "route": "/houston-tx/",
+          "impressions": 3,
+          "position": 34
+        },
+        {
           "query": "dental clinic houston",
           "route": "/houston-tx/",
-          "impressions": 4,
-          "position": 56.8
+          "impressions": 2,
+          "position": 58
         },
         {
           "query": "dental clinic in houston tx",
           "route": "/houston-tx/",
-          "impressions": 3,
-          "position": 58
-        },
-        {
-          "query": "best dental checkups houston",
-          "route": "/houston-tx/",
-          "impressions": 1,
-          "position": 57
+          "impressions": 2,
+          "position": 60.5
         },
         {
           "query": "choosing a dentist in houston",
@@ -1599,9 +1605,9 @@
       "pages": [
         {
           "route": "/houston-tx/",
-          "family_impressions": 18,
-          "page_impressions": 71,
-          "page_position": 51.3
+          "family_impressions": 13,
+          "page_impressions": 53,
+          "page_position": 50.3
         }
       ],
       "rank": 10,
@@ -1620,27 +1626,27 @@
       "page_intent": "hub",
       "impressions": 11,
       "best_position": 6,
-      "weighted_position": 29.6,
+      "weighted_position": 35.2,
       "top_query": "dental price guide",
       "query_count": 5,
       "queries": [
         {
           "query": "dental price guide",
           "route": "/",
-          "impressions": 5,
-          "position": 27.4
+          "impressions": 4,
+          "position": 31.2
+        },
+        {
+          "query": "how much is a dental guide",
+          "route": "/",
+          "impressions": 3,
+          "position": 54
         },
         {
           "query": "\"estimated dental costs\" guide",
           "route": "/",
           "impressions": 2,
           "position": 7.5
-        },
-        {
-          "query": "how much is a dental guide",
-          "route": "/",
-          "impressions": 2,
-          "position": 44.5
         },
         {
           "query": "\"estimated dental costs\" guide -filetype:pdf",
@@ -1659,8 +1665,8 @@
         {
           "route": "/",
           "family_impressions": 11,
-          "page_impressions": 139,
-          "page_position": 46.3
+          "page_impressions": 146,
+          "page_position": 45.9
         }
       ],
       "rank": 11,
@@ -1671,23 +1677,99 @@
       "reason": "rank 11 of 21 by impressions; no page at position <= 15"
     },
     {
+      "family": "questions to ask @ /guides/questions-to-ask/",
+      "intent": "questions_to_ask",
+      "head_term": "questions to ask",
+      "page": "/guides/questions-to-ask/",
+      "page_kind": "guide",
+      "page_intent": "questions_to_ask",
+      "impressions": 10,
+      "best_position": 97.5,
+      "weighted_position": 98.4,
+      "top_query": "questions to ask about dental treatment plan",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "questions to ask about dental treatment plan",
+          "route": "/guides/questions-to-ask/",
+          "impressions": 6,
+          "position": 99
+        },
+        {
+          "query": "questions to ask dentist before treatment",
+          "route": "/guides/questions-to-ask/",
+          "impressions": 4,
+          "position": 97.5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/questions-to-ask/",
+          "family_impressions": 10,
+          "page_impressions": 22,
+          "page_position": 89.6
+        }
+      ],
+      "rank": 12,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 12 of 21 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /guides/dental-insurance-coverage-explained/",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/guides/dental-insurance-coverage-explained/",
+      "page_kind": "guide",
+      "page_intent": "topic:dental-insurance-coverage-explained",
+      "impressions": 9,
+      "best_position": 91.7,
+      "weighted_position": 91.7,
+      "top_query": "how is a cosmetic dentistry plan created",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "how is a cosmetic dentistry plan created",
+          "route": "/guides/dental-insurance-coverage-explained/",
+          "impressions": 9,
+          "position": 91.7
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/dental-insurance-coverage-explained/",
+          "family_impressions": 9,
+          "page_impressions": 26,
+          "page_position": 58
+        }
+      ],
+      "rank": 13,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 13 of 21 by impressions; no page at position <= 15"
+    },
+    {
       "family": "cost @ /guides/",
       "intent": "cost",
       "head_term": "cost",
       "page": "/guides/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 10,
+      "impressions": 9,
       "best_position": 18,
-      "weighted_position": 31.2,
+      "weighted_position": 30.6,
       "top_query": "dental price guide",
       "query_count": 4,
       "queries": [
         {
           "query": "dental price guide",
           "route": "/guides/",
-          "impressions": 5,
-          "position": 28.6
+          "impressions": 4,
+          "position": 26.8
         },
         {
           "query": "list of dental procedures and prices",
@@ -1705,58 +1787,23 @@
           "query": "how much is a dental guide",
           "route": "/guides/",
           "impressions": 1,
-          "position": 56
+          "position": 55
         }
       ],
       "pages": [
         {
           "route": "/guides/",
-          "family_impressions": 10,
-          "page_impressions": 110,
+          "family_impressions": 9,
+          "page_impressions": 112,
           "page_position": 71.6
         }
       ],
-      "rank": 12,
+      "rank": 14,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 12 of 21 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "choose a provider @ /guides/dental-insurance-coverage-explained/",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/guides/dental-insurance-coverage-explained/",
-      "page_kind": "guide",
-      "page_intent": "topic:dental-insurance-coverage-explained",
-      "impressions": 7,
-      "best_position": 91.3,
-      "weighted_position": 91.3,
-      "top_query": "how is a cosmetic dentistry plan created",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "how is a cosmetic dentistry plan created",
-          "route": "/guides/dental-insurance-coverage-explained/",
-          "impressions": 7,
-          "position": 91.3
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/dental-insurance-coverage-explained/",
-          "family_impressions": 7,
-          "page_impressions": 24,
-          "page_position": 55
-        }
-      ],
-      "rank": 13,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 13 of 21 by impressions; no page at position <= 15"
+      "reason": "rank 14 of 21 by impressions; no page at position <= 15"
     },
     {
       "family": "cost @ /guides/dental-insurance-coverage-explained/",
@@ -1782,49 +1829,8 @@
         {
           "route": "/guides/dental-insurance-coverage-explained/",
           "family_impressions": 7,
-          "page_impressions": 24,
-          "page_position": 55
-        }
-      ],
-      "rank": 14,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 14 of 21 by impressions; no page at position <= 15"
-    },
-    {
-      "family": "questions to ask @ /guides/questions-to-ask/",
-      "intent": "questions_to_ask",
-      "head_term": "questions to ask",
-      "page": "/guides/questions-to-ask/",
-      "page_kind": "guide",
-      "page_intent": "questions_to_ask",
-      "impressions": 7,
-      "best_position": 94,
-      "weighted_position": 98.3,
-      "top_query": "questions to ask about dental treatment plan",
-      "query_count": 2,
-      "queries": [
-        {
-          "query": "questions to ask about dental treatment plan",
-          "route": "/guides/questions-to-ask/",
-          "impressions": 6,
-          "position": 99
-        },
-        {
-          "query": "questions to ask dentist before treatment",
-          "route": "/guides/questions-to-ask/",
-          "impressions": 1,
-          "position": 94
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/questions-to-ask/",
-          "family_impressions": 7,
-          "page_impressions": 19,
-          "page_position": 88.6
+          "page_impressions": 26,
+          "page_position": 58
         }
       ],
       "rank": 15,
@@ -1841,16 +1847,16 @@
       "page": "/houston-tx/",
       "page_kind": "other",
       "page_intent": "other",
-      "impressions": 3,
+      "impressions": 2,
       "best_position": 35,
-      "weighted_position": 37.7,
+      "weighted_position": 37,
       "top_query": "dentist credentials review houston",
       "query_count": 2,
       "queries": [
         {
           "query": "dentist credentials review houston",
           "route": "/houston-tx/",
-          "impressions": 2,
+          "impressions": 1,
           "position": 39
         },
         {
@@ -1863,9 +1869,9 @@
       "pages": [
         {
           "route": "/houston-tx/",
-          "family_impressions": 3,
-          "page_impressions": 71,
-          "page_position": 51.3
+          "family_impressions": 2,
+          "page_impressions": 53,
+          "page_position": 50.3
         }
       ],
       "rank": 16,
@@ -1882,18 +1888,12 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 3,
+      "impressions": 2,
       "best_position": 40,
-      "weighted_position": 60,
-      "top_query": "colorado dental consulting",
-      "query_count": 3,
+      "weighted_position": 55,
+      "top_query": "texas dental consulting",
+      "query_count": 2,
       "queries": [
-        {
-          "query": "colorado dental consulting",
-          "route": "/states/CO/",
-          "impressions": 1,
-          "position": 70
-        },
         {
           "query": "texas dental consulting",
           "route": "/states/TX/",
@@ -1909,22 +1909,16 @@
       ],
       "pages": [
         {
-          "route": "/states/CO/",
-          "family_impressions": 1,
-          "page_impressions": 43,
-          "page_position": 50
-        },
-        {
           "route": "/states/TX/",
           "family_impressions": 1,
-          "page_impressions": 48,
-          "page_position": 55.7
+          "page_impressions": 44,
+          "page_position": 55.3
         },
         {
           "route": "/states/WA/",
           "family_impressions": 1,
-          "page_impressions": 11,
-          "page_position": 41.2
+          "page_impressions": 13,
+          "page_position": 41.3
         }
       ],
       "rank": 17,
@@ -1933,6 +1927,41 @@
       "strengthened_pages": [],
       "status": "not_top_family",
       "reason": "rank 17 of 21 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "topic:veneers @ /guides/veneers/",
+      "intent": "topic:veneers",
+      "head_term": "topic:veneers",
+      "page": "/guides/veneers/",
+      "page_kind": "guide",
+      "page_intent": "topic:veneers",
+      "impressions": 2,
+      "best_position": 86.5,
+      "weighted_position": 86.5,
+      "top_query": "veneer treatment guide",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "veneer treatment guide",
+          "route": "/guides/veneers/",
+          "impressions": 2,
+          "position": 86.5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/veneers/",
+          "family_impressions": 2,
+          "page_impressions": 3,
+          "page_position": 60
+        }
+      ],
+      "rank": 18,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 18 of 21 by impressions; no page at position <= 15"
     },
     {
       "family": "evidence checklist @ /guides/how-to-choose/",
@@ -1958,16 +1987,16 @@
         {
           "route": "/guides/how-to-choose/",
           "family_impressions": 1,
-          "page_impressions": 182,
-          "page_position": 67.9
+          "page_impressions": 200,
+          "page_position": 67.4
         }
       ],
-      "rank": 18,
+      "rank": 19,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 18 of 21 by impressions; no page at position <= 15"
+      "reason": "rank 19 of 21 by impressions; no page at position <= 15"
     },
     {
       "family": "other @ /next-steps/",
@@ -1997,12 +2026,12 @@
           "page_position": 1
         }
       ],
-      "rank": 19,
+      "rank": 20,
       "basis": [],
       "qualifies": false,
       "strengthened_pages": [],
       "status": "not_top_family",
-      "reason": "rank 19 of 21 by impressions; no page at position <= 15"
+      "reason": "rank 20 of 21 by impressions; no page at position <= 15"
     },
     {
       "family": "topic:ocala-dental-new-patient-specials-compared @ /guides/ocala-dental-new-patient-specials-compared/",
@@ -2032,7 +2061,7 @@
           "page_position": 10.6
         }
       ],
-      "rank": 20,
+      "rank": 21,
       "basis": [
         "ranking_page"
       ],
@@ -2042,41 +2071,6 @@
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json has no search_strengthening listed in strengthened_pages.json"
-    },
-    {
-      "family": "topic:veneers @ /guides/veneers/",
-      "intent": "topic:veneers",
-      "head_term": "topic:veneers",
-      "page": "/guides/veneers/",
-      "page_kind": "guide",
-      "page_intent": "topic:veneers",
-      "impressions": 1,
-      "best_position": 86,
-      "weighted_position": 86,
-      "top_query": "veneer treatment guide",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "veneer treatment guide",
-          "route": "/guides/veneers/",
-          "impressions": 1,
-          "position": 86
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/veneers/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 86
-        }
-      ],
-      "rank": 21,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 21 of 21 by impressions; no page at position <= 15"
     }
   ]
 }
