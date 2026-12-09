@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-08..2026-12-05",
-  "gsc_collected_at": "2026-12-08T03:22:09+00:00",
+  "gsc_window": "2026-11-09..2026-12-06",
+  "gsc_collected_at": "2026-12-09T00:32:29+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,13 +17,13 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 102,
+      "impressions": 107,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 11,
+      "impressions": 13,
       "status": "no_page"
     },
     {
@@ -53,17 +53,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 102,
+      "impressions": 107,
       "best_position": 68,
-      "weighted_position": 81.2,
+      "weighted_position": 81.1,
       "top_query": "uscis medical exam",
       "query_count": 24,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 23,
-          "position": 86.3
+          "impressions": 26,
+          "position": 85.8
         },
         {
           "query": "uscis immigration medical exam",
@@ -74,14 +74,14 @@
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 10,
-          "position": 76.3
+          "impressions": 11,
+          "position": 76.2
         },
         {
           "query": "immigration medical exam form",
           "route": "/",
-          "impressions": 8,
-          "position": 74
+          "impressions": 9,
+          "position": 74.8
         },
         {
           "query": "uscis medical",
@@ -207,9 +207,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 102,
-          "page_impressions": 122,
-          "page_position": 79
+          "family_impressions": 107,
+          "page_impressions": 127,
+          "page_position": 79.1
         }
       ],
       "rank": 1,
@@ -228,11 +228,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 11,
+      "impressions": 13,
       "best_position": 62,
-      "weighted_position": 75.1,
+      "weighted_position": 74.5,
       "top_query": "uscis vermont",
-      "query_count": 10,
+      "query_count": 12,
       "queries": [
         {
           "query": "uscis vermont",
@@ -265,6 +265,12 @@
           "position": 86
         },
         {
+          "query": "seattle uscis office",
+          "route": "/states/WA/",
+          "impressions": 1,
+          "position": 76
+        },
+        {
           "query": "south carolina immigration office",
           "route": "/states/SC/",
           "impressions": 1,
@@ -273,6 +279,12 @@
         {
           "query": "uscis charleston",
           "route": "/states/SC/",
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "uscis providence",
+          "route": "/states/RI/",
           "impressions": 1,
           "position": 67
         },
@@ -310,15 +322,21 @@
         },
         {
           "route": "/states/WA/",
-          "family_impressions": 2,
-          "page_impressions": 2,
-          "page_position": 80.5
+          "family_impressions": 3,
+          "page_impressions": 3,
+          "page_position": 79
         },
         {
           "route": "/states/NH/",
           "family_impressions": 1,
           "page_impressions": 2,
           "page_position": 44
+        },
+        {
+          "route": "/states/RI/",
+          "family_impressions": 1,
+          "page_impressions": 3,
+          "page_position": 49.7
         }
       ],
       "rank": 2,
@@ -354,8 +372,8 @@
         {
           "route": "/",
           "family_impressions": 3,
-          "page_impressions": 122,
-          "page_position": 79
+          "page_impressions": 127,
+          "page_position": 79.1
         }
       ],
       "rank": 3,
@@ -389,8 +407,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 122,
-          "page_position": 79
+          "page_impressions": 127,
+          "page_position": 79.1
         }
       ],
       "rank": 4,
