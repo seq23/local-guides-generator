@@ -1,5 +1,9 @@
 # Changelog
 
+# 2026-12-09
+
+- Revalidated core contracts and inventories (rotating focus: Neuro Evaluation Guides).
+- Updated Verification & Updates page and machine-readable snapshot.
 # 2026-12-08
 
 - Revalidated core contracts and inventories (rotating focus: Hormone Optimization Guides).
