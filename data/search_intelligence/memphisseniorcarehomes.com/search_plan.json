@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-11-08..2026-12-05",
+  "gsc_window": "2026-11-09..2026-12-06",
   "totals": {
-    "clicks": 5,
-    "impressions": 9311,
-    "ctr": 0.0005,
-    "position": 56
+    "clicks": 15,
+    "impressions": 10443,
+    "ctr": 0.0014,
+    "position": 56.1
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 53,
+      "family_impressions": 54,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json",
-      "impressions": 130,
+      "impressions": 128,
       "clicks": 0,
-      "position": 5.9,
+      "position": 6.5,
       "strengthened": true
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 10,
+      "family_impressions": 9,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_assisted-living-cost-memphis.json",
-      "impressions": 27,
+      "impressions": 30,
       "clicks": 0,
-      "position": 12.2,
+      "position": 13.2,
       "strengthened": true
     },
     {
@@ -46,7 +46,7 @@
       "source": "data/page_sets/examples/senior_living_global_pages/guides_hospital-discharge-to-assisted-living-memphis.json",
       "impressions": 27,
       "clicks": 0,
-      "position": 8.3,
+      "position": 8.4,
       "strengthened": false
     },
     {
@@ -69,14 +69,14 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Discovered - currently not indexed": 1,
+      "Discovered - currently not indexed": 2,
       "Submitted and indexed": 191,
-      "URL is unknown to Google": 2
+      "URL is unknown to Google": 1
     },
     "buckets": {
-      "discovered_not_indexed": 1,
+      "discovered_not_indexed": 2,
       "indexed": 191,
-      "unknown": 2
+      "unknown": 1
     }
   }
 }
