@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
 import vm from 'node:vm';
 const require = createRequire(import.meta.url);
@@ -43,9 +44,11 @@ test('the installer removes old blanket tags, preserves real conversion tags, an
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sr-clarity-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const dir of ['scripts/lib', 'data', 'dist']) fs.mkdirSync(path.join(root, dir), { recursive: true });
-  for (const file of ['scripts/install_clarity.js', 'scripts/lib/search_readiness_policy.js', 'data/search_title_copy.json']) {
+  for (const file of ['scripts/install_clarity.js', 'scripts/lib/search_readiness_policy.js', 'scripts/lib/html_text.js', 'data/search_title_copy.json']) {
     fs.copyFileSync(new URL(`../../${file}`, import.meta.url), path.join(root, file));
   }
+  // The HTML helper reads pages with htmlparser2: give the copy the repo's installed packages.
+  fs.symlinkSync(fileURLToPath(new URL('../../node_modules', import.meta.url)), path.join(root, 'node_modules'), 'dir');
   fs.writeFileSync(path.join(root, 'data/clarity_projects.json'), JSON.stringify({ projects: { 'memphisseniorcarehomes.com': 'yxahwpnfgl' } }));
   fs.writeFileSync(path.join(root, 'data/site.json'), JSON.stringify({ siteUrl: 'https://memphisseniorcarehomes.com' }));
   const tag = '<script data-clarity-loader src="/assets/clarity-loader.js" defer></script>';
@@ -162,6 +165,8 @@ test('newly measured demand is a named note, never a block on the daily Search C
   // Copied, not linked: a validator resolves its ROOT from its real path.
   fs.cpSync(path.join(repo, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
   fs.cpSync(path.join(repo, 'data'), path.join(dir, 'data'), { recursive: true });
+  // Packages are linked (scripts/lib/html_text.js reads pages with htmlparser2).
+  fs.symlinkSync(path.join(repo, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
   // A host with no search site, so the run checks sources and skips dist.
   fs.writeFileSync(path.join(dir, 'data/site.json'), JSON.stringify({ siteUrl: 'https://example.invalid' }));
   // Any guide family the committed data serves today; the daily measurement

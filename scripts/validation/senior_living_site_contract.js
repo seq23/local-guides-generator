@@ -38,6 +38,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 const ROOT = path.join(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
@@ -77,7 +78,7 @@ const PRICES = ['$249/month', '$800', "One month's rent"];
 const AI_AGENTS = ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
 const problems = [];
 const read = (f) => fs.readFileSync(f, 'utf8');
-const text = (h) => String(h || '').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+const text = (h) => textOf(h, { skip: ['script'], decode: false, collapse: false }).replace(/&[a-z#0-9]+;/gi, ' ');
 const words = (h) => text(h).split(/\s+/).filter(Boolean).length;
 const slot = (city, zip) => `<form id="senior-intake" aria-label="Senior care matching" data-vertical="senior-living" data-city="${city}" data-zip="${zip}"></form><script src="/assets/senior-intake.js" defer></script>`;
 const section = (html, attr) => { const m = html.match(new RegExp(`<section[^>]*${attr}[^>]*>[\\s\\S]*?</section>`)); return m ? m[0] : ''; };

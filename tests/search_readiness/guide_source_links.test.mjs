@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { linkNamedSources } = require('../../scripts/lib/guide_source_links.js');
+const { textOf } = require('../../scripts/lib/html_text.js');
 
-const text = (h) => h.replace(/<[^>]+>/g, '');
+const text = (h) => textOf(h, { sep: '', decode: false, collapse: false });
 const hrefs = (h) => [...h.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
 
 test('a named court fee schedule and statute are linked, words unchanged', () => {

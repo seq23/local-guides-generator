@@ -25,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const DF = require('../search_intelligence/demand_families');
 const { ROOT, DIST, activeHost, pages } = require('./lib_site_dist');
+const { textOf } = require('../lib/html_text');
 
 function fail(msg) { console.error(`DEMAND FAMILIES FAIL: ${msg}`); process.exit(1); }
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -117,7 +118,7 @@ for (const e of expect) {
   const fileRel = path.join(e.route.replace(/^\/|\/$/g, ''), 'index.html');
   const html = byFile.get(fileRel);
   if (!html) fail(`${host}${e.route} is strengthened but ${path.relative(ROOT, DIST)}/${fileRel} was not rendered`);
-  const h1 = ((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").trim();
+  const h1 = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '', { sep: '', decode: { named: { amp: '&' } }, collapse: false }).trim();
   let wantH1 = e.h1; let wantFaq = e.faq;
   if (e.template) {
     const name = (html.match(/data-search-strengthening="state_hub"><h2>How to choose [^<]* in ([^<]+)<\/h2>/) || [])[1];

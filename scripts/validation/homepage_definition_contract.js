@@ -19,6 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { DIST, ROOT } = require('./lib_site_dist');
+const { textOf } = require('../lib/html_text');
 
 function fail(msg) { console.error(`HOMEPAGE DEFINITION FAIL: ${msg}`); process.exit(1); }
 
@@ -37,7 +38,7 @@ const m = defs[0].match(/^(<p[^>]*>)([\s\S]*?)<\/p>$/i);
 if (!/class="[^"]*\bsite-definition\b/.test(m[1])) fail(`definition paragraph lacks class site-definition: ${m[1]}`);
 const about = html.match(/<section[^>]*data-home-about-block="true"[^>]*>[\s\S]*?<\/section>/i);
 if (!about || !about[0].includes(defs[0])) fail('definition paragraph is not inside the About section (data-home-about-block)');
-const text = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const text = textOf(m[2], { sep: '', decode: false });
 const words = text.split(' ').length;
 if (words < 40 || words > 60) fail(`definition is ${words} words, need 40-60`);
 if (!text.startsWith(`${brand} is `)) fail(`definition must open "${brand} is ...": "${text.slice(0, 60)}"`);

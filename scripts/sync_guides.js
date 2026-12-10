@@ -24,6 +24,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { textOf } = require("./lib/html_text");
 
 function ensureDir(p) {
   fs.mkdirSync(p, { recursive: true });
@@ -52,20 +53,9 @@ function normalizeRouteToSlug(route) {
 
 function stripHtmlToText(html) {
   if (!html || typeof html !== "string") return "";
-  // Remove scripts/styles
-  let s = html.replace(/<script[\s\S]*?<\/script>/gi, " ");
-  s = s.replace(/<style[\s\S]*?<\/style>/gi, " ");
-  // Replace breaks/paras with newlines
-  s = s.replace(/<\/(p|div|section|li|h\d)>/gi, "\n");
-  // Drop tags
-  s = s.replace(/<[^>]+>/g, " ");
-  // Decode a few entities minimally
-  s = s.replace(/&nbsp;/g, " ");
-  s = s.replace(/&amp;/g, "&");
-  s = s.replace(/&lt;/g, "<");
-  s = s.replace(/&gt;/g, ">");
-  s = s.replace(/&#39;/g, "'");
-  s = s.replace(/&quot;/g, "\"");
+  // Text outside scripts/styles; paragraph-like ends become newlines; a few entities decoded once.
+  const breaks = Object.fromEntries(['p', 'div', 'section', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((t) => [t, '\n']));
+  let s = textOf(html, { ends: breaks, collapse: false });
   // Collapse whitespace
   s = s.replace(/[ \t]+\n/g, "\n");
   s = s.replace(/\n{3,}/g, "\n\n");

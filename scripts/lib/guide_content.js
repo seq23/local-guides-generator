@@ -1,4 +1,5 @@
 'use strict';
+const { textOf, BASIC_ENTITIES } = require('./html_text');
 
 // Extract only authored material. Never manufacture a price, a credential, a
 // source, or a generic answer to fill a missing editorial field.
@@ -62,7 +63,7 @@ function openingFaqFromSource(html, entry, printed) {
 }
 // Is this sentence already in that HTML? Tags and spacing ignored; short labels never count.
 function alreadyPrinted(html, sentence) {
-  const norm = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+  const norm = (s) => textOf(s, { skip: [], decode: { named: { ...BASIC_ENTITIES, rsquo: "'" } } }).toLowerCase();
   const needle = norm(sentence);
   return needle.length >= 25 && norm(html).includes(needle);
 }

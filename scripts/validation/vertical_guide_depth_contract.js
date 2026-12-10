@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 // Exact retained routes come from the reviewed kept ledger. Zero routes fail;
 // disappearing and unexpected guides both fail, regardless of the count.
@@ -35,14 +36,9 @@ function checkRetired(repoRoot, vertical, rule, routes, issues) {
 }
 
 function wordsFromHtml(html) {
-  return String(html || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  return textOf(html, { decode: false })
     .replace(/&[a-z#0-9]+;/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(' ')
+    .split(/\s+/)
     .filter(Boolean).length;
 }
 

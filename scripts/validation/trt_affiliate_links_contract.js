@@ -29,13 +29,14 @@ const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
 const aff = require('../lib/trt_affiliates');
+const { decodeEntities } = require('../lib/html_text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const AFFILIATE_HOST_RE = /(^|\.)(ultalabtests\.com|prescribedrx\.com)$/i;
 const RANKING_RE = /\b(best|top[- ]rated|#1|number one|leading|highest[- ]rated|ranked|ranking|top pick)\b/i;
 
 function strip(s) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim(); }
-function decode(s) { return String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function decode(s) { return decodeEntities(s, { named: { amp: '&', quot: '"' } }); }
 function attr(tag, name) { const m = tag.match(new RegExp('\\s' + name + '="([^"]*)"', 'i')); return m ? decode(m[1]) : null; }
 
 /** Every <a> whose href points at, or carries, an affiliate domain. */

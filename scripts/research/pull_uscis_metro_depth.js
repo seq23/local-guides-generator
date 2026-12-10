@@ -20,6 +20,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 const DIR = path.join(__dirname, '..', '..', 'data', 'city_content', 'uscis_medical');
 const LOCATOR_TYPE = '41091'; // dataTypeNum the USCIS page passes to its own locator
@@ -74,11 +75,7 @@ async function pullLocator(metro) {
 }
 
 function pageText(html) {
-  return String(html)
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&#039;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ');
+  return textOf(html, { decode: { named: { amp: '&', apos: "'", quot: '"', nbsp: ' ' } } });
 }
 
 async function pullPrices(metro) {

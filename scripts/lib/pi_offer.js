@@ -1,4 +1,5 @@
 'use strict';
+const { removeElements } = require('./html_text');
 
 /**
  * THE ACCIDENT GUIDES' OFFER TO LAW FIRMS: the one place it is written for the site.
@@ -85,7 +86,7 @@ function applyToForProvidersHtml(html) {
   if (!inquiryText.test(inquiry)) throw new Error('pi_offer: for-providers inquiry section has no lead line to rewrite');
   out = out.split(inquiry).join(inquiry.replace(inquiryText, INQUIRY_TEXT));
   // What a law firm reads must offer no exclusivity anywhere in the visible page.
-  const visible = out.replace(/<script[\s\S]*?<\/script>/g, '');
+  const visible = removeElements(out, 'script');
   if (/exclusive(?! listing)|buyout|one featured slot/i.test(visible.replace(/not(?: |%20)exclusive/gi, ''))) {
     throw new Error('pi_offer: the PI for-providers page still offers exclusivity after the rewrite');
   }

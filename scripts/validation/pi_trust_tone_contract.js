@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 const REQUIRED_DISCLAIMER = 'Educational only. Not legal advice. No endorsements or rankings.';
 // Legal-risk wording: a promise of an outcome or a dollar figure on a PI page.
@@ -64,13 +65,10 @@ function feeSentences(text) {
 const LAWYER_SUPERLATIVE_RE = /\b(best|top|top-rated|expert|leading|premier)[”"]?\s+(?:[a-z-]+\s+){0,2}(lawyers?|attorneys?|law firms?|firms?|counsel)\b|\bwho (is|are) the best\b/i;
 
 function visibleText(html) {
-  return String(html)
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    // A cell, item, heading or paragraph end is a boundary: "Expert witnesses" in one table
-    // cell and "Attorney time" in the next are not one phrase.
-    .replace(/<\/(td|th|li|p|h[1-6]|div|tr|dt|dd|summary|section|a|button|label|option)>/gi, " | ")
-    .replace(/<[^>]+>/g, " ")
+  // A cell, item, heading or paragraph end is a boundary: "Expert witnesses" in one table
+  // cell and "Attorney time" in the next are not one phrase.
+  const ends = Object.fromEntries(['td', 'th', 'li', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'tr', 'dt', 'dd', 'summary', 'section', 'a', 'button', 'label', 'option'].map((t) => [t, ' | ']));
+  return textOf(html, { ends, decode: false, collapse: false })
     .replace(/&[a-z#0-9]+;/gi, " ")
     .replace(/\s+/g, " ");
 }

@@ -16,6 +16,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { textOf } = require("./lib/html_text");
 
 function _findFirstExisting(paths) {
   for (const x of (paths || [])) {
@@ -32,19 +33,7 @@ function readJson(p) {
 }
 
 function norm(s) {
-  return String(s || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, "\"")
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
+  return textOf(s).toLowerCase();
 }
 
 function parseGuideBodiesFromMaster(mdText) {

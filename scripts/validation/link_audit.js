@@ -73,6 +73,7 @@ const RAW_BLOCK_OR_TAG_RE = /(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/sty
 const DEAD_LIST_PATH = path.join('config', 'dead_outbound_urls.json');
 const QUERY_ALLOW_PATH = path.join('config', 'internal_query_allowlist.json');
 const internalQueryPolicy = require('../lib/internal_query_policy');
+const { removeElements, decodeEntities } = require('../lib/html_text');
 const A_TAG_RE = /<a\b[^>]*>/gi;
 
 function normUrl(u) {
@@ -186,9 +187,7 @@ const NON_PATH_RE = /^(?:https?:|mailto:|tel:|sms:|data:|javascript:|#|\/\/)/i;
 function decodeHref(raw) {
   // Rendered hrefs are HTML-escaped (&amp; between query params). Only the
   // path matters here, but decode first so nothing odd survives into it.
-  return String(raw)
-    .replace(/&amp;/g, '&')
-    .replace(/&#38;/g, '&');
+  return decodeEntities(raw, { named: { amp: '&' } });
 }
 
 function collectHtmlFiles(root) {
@@ -339,7 +338,7 @@ function run(ctx) {
       if (ck !== null && ck !== selfK && !notIndexable.has(selfK)) notIndexable.set(selfK, `canonical points to /${ck}`);
     }
     // Crawl graph: only <a href> outside <script>, the links a crawler follows.
-    const crawlable = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    const crawlable = removeElements(html, 'script');
     for (const tagMatch of crawlable.matchAll(A_TAG_RE)) {
       const hm = tagMatch[0].match(/\bhref=["']([^"']+)["']/i);
       if (!hm) continue;

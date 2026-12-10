@@ -29,6 +29,7 @@ const fs = require('fs');
 const path = require('path');
 const { scoped } = require('../lib/search_readiness_policy');
 const { hardFloor, judgeLength } = require('./lib/floors');
+const { decodeEntities: decodeOnce } = require('../lib/html_text');
 
 const TITLE_MIN = 30;
 const TITLE_MAX = 70;
@@ -42,14 +43,7 @@ const distRoot = path.join(repoRoot, process.env.PAGES_OUT_DIR || 'dist');
 const SKIP_FILES = new Set(['404.html']);
 
 function decodeEntities(s) {
-  return String(s)
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
+  return decodeOnce(s, { named: { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }, hex: true });
 }
 
 function collectHtmlFiles(root) {
