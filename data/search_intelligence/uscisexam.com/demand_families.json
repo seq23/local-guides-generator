@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-09..2026-12-06",
-  "gsc_collected_at": "2026-12-09T00:32:29+00:00",
+  "gsc_window": "2026-11-10..2026-12-07",
+  "gsc_collected_at": "2026-12-10T04:42:43+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 107,
+      "impressions": 115,
       "status": "no_page"
     },
     {
@@ -29,7 +29,7 @@
     {
       "rank": 3,
       "family": "cost @ /",
-      "impressions": 3,
+      "impressions": 4,
       "status": "below_impression_floor"
     },
     {
@@ -42,7 +42,7 @@
       "rank": 5,
       "family": "cost @ /guides/uscis-fees-timelines-and-what-to-ask/",
       "impressions": 1,
-      "status": "not_strengthened"
+      "status": "below_impression_floor"
     }
   ],
   "families": [
@@ -53,17 +53,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 107,
-      "best_position": 68,
-      "weighted_position": 81.1,
+      "impressions": 115,
+      "best_position": 53,
+      "weighted_position": 80.8,
       "top_query": "uscis medical exam",
-      "query_count": 24,
+      "query_count": 26,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 26,
-          "position": 85.8
+          "impressions": 28,
+          "position": 86.1
         },
         {
           "query": "uscis immigration medical exam",
@@ -74,20 +74,26 @@
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 11,
-          "position": 76.2
+          "impressions": 12,
+          "position": 75.1
         },
         {
           "query": "immigration medical exam form",
           "route": "/",
-          "impressions": 9,
-          "position": 74.8
+          "impressions": 10,
+          "position": 75.6
         },
         {
           "query": "uscis medical",
           "route": "/",
           "impressions": 6,
           "position": 83.5
+        },
+        {
+          "query": "uscis medical exam requirements",
+          "route": "/",
+          "impressions": 6,
+          "position": 79.7
         },
         {
           "query": "i 693 medical exam",
@@ -102,28 +108,22 @@
           "position": 80.4
         },
         {
-          "query": "uscis medical exam requirements",
-          "route": "/",
-          "impressions": 5,
-          "position": 80.6
-        },
-        {
           "query": "uscis civil surgeon",
           "route": "/",
           "impressions": 4,
           "position": 71.8
         },
         {
+          "query": "civil surgeon uscis",
+          "route": "/",
+          "impressions": 3,
+          "position": 70.7
+        },
+        {
           "query": "uscis medical examination",
           "route": "/",
           "impressions": 3,
           "position": 68.7
-        },
-        {
-          "query": "civil surgeon uscis",
-          "route": "/",
-          "impressions": 2,
-          "position": 77.5
         },
         {
           "query": "medical exam uscis form",
@@ -186,6 +186,12 @@
           "position": 74
         },
         {
+          "query": "uscis immigration medical exam form",
+          "route": "/",
+          "impressions": 1,
+          "position": 93
+        },
+        {
           "query": "uscis md",
           "route": "/",
           "impressions": 1,
@@ -202,14 +208,20 @@
           "route": "/",
           "impressions": 1,
           "position": 76
+        },
+        {
+          "query": "uscis surgeon",
+          "route": "/",
+          "impressions": 1,
+          "position": 53
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 107,
-          "page_impressions": 127,
-          "page_position": 79.1
+          "family_impressions": 115,
+          "page_impressions": 133,
+          "page_position": 80.5
         }
       ],
       "rank": 1,
@@ -329,14 +341,14 @@
         {
           "route": "/states/NH/",
           "family_impressions": 1,
-          "page_impressions": 2,
-          "page_position": 44
+          "page_impressions": 1,
+          "page_position": 86
         },
         {
           "route": "/states/RI/",
           "family_impressions": 1,
-          "page_impressions": 3,
-          "page_position": 49.7
+          "page_impressions": 2,
+          "page_position": 74
         }
       ],
       "rank": 2,
@@ -355,25 +367,31 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 3,
-      "best_position": 85,
-      "weighted_position": 85,
+      "impressions": 4,
+      "best_position": 64,
+      "weighted_position": 79.8,
       "top_query": "uscis medical exam cost",
-      "query_count": 1,
+      "query_count": 2,
       "queries": [
         {
           "query": "uscis medical exam cost",
           "route": "/",
           "impressions": 3,
           "position": 85
+        },
+        {
+          "query": "i-693 medical exam cost",
+          "route": "/",
+          "impressions": 1,
+          "position": 64
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 3,
-          "page_impressions": 127,
-          "page_position": 79.1
+          "family_impressions": 4,
+          "page_impressions": 133,
+          "page_position": 80.5
         }
       ],
       "rank": 3,
@@ -381,7 +399,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "below_impression_floor",
-      "reason": "3 impressions < 5"
+      "reason": "4 impressions < 5"
     },
     {
       "family": "choose a provider @ /",
@@ -407,8 +425,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 127,
-          "page_position": 79.1
+          "page_impressions": 133,
+          "page_position": 80.5
         }
       ],
       "rank": 4,
@@ -442,20 +460,16 @@
         {
           "route": "/guides/uscis-fees-timelines-and-what-to-ask/",
           "family_impressions": 1,
-          "page_impressions": 2,
-          "page_position": 11.5
+          "page_impressions": 1,
+          "page_position": 13
         }
       ],
       "rank": 5,
-      "basis": [
-        "ranking_page"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [
-        "/guides/uscis-fees-timelines-and-what-to-ask/"
-      ],
-      "status": "not_strengthened",
-      "reason": "data/page_sets/examples/uscis_medical_global_pages/guides_uscis-fees-timelines-and-what-to-ask.json has no search_strengthening listed in strengthened_pages.json"
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "below_impression_floor",
+      "reason": "1 impressions < 5"
     }
   ]
 }

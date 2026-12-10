@@ -1,44 +1,28 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-09..2026-12-06",
+  "gsc_window": "2026-11-10..2026-12-07",
   "totals": {
     "clicks": 0,
-    "impressions": 144,
+    "impressions": 149,
     "ctr": 0,
-    "position": 77.8
+    "position": 79.7
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
-  "strengthening_candidates": [
-    {
-      "route": "/guides/uscis-fees-timelines-and-what-to-ask/",
-      "family": "cost @ /guides/uscis-fees-timelines-and-what-to-ask/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 1,
-      "source": "data/page_sets/examples/uscis_medical_global_pages/guides_uscis-fees-timelines-and-what-to-ask.json",
-      "impressions": 2,
-      "clicks": 0,
-      "position": 11.5,
-      "strengthened": false
-    }
-  ],
-  "not_yet_strengthened": [
-    "/guides/uscis-fees-timelines-and-what-to-ask/"
-  ],
+  "strengthening_candidates": [],
+  "not_yet_strengthened": [],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 31,
-      "Discovered - currently not indexed": 59,
+      "Crawled - currently not indexed": 30,
+      "Discovered - currently not indexed": 68,
       "Submitted and indexed": 30,
-      "URL is unknown to Google": 67
+      "URL is unknown to Google": 59
     },
     "buckets": {
-      "crawled_not_indexed": 31,
-      "discovered_not_indexed": 59,
+      "crawled_not_indexed": 30,
+      "discovered_not_indexed": 68,
       "indexed": 30,
-      "unknown": 67
+      "unknown": 59
     }
   }
 }
