@@ -10,6 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { scriptBodies } = require('../lib/html_text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 function fail(msg) { console.error(`SITE HYGIENE REGISTRY FAIL: ${msg}`); process.exit(1); }
@@ -41,7 +42,8 @@ if (!fs.existsSync(path.join(ROOT, reg.indexnow_key_file))) fail(`IndexNow key f
 const homes = fs.readdirSync(path.join(ROOT, 'data/page_sets/examples')).filter((d) => /_global_pages$/.test(d) && !/^starter/.test(d));
 for (const d of homes) {
   const p = path.join(ROOT, 'data/page_sets/examples', d, 'home.json');
-  if (fs.existsSync(p) && !read(path.relative(ROOT, p)).includes(reg.homepage_definition_marker.replace(/"/g, '\\"'))) fail(`${d}/home.json lost its definition paragraph`);
+  // home.json holds the marker as a JSON string, so look for its JSON-encoded form.
+  if (fs.existsSync(p) && !read(path.relative(ROOT, p)).includes(JSON.stringify(reg.homepage_definition_marker).slice(1, -1))) fail(`${d}/home.json lost its definition paragraph`);
 }
 console.log(`SITE HYGIENE REGISTRY CONTRACT PASS (${reg.build_steps.length} steps, ${Object.keys(reg.validators).length} validators, ${homes.length} homes)`);
 
@@ -59,7 +61,7 @@ console.log(`SITE HYGIENE REGISTRY CONTRACT PASS (${reg.build_steps.length} step
     if (!fs.existsSync(path.join(ROOT, step))) fail(`${step} missing`);
     if (!wf.includes(step)) fail(`${si.workflow} no longer runs ${step}`);
   }
-  if (!new RegExp(`git add [^\\n]*${si.workflow_commits.replace(/\//g, '\\/')}`).test(wf)) fail(`${si.workflow} no longer commits ${si.workflow_commits}`);
+  if (!new RegExp(`git add [^\\n]*${RegExp.escape(si.workflow_commits)}`).test(wf)) fail(`${si.workflow} no longer commits ${si.workflow_commits}`);
   for (const s of si.sources) if (!fs.existsSync(path.join(ROOT, s))) fail(`search source ${s} missing`);
   const sites = JSON.parse(read('data/search_intelligence/sites.json')).sites;
   if (!sites.length) fail('sites.json lists no site');
@@ -160,7 +162,7 @@ console.log(`SITE HYGIENE REGISTRY CONTRACT PASS (${reg.build_steps.length} step
   // Exactly one FAQPage after the merge, carrying the page's questions.
   const { mergeFaqIntoJsonLd } = require(path.join(ROOT, 'scripts/search_intelligence/render_blocks.js'));
   const head = '<script type="application/ld+json">\n' + JSON.stringify([{ '@type': 'WebPage' }, { '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: 'q0' }] }]) + '\n</script>';
-  const merged = JSON.parse(mergeFaqIntoJsonLd(head, { search_strengthening: { faq: [{ q: 'q1', a: 'a1' }, { q: 'q2', a: 'a2' }] } }).replace(/^[\s\S]*?<script[^>]*>|<\/script>[\s\S]*$/g, ''));
+  const merged = JSON.parse(scriptBodies(mergeFaqIntoJsonLd(head, { search_strengthening: { faq: [{ q: 'q1', a: 'a1' }, { q: 'q2', a: 'a2' }] } }))[0].text);
   const faqs = merged.filter((n) => n['@type'] === 'FAQPage');
   if (faqs.length !== 1 || faqs[0].mainEntity.length !== 3) fail(`FAQ merge produced ${faqs.length} FAQPage node(s); a page must carry exactly one`);
   console.log(`SEARCH INTELLIGENCE REGISTRY PASS (${sites.length} sites, ${targets} measured targets, ${ctas.length} CTAs)`);

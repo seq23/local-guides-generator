@@ -50,6 +50,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { textOf, BASIC_ENTITIES } = require('./lib/html_text');
 
 const argv = process.argv.slice(2);
 const APPLY = argv.includes('--apply');
@@ -68,11 +69,11 @@ const MAX_SHARED = 3;
 const MIN_WORDS = 10;
 const MAX_CHARS = 320;
 
-const strip = (h) => String(h || '').replace(/<[^>]+>/g, ' ')
-  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-  .replace(/&#39;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&middot;/g, '·').replace(/&mdash;/g, '—')
+const strip = (h) => textOf(h, {
+  skip: [],
+  decode: { named: { ...BASIC_ENTITIES, rsquo: "'", ldquo: '"', rdquo: '"', middot: '·', mdash: '—' } },
+  collapse: false,
+})
   .replace(/\s+/g, ' ')
   // Removing <strong>Atlanta, GA</strong> leaves "Atlanta, GA , four things".
   .replace(/\s+([,.;:!?])/g, '$1')

@@ -6,6 +6,7 @@ const HOSTS = new Set(['uscisexam.com', 'dentistryguides.com', 'theaccidentguide
 // Reviewed search copy for long editorial headings. A missing/invalid registry
 // fails before the renderer writes anything; no automatic truncation or slug copy.
 const TITLE_COPY = require('../../data/search_title_copy.json');
+const { removeElements } = require('./html_text');
 function scoped(siteUrl) { return HOSTS.has(new URL(siteUrl).hostname); }
 function normalize(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -34,7 +35,7 @@ function brandedTitle(title, siteUrl, brandName, route = '') {
 }
 
 function formOrBuy(html, siteUrl) {
-  const content = String(html).replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const content = removeElements(html, ['script', 'style'], '', { comments: true });
   if (/<form\b/i.test(content)) return true;
   const anchors = content.match(/<a\b[^>]*>/gi) || [];
   return anchors.some((tag) => {

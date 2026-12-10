@@ -94,6 +94,7 @@ const CITY_CONTENT_DIR = path.join(DATA_DIR, "city_content");
 const templateText = require("./lib/template_text");
 const cityLocalFacts = require("./lib/city_local_facts");
 const { linkNamedSources } = require("./lib/guide_source_links");
+const { textOf, removeElements } = require("./lib/html_text");
 const PI_STATE_ATTORNEY_SELECTION_DEFAULTS_PATH = path.join(DATA_DIR, "pi_state_attorney_selection_defaults.json");
 const PI_CITY_ATTORNEY_SELECTION_OVERRIDES_PATH = path.join(DATA_DIR, "pi_city_attorney_selection_overrides.json");
 const US_STATES_PATH = path.join(DATA_DIR, "us_states.json");
@@ -455,7 +456,7 @@ function cleanLinksTo(html, target) {
 
 function pageHeading(html) {
   const m = String(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  return m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+  return m ? textOf(m[1], { sep: '', decode: false }) : '';
 }
 
 function addRelatedLink(parentFile, target, label) {
@@ -632,7 +633,7 @@ function cleanInboundSources(outDir) {
     if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) continue;
     if (robots.TEMPLATE_FALLBACK_MARKER.test(html) || noindexRoutes.has(robots.routeFor(outDir, f))) continue;
     const self = '/' + path.relative(outDir, path.dirname(f)).split(path.sep).join('/') + '/';
-    const body = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    const body = removeElements(html, 'script');
     for (const m of body.matchAll(/<a\b[^>]*?\bhref=["'](\/(?!\/)[^"'?#]*)["']/gi)) {
       let t = m[1];
       if (!t.endsWith('/') && !/\.[a-z0-9]{2,12}$/i.test(t)) t += '/';
@@ -3344,10 +3345,7 @@ function sponsorCardHtml(item) {
 }
 
 function injectSponsors(html, sponsorsByStack) {
-  const re = new RegExp(
-    '(<section[^>]*class="sponsor-stack"[^>]*data-sponsor-stack="([^"]+)"[^>]*>[\s\S]*?<div class="sponsor-items">)([\s\S]*?)(</div>)',
-    'g'
-  );
+  const re = /(<section[^>]*class="sponsor-stack"[^>]*data-sponsor-stack="([^"]+)"[^>]*>[\s\S]*?<div class="sponsor-items">)([\s\S]*?)(<\/div>)/g;
   return html.replace(re, (match, pre, key, inner, post) => {
     const items = sponsorsByStack && sponsorsByStack[key] ? sponsorsByStack[key] : [];
     if (!items || items.length === 0) return `${pre}${inner}${post}`;
@@ -3486,7 +3484,6 @@ function injectListings(html, listings, city, sponsor, pageSet) {
   directoryHtml += renderPiDirectoryTableHtml(piFirmListings(listings, city), sponsorUiEnabled);
 
   html = html.replace('<div id="verified-listings"></div>', '<div id="verified-listings">' + directoryHtml + '</div>');
-  html = html.replace('<div id="other-listings"></div>', '<div id="other-listings"></div>');
   return html;
 }
 

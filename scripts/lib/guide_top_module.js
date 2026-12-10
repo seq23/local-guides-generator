@@ -1,4 +1,5 @@
 'use strict';
+const { textOf, BASIC_ENTITIES } = require('./html_text');
 
 function escapeHtml(s) {
   return String(s || "")
@@ -31,7 +32,7 @@ function escapeHtml(s) {
 //
 // Guarded by tests/search_readiness/guide_top_module.test.mjs.
 function alreadyOnPage(html, sentence) {
-  const norm = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+  const norm = (s) => textOf(s, { skip: [], decode: { named: { ...BASIC_ENTITIES, rsquo: "'" } } }).toLowerCase();
   const needle = norm(sentence);
   if (!needle || needle.length < 25) return false;
   return norm(html).includes(needle);

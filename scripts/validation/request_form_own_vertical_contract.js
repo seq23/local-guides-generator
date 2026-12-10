@@ -33,6 +33,7 @@ const vm = require('vm');
 const cp = require('child_process');
 const siteLeadForm = require('../lib/site_lead_form');
 const { getPackKeyFromPageSet } = require('../lib/pack_site_config');
+const { scriptBodies } = require('../lib/html_text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const FN = path.join(ROOT, 'functions', 'api', 'request-assistance.js');
@@ -72,7 +73,7 @@ function checkForm(formHtml, vk, where) {
 function runRequestPageScript(pageHtml, { href, referrer }) {
   const doc = String(pageHtml || '');
   const form = (doc.match(/<form[^>]*id="request-assistance-form"[^>]*>[\s\S]*?<\/form>/i) || [])[0] || '';
-  const scripts = Array.from(doc.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)).map((m) => m[1]).filter((s) => s.includes("getElementById('vertical_key')") || s.includes('paramMap'));
+  const scripts = scriptBodies(doc).map((s) => s.text).filter((s) => s.includes("getElementById('vertical_key')") || s.includes('paramMap'));
   if (!scripts.length) throw new Error('request page has no attribution script');
   const els = {};
   for (const m of form.matchAll(/<input\b[^>]*\btype="hidden"[^>]*>/gi)) {

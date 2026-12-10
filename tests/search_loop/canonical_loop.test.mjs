@@ -15,10 +15,12 @@ if (!fs.existsSync(path.join(ENGINE_DIR, 'src', 'check.mjs'))) {
 
 // A throwaway root with only what the loop reads, so nothing in the repo is written.
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'canonical-loop-'));
-for (const rel of ['search-loop.config.json', 'data/contracts/velocity_vertical_aliases.json', 'data/cadence/policy.json', 'scripts/validation/pi_trust_tone_contract.js', 'scripts/validation/vertical_guide_depth_contract.js']) {
+for (const rel of ['search-loop.config.json', 'data/contracts/velocity_vertical_aliases.json', 'data/cadence/policy.json', 'scripts/validation/pi_trust_tone_contract.js', 'scripts/lib/html_text.js', 'scripts/validation/vertical_guide_depth_contract.js']) {
   fs.mkdirSync(path.dirname(path.join(TMP, rel)), { recursive: true });
   fs.copyFileSync(path.join(REPO, rel), path.join(TMP, rel));
 }
+// The copied validators read pages with htmlparser2 (scripts/lib/html_text.js): link the packages.
+fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(TMP, 'node_modules'), 'dir');
 const PI_DIR = 'data/page_sets/examples/pi_global_pages';
 fs.mkdirSync(path.join(TMP, PI_DIR), { recursive: true });
 fs.writeFileSync(path.join(TMP, PI_DIR, 'brain-injury.json'), JSON.stringify({ route: '/guides/brain-injury/', title: 'Brain Injury Claims and Records', main_html: '<p>brain injury claims records timeline</p>' }));

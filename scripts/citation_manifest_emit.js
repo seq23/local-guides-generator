@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('./lib/html_text');
 
 function walk(dir, acc) {
   for (const name of fs.readdirSync(dir)) {
@@ -36,7 +37,7 @@ function normalizeSpace(s) {
 }
 
 function stripTags(html) {
-  return normalizeSpace(String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+  return textOf(html);
 }
 
 function firstMatch(text, re) {

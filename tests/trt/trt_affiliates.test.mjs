@@ -69,7 +69,7 @@ test('ranking language in a block fails', () => {
 });
 
 test('the homepage must name TRT and menopause HRT and welcome women\'s HRT', () => {
-  const opt = '<form data-home-callback-form="true"><select><option>Hormone / Wellness Clinic</option><option>' + aff.WOMENS_HRT_PROVIDER_TYPE.replace("'", '&#39;') + '</option></select></form>';
+  const opt = '<form data-home-callback-form="true"><select><option>Hormone / Wellness Clinic</option><option>' + aff.WOMENS_HRT_PROVIDER_TYPE.replaceAll("'", '&#39;') + '</option></select></form>';
   const good = '<html><head><title>Guides: TRT, Menopause HRT</title><meta name="description" content="TRT and menopause HRT explained."></head><body><h1>TRT and menopause HRT</h1>' + labs + online + opt + '</body></html>';
   assert.deepEqual(contract.checkTrtHomepage(good), []);
   assert.match(contract.checkTrtHomepage(good.replace('<h1>TRT and menopause HRT</h1>', '<h1>TRT explained</h1>')).join('\n'), /H1 does not name menopause HRT/);

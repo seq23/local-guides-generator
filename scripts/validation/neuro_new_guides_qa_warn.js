@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 const REPO_ROOT = path.join(__dirname, '..', '..');
 const GUIDES_DIR = path.join(REPO_ROOT, 'data', 'page_sets', 'examples', 'neuro_global_pages');
@@ -18,19 +19,7 @@ const TARGETS = [
 ];
 
 function htmlToText(html) {
-  return String(html || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<\/p>/gi, '\n')
-    .replace(/<\/li>/gi, '\n')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+  return textOf(html);
 }
 
 const WORD_TARGET = 600;

@@ -24,6 +24,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('./html_text');
 
 const TEMPLATE_MIN_FILES = 3;
 
@@ -92,10 +93,7 @@ function decode(s) {
   });
 }
 function visibleText(html) {
-  return decode(String(html)
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return textOf(html, { skip: ['script', 'style', 'noscript'], decode: { named: ENTITIES, hex: true } });
 }
 /** <main> (else <article>, else the page without nav/header/footer) as text. */
 function bodyText(html) {

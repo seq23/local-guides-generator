@@ -15,6 +15,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { removeElements } = require('../lib/html_text');
 
 const ROOT = path.join(__dirname, '..', '..');
 const DIR = path.join(ROOT, 'data', 'page_sets', 'examples', 'senior_living_global_pages');
@@ -95,7 +96,7 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
     if (!html.includes('data-search-faq="true"')) problems.push(`${r}: built page has no visible FAQ section`);
     if (/<form\b|id="senior-intake"/.test(html)) problems.push(`${r}: guide must lead to the free binder without an intake form`);
     if (!html.includes('data-senior-binder-cta="true"') || !html.includes(`href="/resources/binders/" data-attr-qs="from=${encodeURIComponent(r)}"`)) problems.push(`${r}: guide must carry its exact source path through the shared attribution handoff`);
-    const visible = text(html.replace(/<script[\s\S]*?<\/script>/g, ' ')).replace(/\s+/g, ' ');
+    const visible = text(removeElements(html, 'script', ' ')).replace(/\s+/g, ' ');
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       let data; try { data = JSON.parse(m[1]); } catch { continue; }
       for (const node of [].concat(data)) {

@@ -101,7 +101,7 @@ test('the neuro homepage names evaluation and therapy, with two primary buttons 
   assert.match(html, /data-home-hero-cta="true">Find ADHD or autism therapy<\/a>/);
   assert.match(html, /data-provider-service-tag="Evaluation and therapy"/);
   for (const q of ['Do I need a diagnosis to start ADHD therapy?', 'Does insurance cover ADHD therapy?', 'Therapy, coaching or medication: which comes first for ADHD?']) {
-    assert.ok(html.includes('<h3>' + q.replace(/,/g, ',') + '</h3>'), `therapy question missing from the homepage: ${q}`);
+    assert.ok(html.includes('<h3>' + q + '</h3>'), `therapy question missing from the homepage: ${q}`);
   }
 });
 
