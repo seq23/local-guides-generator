@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+# Read-only token: the shared workflow (seq-bin @v1) itself asks for contents: read only.
+permissions:
+  contents: read
 jobs:
   ship-ready-baseline:
     uses: seq23/seq-bin/.github/workflows/ship-ready-baseline.yml@v1

@@ -23,6 +23,11 @@ concurrency:
   group: edge-cache
   cancel-in-progress: true
 
+# Read-only token: the job talks to Cloudflare with its own token; it only
+# checks out the repo from GitHub.
+permissions:
+  contents: read
+
 jobs:
   purge:
     if: github.ref == 'refs/heads/main'

@@ -11,6 +11,11 @@ on:
         default: ""
         type: string
 
+# Read-only token: the job checks out, builds and pings IndexNow/GSC with its
+# own secrets; artifact upload uses the runtime token. It writes nothing to the repo.
+permissions:
+  contents: read
+
 jobs:
   distribute:
     if: github.ref == 'refs/heads/main'

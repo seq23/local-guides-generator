@@ -9,6 +9,10 @@ on:
       - 'docs/START_HERE.md'
       - 'docs/LLM_PROMPTS.md'
       - 'scripts/build_starter_pack.js'
+# Read-only token: the job checks out and builds; it pushes nothing.
+permissions:
+  contents: read
+
 jobs:
   build-starter:
     timeout-minutes: 5  # ~3x median 0.1m over 8 green runs; fault detector, not a budget
