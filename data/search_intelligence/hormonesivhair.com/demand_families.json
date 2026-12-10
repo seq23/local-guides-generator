@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-11-09..2026-12-06",
-  "gsc_collected_at": "2026-12-09T00:27:52+00:00",
+  "gsc_window": "2026-11-10..2026-12-07",
+  "gsc_collected_at": "2026-12-10T04:38:40+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,31 +17,31 @@
     {
       "rank": 1,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 340,
+      "impressions": 342,
       "status": "not_strengthened"
     },
     {
       "rank": 2,
       "family": "topic:does-insurance-cover-testosterone-therapy @ /guides/does-insurance-cover-testosterone-therapy/",
-      "impressions": 95,
+      "impressions": 98,
       "status": "not_strengthened"
     },
     {
       "rank": 3,
-      "family": "provider business @ /guides/hormone-therapy-cost-what-is-published/",
+      "family": "cost @ /guides/hormone-therapy-cost-what-is-published/",
+      "impressions": 8,
+      "status": "not_strengthened"
+    },
+    {
+      "rank": 4,
+      "family": "cost @ /states/{STATE}/",
       "impressions": 8,
       "status": "intent_mismatch"
     },
     {
-      "rank": 4,
-      "family": "cost @ /guides/hormone-therapy-cost-what-is-published/",
-      "impressions": 7,
-      "status": "not_strengthened"
-    },
-    {
       "rank": 5,
-      "family": "cost @ /states/{STATE}/",
-      "impressions": 6,
+      "family": "provider business @ /guides/hormone-therapy-cost-what-is-published/",
+      "impressions": 8,
       "status": "intent_mismatch"
     }
   ],
@@ -53,53 +53,53 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 340,
+      "impressions": 342,
       "best_position": 3,
-      "weighted_position": 71.2,
+      "weighted_position": 71,
       "top_query": "testosterone therapy sioux falls",
       "query_count": 53,
       "queries": [
         {
           "query": "testosterone therapy sioux falls",
           "route": "/states/SD/",
-          "impressions": 71,
-          "position": 77.9
+          "impressions": 72,
+          "position": 78
         },
         {
           "query": "hormone therapy in wyoming",
           "route": "/states/WY/",
           "impressions": 32,
-          "position": 77.8
+          "position": 77
         },
         {
           "query": "low testosterone treatment in wyoming",
           "route": "/states/WY/",
           "impressions": 25,
-          "position": 62.2
+          "position": 61.6
         },
         {
           "query": "low testosterone treatments in wyoming",
           "route": "/states/WY/",
           "impressions": 22,
-          "position": 62
+          "position": 61.1
         },
         {
           "query": "low testosterone treatment in sioux falls",
           "route": "/states/SD/",
           "impressions": 21,
-          "position": 76.8
+          "position": 76.2
         },
         {
           "query": "personalized low testosterone treatments in wyoming",
           "route": "/states/WY/",
           "impressions": 21,
-          "position": 67.5
+          "position": 66.6
         },
         {
           "query": "low t treatment in wyoming",
           "route": "/states/WY/",
           "impressions": 19,
-          "position": 59.4
+          "position": 59.8
         },
         {
           "query": "testosterone optimization reston",
@@ -116,7 +116,7 @@
         {
           "query": "low testosterone treatments in washington",
           "route": "/states/WA/",
-          "impressions": 12,
+          "impressions": 13,
           "position": 68
         },
         {
@@ -130,6 +130,12 @@
           "route": "/states/CA/",
           "impressions": 5,
           "position": 89
+        },
+        {
+          "query": "hormone testing illinois",
+          "route": "/states/IL/",
+          "impressions": 5,
+          "position": 74.2
         },
         {
           "query": "hrt solutions in wyoming",
@@ -148,12 +154,6 @@
           "route": "/states/CT/",
           "impressions": 5,
           "position": 70.8
-        },
-        {
-          "query": "hormone testing illinois",
-          "route": "/states/IL/",
-          "impressions": 4,
-          "position": 74
         },
         {
           "query": "andropause treatment sioux falls sd",
@@ -178,12 +178,6 @@
           "route": "/states/IA/",
           "impressions": 3,
           "position": 67
-        },
-        {
-          "query": "testosterone therapy chevy chase md",
-          "route": "/states/MD/",
-          "impressions": 3,
-          "position": 43.7
         },
         {
           "query": "testosterone therapy sioux falls sd",
@@ -226,6 +220,12 @@
           "route": "/states/VA/",
           "impressions": 2,
           "position": 93
+        },
+        {
+          "query": "testosterone therapy chevy chase md",
+          "route": "/states/MD/",
+          "impressions": 2,
+          "position": 42
         },
         {
           "query": "best low t treatment washington",
@@ -383,12 +383,12 @@
           "route": "/states/WY/",
           "family_impressions": 124,
           "page_impressions": 125,
-          "page_position": 66.7
+          "page_position": 66.1
         },
         {
           "route": "/states/SD/",
-          "family_impressions": 102,
-          "page_impressions": 106,
+          "family_impressions": 103,
+          "page_impressions": 107,
           "page_position": 73.4
         },
         {
@@ -399,21 +399,21 @@
         },
         {
           "route": "/states/WA/",
-          "family_impressions": 22,
-          "page_impressions": 23,
+          "family_impressions": 23,
+          "page_impressions": 24,
           "page_position": 66.2
-        },
-        {
-          "route": "/states/MD/",
-          "family_impressions": 13,
-          "page_impressions": 27,
-          "page_position": 42.1
         },
         {
           "route": "/states/CA/",
           "family_impressions": 12,
-          "page_impressions": 16,
-          "page_position": 65.8
+          "page_impressions": 17,
+          "page_position": 62.4
+        },
+        {
+          "route": "/states/MD/",
+          "family_impressions": 12,
+          "page_impressions": 27,
+          "page_position": 41.1
         },
         {
           "route": "/states/CT/",
@@ -428,16 +428,16 @@
           "page_position": 52.1
         },
         {
+          "route": "/states/IL/",
+          "family_impressions": 5,
+          "page_impressions": 6,
+          "page_position": 63.2
+        },
+        {
           "route": "/states/MT/",
           "family_impressions": 5,
           "page_impressions": 6,
           "page_position": 58
-        },
-        {
-          "route": "/states/IL/",
-          "family_impressions": 4,
-          "page_impressions": 5,
-          "page_position": 60.8
         },
         {
           "route": "/states/VT/",
@@ -468,8 +468,8 @@
         "/states/SD/",
         "/states/VA/",
         "/states/WA/",
-        "/states/MD/",
-        "/states/CA/"
+        "/states/CA/",
+        "/states/MD/"
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/trt_v1.json has no search_strengthening.state_hub template"
@@ -481,17 +481,17 @@
       "page": "/guides/does-insurance-cover-testosterone-therapy/",
       "page_kind": "guide",
       "page_intent": "topic:does-insurance-cover-testosterone-therapy",
-      "impressions": 95,
+      "impressions": 98,
       "best_position": 57,
-      "weighted_position": 83.9,
+      "weighted_position": 84,
       "top_query": "trt insurance coverage",
-      "query_count": 38,
+      "query_count": 40,
       "queries": [
         {
           "query": "trt insurance coverage",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "impressions": 17,
-          "position": 85.4
+          "impressions": 18,
+          "position": 85.2
         },
         {
           "query": "is trt covered by insurance",
@@ -626,6 +626,18 @@
           "position": 92
         },
         {
+          "query": "does health insurance cover trt",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 1,
+          "position": 80
+        },
+        {
+          "query": "does insurance cover low testosterone",
+          "route": "/guides/does-insurance-cover-testosterone-therapy/",
+          "impressions": 1,
+          "position": 96
+        },
+        {
           "query": "does insurance cover testosterone testing",
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "impressions": 1,
@@ -719,9 +731,9 @@
       "pages": [
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
-          "family_impressions": 95,
-          "page_impressions": 110,
-          "page_position": 80
+          "family_impressions": 98,
+          "page_impressions": 114,
+          "page_position": 79.9
         }
       ],
       "rank": 2,
@@ -734,6 +746,106 @@
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/trt_global_pages/guides_trt_does-insurance-cover-testosterone-therapy.json has no search_strengthening listed in strengthened_pages.json"
+    },
+    {
+      "family": "cost @ /guides/hormone-therapy-cost-what-is-published/",
+      "intent": "cost",
+      "head_term": "cost",
+      "page": "/guides/hormone-therapy-cost-what-is-published/",
+      "page_kind": "guide",
+      "page_intent": "cost",
+      "impressions": 8,
+      "best_position": 7.5,
+      "weighted_position": 18.4,
+      "top_query": "prescribedrx cost",
+      "query_count": 4,
+      "queries": [
+        {
+          "query": "prescribedrx cost",
+          "route": "/guides/hormone-therapy-cost-what-is-published/",
+          "impressions": 3,
+          "position": 25.3
+        },
+        {
+          "query": "hormone clinic cost per patient",
+          "route": "/guides/hormone-therapy-cost-what-is-published/",
+          "impressions": 2,
+          "position": 13.5
+        },
+        {
+          "query": "how much does hormone treatment cost",
+          "route": "/guides/hormone-therapy-cost-what-is-published/",
+          "impressions": 2,
+          "position": 7.5
+        },
+        {
+          "query": "cost considerations for hormone therapy",
+          "route": "/guides/hormone-therapy-cost-what-is-published/",
+          "impressions": 1,
+          "position": 29
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/hormone-therapy-cost-what-is-published/",
+          "family_impressions": 8,
+          "page_impressions": 21,
+          "page_position": 18.8
+        }
+      ],
+      "rank": 3,
+      "basis": [
+        "top_demand"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [
+        "/guides/hormone-therapy-cost-what-is-published/"
+      ],
+      "status": "not_strengthened",
+      "reason": "data/page_sets/examples/trt_global_pages/guides_trt_hormone-therapy-cost-what-is-published.json has no search_strengthening listed in strengthened_pages.json"
+    },
+    {
+      "family": "cost @ /states/{STATE}/",
+      "intent": "cost",
+      "head_term": "cost",
+      "page": "/states/{STATE}/",
+      "page_kind": "state_hub",
+      "page_intent": "choose_provider",
+      "impressions": 8,
+      "best_position": 11,
+      "weighted_position": 16.6,
+      "top_query": "best testosterone cost in silver spring, maryland",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "best testosterone cost in silver spring, maryland",
+          "route": "/states/MD/",
+          "impressions": 7,
+          "position": 17.4
+        },
+        {
+          "query": "how much does hormone optimization cost in salisbury, md?",
+          "route": "/states/MD/",
+          "impressions": 1,
+          "position": 11
+        }
+      ],
+      "pages": [
+        {
+          "route": "/states/MD/",
+          "family_impressions": 8,
+          "page_impressions": 27,
+          "page_position": 41.1
+        }
+      ],
+      "rank": 4,
+      "basis": [
+        "top_demand"
+      ],
+      "qualifies": true,
+      "strengthened_pages": [],
+      "status": "intent_mismatch",
+      "reason": "query intent cost vs page intent choose_provider"
     },
     {
       "family": "provider business @ /guides/hormone-therapy-cost-what-is-published/",
@@ -765,102 +877,8 @@
         {
           "route": "/guides/hormone-therapy-cost-what-is-published/",
           "family_impressions": 8,
-          "page_impressions": 20,
-          "page_position": 18.6
-        }
-      ],
-      "rank": 3,
-      "basis": [
-        "top_demand"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [],
-      "status": "intent_mismatch",
-      "reason": "query intent provider_business vs page intent cost"
-    },
-    {
-      "family": "cost @ /guides/hormone-therapy-cost-what-is-published/",
-      "intent": "cost",
-      "head_term": "cost",
-      "page": "/guides/hormone-therapy-cost-what-is-published/",
-      "page_kind": "guide",
-      "page_intent": "cost",
-      "impressions": 7,
-      "best_position": 7.5,
-      "weighted_position": 17.9,
-      "top_query": "hormone clinic cost per patient",
-      "query_count": 4,
-      "queries": [
-        {
-          "query": "hormone clinic cost per patient",
-          "route": "/guides/hormone-therapy-cost-what-is-published/",
-          "impressions": 2,
-          "position": 13.5
-        },
-        {
-          "query": "how much does hormone treatment cost",
-          "route": "/guides/hormone-therapy-cost-what-is-published/",
-          "impressions": 2,
-          "position": 7.5
-        },
-        {
-          "query": "prescribedrx cost",
-          "route": "/guides/hormone-therapy-cost-what-is-published/",
-          "impressions": 2,
-          "position": 27
-        },
-        {
-          "query": "cost considerations for hormone therapy",
-          "route": "/guides/hormone-therapy-cost-what-is-published/",
-          "impressions": 1,
-          "position": 29
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/hormone-therapy-cost-what-is-published/",
-          "family_impressions": 7,
-          "page_impressions": 20,
-          "page_position": 18.6
-        }
-      ],
-      "rank": 4,
-      "basis": [
-        "top_demand"
-      ],
-      "qualifies": true,
-      "strengthened_pages": [
-        "/guides/hormone-therapy-cost-what-is-published/"
-      ],
-      "status": "not_strengthened",
-      "reason": "data/page_sets/examples/trt_global_pages/guides_trt_hormone-therapy-cost-what-is-published.json has no search_strengthening listed in strengthened_pages.json"
-    },
-    {
-      "family": "cost @ /states/{STATE}/",
-      "intent": "cost",
-      "head_term": "cost",
-      "page": "/states/{STATE}/",
-      "page_kind": "state_hub",
-      "page_intent": "choose_provider",
-      "impressions": 6,
-      "best_position": 17.7,
-      "weighted_position": 17.7,
-      "top_query": "best testosterone cost in silver spring, maryland",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "best testosterone cost in silver spring, maryland",
-          "route": "/states/MD/",
-          "impressions": 6,
-          "position": 17.7
-        }
-      ],
-      "pages": [
-        {
-          "route": "/states/MD/",
-          "family_impressions": 6,
-          "page_impressions": 27,
-          "page_position": 42.1
+          "page_impressions": 21,
+          "page_position": 18.8
         }
       ],
       "rank": 5,
@@ -870,7 +888,7 @@
       "qualifies": true,
       "strengthened_pages": [],
       "status": "intent_mismatch",
-      "reason": "query intent cost vs page intent choose_provider"
+      "reason": "query intent provider_business vs page intent cost"
     },
     {
       "family": "other @ /request-assistance/",
@@ -937,8 +955,8 @@
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "family_impressions": 3,
-          "page_impressions": 110,
-          "page_position": 80
+          "page_impressions": 114,
+          "page_position": 79.9
         }
       ],
       "rank": 7,
@@ -1046,8 +1064,8 @@
         {
           "route": "/guides/does-insurance-cover-testosterone-therapy/",
           "family_impressions": 1,
-          "page_impressions": 110,
-          "page_position": 80
+          "page_impressions": 114,
+          "page_position": 79.9
         }
       ],
       "rank": 10,
