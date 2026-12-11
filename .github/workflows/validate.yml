@@ -70,6 +70,9 @@ jobs:
         # Static HTML stays edge-cacheable: only /api/* reaches Functions, no
         # middleware, pages.dev noindex via _headers, a cache rule per canonical zone.
         run: npm run test:edge-cache
+      - name: Town page filter audit self-test
+        # Town-swapped twins are flagged, a page of its own facts passes, zero pages is a named stop.
+        run: node scripts/town_page_filter_audit.js --self-test
       - name: Workflow token permissions
         # Every workflow declares least-privilege GITHUB_TOKEN permissions.
         run: node --test tests/workflows/workflow_permissions.test.mjs
