@@ -14,8 +14,10 @@
  *     position_beyond_max, below_impression_floor). "not_strengthened" is a
  *     NAMED NOTE [FAMILY_NOT_SERVED], served by the search loop: new demand in
  *     a daily measurement must never stop that measurement being committed.
- *  3. Each strengthening source has a 40-60 word definition, >= 2 FAQ, and a
- *     title that shares >= 2 words with its query.
+ *  3. Each strengthening source has a definition and at least one FAQ (their
+ *     word count (DEFINITION_WORDS) and a single FAQ only warn, owner rule
+ *     no-petty-tests, lib/soft_limit.js), and a title that shares >= 2 words
+ *     with its query.
  *  4. In dist/ (the active pack's host): every strengthened page exists, its H1
  *     is the strengthened one, it carries the definition and FAQ markers, and it
  *     has exactly ONE FAQPage whose questions include all of the page's FAQ.
@@ -26,6 +28,7 @@ const path = require('path');
 const DF = require('../search_intelligence/demand_families');
 const { ROOT, DIST, activeHost, pages } = require('./lib_site_dist');
 const { textOf } = require('../lib/html_text');
+const { softLimit, DEFINITION_WORDS } = require('./lib/soft_limit');
 
 function fail(msg) { console.error(`DEMAND FAMILIES FAIL: ${msg}`); process.exit(1); }
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -77,15 +80,15 @@ for (const site of sites) {
       const row = strengthenedGuides.find((p) => p.host === site.host && p.route === f.page);
       const page = read(row.source);
       const s = page.search_strengthening;
-      if (words(s.definition) < 40 || words(s.definition) > 60) fail(`${row.source} definition is ${words(s.definition)} words (40-60)`);
-      if (!(s.faq.length >= 2)) fail(`${row.source} needs >= 2 FAQ`);
+      if (softLimit(words(s.definition), { ...DEFINITION_WORDS, label: `${row.source} definition words` }) === 'missing') fail(`${row.source} has no definition`);
+      if (softLimit(Array.isArray(s.faq) ? s.faq.length : NaN, { min: 1, label: `${row.source} FAQ count` }) === 'missing') fail(`${row.source} has no FAQ`);
       if (!aligned(page.title, s.query)) fail(`${row.source} title "${page.title}" is not aligned to "${s.query}"`);
       expect.push({ route: f.page, h1: page.title, faq: s.faq.map((x) => x.q) });
     } else {
       const t = DF.stateHubTemplate(site);
       const longest = 'South Carolina';
       const def = t.definition.split('%%STATE%%').join(longest);
-      if (words(def) < 40 || words(def) > 60) fail(`${DF.packPageSetFile(site)} state_hub definition is ${words(def)} words (40-60)`);
+      if (softLimit(words(def), { ...DEFINITION_WORDS, label: `${DF.packPageSetFile(site)} state_hub definition words` }) === 'missing') fail(`${DF.packPageSetFile(site)} state_hub has no definition`);
       if (!aligned(t.title, t.query)) fail(`${DF.packPageSetFile(site)} state_hub title is not aligned to "${t.query}"`);
       for (const route of f.strengthened_pages) {
         const ab = route.split('/')[2];

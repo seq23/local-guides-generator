@@ -152,7 +152,10 @@ export function gateGuide(E, g, { site, existing }) {
   }
   if (site.health_gate && site.health_gate !== 'none') for (const [k, re] of Object.entries(E.gate.HEALTH)) { if (k === 'offer' || k === 'hours') continue; const m = text.match(re); if (m) p.push(`health gate (${k}): "${m[0]}"`); }
   const shape = shapeFor(site);
-  if (shape.pack) for (const x of shape.depth.checkGuide(shape.pack, { route: '/guides/new/', title: g.title, main_html: html }, 'draft').issues) p.push(x.replace(/^[a-z_]+: draft /, ''));
+  if (shape.pack) {
+    const r = shape.depth.checkGuide(shape.pack, { route: '/guides/new/', title: g.title, main_html: html }, 'draft');
+    for (const x of [...r.issues, ...(r.draftShort ? [r.draftShort] : [])]) p.push(x.replace(/^[a-z_]+: draft /, ''));
+  }
   const sh = E.util.shingles(text);
   for (const x of existing) { const j = E.util.jaccard(sh, E.util.shingles(x.text)); if (j >= 0.35) { p.push(`near-duplicate of ${x.route} (${j.toFixed(2)})`); break; } }
   return p;

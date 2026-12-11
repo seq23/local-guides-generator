@@ -30,19 +30,28 @@ let failed = 0;
 
 for (const file of validators) {
   const started = new Date().toISOString();
-  try {
-    cp.execFileSync(process.execPath, [path.join(repoRoot, file)], { cwd: repoRoot, stdio: 'pipe' });
-    results.push({ file, tier, status: 'pass', started_at: started });
-  } catch (error) {
+  const run = cp.spawnSync(process.execPath, [path.join(repoRoot, file)], { cwd: repoRoot, encoding: 'utf8' });
+  const stdout = String(run.stdout || '');
+  const stderr = String(run.stderr || '') + (run.error ? `\n${run.error.message}` : '');
+  // Soft limits on our own copy (lib/soft_limit.js) never fail, but a passing
+  // validator's output is otherwise swallowed here, so their lines are shown.
+  const soft = `${stdout}\n${stderr}`.split('\n').filter((line) => line.startsWith('SOFT LIMIT '));
+  if (soft.length) {
+    console.log(`${file}: ${soft.length} soft limit warning(s), not blocking`);
+    for (const line of soft.slice(0, 10)) console.log(`  ${line}`);
+  }
+  if (run.status === 0 && !run.error) {
+    results.push({ file, tier, status: 'pass', started_at: started, soft_limits: soft.length });
+  } else {
     failed += 1;
     results.push({
       file,
       tier,
       status: 'fail',
       started_at: started,
-      code: error.status || 1,
-      stdout: (error.stdout || '').toString().slice(0, 24000),
-      stderr: (error.stderr || '').toString().slice(0, 24000)
+      code: run.status || 1,
+      stdout: stdout.slice(0, 24000),
+      stderr: stderr.slice(0, 24000)
     });
   }
 }

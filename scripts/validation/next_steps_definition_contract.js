@@ -1,7 +1,9 @@
 /* eslint-disable no-console */
 /**
- * Every rendered next-steps page opens with a real definition: a 40-60 word
- * paragraph containing the copula, directly under the H1.
+ * Every rendered next-steps page opens with a real definition: a non-empty
+ * paragraph containing the copula, directly under the H1. Its word count
+ * (DEFINITION_WORDS) is our own copy, so it only warns (owner rule no-petty-tests,
+ * lib/soft_limit.js).
  *
  * WHY: the paragraph under the H1 used to be a 22-word label ("Use this page when
  * you want everything in one place: ...") that said what the page was FOR and never
@@ -18,9 +20,9 @@
 const fs = require('fs');
 const path = require('path');
 
+const { softLimit, DEFINITION_WORDS } = require('./lib/soft_limit');
+
 const ROOT = path.join(__dirname, '..', '..');
-const MIN_WORDS = 40;
-const MAX_WORDS = 60;
 
 // The same word rule as the auditor: runs starting with a letter or digit.
 const wordCount = (text) => (String(text).match(/[A-Za-z0-9][\w'’-]*/g) || []).length;
@@ -53,7 +55,7 @@ function run() {
     if (!m) { bad.push(`${rel}: no data-next-steps-definition paragraph under the H1`); continue; }
     const text = visible(m[1]);
     const n = wordCount(text);
-    if (n < MIN_WORDS || n > MAX_WORDS) bad.push(`${rel}: definition is ${n} words (needs ${MIN_WORDS}-${MAX_WORDS})`);
+    if (softLimit(n, { ...DEFINITION_WORDS, label: `${rel} definition words` }) === 'missing') bad.push(`${rel}: definition paragraph has no words`);
     if (!/\b(is|are)\b/.test(text)) bad.push(`${rel}: definition never says what the page is ("X is ...")`);
     // It must really be the first substantial paragraph after the H1, which is the
     // only position the checker reads.
@@ -64,7 +66,7 @@ function run() {
     }
   }
   if (bad.length) throw new Error('NEXT STEPS DEFINITION CONTRACT FAIL\n' + bad.map((b) => ' - ' + b).join('\n'));
-  console.log(`✅ next-steps definition contract pass (${pages.length} page(s), ${MIN_WORDS}-${MAX_WORDS} words with a copula)`);
+  console.log(`✅ next-steps definition contract pass (${pages.length} page(s), each with a copula; word count soft)`);
 }
 
 if (require.main === module) {

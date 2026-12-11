@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { softLimit } = require('../validation/lib/soft_limit');
 
 function ensureDir(dir) { fs.mkdirSync(dir, { recursive: true }); }
 function readJson(fp) { return JSON.parse(fs.readFileSync(fp, 'utf8')); }
@@ -356,7 +357,8 @@ function auditVertical(profile) {
     guideCount += 1;
     routes.add(data.route);
     const html = String(data.main_html || '');
-    if (wordCount(html) < 320) issues.push(`${name}: thin guide body (${wordCount(html)} words)`);
+    // 320 words is our own copy's target: it only warns (owner rule no-petty-tests); no body text fails.
+    if (softLimit(wordCount(html), { min: 320, label: `${name} guide body words` }) === 'missing') issues.push(`${name}: guide has no body text`);
     for (const id of profile.requiredIds) {
       if (!html.includes(`id="${id}"`)) issues.push(`${name}: missing section id ${id}`);
     }
