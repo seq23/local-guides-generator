@@ -68,8 +68,11 @@ function run() {
   // lastmod ledger with it and prove that commit before pushing: refresh, stage the ledger,
   // plain build, push - in that order, after the rebase. 30 Oct 2026, #92.
   {
+    const publish = fs.readFileSync(mustExist('scripts/automation/publish_refresh.sh'), 'utf8');
     const order = [
-      ['git pull --rebase', /git pull --rebase/],
+      ['fetch destination', /git fetch origin "\$branch"/],
+      ['start at fetched tip', /git switch --detach "\$base"/],
+      ['replay observation', /git cherry-pick "\$observation"/],
       ['ledger refresh build', /node scripts\/build_all_packs\.js --refresh-ledger/],
       ['ledger staged', /git add data\/cadence\/lastmod_ledger\.json/],
       ['plain build (ledger currency proof)', /node scripts\/build_all_packs\.js\s*\n/],
@@ -77,7 +80,7 @@ function run() {
     ];
     let at = 0;
     for (const [label, re] of order) {
-      const m = re.exec(rotatingWorkflow.slice(at));
+      const m = re.exec(publish.slice(at));
       if (!m) fail(`rotating_refresh.yml record step: "${label}" missing or out of order (want rebase -> --refresh-ledger build -> git add ledger -> plain build -> push)`);
       at += m.index + m[0].length;
     }
@@ -110,7 +113,7 @@ function run() {
       }
     }
     if (measure < 0 || record <= measure || rotate <= record ||
-        !steps[record].includes('git push origin')) {
+        ![steps[record], steps.find(s => s.includes('name: Record the rotation'))].every(step => step?.includes('bash scripts/automation/publish_refresh.sh "$GITHUB_REF_NAME"'))) {
       fail('Search Console measurements must be recorded and pushed before rotation can fail');
     }
   }

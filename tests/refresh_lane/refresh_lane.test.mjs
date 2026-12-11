@@ -83,3 +83,10 @@ test('three runs with due pages and nothing refreshed is a stall', () => {
   assert.equal(stalled([{ due: 3, refreshed: 0 }, { due: 3, refreshed: 1 }, { due: 3, refreshed: 0 }]), false);
   assert.equal(stalled([{ due: 0, refreshed: 0 }, { due: 0, refreshed: 0 }, { due: 0, refreshed: 0 }]), false);
 });
+
+test('completed reviews with no eligible edit do not count as blocked work', () => {
+  const reviewed = { due: 80, checked: 3, refreshed: 0, blocked: 0 };
+  const blocked = { ...reviewed, blocked: 1 };
+  assert.equal(stalled([blocked, blocked, reviewed]), false);
+  assert.equal(stalled([blocked, blocked, blocked]), true);
+});

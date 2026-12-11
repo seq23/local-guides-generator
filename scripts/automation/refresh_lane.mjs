@@ -27,7 +27,7 @@
  * PACE_DAYS days, and never twice within MIN_DAYS.
  *
  * Census: `OUTPUT <n> pages refreshed`. Rule 0: due pages and nothing refreshed is
- * a NAMED STOP; three runs in a row of that exits 1 (a red scheduled run).
+ * a NAMED STOP; three consecutive runs with blocked work and no refresh exit 1.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -182,7 +182,7 @@ async function draftEntry(router, cfg, page, query, brand) {
 
 export function stalled(runs) {
   const last = runs.slice(-3);
-  return last.length === 3 && last.every((r) => r.due > 0 && r.refreshed === 0);
+  return last.length === 3 && last.every((r) => r.due > 0 && r.refreshed === 0 && (r.blocked ?? r.due) > 0);
 }
 
 async function main() {
@@ -209,6 +209,7 @@ async function main() {
   };
 
   const refreshed = [];
+  let blocked = 0;
   for (const p of due.slice(0, take)) {
     const page = readJson(p.rel);
     const changes = [];
@@ -217,15 +218,17 @@ async function main() {
 
     let note = null;
     if ((page.refresh_faq || []).length >= MAX_REFRESH_FAQ) note = `already has ${MAX_REFRESH_FAQ} refresh questions`;
-    else if (modelStop) note = `no question drafted: ${modelStop}`;
     else {
       const open = openQuestions(page, gscFor(p.host));
       if (!open.length) note = 'no real search lands on this page that it does not already answer';
-      else {
+      else if (modelStop) {
+        note = `no question drafted: ${modelStop}`;
+        blocked++;
+      } else {
         const query = open[0].query;
         const d = await draftEntry(router, cfg, page, query, PACK_SITE_CONFIG[p.key].brandName);
-        if (d.stop) { modelStop = d.stop; note = `no question drafted: ${d.stop}`; }
-        else if (d.problems) { page.refresh_tried = [...(page.refresh_tried || []), query].slice(-20); note = `draft for "${query}" refused: ${d.problems.join('; ')}`; }
+        if (d.stop) { blocked++; modelStop = d.stop; note = `no question drafted: ${d.stop}`; }
+        else if (d.problems) { blocked++; page.refresh_tried = [...(page.refresh_tried || []), query].slice(-20); note = `draft for "${query}" refused: ${d.problems.join('; ')}`; }
         else {
           page.refresh_faq = [...(page.refresh_faq || []), { ...d.entry, query, impressions: open[0].impressions, added: today }];
           changes.push(`question added from a real search: "${query}"`);
@@ -238,7 +241,7 @@ async function main() {
     console.log(`${changes.length ? 'REFRESHED' : 'CHECKED  '} ${p.url}${changes.length ? ' - ' + changes.join('; ') : ''}${note ? ` (${note})` : ''}`);
   }
 
-  lane.runs = [...lane.runs.filter((r) => r.at !== today), { at: today, due: due.length, next_due, checked: Math.min(take, due.length), refreshed: refreshed.length, sites: [...new Set(refreshed.map((r) => new URL(r.url).hostname))].length }].slice(-90);
+  lane.runs = [...lane.runs.filter((r) => r.at !== today), { at: today, due: due.length, next_due, blocked, checked: Math.min(take, due.length), refreshed: refreshed.length, sites: [...new Set(refreshed.map((r) => new URL(r.url).hostname))].length }].slice(-90);
   lane.updated_at = today;
   lane.next_due = next_due;
   writeJson(LEDGER, lane);
@@ -247,7 +250,7 @@ async function main() {
   if (!due.length) { console.log(`NAMED NOTE [NOTHING_DUE] every guide was checked or changed within ${MIN_DAYS} days; the next comes due ${next_due}`); return; }
   if (!refreshed.length) {
     console.log(`NAMED STOP [REFRESH_NOTHING_CHANGED] ${due.length} due, ${Math.min(take, due.length)} checked, 0 changed${modelStop ? `; ${modelStop}` : ''}`);
-    if (stalled(lane.runs)) { console.log('NAMED STOP [REFRESH_STALLED] three runs in a row with due pages and nothing refreshed'); process.exit(1); }
+    if (stalled(lane.runs)) { console.log('NAMED STOP [REFRESH_STALLED] three runs in a row with blocked edits and nothing refreshed'); process.exit(1); }
   }
 }
 
