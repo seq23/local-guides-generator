@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-10..2026-12-07",
-  "gsc_collected_at": "2026-12-10T04:42:43+00:00",
+  "gsc_window": "2026-11-11..2026-12-08",
+  "gsc_collected_at": "2026-12-11T07:02:22+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 115,
+      "impressions": 116,
       "status": "no_page"
     },
     {
@@ -29,8 +29,8 @@
     {
       "rank": 3,
       "family": "cost @ /",
-      "impressions": 4,
-      "status": "below_impression_floor"
+      "impressions": 5,
+      "status": "no_page"
     },
     {
       "rank": 4,
@@ -53,9 +53,9 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 115,
+      "impressions": 116,
       "best_position": 53,
-      "weighted_position": 80.8,
+      "weighted_position": 80.7,
       "top_query": "uscis medical exam",
       "query_count": 26,
       "queries": [
@@ -74,8 +74,8 @@
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 12,
-          "position": 75.1
+          "impressions": 13,
+          "position": 75
         },
         {
           "query": "immigration medical exam form",
@@ -219,9 +219,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 115,
-          "page_impressions": 133,
-          "page_position": 80.5
+          "family_impressions": 116,
+          "page_impressions": 135,
+          "page_position": 80.3
         }
       ],
       "rank": 1,
@@ -323,8 +323,8 @@
         {
           "route": "/states/SC/",
           "family_impressions": 4,
-          "page_impressions": 4,
-          "page_position": 69.5
+          "page_impressions": 5,
+          "page_position": 59.6
         },
         {
           "route": "/states/VT/",
@@ -367,17 +367,23 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 4,
-      "best_position": 64,
-      "weighted_position": 79.8,
+      "impressions": 5,
+      "best_position": 61,
+      "weighted_position": 76,
       "top_query": "uscis medical exam cost",
-      "query_count": 2,
+      "query_count": 3,
       "queries": [
         {
           "query": "uscis medical exam cost",
           "route": "/",
           "impressions": 3,
           "position": 85
+        },
+        {
+          "query": "i 693 cost",
+          "route": "/",
+          "impressions": 1,
+          "position": 61
         },
         {
           "query": "i-693 medical exam cost",
@@ -389,17 +395,19 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 4,
-          "page_impressions": 133,
-          "page_position": 80.5
+          "family_impressions": 5,
+          "page_impressions": 135,
+          "page_position": 80.3
         }
       ],
       "rank": 3,
-      "basis": [],
-      "qualifies": false,
+      "basis": [
+        "top_demand"
+      ],
+      "qualifies": true,
       "strengthened_pages": [],
-      "status": "below_impression_floor",
-      "reason": "4 impressions < 5"
+      "status": "no_page",
+      "reason": "lands on / (hub); no guide or state hub serves \"cost\" there"
     },
     {
       "family": "choose a provider @ /",
@@ -425,8 +433,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 133,
-          "page_position": 80.5
+          "page_impressions": 135,
+          "page_position": 80.3
         }
       ],
       "rank": 4,
