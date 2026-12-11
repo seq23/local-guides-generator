@@ -16,6 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      # A workflow file GitHub cannot parse never registers its triggers: town-page-filter-yearly.yml went
+      # in with a bad line (11 Dec 2026) and could neither be started by hand nor run on its date.
+      - name: Every workflow file parses
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -shellcheck= -pyflakes=
       - uses: actions/setup-node@v6
         with:
           node-version: '24'

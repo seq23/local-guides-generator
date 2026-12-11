@@ -62,4 +62,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: gh issue create --title "Town page filter audit failed ($(date -u +%Y))" --body "The yearly town page filter audit did not finish. Read the run: $RUN_URL"
+        run: |
+          gh issue create --title "Town page filter audit failed ($(date -u +%Y))" --body "The yearly town page filter audit did not finish. Read the run: $RUN_URL"
