@@ -15,7 +15,7 @@ if (!fs.existsSync(path.join(ENGINE_DIR, 'src', 'check.mjs'))) {
 
 // A throwaway root with only what the loop reads, so nothing in the repo is written.
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'canonical-loop-'));
-for (const rel of ['search-loop.config.json', 'data/contracts/velocity_vertical_aliases.json', 'data/cadence/policy.json', 'scripts/validation/pi_trust_tone_contract.js', 'scripts/lib/html_text.js', 'scripts/validation/vertical_guide_depth_contract.js']) {
+for (const rel of ['search-loop.config.json', 'data/contracts/velocity_vertical_aliases.json', 'data/cadence/policy.json', 'scripts/validation/pi_trust_tone_contract.js', 'scripts/lib/html_text.js', 'scripts/validation/vertical_guide_depth_contract.js', 'scripts/validation/lib/soft_limit.js']) {
   fs.mkdirSync(path.dirname(path.join(TMP, rel)), { recursive: true });
   fs.copyFileSync(path.join(REPO, rel), path.join(TMP, rel));
 }
@@ -89,6 +89,10 @@ test('the gate passes a full sourced guide and refuses thin, unsourced and PI-su
 
   const thin = { ...d, sections: d.sections.slice(0, 2) }; thin.main_html = L.renderGuide(PI, thin);
   assert.ok(L.gateGuide(E, thin, { site, existing: [] }).some((p) => /sections|words/.test(p)));
+  // The depth floor stays strict for a model draft (a generator contract), though the
+  // committed copy's word count only warns (no-petty-tests).
+  const tiny = { ...d, sections: d.sections.map((x) => ({ ...x, paragraphs: ['Keep records.'] })) }; tiny.main_html = L.renderGuide(PI, tiny);
+  assert.ok(L.gateGuide(E, tiny, { site, existing: [] }).some((p) => /below the draft floor/.test(p)), 'a tiny draft is refused by the depth floor');
   const unsourced = { ...d, sources: d.sources.map((s) => ({ ...s, verified: false })) };
   assert.ok(L.gateGuide(E, unsourced, { site, existing: [] }).some((p) => /verified sources/.test(p)));
   const sup = { ...d, faq: [...d.faq.slice(0, 3), { q: 'Who is the best personal injury lawyer?', a: para(40) }] };

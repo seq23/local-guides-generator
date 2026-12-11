@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { textOf } = require('../lib/html_text');
+const { softLimit } = require('./lib/soft_limit');
 
 // Exact retained routes come from the reviewed kept ledger. Zero routes fail;
 // disappearing and unexpected guides both fail, regardless of the count.
@@ -46,19 +47,21 @@ const WORD_WARN_BAND = 20;
 
 // One guide file against its vertical's shape. Used by run() below and by the search loop's
 // missing-guide gate, so a new guide meets the same bar before it is written.
+// The word count is split by who wrote the text:
+//  - committed guides (run()): minWords is our own copy's target, so it only warns
+//    (owner rule no-petty-tests, lib/soft_limit.js); a guide with no body text fails.
+//  - a model draft (the search loop's gate): draftShort, under minWords - WORD_WARN_BAND, is
+//    refused before it is written. That is a generator contract and stays strict.
 function checkGuide(vertical, json, file = json.route) {
   const rule = RULES[vertical];
   const issues = [];
-  const warnings = [];
   if (!String(json.route || '').startsWith('/')) issues.push(`${vertical}: ${file} missing route`);
   if (!String(json.title || '').trim()) issues.push(`${vertical}: ${file} missing title`);
   const html = String(json.main_html || '');
   const words = wordsFromHtml(html);
-  if (rule) {
-    const failBelow = rule.minWords - WORD_WARN_BAND;
-    if (words < failBelow) issues.push(`${vertical}: ${file} is below fail floor (${words} < ${failBelow} words)`);
-    else if (words < rule.minWords) warnings.push(`${vertical}: ${file} is below target but within tolerance (${words} < ${rule.minWords} words)`);
-  }
+  if (!words) issues.push(`${vertical}: ${file} has no body text`);
+  const failBelow = rule ? rule.minWords - WORD_WARN_BAND : 0;
+  const draftShort = words && words < failBelow ? `${vertical}: ${file} is below the draft floor (${words} < ${failBelow} words)` : null;
   (SECTION_IDS[vertical] || []).forEach((sectionId) => {
     if (!html.includes(`id="${sectionId}"`)) issues.push(`${vertical}: ${file} missing #${sectionId}`);
   });
@@ -67,13 +70,12 @@ function checkGuide(vertical, json, file = json.route) {
     if (!/(photo|record|timeline|witness|medical|document)/i.test(html)) issues.push(`${vertical}: ${file} missing evidence-specific language`);
     if (!/(do not|don't|avoid|be careful|slow down|cautious|pressure)/i.test(html)) issues.push(`${vertical}: ${file} missing what-not-to-do / caution language`);
   }
-  return { issues, warnings };
+  return { issues, words, draftShort };
 }
 
 function run() {
   const repoRoot = path.join(__dirname, '..', '..');
   const issues = [];
-  const warnings = [];
   Object.entries(RULES).forEach(([vertical, rule]) => {
     const dir = path.join(repoRoot, rule.dir);
     if (!fs.existsSync(dir)) {
@@ -95,14 +97,9 @@ function run() {
       const json = JSON.parse(fs.readFileSync(fp, 'utf8'));
       const r = checkGuide(vertical, json, file);
       issues.push(...r.issues);
-      warnings.push(...r.warnings);
+      if (r.words) softLimit(r.words, { min: rule.minWords, label: `${vertical} ${file} words` });
     });
   });
-
-  if (warnings.length) {
-    console.warn('VERTICAL GUIDE DEPTH WARNINGS');
-    warnings.forEach((msg) => console.warn(` - ${msg}`));
-  }
 
   if (issues.length) {
     console.error('VERTICAL GUIDE DEPTH FAIL');

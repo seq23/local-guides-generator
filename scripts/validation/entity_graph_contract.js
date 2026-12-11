@@ -29,6 +29,7 @@
 //   - zero Organization nodes or zero bylined pages examined fails
 const fs = require('fs');
 const path = require('path');
+const { softLimit } = require('./lib/soft_limit');
 
 const LD_RE = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
 
@@ -72,7 +73,8 @@ function checkStatic(ctx) {
     if (e.name !== cfg.brandName) problems.push(`${key}: name "${e.name}" is not the pack brandName "${cfg.brandName}"`);
     if (e.url !== `${base}/`) problems.push(`${key}: url ${e.url} is not ${base}/`);
     if (e.logo !== `${base}/icon-512.png`) problems.push(`${key}: logo ${e.logo} is not ${base}/icon-512.png`);
-    if (typeof e.description !== 'string' || e.description.trim().length < 40 || /\n/.test(e.description)) problems.push(`${key}: description must be one line of at least 40 characters`);
+    if (typeof e.description !== 'string' || /\n/.test(e.description)) problems.push(`${key}: description must be one line`);
+    else if (softLimit(e.description.trim().length, { min: 40, label: `${key} entity description characters` }) === 'missing') problems.push(`${key}: description is empty`);
     if (!Array.isArray(e.sameAs)) problems.push(`${key}: sameAs must be an array (empty until a real external profile exists)`);
     if (!Array.isArray(e.profiles_pending)) problems.push(`${key}: profiles_pending must be an array`);
     const same = Array.isArray(e.sameAs) ? e.sameAs : [];

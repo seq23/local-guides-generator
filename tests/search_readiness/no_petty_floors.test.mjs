@@ -1,7 +1,8 @@
-// Owner ruling 2 Nov 2026: over a length limit never fails; under a floor fails
-// only below 75% of it; tone wording is a note; the weekly cap holds publishing,
-// not merges. Each test drives the real validator against a fixture on both
-// sides of the line.
+// Owner rule no-petty-tests (6 Dec 2026, replacing the 2 Nov 2026 75% ruling):
+// a count or size of our own text never fails a build, it only warns within 10%
+// of its limit or past it; a missing or empty value still fails. Tone wording is
+// a note; the weekly cap holds publishing, not merges. Each test drives the real
+// helper or validator on both sides of the line.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -11,7 +12,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
 const ROOT = new URL('../../', import.meta.url).pathname;
-const { judgeLength, hardFloor } = require('../../scripts/validation/lib/floors');
+const { judge, softLimit } = require('../../scripts/validation/lib/soft_limit');
+const depth = require('../../scripts/validation/vertical_guide_depth_contract');
 const { brandedTitle, fitLength } = require('../../scripts/lib/search_readiness_policy');
 
 const tmp = (t, tag) => {
@@ -24,14 +26,59 @@ const node = (script, { cwd = ROOT, env = {}, args = [] } = {}) => spawnSync(pro
 });
 const words = (n, tag = 'w') => Array.from({ length: n }, (_, i) => `${tag}${i}`).join(' ');
 
-test('one floor rule: fail under 75%, note for a near miss or anything over', () => {
-  assert.equal(hardFloor(1800), 1350);
-  assert.equal(judgeLength(1349, 1800), 'fail');
-  assert.equal(judgeLength(1350, 1800), 'note');
-  assert.equal(judgeLength(1800, 1800), 'ok');
-  assert.equal(judgeLength(29, 40, 60), 'fail');
-  assert.equal(judgeLength(30, 40, 60), 'note');
-  assert.equal(judgeLength(500, 40, 60), 'note');
+test('soft limit: warns within 10% or past a limit, never fails; only missing fails', (t) => {
+  // A ceiling of 100: 89 is clear, 90 is inside the cushion, 100 and past it warn.
+  assert.equal(judge(89, { max: 100 }), 'ok');
+  assert.equal(judge(90, { max: 100 }), 'warn');
+  assert.equal(judge(100, { max: 100 }), 'warn');
+  assert.equal(judge(5000, { max: 100 }), 'warn');
+  // A floor of 100: 111 is clear, 110 is inside the cushion, anything under warns.
+  assert.equal(judge(111, { min: 100 }), 'ok');
+  assert.equal(judge(110, { min: 100 }), 'warn');
+  assert.equal(judge(1, { min: 100 }), 'warn');
+  assert.equal(judge(50, { min: 40, max: 60 }), 'ok');
+  // Not there or not measurable: the one hard fail.
+  for (const v of [0, -1, NaN, Infinity, undefined, null, '120']) assert.equal(judge(v, { min: 100 }), 'missing', String(v));
+  const lines = [];
+  t.mock.method(console, 'warn', (m) => lines.push(m));
+  assert.equal(softLimit(95, { max: 100, label: 'fixture words' }), 'warn');
+  assert.equal(softLimit(50, { max: 100, label: 'fixture words' }), 'ok');
+  assert.equal(softLimit(0, { max: 100, label: 'fixture words' }), 'missing');
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^SOFT LIMIT fixture words: 95\b/);
+});
+
+test('guide depth: a short committed guide warns, an empty one fails, a short model draft is refused', () => {
+  const sections = depth.SECTION_IDS.pi.map((id) => `<h2 id="${id}">${id}</h2><p>Be careful early: keep every medical record and photo.</p>`).join('');
+  const guide = (body) => ({ route: '/guides/x/', title: 'X', main_html: body });
+  const short = depth.checkGuide('pi', guide(sections), 'x.json');
+  assert.deepEqual(short.issues, [], short.issues.join('; '));
+  assert.ok(short.words > 0 && short.words < depth.RULES.pi.minWords - 20, String(short.words));
+  assert.match(short.draftShort, /below the draft floor/);
+  const empty = depth.checkGuide('pi', guide(''), 'x.json');
+  assert.ok(empty.issues.some((i) => /has no body text/.test(i)), empty.issues.join('; '));
+  const long = depth.checkGuide('pi', guide(sections + `<p>${words(400)}</p>`), 'x.json');
+  assert.equal(long.draftShort, null);
+});
+
+test('meta contract: a short title or description passes with a warning; an empty one fails', (t) => {
+  const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  const dir = tmp(t, 'meta');
+  const page = (route, title, desc) => {
+    fs.mkdirSync(path.join(dir, route), { recursive: true });
+    fs.writeFileSync(path.join(dir, route, 'index.html'), `<html><head><title>${title}</title><meta name="description" content="${desc}"></head><body></body></html>`);
+  };
+  page('a', `A | ${site.brandName}`, 'Short one.');
+  // Clear of both cushions: a 50-character title, a 135-character description.
+  page('b', `${'Bee page '.repeat(6).slice(0, Math.max(1, 47 - site.brandName.length)).trim()} | ${site.brandName}`, 'Fixture description of a page, written long enough. '.repeat(3).slice(0, 135));
+  const env = { PAGES_OUT_DIR: path.relative(ROOT, dir) };
+  let r = node('scripts/validation/meta_length_uniqueness_contract.js', { env });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stderr, /SOFT LIMIT description length: 1 page/);
+  page('a', `A | ${site.brandName}`, '');
+  r = node('scripts/validation/meta_length_uniqueness_contract.js', { env });
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /description is missing or empty/);
 });
 
 test('PI wording: outcome and dollar promises stay blocking; pushy tone is a note', () => {
@@ -86,4 +133,23 @@ test('answer wording: the generator seats a question heading and a self-containe
   // Composition: a span never opens on a dangling sentence.
   assert.deepEqual(selfContainedFirst(['It is required.', 'The I-693 exam is required.', 'Bring records.']),
     ['The I-693 exam is required.', 'It is required.', 'Bring records.']);
+});
+
+test('tier runner: a passing validator\'s soft-limit lines are shown; a failing one still fails', (t) => {
+  const dir = tmp(t, 'tier');
+  fs.mkdirSync(path.join(dir, 'scripts/validation'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'data/contracts'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'scripts/validation/run_validator_tier.js'), path.join(dir, 'scripts/validation/run_validator_tier.js'));
+  fs.writeFileSync(path.join(dir, 'data/contracts/validator_tiering_policy.json'), JSON.stringify({ hard_fail: ['scripts/validation/fx.js'], warning: [], developer: [] }));
+  const fixture = (code) => fs.writeFileSync(path.join(dir, 'scripts/validation/fx.js'), `console.warn('SOFT LIMIT fixture words: 95 (soft target at most 100)'); process.exit(${code});`);
+  const runTier = () => spawnSync(process.execPath, [path.join(dir, 'scripts/validation/run_validator_tier.js'), 'hard_fail'], { cwd: dir, encoding: 'utf8' });
+  fixture(0);
+  let r = runTier();
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /fx\.js: 1 soft limit warning\(s\), not blocking/);
+  assert.match(r.stdout, /SOFT LIMIT fixture words: 95/);
+  fixture(1);
+  r = runTier();
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /VALIDATOR FAILED: scripts\/validation\/fx\.js/);
 });

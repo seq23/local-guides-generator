@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Hard-fail (AEO): the homepage carries exactly one 40-60 word definition
- * paragraph that opens "<Brand> is", and the WebPage node carries a
+ * Hard-fail (AEO): the homepage carries exactly one non-empty definition
+ * paragraph that opens "<Brand> is" (its word count only warns, owner
+ * rule no-petty-tests, lib/soft_limit.js), and the WebPage node carries a
  * SpeakableSpecification whose every cssSelector resolves on the page and which
  * covers both the definition and the questions section.
  *
@@ -10,7 +11,7 @@
  * reader's question, followed directly by one subline (data-hero-subline), and
  * the definition sits in the About section (data-home-about-block). The pin is
  * no looser: the H1 must still be followed directly by a marked paragraph, the
- * definition must still be one marked paragraph of 40-60 words opening
+ * definition must still be one marked, non-empty paragraph (aiming at 40-60 words) opening
  * "<Brand> is", and now must be the only one and must sit inside About; the
  * speakable selectors must equal the registry's list
  * (data/contracts/site_hygiene_registry.json speakable_selectors), which the
@@ -20,6 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const { DIST, ROOT } = require('./lib_site_dist');
 const { textOf } = require('../lib/html_text');
+const { softLimit, DEFINITION_WORDS } = require('./lib/soft_limit');
 
 function fail(msg) { console.error(`HOMEPAGE DEFINITION FAIL: ${msg}`); process.exit(1); }
 
@@ -39,8 +41,8 @@ if (!/class="[^"]*\bsite-definition\b/.test(m[1])) fail(`definition paragraph la
 const about = html.match(/<section[^>]*data-home-about-block="true"[^>]*>[\s\S]*?<\/section>/i);
 if (!about || !about[0].includes(defs[0])) fail('definition paragraph is not inside the About section (data-home-about-block)');
 const text = textOf(m[2], { sep: '', decode: false });
-const words = text.split(' ').length;
-if (words < 40 || words > 60) fail(`definition is ${words} words, need 40-60`);
+const words = text.split(' ').filter(Boolean).length;
+if (softLimit(words, { ...DEFINITION_WORDS, label: 'homepage definition words' }) === 'missing') fail('definition paragraph has no words');
 if (!text.startsWith(`${brand} is `)) fail(`definition must open "${brand} is ...": "${text.slice(0, 60)}"`);
 
 const nodes = [];
