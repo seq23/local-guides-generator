@@ -1,0 +1,65 @@
+name: Town page filter (yearly)
+
+# Once a year: render all six guide sites and score every indexable town page
+# (/<city>/ and /<city>/next-steps/) for the swapped-town-name filter: the same
+# text with only the town changed, thin text, no town-specific facts, duplicate
+# titles and descriptions. Logic and self-test: scripts/town_page_filter_audit.js.
+# Output: the ranked report in the run summary, the .md and full .json as an
+# artifact, and an issue with the ten worst pages so the rewrites get done.
+# A run that reads zero town pages is NAMED STOP [TOWN_FILTER_READ_ZERO]; any
+# failure opens an issue too, so a broken year is never silent. $0: no model,
+# no network beyond npm and GitHub.
+
+on:
+  schedule:
+    - cron: '17 14 15 1 *'   # 15 January 14:17 UTC (08:17 Central)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: town-page-filter
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Self-test
+        run: node scripts/town_page_filter_audit.js --self-test
+      - name: Render six sites and score every town page
+        run: node scripts/town_page_filter_audit.js --all --out reports/town-page-filter
+      - name: Report in the run summary
+        run: cat "$(ls reports/town-page-filter/*.md | tail -1)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town-page-filter-report
+          path: reports/town-page-filter/
+      - name: Open an issue with the ten worst town pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash
+        run: |
+          f=$(ls reports/town-page-filter/*.md | tail -1)
+          body=$(node -e "
+            const t=require('fs').readFileSync(process.argv[1],'utf8').split('\n');
+            const i=t.findIndex(l=>l.startsWith('## Worst first'));
+            const rows=t.slice(i+4).filter(l=>l.startsWith('| ')).slice(0,10);
+            console.log(['Yearly town page filter audit: the ten worst town pages. Rewrite each with real, sourced local facts (never spin), then re-run this workflow.','',t[i+2],t[i+3],...rows,'','Full report: '+process.env.RUN_URL].join('\n'));
+          " "$f")
+          gh issue create --title "Town page filter: ten worst town pages ($(date -u +%Y))" --body "$body"
+      - name: Open an issue when the yearly audit fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh issue create --title "Town page filter audit failed ($(date -u +%Y))" --body "The yearly town page filter audit did not finish. Read the run: $RUN_URL"

@@ -5,6 +5,7 @@
   "scripts": {
     "audit:buyouts": "node scripts/export_buyout_click_audit_urls.js",
     "audit:links": "node scripts/crawl_dist_links.js",
+    "audit:town-filter": "node scripts/town_page_filter_audit.js --all",
     "baseline": "node scripts/baseline.mjs",
     "build": "npm run prepare:site && node scripts/build_city_sites.js && PAGES_OUT_DIR=dist node scripts/build_404.js && PAGES_OUT_DIR=dist node scripts/retrofit_recommendation_summary.js --apply && PAGES_OUT_DIR=dist node scripts/install_clarity.js && PAGES_OUT_DIR=dist node scripts/install_site_head_assets.js && PAGES_OUT_DIR=dist node scripts/apply_robots_policy.js",
     "build:404": "PAGES_OUT_DIR=dist node scripts/build_404.js",

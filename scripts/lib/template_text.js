@@ -30,14 +30,15 @@ const TEMPLATE_MIN_FILES = 3;
 
 function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-/** Lowercased text with the city, state and state abbreviation out and every digit run as '#'. */
+/** Lowercased text with the city, state and state abbreviation out and every digit run as '#' (kept as written with ctx.keepNumbers: a number can be the local fact). */
 function maskText(text, ctx = {}) {
   let t = ' ' + String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ') + ' ';
   const names = [ctx.city, ctx.state, ctx.stateName].filter(Boolean).map((x) => String(x).toLowerCase().trim()).filter((x) => x.length > 2)
     .sort((a, b) => b.length - a.length);
   for (const n of names) t = t.split(n).join('{p}');
   if (ctx.abbr) t = t.replace(new RegExp('\\b' + escapeRe(String(ctx.abbr).toLowerCase()) + '\\b', 'g'), '{p}');
-  return t.replace(/\$?\d[\d,.]*%?/g, '#').replace(/\s+/g, ' ').trim();
+  if (!ctx.keepNumbers) t = t.replace(/\$?\d[\d,.]*%?/g, '#');
+  return t.replace(/\s+/g, ' ').trim();
 }
 
 function collectStrings(obj, out = []) {
