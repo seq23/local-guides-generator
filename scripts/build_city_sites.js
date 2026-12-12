@@ -3702,21 +3702,27 @@ function renderDedicatedNextStepsHubHtml(opts) {
       // The page's own facts (providers listed for this market, the USCIS field
       // office) sit right under the answer, before the shared form.
       String(opts && opts.localHtml ? opts.localHtml : '') +
-      '<h3>Choose your next step</h3><ul class="grid next-steps-options" data-next-steps-cards="true">' +
-        '<li class="card" data-next-steps-card="direct-match">' +
-          '<h4>Get matched with a provider</h4>' +
+      // Each card is a heading and its one action. The explanatory paragraphs,
+      // the three-line checklist restating the cards and the "routing system"
+      // line were the same ~110 words on every city's page, which made any two
+      // /<city>/next-steps/ pages more than half identical (Search Readiness q1,
+      // 5 Nov 2026: des-moines-ia vs portland-or 0.69, 5-word shingles) and is
+      // why Google left most of them "Crawled - currently not indexed".
+      '<div class="grid" data-next-steps-cards="true">' +
+        '<div class="card" data-next-steps-card="direct-match">' +
+          '<h3>Get matched with a provider</h3>' +
           '<p class="actions"><a class="button button-primary" data-next-steps-primary="true" href="#request-assistance-form">Jump to the full form</a></p>' +
         (sponsorRouting && sponsorRouting.sponsor_slug ? ('<p class="muted" data-next-steps-sponsor-routing="true">' + escapeHtml(buildSponsorDisclosureLine()) + ' • Routed to ' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'the active sponsor')) + '.</p>' + (getSurfaceAsset(sponsorRouting, 'mid') ? '<p class="next-steps-sponsor-media"><img src="/' + escapeHtml(String(getSurfaceAsset(sponsorRouting, 'mid')).replace(/^data\//,'')) + '" alt="' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'Sponsor')) + ' sponsor creative" loading="lazy" decoding="async" /></p>' : '')) : '') +
-        '</li>' +
-        '<li class="card" data-next-steps-card="compare">' +
-          '<h4>Compare your options</h4>' +
+        '</div>' +
+        '<div class="card" data-next-steps-card="compare">' +
+          '<h3>Compare your options</h3>' +
           '<p class="actions"><a class="button button-secondary" data-next-steps-compare="true" href="' + escapeHtml(compareHref) + '">Compare Options</a></p>' +
-        '</li>' +
-        '<li class="card" data-next-steps-card="tools">' +
-          '<h4>Use lookup tools</h4>' +
+        '</div>' +
+        '<div class="card" data-next-steps-card="tools">' +
+          '<h3>Use lookup tools</h3>' +
           '<p class="actions"><a class="button button-secondary" data-next-steps-tools="true" href="' + escapeHtml(toolsHref) + '">Use Lookup Tools</a></p>' +
-        '</li>' +
-      '</ul>' +
+        '</div>' +
+      '</div>' +
     '</section>' +
     requestAssistanceHtml
   );
@@ -4178,18 +4184,13 @@ function renderLocalizedConclusionHtml(verticalKey, city) {
   return '';
 }
 
-function renderStateAuthorityBlockHtml(stateName, cityCount, verticalKey) {
+function renderStateAuthorityBlockHtml(stateName, cityCount) {
   // One line, markers kept for state_authority_contract.js: the four paragraphs
   // on how to use a state page were the same on all 50 (Search Readiness q1, 7 Nov 2026).
   void cityCount;
   return (
     '<section class="state-authority-block" data-state-authority-block="true" data-state-authority-strength="true" data-state-authority-dominance="true">' +
-      (senior.isSeniorLiving(verticalKey)
-        ? '<h2>How to compare care homes</h2><ol class="neutral-list">' +
-          '<li data-state-authority-direct="true">Check each community in the official ' + escapeHtml(stateName) + ' lookup linked on this page.</li>' +
-          '<li>Ask each community which care services it provides and which services are included in the quoted price.</li>' +
-          '<li>Record the answers on the same worksheet for each tour so you can compare fees and care side by side.</li></ol>'
-        : '<p data-state-authority-direct="true">Check every provider in the official ' + escapeHtml(String(stateName || 'state')) + ' lookup before you compare anything else.</p>') +
+      '<p data-state-authority-direct="true">Check every provider in the official ' + escapeHtml(String(stateName || 'state')) + ' lookup before you compare anything else.</p>' +
     '</section>'
   );
 }
