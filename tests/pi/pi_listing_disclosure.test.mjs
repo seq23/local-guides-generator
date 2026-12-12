@@ -16,7 +16,7 @@ const contract = require('../../scripts/validation/pi_trust_tone_contract.js');
 const home = require('../../scripts/lib/homepage_v2.js');
 const piOffer = require('../../scripts/lib/pi_offer.js');
 
-const HER_SENTENCE = 'We do not endorse or recommend any lawyer. Listings are free for now; firms may pay to be listed later.';
+const HER_SENTENCE = 'We do not endorse or recommend any lawyer. Listings are free for now; firms may pay to be listed later. Firms are listed in alphabetical order, and paying never changes the order or what the guides say.';
 const OLD_LINE = 'We do not rank providers. Providers may pay a listing or referral fee; that never changes the guides.';
 const PROTECTIVE = '<p>It is not a law firm, medical provider, or referral service.</p>' +
   '<p>And where a case is handled by more than one firm, the fee is normally divided between them, so ask whether any referral or co-counsel arrangement changes your total at all.</p>' +
@@ -78,4 +78,18 @@ test('the renderer uses her sentence on the PI site and no fee line anywhere els
   }
   // hormonesivhair.com shows affiliate links, so its line names the commission (R-END-01).
   assert.match(home.SITES.trt.neutrality, /commission/);
+});
+
+test('every PI directory carries the Attorney advertising label (R-LEAD-11, legal safety text)', () => {
+  const src = fs.readFileSync(new URL('../../scripts/build_city_sites.js', import.meta.url), 'utf8');
+  assert.match(src, /const PI_ATTORNEY_ADVERTISING = 'Attorney advertising';/);
+  const fn = src.slice(src.indexOf('function renderPiDirectoryTableHtml'), src.indexOf('\n}\n', src.indexOf('function renderPiDirectoryTableHtml')));
+  // Both directory shapes (collapsed under a sponsor, and the plain grid) start with the label.
+  assert.equal((fn.match(/data-attorney-advertising="true"/g) || []).length, 2);
+});
+
+test('senior-care offer says fees are private-pay only (R-LEAD-09, legal safety text)', () => {
+  const sl = require('../../scripts/lib/senior_living.js');
+  assert.equal(sl.PLACEMENT_FEE_RULE, 'We charge a placement fee only when a family pays privately. There is never a fee for a move-in paid in any part by Medicaid, Medicare or a VA benefit.');
+  assert.match(sl.productsHtml('test@example.com'), /data-placement-fee-rule="true">We charge a placement fee only when a family pays privately/);
 });

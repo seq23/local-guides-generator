@@ -28,6 +28,9 @@ const HOME_CITY_SLUG = 'memphis-tn';
 const HOME_ZIP = '38104';
 const DISCLOSURE = 'Our guide is free to families. Senior living communities pay us a referral fee or a flat fee when they accept a family we introduce, and some buy sponsored placements.';
 
+// R-LEAD-09 (health-care counsel, Anti-Kickback Statute, 12 Dec 2026): fees only on private-pay move-ins.
+const PLACEMENT_FEE_RULE = 'We charge a placement fee only when a family pays privately. There is never a fee for a move-in paid in any part by Medicaid, Medicare or a VA benefit.';
+
 function isSeniorLiving(verticalKey) {
   const v = String(verticalKey || '').trim().toLowerCase();
   return v === PACK_KEY || v === PUBLIC_ID;
@@ -533,10 +536,12 @@ function productsHtml(contactEmail) {
     '<div class="tiers">' + tiers + '</div>' +
     '<h3>What we do not promise</h3>' +
     '<p>We do not guarantee a number of families. How many come in depends on the season, your care levels and your availability. Your listing in the directory is free, stays neutral and is never reordered because of a purchase.</p>' +
+    '<p data-placement-fee-rule="true">' + esc(PLACEMENT_FEE_RULE) + '</p>' +
     '</section>';
 }
 
 module.exports.PRODUCTS = PRODUCTS;
+module.exports.PLACEMENT_FEE_RULE = PLACEMENT_FEE_RULE;
 module.exports.productsHtml = productsHtml;
 
 // Extra llms.txt block for this site: what it is, the directory, and how to cite.
