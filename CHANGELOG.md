@@ -1,5 +1,9 @@
 # Changelog
 
+# 2026-12-12
+
+- Revalidated core contracts and inventories (rotating focus: The Accident Guides).
+- Updated Verification & Updates page and machine-readable snapshot.
 # 2026-12-09
 
 - Revalidated core contracts and inventories (rotating focus: Neuro Evaluation Guides).
