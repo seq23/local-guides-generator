@@ -18,7 +18,7 @@ function run() {
   }
   const statesDir = path.join(process.cwd(), 'dist', 'states');
   if (!fs.existsSync(statesDir)) throw new Error('STATE HUB CONTRACT FAIL\nmissing dist/states directory');
-  const samples = ['tn', 'tx', 'ma'];
+  const samples = ['TN', 'TX', 'MA'];
   const bad = [];
   for (const st of samples) {
     const fp = path.join(statesDir, st, 'index.html');

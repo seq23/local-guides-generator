@@ -1,7 +1,7 @@
 'use strict';
 
 function stateRoute(abbr, child) {
-  const hub = 'states/' + String(abbr).toLowerCase();
+  const hub = 'states/' + String(abbr).toUpperCase(); // live state URLs are uppercase (/states/TX/); changing case needs 301s first
   return child ? hub + '/' + child : hub;
 }
 

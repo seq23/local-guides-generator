@@ -120,7 +120,7 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
   const firstFaq = new Map();
   for (const c of FENCE) if (!home || !home.includes(`href="/${c}/"`)) problems.push(`home page does not link /${c}/`);
   for (const st of ['TN', 'MS', 'AR']) {
-    const sp = page(`states/${st.toLowerCase()}`) || '';
+    const sp = page(`states/${st}`) || '';
     for (const c of cities.filter((x) => x.state === st)) if (!sp.includes(`href="/${c.slug}/"`)) problems.push(`/states/${st}/ does not link /${c.slug}/`);
   }
   for (const c of cities) {

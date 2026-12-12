@@ -24,7 +24,7 @@ function run() {
     if (!slug) continue;
     const m = slug.match(/-([a-z]{2})$/i);
     if (!m) { bad.push(`${slug}: cannot infer state from slug`); continue; }
-    const ab = m[1].toLowerCase();
+    const ab = m[1].toUpperCase();
     const expected = [
       `/${slug}/ /states/${ab}/ 301`,
       `/${slug}/directory/ /states/${ab}/ 301`,
