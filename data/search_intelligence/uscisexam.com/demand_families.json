@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-11..2026-12-08",
-  "gsc_collected_at": "2026-12-11T07:02:22+00:00",
+  "gsc_window": "2026-11-12..2026-12-09",
+  "gsc_collected_at": "2026-12-12T06:59:48+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,19 +17,19 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 116,
+      "impressions": 120,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 13,
+      "impressions": 15,
       "status": "no_page"
     },
     {
       "rank": 3,
       "family": "cost @ /",
-      "impressions": 5,
+      "impressions": 6,
       "status": "no_page"
     },
     {
@@ -53,29 +53,29 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 116,
+      "impressions": 120,
       "best_position": 53,
-      "weighted_position": 80.7,
+      "weighted_position": 80.5,
       "top_query": "uscis medical exam",
       "query_count": 26,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 28,
-          "position": 86.1
+          "impressions": 29,
+          "position": 85.4
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 15,
+          "impressions": 16,
           "position": 84.1
         },
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 13,
-          "position": 75
+          "impressions": 14,
+          "position": 74.1
         },
         {
           "query": "immigration medical exam form",
@@ -126,6 +126,12 @@
           "position": 68.7
         },
         {
+          "query": "i 693 medical examination",
+          "route": "/",
+          "impressions": 2,
+          "position": 87.5
+        },
+        {
           "query": "medical exam uscis form",
           "route": "/",
           "impressions": 2,
@@ -154,12 +160,6 @@
           "route": "/",
           "impressions": 1,
           "position": 74
-        },
-        {
-          "query": "i 693 medical examination",
-          "route": "/",
-          "impressions": 1,
-          "position": 90
         },
         {
           "query": "us medical exam",
@@ -219,9 +219,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 116,
-          "page_impressions": 135,
-          "page_position": 80.3
+          "family_impressions": 120,
+          "page_impressions": 141,
+          "page_position": 79.9
         }
       ],
       "rank": 1,
@@ -240,12 +240,18 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 13,
-      "best_position": 62,
-      "weighted_position": 74.5,
-      "top_query": "uscis vermont",
-      "query_count": 12,
+      "impressions": 15,
+      "best_position": 39.5,
+      "weighted_position": 69.9,
+      "top_query": "501 pennsylvania avenue greer sc 29650",
+      "query_count": 13,
       "queries": [
+        {
+          "query": "501 pennsylvania avenue greer sc 29650",
+          "route": "/states/SC/",
+          "impressions": 2,
+          "position": 39.5
+        },
         {
           "query": "uscis vermont",
           "route": "/states/VT/",
@@ -322,9 +328,9 @@
       "pages": [
         {
           "route": "/states/SC/",
-          "family_impressions": 4,
-          "page_impressions": 5,
-          "page_position": 59.6
+          "family_impressions": 6,
+          "page_impressions": 7,
+          "page_position": 53.9
         },
         {
           "route": "/states/VT/",
@@ -358,7 +364,7 @@
       "qualifies": true,
       "strengthened_pages": [],
       "status": "no_page",
-      "reason": "no state page in the family has >= 10 impressions (largest 4 on /states/SC/)"
+      "reason": "no state page in the family has >= 10 impressions (largest 6 on /states/SC/)"
     },
     {
       "family": "cost @ /",
@@ -367,17 +373,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 5,
+      "impressions": 6,
       "best_position": 61,
-      "weighted_position": 76,
+      "weighted_position": 72.8,
       "top_query": "uscis medical exam cost",
       "query_count": 3,
       "queries": [
         {
           "query": "uscis medical exam cost",
           "route": "/",
-          "impressions": 3,
-          "position": 85
+          "impressions": 4,
+          "position": 78
         },
         {
           "query": "i 693 cost",
@@ -395,9 +401,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 5,
-          "page_impressions": 135,
-          "page_position": 80.3
+          "family_impressions": 6,
+          "page_impressions": 141,
+          "page_position": 79.9
         }
       ],
       "rank": 3,
@@ -433,8 +439,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 135,
-          "page_position": 80.3
+          "page_impressions": 141,
+          "page_position": 79.9
         }
       ],
       "rank": 4,
