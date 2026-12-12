@@ -3402,6 +3402,9 @@ function renderPiSponsoredModuleHtml(city, sponsor) {
   );
 }
 
+// R-LEAD-11 (legal-ethics counsel, 12 Dec 2026): one label above every PI directory covers NY, MI and CA rules.
+const PI_ATTORNEY_ADVERTISING = 'Attorney advertising';
+
 function renderPiDirectoryTableHtml(listings, sponsorUiEnabled) {
   // Always alphabetize directory listings by firm name (case-insensitive)
   const listingsSorted = (Array.isArray(listings) ? listings.slice() : []).sort((a, b) => {
@@ -3422,11 +3425,14 @@ function renderPiDirectoryTableHtml(listings, sponsorUiEnabled) {
     // so the same 8-word run repeated card after card (Search Readiness q1 slot
     // test, 35 of 64 city pages); the shared advice is said once above the grid.
     var generic = /^(personal[- ]injury( law)?|imported from existing repo listings)$/i;
+    // R-LEAD-11 (legal-ethics counsel, 12 Dec 2026): each card shows the firm's office address when its listing has one.
+    var office = String(l.office_address || l.address || '').trim();
     var attrs = (compare && !generic.test(compare)) ? '<li>' + escapeHtml(compare) + '</li>' : '';
     return '<article class="provider-card" data-provider-card="true">' +
       '<h3 class="provider-card__name">' + escapeHtml(name) + '</h3>' +
       '<p class="provider-card__meta" data-provider-card-meta="true">Personal injury law firm</p>' +
       (attrs ? '<ul class="provider-card__attributes" data-provider-card-attributes="true">' + attrs + '</ul>' : '') +
+      (office ? '<p class="provider-card__address" data-provider-card-address="true">' + escapeHtml(office) + '</p>' : '') +
       '</article>';
   }).join('');
 
@@ -3437,13 +3443,13 @@ function renderPiDirectoryTableHtml(listings, sponsorUiEnabled) {
   }
 
   if (sponsorUiEnabled) {
-    return '<details class="pi-dir-collapsed" data-pi-dir-collapsed="true">' +
+    return '<p class="pi-dir-label" data-attorney-advertising="true"><strong>' + PI_ATTORNEY_ADVERTISING + '</strong></p>' + '<details class="pi-dir-collapsed" data-pi-dir-collapsed="true">' +
       '<summary>Other firms in this market (neutral list)</summary>' +
       '<div class="provider-directory-grid">' + cards + '</div>' +
       '</details>';
   }
 
-  return '<div class="provider-directory-grid">' + cards + '</div>';
+  return '<p class="pi-dir-label" data-attorney-advertising="true"><strong>' + PI_ATTORNEY_ADVERTISING + '</strong></p>' + '<div class="provider-directory-grid">' + cards + '</div>';
 }
 
 // The accident site's directory lists law firms only. data/listings/<city>.json
