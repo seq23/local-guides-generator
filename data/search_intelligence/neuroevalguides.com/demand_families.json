@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-11..2026-12-08",
-  "gsc_collected_at": "2026-12-11T06:52:31+00:00",
+  "gsc_window": "2026-11-12..2026-12-09",
+  "gsc_collected_at": "2026-12-12T06:50:20+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,19 +17,19 @@
     {
       "rank": 1,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 82,
+      "impressions": 85,
       "status": "strengthened"
     },
     {
       "rank": 2,
       "family": "cost @ /guides/neuropsych-testing-cost-by-state/",
-      "impressions": 46,
+      "impressions": 52,
       "status": "strengthened"
     },
     {
       "rank": 3,
       "family": "topic:neuropsych-testing-overview @ /guides/neuropsych-testing-overview/",
-      "impressions": 44,
+      "impressions": 52,
       "status": "not_strengthened"
     },
     {
@@ -53,11 +53,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 82,
+      "impressions": 85,
       "best_position": 1,
-      "weighted_position": 38.5,
+      "weighted_position": 38.2,
       "top_query": "how do comprehensive psychiatric evaluations compare across providers? (city: anchorage, state: alaska)",
-      "query_count": 36,
+      "query_count": 38,
       "queries": [
         {
           "query": "how do comprehensive psychiatric evaluations compare across providers? (city: anchorage, state: alaska)",
@@ -126,6 +126,12 @@
           "position": 42.5
         },
         {
+          "query": "adhd testing connecticut",
+          "route": "/states/CT/",
+          "impressions": 2,
+          "position": 26.5
+        },
+        {
           "query": "diagnostic assessment rhode island",
           "route": "/states/RI/",
           "impressions": 2,
@@ -156,12 +162,6 @@
           "position": 81
         },
         {
-          "query": "adhd testing connecticut",
-          "route": "/states/CT/",
-          "impressions": 1,
-          "position": 25
-        },
-        {
           "query": "adult neuropsychological evaluation boston",
           "route": "/states/MA/",
           "impressions": 1,
@@ -190,6 +190,12 @@
           "route": "/states/CT/",
           "impressions": 1,
           "position": 50
+        },
+        {
+          "query": "neuro performance of ri",
+          "route": "/states/RI/",
+          "impressions": 1,
+          "position": 29
         },
         {
           "query": "neuropsych evaluation for kids",
@@ -232,6 +238,12 @@
           "route": "/states/SD/",
           "impressions": 1,
           "position": 30
+        },
+        {
+          "query": "neuropsychological testing rhode island",
+          "route": "/states/RI/",
+          "impressions": 1,
+          "position": 38
         },
         {
           "query": "neuropsychologist near me",
@@ -278,28 +290,28 @@
       ],
       "pages": [
         {
-          "route": "/states/AK/",
-          "family_impressions": 20,
-          "page_impressions": 25,
-          "page_position": 9.4
+          "route": "/states/RI/",
+          "family_impressions": 21,
+          "page_impressions": 52,
+          "page_position": 21.7
         },
         {
-          "route": "/states/RI/",
-          "family_impressions": 19,
-          "page_impressions": 50,
-          "page_position": 21.2
+          "route": "/states/AK/",
+          "family_impressions": 20,
+          "page_impressions": 28,
+          "page_position": 9.3
         },
         {
           "route": "/states/CT/",
-          "family_impressions": 17,
-          "page_impressions": 87,
-          "page_position": 23.3
+          "family_impressions": 18,
+          "page_impressions": 88,
+          "page_position": 23.7
         },
         {
           "route": "/states/WY/",
           "family_impressions": 9,
-          "page_impressions": 15,
-          "page_position": 55.6
+          "page_impressions": 17,
+          "page_position": 49.4
         },
         {
           "route": "/states/MA/",
@@ -316,8 +328,8 @@
         {
           "route": "/states/WI/",
           "family_impressions": 3,
-          "page_impressions": 38,
-          "page_position": 19.1
+          "page_impressions": 39,
+          "page_position": 18.9
         },
         {
           "route": "/states/SD/",
@@ -334,8 +346,8 @@
         {
           "route": "/states/NY/",
           "family_impressions": 1,
-          "page_impressions": 5,
-          "page_position": 18
+          "page_impressions": 7,
+          "page_position": 14.4
         }
       ],
       "rank": 1,
@@ -345,9 +357,10 @@
       ],
       "qualifies": true,
       "strengthened_pages": [
-        "/states/AK/",
         "/states/RI/",
-        "/states/CT/"
+        "/states/AK/",
+        "/states/CT/",
+        "/states/NY/"
       ],
       "status": "strengthened",
       "reason": "data/page_sets/examples/neuro_v1.json search_strengthening.state_hub"
@@ -359,23 +372,23 @@
       "page": "/guides/neuropsych-testing-cost-by-state/",
       "page_kind": "guide",
       "page_intent": "cost",
-      "impressions": 46,
+      "impressions": 52,
       "best_position": 5,
-      "weighted_position": 62.9,
-      "top_query": "neuropsychological testing cost",
-      "query_count": 9,
+      "weighted_position": 61.9,
+      "top_query": "cost of a neuropsychological evaluation",
+      "query_count": 11,
       "queries": [
-        {
-          "query": "neuropsychological testing cost",
-          "route": "/guides/neuropsych-testing-cost-by-state/",
-          "impressions": 19,
-          "position": 66.1
-        },
         {
           "query": "cost of a neuropsychological evaluation",
           "route": "/guides/neuropsych-testing-cost-by-state/",
-          "impressions": 18,
-          "position": 68.2
+          "impressions": 21,
+          "position": 66
+        },
+        {
+          "query": "neuropsychological testing cost",
+          "route": "/guides/neuropsych-testing-cost-by-state/",
+          "impressions": 20,
+          "position": 65.5
         },
         {
           "query": "how much does adhd testing cost without insurance",
@@ -402,6 +415,18 @@
           "position": 7
         },
         {
+          "query": "cost for neuropsychological testing",
+          "route": "/guides/neuropsych-testing-cost-by-state/",
+          "impressions": 1,
+          "position": 57
+        },
+        {
+          "query": "how much does a neuropsych evaluation cost",
+          "route": "/guides/neuropsych-testing-cost-by-state/",
+          "impressions": 1,
+          "position": 59
+        },
+        {
           "query": "how much is a neuropsychological evaluation",
           "route": "/guides/neuropsych-testing-cost-by-state/",
           "impressions": 1,
@@ -423,9 +448,9 @@
       "pages": [
         {
           "route": "/guides/neuropsych-testing-cost-by-state/",
-          "family_impressions": 46,
-          "page_impressions": 182,
-          "page_position": 22.7
+          "family_impressions": 52,
+          "page_impressions": 196,
+          "page_position": 22.9
         }
       ],
       "rank": 2,
@@ -446,17 +471,17 @@
       "page": "/guides/neuropsych-testing-overview/",
       "page_kind": "guide",
       "page_intent": "topic:neuropsych-testing-overview",
-      "impressions": 44,
+      "impressions": 52,
       "best_position": 11,
-      "weighted_position": 66.4,
+      "weighted_position": 68.9,
       "top_query": "neuropsychological evaluation process",
-      "query_count": 19,
+      "query_count": 21,
       "queries": [
         {
           "query": "neuropsychological evaluation process",
           "route": "/guides/neuropsych-testing-overview/",
-          "impressions": 8,
-          "position": 70.8
+          "impressions": 9,
+          "position": 73.6
         },
         {
           "query": "neuropsychological evaluation results",
@@ -469,6 +494,18 @@
           "route": "/guides/neuropsych-testing-overview/",
           "impressions": 5,
           "position": 45.2
+        },
+        {
+          "query": "neuro psych exam",
+          "route": "/guides/neuropsych-testing-overview/",
+          "impressions": 4,
+          "position": 58.8
+        },
+        {
+          "query": "what happens during neuropsychological testing",
+          "route": "/guides/neuropsych-testing-overview/",
+          "impressions": 4,
+          "position": 70.5
         },
         {
           "query": "neuropsychological test results interpretation",
@@ -489,10 +526,10 @@
           "position": 87.3
         },
         {
-          "query": "what happens during neuropsychological testing",
+          "query": "neuropsych eval",
           "route": "/guides/neuropsych-testing-overview/",
-          "impressions": 3,
-          "position": 63.3
+          "impressions": 2,
+          "position": 92
         },
         {
           "query": "what is neuropsych testing",
@@ -513,22 +550,16 @@
           "position": 100
         },
         {
-          "query": "neuro psych exam",
+          "query": "neuro psychological test",
           "route": "/guides/neuropsych-testing-overview/",
           "impressions": 1,
-          "position": 16
+          "position": 84
         },
         {
           "query": "neurodevelopmental testing",
           "route": "/guides/neuropsych-testing-overview/",
           "impressions": 1,
           "position": 99
-        },
-        {
-          "query": "neuropsych eval",
-          "route": "/guides/neuropsych-testing-overview/",
-          "impressions": 1,
-          "position": 98
         },
         {
           "query": "neuropsych evaluations",
@@ -541,6 +572,12 @@
           "route": "/guides/neuropsych-testing-overview/",
           "impressions": 1,
           "position": 96
+        },
+        {
+          "query": "neuropsych report",
+          "route": "/guides/neuropsych-testing-overview/",
+          "impressions": 1,
+          "position": 83
         },
         {
           "query": "neuropsych testing",
@@ -570,9 +607,9 @@
       "pages": [
         {
           "route": "/guides/neuropsych-testing-overview/",
-          "family_impressions": 44,
-          "page_impressions": 62,
-          "page_position": 59.6
+          "family_impressions": 52,
+          "page_impressions": 71,
+          "page_position": 62.3
         }
       ],
       "rank": 3,
@@ -652,8 +689,8 @@
         {
           "route": "/states/CT/",
           "family_impressions": 30,
-          "page_impressions": 87,
-          "page_position": 23.3
+          "page_impressions": 88,
+          "page_position": 23.7
         },
         {
           "route": "/states/MA/",
@@ -664,7 +701,7 @@
         {
           "route": "/states/AZ/",
           "family_impressions": 1,
-          "page_impressions": 18,
+          "page_impressions": 19,
           "page_position": 7.9
         }
       ],
@@ -702,7 +739,7 @@
         {
           "route": "/guides/hospital-vs-private-neuropsych-testing/",
           "family_impressions": 20,
-          "page_impressions": 93,
+          "page_impressions": 97,
           "page_position": 7.9
         }
       ],
@@ -778,7 +815,7 @@
         {
           "route": "/guides/hospital-vs-private-neuropsych-testing/",
           "family_impressions": 18,
-          "page_impressions": 93,
+          "page_impressions": 97,
           "page_position": 7.9
         }
       ],
@@ -827,8 +864,8 @@
         {
           "route": "/guides/huntsville-adhd-testing-prices/",
           "family_impressions": 12,
-          "page_impressions": 31,
-          "page_position": 12.6
+          "page_impressions": 33,
+          "page_position": 12.3
         }
       ],
       "rank": 7,
@@ -884,41 +921,6 @@
       "reason": "rank 8 of 17 by impressions; no page at position <= 15"
     },
     {
-      "family": "questions to ask @ /guides/fayetteville-adhd-evaluation-testing-options/",
-      "intent": "questions_to_ask",
-      "head_term": "questions to ask",
-      "page": "/guides/fayetteville-adhd-evaluation-testing-options/",
-      "page_kind": "guide",
-      "page_intent": "questions_to_ask",
-      "impressions": 4,
-      "best_position": 42,
-      "weighted_position": 42,
-      "top_query": "adhd evaluation in fayetteville",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "adhd evaluation in fayetteville",
-          "route": "/guides/fayetteville-adhd-evaluation-testing-options/",
-          "impressions": 4,
-          "position": 42
-        }
-      ],
-      "pages": [
-        {
-          "route": "/guides/fayetteville-adhd-evaluation-testing-options/",
-          "family_impressions": 4,
-          "page_impressions": 7,
-          "page_position": 27.7
-        }
-      ],
-      "rank": 9,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 9 of 17 by impressions; no page at position <= 15"
-    },
-    {
       "family": "choose a provider @ /guides/how-to-choose-a-neuro-evaluation-provider/",
       "intent": "choose_provider",
       "head_term": "choose a provider",
@@ -946,7 +948,7 @@
           "page_position": 5.9
         }
       ],
-      "rank": 10,
+      "rank": 9,
       "basis": [
         "ranking_page"
       ],
@@ -956,6 +958,117 @@
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/neuro_global_pages/guides_how-to-choose-a-neuro-evaluation-provider.json has no search_strengthening listed in strengthened_pages.json"
+    },
+    {
+      "family": "questions to ask @ /guides/fayetteville-adhd-evaluation-testing-options/",
+      "intent": "questions_to_ask",
+      "head_term": "questions to ask",
+      "page": "/guides/fayetteville-adhd-evaluation-testing-options/",
+      "page_kind": "guide",
+      "page_intent": "questions_to_ask",
+      "impressions": 3,
+      "best_position": 43,
+      "weighted_position": 43,
+      "top_query": "adhd evaluation in fayetteville",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "adhd evaluation in fayetteville",
+          "route": "/guides/fayetteville-adhd-evaluation-testing-options/",
+          "impressions": 3,
+          "position": 43
+        }
+      ],
+      "pages": [
+        {
+          "route": "/guides/fayetteville-adhd-evaluation-testing-options/",
+          "family_impressions": 3,
+          "page_impressions": 3,
+          "page_position": 43
+        }
+      ],
+      "rank": 10,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 10 of 17 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "choose a provider @ /",
+      "intent": "choose_provider",
+      "head_term": "choose a provider",
+      "page": "/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 2,
+      "best_position": 4.5,
+      "weighted_position": 4.5,
+      "top_query": "what should i consider when selecting a neuropsychologist for adhd assessments?",
+      "query_count": 1,
+      "queries": [
+        {
+          "query": "what should i consider when selecting a neuropsychologist for adhd assessments?",
+          "route": "/",
+          "impressions": 2,
+          "position": 4.5
+        }
+      ],
+      "pages": [
+        {
+          "route": "/",
+          "family_impressions": 2,
+          "page_impressions": 1,
+          "page_position": 3
+        }
+      ],
+      "rank": 11,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 11 of 17 by impressions; no page at position <= 15"
+    },
+    {
+      "family": "hub @ /",
+      "intent": "hub",
+      "head_term": "hub",
+      "page": "/",
+      "page_kind": "hub",
+      "page_intent": "hub",
+      "impressions": 2,
+      "best_position": 10,
+      "weighted_position": 10.5,
+      "top_query": "neuro eval",
+      "query_count": 2,
+      "queries": [
+        {
+          "query": "neuro eval",
+          "route": "/",
+          "impressions": 1,
+          "position": 10
+        },
+        {
+          "query": "neuropsych eval for adhd",
+          "route": "/",
+          "impressions": 1,
+          "position": 11
+        }
+      ],
+      "pages": [
+        {
+          "route": "/",
+          "family_impressions": 2,
+          "page_impressions": 1,
+          "page_position": 3
+        }
+      ],
+      "rank": 12,
+      "basis": [],
+      "qualifies": false,
+      "strengthened_pages": [],
+      "status": "not_top_family",
+      "reason": "rank 12 of 17 by impressions; no page at position <= 15"
     },
     {
       "family": "hub @ /guides/",
@@ -991,7 +1104,7 @@
           "page_position": 2
         }
       ],
-      "rank": 11,
+      "rank": 13,
       "basis": [
         "ranking_page"
       ],
@@ -1024,11 +1137,11 @@
         {
           "route": "/guides/hospital-vs-private-neuropsych-testing/",
           "family_impressions": 2,
-          "page_impressions": 93,
+          "page_impressions": 97,
           "page_position": 7.9
         }
       ],
-      "rank": 12,
+      "rank": 14,
       "basis": [
         "ranking_page"
       ],
@@ -1036,41 +1149,6 @@
       "strengthened_pages": [],
       "status": "intent_mismatch",
       "reason": "query intent questions_to_ask vs page intent comparison"
-    },
-    {
-      "family": "choose a provider @ /",
-      "intent": "choose_provider",
-      "head_term": "choose a provider",
-      "page": "/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 1,
-      "best_position": 5,
-      "weighted_position": 5,
-      "top_query": "what should i consider when selecting a neuropsychologist for adhd assessments?",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "what should i consider when selecting a neuropsychologist for adhd assessments?",
-          "route": "/",
-          "impressions": 1,
-          "position": 5
-        }
-      ],
-      "pages": [
-        {
-          "route": "/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 3
-        }
-      ],
-      "rank": 13,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 13 of 17 by impressions; no page at position <= 15"
     },
     {
       "family": "choose a provider @ /guides/hospital-vs-private-neuropsych-testing/",
@@ -1096,11 +1174,11 @@
         {
           "route": "/guides/hospital-vs-private-neuropsych-testing/",
           "family_impressions": 1,
-          "page_impressions": 93,
+          "page_impressions": 97,
           "page_position": 7.9
         }
       ],
-      "rank": 14,
+      "rank": 15,
       "basis": [
         "ranking_page"
       ],
@@ -1133,11 +1211,11 @@
         {
           "route": "/guides/neuropsych-testing-children-vs-adults/",
           "family_impressions": 1,
-          "page_impressions": 17,
-          "page_position": 7.2
+          "page_impressions": 18,
+          "page_position": 8.4
         }
       ],
-      "rank": 15,
+      "rank": 16,
       "basis": [
         "ranking_page"
       ],
@@ -1147,41 +1225,6 @@
       ],
       "status": "not_strengthened",
       "reason": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-children-vs-adults.json has no search_strengthening listed in strengthened_pages.json"
-    },
-    {
-      "family": "hub @ /",
-      "intent": "hub",
-      "head_term": "hub",
-      "page": "/",
-      "page_kind": "hub",
-      "page_intent": "hub",
-      "impressions": 1,
-      "best_position": 10,
-      "weighted_position": 10,
-      "top_query": "neuro eval",
-      "query_count": 1,
-      "queries": [
-        {
-          "query": "neuro eval",
-          "route": "/",
-          "impressions": 1,
-          "position": 10
-        }
-      ],
-      "pages": [
-        {
-          "route": "/",
-          "family_impressions": 1,
-          "page_impressions": 1,
-          "page_position": 3
-        }
-      ],
-      "rank": 16,
-      "basis": [],
-      "qualifies": false,
-      "strengthened_pages": [],
-      "status": "not_top_family",
-      "reason": "rank 16 of 17 by impressions; no page at position <= 15"
     },
     {
       "family": "licence lookup @ /guides/autism-therapy-red-flags-and-green-flags/",
