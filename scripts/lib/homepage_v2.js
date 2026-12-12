@@ -1,4 +1,6 @@
 'use strict';
+
+const { stateRoute } = require('./state_routes');
 /**
  * The canonical homepage, one template for all six sites (owner-approved layout,
  * 14 Oct 2026). Section order, top to bottom:
@@ -411,12 +413,12 @@ function render(ctx) {
           '<form class="hp-state-form" action="/" method="get" data-home-state-select="true" onsubmit="var v=this.querySelector(\'select\').value;if(v){window.location.href=v;}return false;">' +
             '<label for="hp-state">Choose your state</label>' +
             '<select id="hp-state" name="state"><option value="">Select a state</option>' +
-            states.map((s) => '<option value="/states/' + esc(s.abbr) + '/">' + esc(s.name) + '</option>').join('') +
+            states.map((s) => '<option value="/' + stateRoute(s.abbr) + '/">' + esc(s.name) + '</option>').join('') +
             '</select><button type="submit" class="hp-btn hp-btn--primary">Go</button>' +
           '</form>' +
-          '<p class="hp-chips"><span class="hp-muted">Most visited:</span>' + top.map((s) => '<a class="hp-chip" href="/states/' + esc(s.abbr) + '/">' + esc(s.name) + '</a>').join('') + '</p>' +
+          '<p class="hp-chips"><span class="hp-muted">Most visited:</span>' + top.map((s) => '<a class="hp-chip" href="/' + stateRoute(s.abbr) + '/">' + esc(s.name) + '</a>').join('') + '</p>' +
           '<details class="hp-all-states"><summary>All ' + states.length + ' states</summary>' +
-            '<ul class="hp-chips hp-state-list" data-home-state-grid="true">' + states.map((st) => '<li><a class="hp-chip" href="/states/' + esc(st.abbr) + '/">' + esc(st.name) + '</a></li>').join('') + '</ul>' +
+            '<ul class="hp-chips hp-state-list" data-home-state-grid="true">' + states.map((st) => '<li><a class="hp-chip" href="/' + stateRoute(st.abbr) + '/">' + esc(st.name) + '</a></li>').join('') + '</ul>' +
           '</details>' +
         '</div>' +
       '</section>'

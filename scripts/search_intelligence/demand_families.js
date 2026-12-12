@@ -58,7 +58,7 @@ function classify(text, lex) {
 }
 
 function pageKind(route) {
-  if (/^\/states\/[A-Z]{2}\/$/.test(route)) return 'state_hub';
+  if (/^\/states\/[a-z]{2}\/$/i.test(route)) return 'state_hub';
   if (/^\/guides\/[^/]+\/$/.test(route)) return 'guide';
   if (route === '/' || route === '/guides/') return 'hub';
   return 'other';

@@ -20,6 +20,7 @@
  * The registries are read once; a missing or unparsable registry throws, so a
  * build can never silently drop these blocks.
  */
+const { stateRoute } = require('../lib/state_routes');
 const fs = require('fs');
 const path = require('path');
 
@@ -119,7 +120,7 @@ function stateHubStrengthening(siteUrl, pageSet, stateAbbr, stateName) {
   if (!t) return null;
   const host = hostOf(siteUrl);
   if (!STATE_ROUTES.has(host)) STATE_ROUTES.set(host, strengthenedStateRoutes(host));
-  if (!STATE_ROUTES.get(host).has('/states/' + String(stateAbbr).toUpperCase() + '/')) return null;
+  if (!Array.from(STATE_ROUTES.get(host)).some((route) => route.toLowerCase() === '/' + stateRoute(stateAbbr) + '/')) return null;
   for (const k of ['query', 'title', 'h1', 'heading', 'definition', 'cta_label', 'cta_href']) {
     if (!t[k]) throw new Error('search_strengthening.state_hub.' + k + ' is required');
   }
@@ -149,7 +150,7 @@ function renderAudienceBlockHtml(siteUrl, verticalKey, stateAbbr, stateName) {
   const cta = CTAS.find((c) => c.host === host && c.vertical_key === verticalKey && c.placement === 'state_hub');
   if (!cta) return '';
   const fill = (s) => esc(String(s || '').split('%%STATE%%').join(stateName));
-  const src = '/states/' + String(stateAbbr).toUpperCase() + '/';
+  const src = '/' + stateRoute(stateAbbr) + '/';
   const ctaHref = cta.cta_href + (cta.cta_href.includes('?') ? '&' : '?') + 'src=' + encodeURIComponent(src);
   const links = [];
   if (cta.verify_source) {

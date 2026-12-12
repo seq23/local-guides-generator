@@ -19,7 +19,7 @@ function run() {
     return;
   }
   const bad = [];
-  ['states/TN/index.html', 'states/TX/index.html', 'states/MA/index.html'].forEach((rel) => {
+  ['states/tn/index.html', 'states/tx/index.html', 'states/ma/index.html'].forEach((rel) => {
     const html = read(rel);
     if (!html) { bad.push(`missing ${rel}`); return; }
     if (!html.includes('Directory Listings (Firms listed for')) bad.push(`${rel}: missing renamed directory title`);
