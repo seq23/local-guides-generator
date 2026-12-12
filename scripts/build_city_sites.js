@@ -1566,7 +1566,7 @@ function foldedGeneratedRoutes() {
     if (fs.existsSync(p)) {
       for (const row of (readJson(p).folded || [])) {
         if (row && row.generated_route === true && row.route) {
-          out.add('/' + String(row.route).replace(/^\/+|\/+$/g, '').toLowerCase() + '/');
+          out.add('/' + String(row.route).replace(/^\/+|\/+$/g, '') + '/');
         }
       }
     }
@@ -1579,7 +1579,7 @@ function foldedGeneratedRoutes() {
 
 function isFoldedRoute(route) {
   const r = '/' + String(route || '').replace(/^\/+|\/+$/g, '') + '/';
-  return foldedGeneratedRoutes().has(r.toLowerCase());
+  return foldedGeneratedRoutes().has(r);
 }
 
 // --- Authority-safe Connection Bubble (conversion layer) ---
@@ -5242,7 +5242,7 @@ function homeTopStates(siteUrl, states) {
 function renderHomeV2Main(o) {
   const usStates = readJson(path.join(DATA_DIR, 'us_states.json')) || {};
   const states = [];
-  const re = /<a href="\/states\/([a-z]{2})\/">([^<]+)<\/a>/g;
+  const re = /<a href="\/states\/([a-z]{2})\/">([^<]+)<\/a>/gi;
   let m;
   while ((m = re.exec(String(o.marketsStatusListHtml || '')))) {
     const abbr = m[1].toUpperCase();
