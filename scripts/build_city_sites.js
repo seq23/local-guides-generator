@@ -20,6 +20,7 @@
  * - Building a single active pack after prepare_site.js has resolved site state.
  */
 
+const { stateRoute, stateAbbrFromRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
 const senior = require("./lib/senior_living");
@@ -523,10 +524,10 @@ function linkOrphanChildPages(outDir) {
       if (addRelatedLink(parent, '/' + dir + '/next-steps/', h)) added += 1;
     }
     const st = (dir.match(/-([a-z]{2})$/) || [])[1];
-    const stateFile = st ? path.join(outDir, 'states', st.toUpperCase(), 'index.html') : '';
+    const stateFile = st ? path.join(outDir, stateRoute(st), 'index.html') : '';
     if (st && fs.existsSync(parent) && fs.existsSync(stateFile)) {
       const h = pageHeading(fs.readFileSync(stateFile, 'utf8')) || st.toUpperCase();
-      if (addRelatedLink(parent, '/states/' + st.toUpperCase() + '/', h)) added += 1;
+      if (addRelatedLink(parent, '/' + stateRoute(st) + '/', h)) added += 1;
     }
   }
   const statesDir = path.join(outDir, 'states');
@@ -565,17 +566,16 @@ function linkOrphanChildPages(outDir) {
     if (ph && parentIndexable && addRelatedLink(ns, '/' + dir + '/', ph)) second += 1;
     const st = (dir.match(/-([a-z]{2})$/) || [])[1];
     if (!st) continue;
-    const ST = st.toUpperCase();
-    const stateFile = path.join(outDir, 'states', ST, 'index.html');
+    const stateFile = path.join(outDir, stateRoute(st), 'index.html');
     const nsLabel = pageHeading(fs.readFileSync(ns, 'utf8'));
     if (nsLabel && fs.existsSync(stateFile) && addRelatedLink(stateFile, '/' + dir + '/next-steps/', nsLabel)) second += 1;
     // Up to the state hub: the indexable path to a state whose city pages are
     // noindex template fallbacks (dentistry: 12 state hubs linked from the home page alone).
     const stateLabel = fs.existsSync(stateFile) && pageHeading(fs.readFileSync(stateFile, 'utf8'));
-    if (stateLabel && addRelatedLink(ns, '/states/' + ST + '/', stateLabel)) second += 1;
-    const stateNs = path.join(outDir, 'states', ST, 'next-steps', 'index.html');
+    if (stateLabel && addRelatedLink(ns, '/' + stateRoute(st) + '/', stateLabel)) second += 1;
+    const stateNs = path.join(outDir, stateRoute(st, 'next-steps'), 'index.html');
     const stateNsLabel = fs.existsSync(stateNs) && pageHeading(fs.readFileSync(stateNs, 'utf8'));
-    if (stateNsLabel && addRelatedLink(ns, '/states/' + ST + '/next-steps/', stateNsLabel)) second += 1;
+    if (stateNsLabel && addRelatedLink(ns, '/' + stateRoute(st, 'next-steps') + '/', stateNsLabel)) second += 1;
   }
   if (fs.existsSync(statesDir)) {
     for (const ent of fs.readdirSync(statesDir, { withFileTypes: true })) {
@@ -1566,7 +1566,7 @@ function foldedGeneratedRoutes() {
     if (fs.existsSync(p)) {
       for (const row of (readJson(p).folded || [])) {
         if (row && row.generated_route === true && row.route) {
-          out.add('/' + String(row.route).replace(/^\/+|\/+$/g, '') + '/');
+          out.add('/' + String(row.route).replace(/^\/+|\/+$/g, '').toLowerCase() + '/');
         }
       }
     }
@@ -1579,7 +1579,7 @@ function foldedGeneratedRoutes() {
 
 function isFoldedRoute(route) {
   const r = '/' + String(route || '').replace(/^\/+|\/+$/g, '') + '/';
-  return foldedGeneratedRoutes().has(r);
+  return foldedGeneratedRoutes().has(r.toLowerCase());
 }
 
 // --- Authority-safe Connection Bubble (conversion layer) ---
@@ -1703,7 +1703,7 @@ function buildRequestAssistanceContext(verticalKey, ctx) {
     : '';
   // A state whose next-steps page has been folded away keeps no link to it: the
   // CTA falls through to the shared /next-steps/ hub below.
-  const stateAbbrForNextSteps = (stateAbbrCandidate && !isFoldedRoute('states/' + stateAbbrCandidate.toUpperCase() + '/next-steps'))
+  const stateAbbrForNextSteps = (stateAbbrCandidate && !isFoldedRoute(stateRoute(stateAbbrCandidate, 'next-steps')))
     ? stateAbbrCandidate
     : '';
   let nextStepsBasePath;
@@ -1712,7 +1712,7 @@ function buildRequestAssistanceContext(verticalKey, ctx) {
     nextStepsBasePath = '/next-steps/';
   } else if (stateAbbrForNextSteps) {
     // PI only: /states/<ST>/next-steps/ is written by outPathForPiStateNextSteps.
-    nextStepsBasePath = '/states/' + stateAbbrForNextSteps.toUpperCase() + '/next-steps/';
+    nextStepsBasePath = '/' + stateRoute(stateAbbrForNextSteps, 'next-steps') + '/';
   } else if (pageKind === 'city' && marketSlug) {
     // Every pack writes /<city-slug>/next-steps/ for each of its cities.
     nextStepsBasePath = '/' + marketSlug + '/next-steps/';
@@ -2749,7 +2749,7 @@ function renderHeadJsonLd(siteUrl, brandName, city, route, title, description, p
 }
 
 function renderHeadJsonLdPiStateDirectory(siteUrl, brandName, stateAbbr, stateName, title, description, pageSet, listingsAgg, faqItems) {
-  const route = 'states/' + String(stateAbbr).toUpperCase();
+  const route = stateRoute(stateAbbr);
   const ld = [
     buildOrganizationSchema(siteUrl, brandName),
     buildWebSiteSchema(siteUrl, brandName),
@@ -3702,27 +3702,21 @@ function renderDedicatedNextStepsHubHtml(opts) {
       // The page's own facts (providers listed for this market, the USCIS field
       // office) sit right under the answer, before the shared form.
       String(opts && opts.localHtml ? opts.localHtml : '') +
-      // Each card is a heading and its one action. The explanatory paragraphs,
-      // the three-line checklist restating the cards and the "routing system"
-      // line were the same ~110 words on every city's page, which made any two
-      // /<city>/next-steps/ pages more than half identical (Search Readiness q1,
-      // 5 Nov 2026: des-moines-ia vs portland-or 0.69, 5-word shingles) and is
-      // why Google left most of them "Crawled - currently not indexed".
-      '<div class="grid" data-next-steps-cards="true">' +
-        '<div class="card" data-next-steps-card="direct-match">' +
-          '<h3>Get matched with a provider</h3>' +
+      '<h3>Choose your next step</h3><ul class="grid next-steps-options" data-next-steps-cards="true">' +
+        '<li class="card" data-next-steps-card="direct-match">' +
+          '<h4>Get matched with a provider</h4>' +
           '<p class="actions"><a class="button button-primary" data-next-steps-primary="true" href="#request-assistance-form">Jump to the full form</a></p>' +
         (sponsorRouting && sponsorRouting.sponsor_slug ? ('<p class="muted" data-next-steps-sponsor-routing="true">' + escapeHtml(buildSponsorDisclosureLine()) + ' • Routed to ' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'the active sponsor')) + '.</p>' + (getSurfaceAsset(sponsorRouting, 'mid') ? '<p class="next-steps-sponsor-media"><img src="/' + escapeHtml(String(getSurfaceAsset(sponsorRouting, 'mid')).replace(/^data\//,'')) + '" alt="' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'Sponsor')) + ' sponsor creative" loading="lazy" decoding="async" /></p>' : '')) : '') +
-        '</div>' +
-        '<div class="card" data-next-steps-card="compare">' +
-          '<h3>Compare your options</h3>' +
+        '</li>' +
+        '<li class="card" data-next-steps-card="compare">' +
+          '<h4>Compare your options</h4>' +
           '<p class="actions"><a class="button button-secondary" data-next-steps-compare="true" href="' + escapeHtml(compareHref) + '">Compare Options</a></p>' +
-        '</div>' +
-        '<div class="card" data-next-steps-card="tools">' +
-          '<h3>Use lookup tools</h3>' +
+        '</li>' +
+        '<li class="card" data-next-steps-card="tools">' +
+          '<h4>Use lookup tools</h4>' +
           '<p class="actions"><a class="button button-secondary" data-next-steps-tools="true" href="' + escapeHtml(toolsHref) + '">Use Lookup Tools</a></p>' +
-        '</div>' +
-      '</div>' +
+        '</li>' +
+      '</ul>' +
     '</section>' +
     requestAssistanceHtml
   );
@@ -4154,15 +4148,22 @@ function renderEvalFrameworkHtml(verticalKey, city) {
   // were more than half identical, 5-word shingles).
   void lead; void bullets;
   const guidesHref = vk === 'pi' ? '/guides/questions-to-ask-a-personal-injury-lawyer/' : '/guides/';
+  const civilSurgeonChecklist = vk === 'uscis_medical'
+    ? '<ol class="neutral-list">' +
+        '<li data-eval-priority="true">Confirm the individual doctor is a designated civil surgeon using the official USCIS locator linked on this page.</li>' +
+        '<li data-eval-best-for="true">Ask each office what the exam fee includes and what it bills separately.</li>' +
+        '<li data-eval-cost-outcome="true">Before booking, confirm the documents to bring and how to collect the sealed form. See <a href="' + guidesHref + '">our guides</a> for the full checklist.</li>' +
+      '</ol><p data-eval-avoid-if="true">No listing here is a ranking or an endorsement.</p>'
+    : '';
   return (
     '<section class="section answer-block" data-eval-framework="true">' +
       '<h2>' + heading.replace(/^How people typically evaluate (.*) in (.*)$/, 'How should you compare $1 in $2?') + '</h2>' +
-      '<ul class="neutral-list">' +
+      (civilSurgeonChecklist || ('<ul class="neutral-list">' +
         '<li data-eval-priority="true">Check the licence first, in the official lookup on this page.</li>' +
         '<li data-eval-best-for="true">Then compare scope, fees and follow-up in writing.</li>' +
         '<li data-eval-avoid-if="true">No listing here is a ranking or an endorsement.</li>' +
         '<li data-eval-cost-outcome="true">The full checklist is in <a href="' + guidesHref + '">our guides</a>.</li>' +
-      '</ul>' +
+      '</ul>')) +
     '</section>'
   );
 }
@@ -4177,13 +4178,18 @@ function renderLocalizedConclusionHtml(verticalKey, city) {
   return '';
 }
 
-function renderStateAuthorityBlockHtml(stateName, cityCount) {
+function renderStateAuthorityBlockHtml(stateName, cityCount, verticalKey) {
   // One line, markers kept for state_authority_contract.js: the four paragraphs
   // on how to use a state page were the same on all 50 (Search Readiness q1, 7 Nov 2026).
   void cityCount;
   return (
     '<section class="state-authority-block" data-state-authority-block="true" data-state-authority-strength="true" data-state-authority-dominance="true">' +
-      '<p data-state-authority-direct="true">Check every provider in the official ' + escapeHtml(String(stateName || 'state')) + ' lookup before you compare anything else.</p>' +
+      (senior.isSeniorLiving(verticalKey)
+        ? '<h2>How to compare care homes</h2><ol class="neutral-list">' +
+          '<li data-state-authority-direct="true">Check each community in the official ' + escapeHtml(stateName) + ' lookup linked on this page.</li>' +
+          '<li>Ask each community which care services it provides and which services are included in the quoted price.</li>' +
+          '<li>Record the answers on the same worksheet for each tour so you can compare fees and care side by side.</li></ol>'
+        : '<p data-state-authority-direct="true">Check every provider in the official ' + escapeHtml(String(stateName || 'state')) + ' lookup before you compare anything else.</p>') +
     '</section>'
   );
 }
@@ -5036,7 +5042,7 @@ function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryC
   if (isPersonalInjury(verticalKey) && city && city.state) {
     const ab = String(city.state).toUpperCase();
     const sn = String(city.stateName || ab);
-    mainHtml += '\n<section class="section" data-pi-state-backlink="true"><p class="muted" style="font-size:0.9em;margin:0">Back to <a href="/states/' + escapeHtml(ab) + '/">' + escapeHtml(sn) + '</a></p></section>';
+    mainHtml += '\n<section class="section" data-pi-state-backlink="true"><p class="muted" style="font-size:0.9em;margin:0">Back to <a href="/' + stateRoute(ab) + '/">' + escapeHtml(sn) + '</a></p></section>';
   }
 
   // --- CITY HUB LLM BAIT + SOURCE MICRO-BLOCK (all verticals) ---
@@ -5223,8 +5229,8 @@ function homeTopStates(siteUrl, states) {
   try {
     const rows = (JSON.parse(fs.readFileSync(fp, 'utf8')).by_page) || [];
     for (const r of rows) {
-      const m = String(r.page || '').match(/\/states\/([A-Z]{2})\/$/);
-      if (m) score.set(m[1], { imp: Number(r.impressions) || 0, clk: Number(r.clicks) || 0 });
+      const m = String(r.page || '').match(/\/states\/([a-z]{2})\/$/i);
+      if (m) score.set(m[1].toUpperCase(), { imp: Number(r.impressions) || 0, clk: Number(r.clicks) || 0 });
     }
   } catch (_) { /* no export for this host: alphabetical */ }
   const byName = (a, b) => a.name.localeCompare(b.name);
@@ -5236,9 +5242,12 @@ function homeTopStates(siteUrl, states) {
 function renderHomeV2Main(o) {
   const usStates = readJson(path.join(DATA_DIR, 'us_states.json')) || {};
   const states = [];
-  const re = /<a href="\/states\/([A-Z]{2})\/">([^<]+)<\/a>/g;
+  const re = /<a href="\/states\/([a-z]{2})\/">([^<]+)<\/a>/g;
   let m;
-  while ((m = re.exec(String(o.marketsStatusListHtml || '')))) states.push({ abbr: m[1], name: (typeof usStates[m[1]] === 'string' ? usStates[m[1]] : (usStates[m[1]] && usStates[m[1]].stateName)) || m[2] });
+  while ((m = re.exec(String(o.marketsStatusListHtml || '')))) {
+    const abbr = m[1].toUpperCase();
+    states.push({ abbr, name: (typeof usStates[abbr] === 'string' ? usStates[abbr] : (usStates[abbr] && usStates[abbr].stateName)) || m[2] });
+  }
   states.sort((a, b) => a.name.localeCompare(b.name));
   const raHtml = extractRequestAssistanceHtml(o.pageSet, o.verticalKey) || '';
   const sel = raHtml.match(/<select id="provider_type"[\s\S]*?<\/select>/i);
@@ -6589,7 +6598,7 @@ function loadNextStepsSponsor(citySlug) {
       const name = String((st||{}).stateName||abbr);
       return (
         '<div class="card">' +
-        '<h3 style="margin:0 0 6px 0"><a href="/states/' + escapeHtml(abbr) + '/">' + escapeHtml(name) + '</a></h3>' +
+        '<h3 style="margin:0 0 6px 0"><a href="/' + stateRoute(abbr) + '/">' + escapeHtml(name) + '</a></h3>' +
         '<p class="muted" style="margin:0">State hub</p>' +
         '</div>'
       );
@@ -6610,8 +6619,8 @@ function loadNextStepsSponsor(citySlug) {
     });
     // State hubs kept as 301 targets for folded city pages are listed too (see the state-hub loop).
     for (const row of (Array.isArray(pageSet.legacyRedirects) ? pageSet.legacyRedirects : [])) {
-      const m = /^\/states\/([A-Z]{2})\/$/.exec(String((row && row.to) || ''));
-      if (m && !coveredStates[m[1]]) coveredStates[m[1]] = { stateName: String(ALL_US_STATES[m[1]] || m[1]) };
+      const abbr = stateAbbrFromRoute(row?.to);
+      if (abbr && !coveredStates[abbr]) coveredStates[abbr] = { stateName: String(ALL_US_STATES[abbr] || abbr) };
     }
     marketsStatusListHtml = buildStatesStatusListHtml(coveredStates);
   }
@@ -6788,7 +6797,7 @@ function loadNextStepsSponsor(citySlug) {
 
   if (!isPersonalInjury(verticalKey)) {
     function outPathForState(abbr) {
-      return path.join(OUT_DIR, 'states', String(abbr).toUpperCase(), 'index.html');
+      return path.join(OUT_DIR, stateRoute(abbr), 'index.html');
     }
     const stateMap = new Map();
     for (const city of cities) {
@@ -6801,8 +6810,8 @@ function loadNextStepsSponsor(citySlug) {
     // city left in it (dentistry, 26 Oct 2026: unresearched placeholder cities
     // were folded into /states/<ST>/). The redirect target must stay a page.
     for (const row of (Array.isArray(pageSet.legacyRedirects) ? pageSet.legacyRedirects : [])) {
-      const m = /^\/states\/([A-Z]{2})\/$/.exec(String((row && row.to) || ''));
-      if (m && !stateMap.has(m[1])) stateMap.set(m[1], { abbr: m[1], name: String(ALL_US_STATES[m[1]] || m[1]), cities: [] });
+      const abbr = stateAbbrFromRoute(row?.to);
+      if (abbr && !stateMap.has(abbr)) stateMap.set(abbr, { abbr, name: String(ALL_US_STATES[abbr] || abbr), cities: [] });
     }
     function renderGenericStatePageHtml(stateInfo) {
       const ab = String(stateInfo.abbr || '').toUpperCase();
@@ -6838,48 +6847,48 @@ function loadNextStepsSponsor(citySlug) {
         searchBlocks.renderAudienceBlockHtml(siteUrl, verticalKey, ab, stateName) +
         '%%PRIMARY_CTA%%' +
         '%%AD:state_hub_mid%%' +
-        renderStateAuthorityBlockHtml(stateName, cityLinks.length) +
+        renderStateAuthorityBlockHtml(stateName, cityLinks.length, verticalKey) +
         renderStateCityGridHtml(stateName, cityLinks) +
         renderRequestCitySectionHtml(brandName, stateName) +
         naturalizationStateGuides +
         '%%MID_NEXT_STEPS%%'
       );
       mainHtml = injectPrimaryConversionCta(mainHtml, primaryConversionTemplate, verticalKey, {
-        pageType: 'state-primary', src: '/states/' + ab + '/', marketLabel: stateName, intentType: 'direct_match', buttonSource: 'primary_cta'
+        pageType: 'state-primary', src: '/' + stateRoute(ab) + '/', marketLabel: stateName, intentType: 'direct_match', buttonSource: 'primary_cta'
       });
       mainHtml = injectInlineConversionCta(mainHtml, inlineConversionTemplate, verticalKey, {
-        pageType: 'state-inline', src: '/states/' + ab + '/', marketLabel: stateName, intentType: 'decision_hub', buttonSource: 'inline_conversion_cta'
+        pageType: 'state-inline', src: '/' + stateRoute(ab) + '/', marketLabel: stateName, intentType: 'decision_hub', buttonSource: 'inline_conversion_cta'
       });
-      const stateFanoutCluster = fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/states/' + ab + '/', title, stateName }, pageSet);
+      const stateFanoutCluster = fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/' + stateRoute(ab) + '/', title, stateName }, pageSet);
       const stateFanoutHtml = fanout.renderFanoutClusterHtml(stateFanoutCluster);
       if (stateFanoutHtml && !mainHtml.includes('data-fanout-query-cluster="true"')) mainHtml += '\n' + stateFanoutHtml;
-      const connectionBubbleHtml = shouldRenderConnectionBubble({ pageKind: 'state', route: 'states/' + ab }) ? renderConnectionBubbleHtml(connectionBubbleTemplate, verticalKey, { src: '/states/' + ab + '/' }) : '';
+      const connectionBubbleHtml = shouldRenderConnectionBubble({ pageKind: 'state', route: stateRoute(ab) }) ? renderConnectionBubbleHtml(connectionBubbleTemplate, verticalKey, { src: '/' + stateRoute(ab) + '/' }) : '';
       let mapped = replaceAll(baseTemplate, {
         '%%TITLE%%': headTitle,
         '%%DESCRIPTION%%': description,
         '%%DATA_CITY%%': 'state-' + ab,
-        '%%SLUG%%': 'states/' + ab,
+        '%%SLUG%%': stateRoute(ab),
         '%%MARKET_LABEL%%': escapeHtml(stateName),
-        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/states/' + escapeHtml(ab) + '/">' + escapeHtml(stateName) + '</a>',
+        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/' + stateRoute(ab) + '/">' + escapeHtml(stateName) + '</a>',
         '%%MAIN_HTML%%': mainHtml,
         '%%INLINE_SCRIPTS%%': '',
-        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, 'states/' + ab),
-        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-home', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, 'states/' + ab), brandName, section: 'State hub', keywords: [verticalKey, stateName, 'state hub'] }),
-        '%%HEAD_JSON_LD%%': searchBlocks.mergeFaqIntoJsonLd(renderHeadJsonLdGlobal(siteUrl, brandName, 'states/' + ab, headTitle, description, pageSet), stateStrength && { search_strengthening: stateStrength }),
+        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, stateRoute(ab)),
+        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-home', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, stateRoute(ab)), brandName, section: 'State hub', keywords: [verticalKey, stateName, 'state hub'] }),
+        '%%HEAD_JSON_LD%%': searchBlocks.mergeFaqIntoJsonLd(renderHeadJsonLdGlobal(siteUrl, brandName, stateRoute(ab), headTitle, description, pageSet), stateStrength && { search_strengthening: stateStrength }),
         '%%FOOTER%%': footerHtml,
         '%%CONNECTION_BUBBLE%%': connectionBubbleHtml,
         '%%BRAND_NAME%%': escapeHtml(brandName),
         '%%OPTIONAL_TOP_NAV%%': ''
       });
       mapped = injectAdPlacements(mapped, ads, { verticalKey, stateAbbr: ab, pageType: 'state' });
-      mapped = applyExplicitSponsorSurfaceOverrides(mapped, { pageKind: 'state', route: 'states/' + ab, verticalKey, stateAbbr: ab });
+      mapped = applyExplicitSponsorSurfaceOverrides(mapped, { pageKind: 'state', route: stateRoute(ab), verticalKey, stateAbbr: ab });
       mapped = reorderMainSections(mapped, 'state');
       return mapped;
     }
     for (const stateInfo of Array.from(stateMap.values()).sort((a,b)=>String(a.name).localeCompare(String(b.name)))) {
       const html = renderGenericStatePageHtml(stateInfo);
       writeFileEnsured(outPathForState(stateInfo.abbr), html);
-      fanoutRecords.push(fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/states/' + stateInfo.abbr + '/', title: brandName + ' in ' + stateInfo.name + ' — state hub', stateName: stateInfo.name }, pageSet));
+      fanoutRecords.push(fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/' + stateRoute(stateInfo.abbr) + '/', title: brandName + ' in ' + stateInfo.name + ' — state hub', stateName: stateInfo.name }, pageSet));
     }
   }
 
@@ -6889,7 +6898,7 @@ function loadNextStepsSponsor(citySlug) {
     const disciplineLinks = fs.existsSync(disciplineLinksPath) ? readJson(disciplineLinksPath) : {};
 
     function outPathForPiState(abbr) {
-      return path.join(OUT_DIR, 'states', String(abbr).toUpperCase(), 'index.html');
+      return path.join(OUT_DIR, stateRoute(abbr), 'index.html');
     }
 
     function outPathForPiStateNextSteps(abbr) {
@@ -6899,7 +6908,7 @@ function loadNextStepsSponsor(citySlug) {
       if (!packBuildsStateNextStepsPages(verticalKey)) {
         throw new Error('build_city_sites: state next-steps pages written for a pack packBuildsStateNextStepsPages() says does not build them: ' + verticalKey);
       }
-      return path.join(OUT_DIR, 'states', String(abbr).toUpperCase(), 'next-steps', 'index.html');
+      return path.join(OUT_DIR, stateRoute(abbr, 'next-steps'), 'index.html');
     }
 
     // Select a sponsor for a PI state by choosing the first live sponsor from any city in that state.
@@ -6941,7 +6950,7 @@ function loadNextStepsSponsor(citySlug) {
         compareHref: '/guides/?intent=decision_hub&button=next_steps_page_compare&vertical=pi&page_kind=next_steps&page_slug=states-' + String(ab).toLowerCase() + '-next-steps&market=' + String(ab).toLowerCase(),
         toolsHref: '/faq/?intent=self_serve&button=next_steps_page_tools&vertical=pi&page_kind=next_steps&page_slug=states-' + String(ab).toLowerCase() + '-next-steps&market=' + String(ab).toLowerCase(),
         requestAssistanceHtml: extractRequestAssistanceHtml(pageSet, 'pi'),
-        sponsorRouting: getSponsorRoutingForContext({ pageKind: 'state', route: 'states/' + ab + '/next-steps', verticalKey: 'pi', stateAbbr: ab }),
+        sponsorRouting: getSponsorRoutingForContext({ pageKind: 'state', route: stateRoute(ab, 'next-steps'), verticalKey: 'pi', stateAbbr: ab }),
         // The state's own FARS figures and attorney lookup (Search Readiness q1,
         // 10 Nov 2026): without them the 50 pages were one page with 50 names.
         localDefinition: stateFacts ? stateFacts.answer : '',
@@ -6953,20 +6962,20 @@ function loadNextStepsSponsor(citySlug) {
         '%%TITLE%%': headTitle,
         '%%DESCRIPTION%%': description,
         '%%DATA_CITY%%': 'state-' + ab,
-        '%%SLUG%%': 'states/' + ab + '/next-steps',
+        '%%SLUG%%': stateRoute(ab, 'next-steps'),
         '%%MARKET_LABEL%%': escapeHtml(stateName),
-        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/states/' + escapeHtml(ab) + '/">' + escapeHtml(stateName) + '</a> · <span>Next steps</span>',
+        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/' + stateRoute(ab) + '/">' + escapeHtml(stateName) + '</a> · <span>Next steps</span>',
         '%%MAIN_HTML%%': mainHtml,
         '%%INLINE_SCRIPTS%%': '',
-        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, 'states/' + ab + '/next-steps'),
-        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-next-steps', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, 'states/' + ab + '/next-steps'), brandName, section: 'State next steps', keywords: ['state next steps', stateName, 'personal injury'] }),
+        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, stateRoute(ab, 'next-steps')),
+        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-next-steps', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, stateRoute(ab, 'next-steps')), brandName, section: 'State next steps', keywords: ['state next steps', stateName, 'personal injury'] }),
         // Was ''. A page that ships an empty JSON-LD slot has no Organization,
         // no WebPage and no BreadcrumbList, which is Search Readiness items c1
         // and c2 failing on every /states/<ST>/next-steps/ page at once
         // (theaccidentguides.com, 25 Oct 2026). The state hub one branch up
         // already renders the global block for its own route; this is the same
         // call for this route, so the two pages cannot drift apart again.
-        '%%HEAD_JSON_LD%%': renderHeadJsonLdGlobal(siteUrl, brandName, 'states/' + ab + '/next-steps', title, description, pageSet),
+        '%%HEAD_JSON_LD%%': renderHeadJsonLdGlobal(siteUrl, brandName, stateRoute(ab, 'next-steps'), title, description, pageSet),
         '%%FOOTER%%': footerHtml,
         '%%CONNECTION_BUBBLE%%': '',
         '%%BRAND_NAME%%': escapeHtml(brandName),
@@ -7086,14 +7095,14 @@ function loadNextStepsSponsor(citySlug) {
 
       mainHtml = injectPrimaryConversionCta(mainHtml, primaryConversionTemplate, verticalKey, {
         pageType: 'state-primary',
-        src: '/states/' + ab + '/',
+        src: '/' + stateRoute(ab) + '/',
         marketLabel: stateName,
         intentType: 'direct_match',
         buttonSource: 'primary_cta'
       });
       mainHtml = injectInlineConversionCta(mainHtml, inlineConversionTemplate, verticalKey, {
         pageType: 'state-inline',
-        src: '/states/' + ab + '/',
+        src: '/' + stateRoute(ab) + '/',
         marketLabel: stateName,
         intentType: 'direct_match',
         buttonSource: 'inline_conversion_cta'
@@ -7105,7 +7114,7 @@ function loadNextStepsSponsor(citySlug) {
       const stateFanoutCluster = fanout.buildFanoutCluster({
         verticalKey,
         pageKind: 'state',
-        route: '/states/' + ab + '/',
+        route: '/' + stateRoute(ab) + '/',
         title,
         stateName
       }, pageSet);
@@ -7114,21 +7123,21 @@ function loadNextStepsSponsor(citySlug) {
         mainHtml += '\n' + stateFanoutHtml;
       }
 
-      const connectionBubbleHtml = shouldRenderConnectionBubble({ pageKind: 'state', route: 'states/' + ab })
-        ? renderConnectionBubbleHtml(connectionBubbleTemplate, verticalKey, { src: '/states/' + ab + '/' })
+      const connectionBubbleHtml = shouldRenderConnectionBubble({ pageKind: 'state', route: stateRoute(ab) })
+        ? renderConnectionBubbleHtml(connectionBubbleTemplate, verticalKey, { src: '/' + stateRoute(ab) + '/' })
         : '';
 
       let mapped = replaceAll(baseTemplate, {
         '%%TITLE%%': headTitle,
         '%%DESCRIPTION%%': description,
         '%%DATA_CITY%%': 'state-' + ab,
-        '%%SLUG%%': 'states/' + ab,
+        '%%SLUG%%': stateRoute(ab),
         '%%MARKET_LABEL%%': escapeHtml(stateName),
-        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/states/' + escapeHtml(ab) + '/">' + escapeHtml(stateName) + '</a>',
+        '%%MARKET_NAV%%': '<a href="/">Home</a> · <a href="/' + stateRoute(ab) + '/">' + escapeHtml(stateName) + '</a>',
         '%%MAIN_HTML%%': mainHtml,
         '%%INLINE_SCRIPTS%%': '',
-        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, 'states/' + ab),
-        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-home', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, 'states/' + ab), brandName, section: 'State directory', keywords: [stateName, 'personal injury', 'directory'] }),
+        '%%CANONICAL%%': buildCanonicalGlobal(siteUrl, stateRoute(ab)),
+        '%%HEAD_META%%': renderHeadMeta({ pageType: 'state-home', title: headTitle, description, canonical: buildCanonicalGlobal(siteUrl, stateRoute(ab)), brandName, section: 'State directory', keywords: [stateName, 'personal injury', 'directory'] }),
         '%%HEAD_JSON_LD%%': searchBlocks.mergeFaqIntoJsonLd(renderHeadJsonLdPiStateDirectory(siteUrl, brandName, ab, stateName, title, description, pageSet, listingsAgg, stateFaqItems), stateStrength && { search_strengthening: stateStrength }),
         '%%FOOTER%%': footerHtml,
         '%%CONNECTION_BUBBLE%%': connectionBubbleHtml,
@@ -7140,7 +7149,7 @@ function loadNextStepsSponsor(citySlug) {
         stateAbbr: ab,
         pageType: 'state'
       });
-      mapped = applyExplicitSponsorSurfaceOverrides(mapped, { pageKind: 'state', route: 'states/' + ab, verticalKey: 'pi', stateAbbr: ab });
+      mapped = applyExplicitSponsorSurfaceOverrides(mapped, { pageKind: 'state', route: stateRoute(ab), verticalKey: 'pi', stateAbbr: ab });
       mapped = reorderMainSections(mapped, 'state');
       return mapped;
     }
@@ -7151,15 +7160,15 @@ function loadNextStepsSponsor(citySlug) {
       const html = renderPiStatePageHtml(ab);
       writeFileEnsured(outPathForPiState(ab), html);
       const stateName = String((ALL_US_STATES && ALL_US_STATES[ab] && ALL_US_STATES[ab].name) || ((states[ab] || {}).stateName) || ab);
-      fanoutRecords.push(fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/states/' + ab + '/', title: 'Personal injury lawyers in ' + stateName + ' — guide by city', stateName }, pageSet));
+      fanoutRecords.push(fanout.buildFanoutCluster({ verticalKey, pageKind: 'state', route: '/' + stateRoute(ab) + '/', title: 'Personal injury lawyers in ' + stateName + ' — guide by city', stateName }, pageSet));
     }
 
     // Write PI state next-steps pages when enabled (sponsor-driven or global switch).
     for (const ab of piStateAbbrs) {
       const s = selectPiStateSponsor(ab);
-      if (!shouldRenderDeterministicNextSteps(pageSet, { pageType: 'state', route: '/states/' + ab + '/' })) continue;
+      if (!shouldRenderDeterministicNextSteps(pageSet, { pageType: 'state', route: '/' + stateRoute(ab) + '/' })) continue;
       // Folded into the state hub and 301'd there (consolidation ledger).
-      if (isFoldedRoute('states/' + ab + '/next-steps')) continue;
+      if (isFoldedRoute(stateRoute(ab, 'next-steps'))) continue;
       const html = renderPiStateNextStepsPageHtml(ab, s);
       writeFileEnsured(outPathForPiStateNextSteps(ab), html);
     }
