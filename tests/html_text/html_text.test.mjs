@@ -42,6 +42,14 @@ test('entities decode once: &amp;lt; is the text &lt;, never <', () => {
   assert.equal(h.decodeEntities('&#99999999;'), '&#99999999;');
 });
 
+test('a name every object inherits is not an entity and stays as written', () => {
+  const s = '&constructor; &toString; &hasOwnProperty; &valueOf; &amp;';
+  assert.equal(h.decodeEntities(s), '&constructor; &toString; &hasOwnProperty; &valueOf; &');
+  assert.equal(h.decodeEntities(s, { named: { amp: '+' } }), '&constructor; &toString; &hasOwnProperty; &valueOf; +');
+  assert.equal(h.textOf('<p>R&amp;D &constructor;</p>'), 'R&D &constructor;');
+  assert.equal(h.decodeEntities('&AMP;&Amp;'), '&&', 'upper case still decodes');
+});
+
 test('sep "" joins inline markup the way a reader sees it', () => {
   assert.equal(h.textOf('Senior <em>care</em> homes', { sep: '' }), 'Senior care homes');
   assert.equal(h.textOf('a<b>c</b>d', { sep: '' }), 'acd');

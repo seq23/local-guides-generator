@@ -36,8 +36,9 @@ function decodeEntities(s, { named = BASIC_ENTITIES, hex = false } = {}) {
       const n = isHex ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
       return Number.isFinite(n) && n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
     }
-    const v = named[e] ?? named[e.toLowerCase()];
-    return v === undefined ? m : v;
+    // Own names only: `&constructor;` is not an entity, whatever Object.prototype holds.
+    const name = [e, e.toLowerCase()].find((k) => Object.hasOwn(named, k));
+    return name === undefined ? m : named[name];
   });
 }
 
