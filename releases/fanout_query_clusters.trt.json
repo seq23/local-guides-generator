@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-09T23:28:04.803Z",
+  "generatedAt": "2026-12-13T03:45:56.769Z",
   "verticalKey": "trt",
   "pageSetFile": "data/page_sets/examples/trt_v1.json",
-  "totalPages": 205,
+  "totalPages": 206,
   "records": [
     {
       "pageKind": "global-detail",
@@ -626,6 +626,46 @@
               "query": "questions to ask about Request assistance",
               "href": "/faq/",
               "label": "FAQ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageKind": "global-detail",
+      "route": "/terms/",
+      "title": "Terms of use",
+      "topic": "Terms of use",
+      "groups": [
+        {
+          "id": "primary",
+          "label": "Primary route",
+          "items": [
+            {
+              "query": "Terms of use",
+              "href": "/terms/",
+              "label": "This page"
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "Related decision paths",
+          "items": [
+            {
+              "query": "how to compare TRT or wellness clinics",
+              "href": "/guides/",
+              "label": "Guides hub"
+            },
+            {
+              "query": "questions to ask about Terms of use",
+              "href": "/faq/",
+              "label": "FAQ"
+            },
+            {
+              "query": "find help with Terms of use",
+              "href": "/request-assistance/",
+              "label": "Get matched with a provider"
             }
           ]
         }
