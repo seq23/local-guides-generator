@@ -29,6 +29,7 @@ const read = (rel) => JSON.parse(fs.readFileSync(path.join(SI, rel), 'utf8'));
 const STRENGTHENED = read('strengthened_pages.json').pages;
 const CTAS = read('audience_ctas.json').ctas;
 const { strengthenedStateRoutes } = require('./demand_families');
+const { stateRoute } = require('../lib/state_routes');
 const STATE_ROUTES = new Map();
 
 function esc(s) {
@@ -119,7 +120,7 @@ function stateHubStrengthening(siteUrl, pageSet, stateAbbr, stateName) {
   if (!t) return null;
   const host = hostOf(siteUrl);
   if (!STATE_ROUTES.has(host)) STATE_ROUTES.set(host, strengthenedStateRoutes(host));
-  if (!STATE_ROUTES.get(host).has('/states/' + String(stateAbbr).toUpperCase() + '/')) return null;
+  if (!STATE_ROUTES.get(host).has('/' + stateRoute(stateAbbr) + '/')) return null;
   for (const k of ['query', 'title', 'h1', 'heading', 'definition', 'cta_label', 'cta_href']) {
     if (!t[k]) throw new Error('search_strengthening.state_hub.' + k + ' is required');
   }
@@ -149,7 +150,7 @@ function renderAudienceBlockHtml(siteUrl, verticalKey, stateAbbr, stateName) {
   const cta = CTAS.find((c) => c.host === host && c.vertical_key === verticalKey && c.placement === 'state_hub');
   if (!cta) return '';
   const fill = (s) => esc(String(s || '').split('%%STATE%%').join(stateName));
-  const src = '/states/' + String(stateAbbr).toUpperCase() + '/';
+  const src = '/' + stateRoute(stateAbbr) + '/';
   const ctaHref = cta.cta_href + (cta.cta_href.includes('?') ? '&' : '?') + 'src=' + encodeURIComponent(src);
   const links = [];
   if (cta.verify_source) {

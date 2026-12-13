@@ -1,0 +1,111 @@
+// Negative proofs for Search Readiness b11 (lowercase state URLs + uppercase 301s)
+// and d2 (numbered steps and comparison tables on global /next-steps/, senior
+// /<city>/next-steps/, and senior /states/<st>/).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { checkDist } = require('../../scripts/validation/state_urls_lowercase_contract.js');
+const { stateRoute, normalizeStateRoute, existsExactCase } = require('../../scripts/lib/state_routes.js');
+const senior = require('../../scripts/lib/senior_living.js');
+const { words } = require('../../scripts/lib/city_local_facts.js');
+const pages = require('../../data/page_sets/examples/cities_senior_living_v1.json');
+
+function makeStateDist({ dirName = 'co', withRedirects = true, canonicalHref = 'https://example.com/states/co/', sitemapLoc = 'https://example.com/states/co/' } = {}) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'state-url-test-'));
+  const stDir = path.join(tmp, 'states', dirName);
+  fs.mkdirSync(stDir, { recursive: true });
+  fs.writeFileSync(path.join(stDir, 'index.html'), `<link rel="canonical" href="${canonicalHref}"><main><a href="/states/${dirName}/">State</a></main>`);
+  fs.writeFileSync(path.join(tmp, 'sitemap-states.xml'), `<urlset><url><loc>${sitemapLoc}</loc></url></urlset>`);
+  const redir = withRedirects ? `/states/CO /states/co/ 301\n/states/CO/ /states/co/ 301\n` : '';
+  fs.writeFileSync(path.join(tmp, '_redirects'), redir);
+  return tmp;
+}
+
+test('stateRoute produces lowercase paths and normalizeStateRoute normalizes state case', () => {
+  assert.equal(stateRoute('CO'), 'states/co');
+  assert.equal(stateRoute('ME', 'next-steps'), 'states/me/next-steps');
+  assert.equal(normalizeStateRoute('/states/ME/next-steps/'), '/states/me/next-steps/');
+  assert.equal(normalizeStateRoute('/guides/foo/'), '/guides/foo/');
+});
+
+test('state_urls_lowercase_contract passes on clean lowercase state dist with 301s and fails on each defect', () => {
+  const clean = makeStateDist();
+  try {
+    assert.deepEqual(checkDist(clean), []);
+    assert.equal(existsExactCase(clean, 'states/co/index.html'), true);
+    assert.equal(existsExactCase(clean, 'states/CO/index.html'), false);
+  } finally {
+    fs.rmSync(clean, { recursive: true, force: true });
+  }
+
+  const upperDir = makeStateDist({ dirName: 'CO', canonicalHref: 'https://example.com/states/CO/', sitemapLoc: 'https://example.com/states/CO/' });
+  try {
+    const errs = checkDist(upperDir);
+    assert.ok(errs.some((e) => /not a lowercase two-letter/.test(e)), `expected uppercase dir fail, got: ${errs}`);
+  } finally {
+    fs.rmSync(upperDir, { recursive: true, force: true });
+  }
+
+  const missingRedir = makeStateDist({ withRedirects: false });
+  try {
+    const errs = checkDist(missingRedir);
+    assert.ok(errs.some((e) => /missing 301/.test(e)), `expected missing 301 fail, got: ${errs}`);
+  } finally {
+    fs.rmSync(missingRedir, { recursive: true, force: true });
+  }
+
+  const upperSitemap = makeStateDist({ sitemapLoc: 'https://example.com/states/CO/' });
+  try {
+    const errs = checkDist(upperSitemap);
+    assert.ok(errs.some((e) => /uppercase state URL in sitemap/.test(e)), `expected uppercase sitemap fail, got: ${errs}`);
+  } finally {
+    fs.rmSync(upperSitemap, { recursive: true, force: true });
+  }
+});
+
+test('senior nextStepsLocalHtml renders a comparison table and numbered steps for marion-ar', () => {
+  const marion = pages.find((c) => c.slug === 'marion-ar');
+  assert.ok(marion, 'marion-ar missing from senior city list');
+  const html = senior.nextStepsLocalHtml(marion);
+  assert.match(html, /<table\b[^>]*data-next-steps-local-providers="true"/);
+  assert.match(html, /<ol\b[^>]*data-next-steps-steps="true">[\s\S]*<li>[\s\S]*<\/ol>/);
+  assert.match(html, /Marion/);
+});
+
+test('senior stateLocalFacts renders distinct state tables, numbered steps, and 40-60 word answers for TN, MS, AR', () => {
+  const shingles = (t) => {
+    const w = String(t).replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z0-9][\w'’-]*/g) || [];
+    const s = new Set();
+    for (let i = 0; i + 5 <= w.length; i++) s.add(w.slice(i, i + 5).join(' '));
+    return s;
+  };
+  const jaccard = (a, b) => {
+    const A = shingles(a), B = shingles(b);
+    let k = 0;
+    for (const x of A) if (B.has(x)) k++;
+    return k / (A.size + B.size - k);
+  };
+  const out = [['TN', 'Tennessee'], ['MS', 'Mississippi'], ['AR', 'Arkansas']].map(([ab, name]) => ({
+    ab,
+    res: senior.stateLocalFacts(ab, name, pages.filter((p) => p.state === ab))
+  }));
+  for (const { ab, res } of out) {
+    assert.ok(res, `${ab} returned null`);
+    const wc = words(res.answer);
+    assert.ok(wc >= 40 && wc <= 60, `${ab} answer is ${wc} words: ${res.answer}`);
+    assert.match(res.html, /<table\b[^>]*data-state-senior-table="true"/);
+    assert.match(res.html, /<ol\b[^>]*data-state-senior-steps="true">[\s\S]*<li>[\s\S]*<\/ol>/);
+    assert.match(res.html, /data-state-local-source="true"/);
+  }
+  for (let i = 0; i < out.length; i++) {
+    for (let j = i + 1; j < out.length; j++) {
+      const sim = jaccard(out[i].res.answer + ' ' + out[i].res.html, out[j].res.answer + ' ' + out[j].res.html);
+      assert.ok(sim < 0.5, `${out[i].ab}/${out[j].ab} similarity is ${sim.toFixed(3)}`);
+    }
+  }
+});

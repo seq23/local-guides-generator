@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { scriptBodies } = require('../lib/html_text');
+const { existsExactCase } = require('../lib/state_routes');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 function fail(msg) { console.error(`SITE HYGIENE REGISTRY FAIL: ${msg}`); process.exit(1); }
@@ -113,12 +114,13 @@ console.log(`SITE HYGIENE REGISTRY CONTRACT PASS (${reg.build_steps.length} step
       if (c.generated_route === true) {
         if (c.source !== null) fail(`${dir}: folded ${c.route} is a generated route, so its source must be null, not ${JSON.stringify(c.source)}`);
         if (!c.generated_by) fail(`${dir}: folded generated route ${c.route} does not say what used to build it (generated_by)`);
-        const built = path.join(ROOT, 'dist', String(c.route).replace(/^\/+/, ''), 'index.html');
+        const builtRel = path.join(String(c.route).replace(/^\/+/, ''), 'index.html');
+        const built = path.join(ROOT, 'dist', builtRel);
         // Only meaningful while this host's pack is the one in dist/.
         const distHost = (() => {
           try { return String(JSON.parse(read('data/site.json')).siteUrl || '').replace(/^https?:\/\//, '').replace(/\/.*$/, ''); } catch { return ''; }
         })();
-        if (distHost === site.host && fs.existsSync(built)) {
+        if (distHost === site.host && existsExactCase(path.join(ROOT, 'dist'), builtRel)) {
           fail(`${dir}: folded ${c.route} is recorded as 301'd away but the build still writes ${path.relative(ROOT, built)}`);
         }
         foldedTotal += 1;

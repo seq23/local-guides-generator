@@ -419,6 +419,10 @@ function forState(verticalKey, abbr, sname, cities) {
   }
   if (vk === 'dentistry') return dentistryState(ab, sname, list);
   if (vk.includes('uscis')) return uscisState(ab, sname, list);
+  if (vk === 'senior_living' || vk === 'senior-living') {
+    const senior = require('./senior_living');
+    return senior.stateLocalFacts(ab, sname, list);
+  }
   return null;
 }
 

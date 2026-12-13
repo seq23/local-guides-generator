@@ -18,6 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { existsExactCase } = require('../lib/state_routes');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const distRoot = path.join(repoRoot, 'dist');
@@ -51,8 +52,8 @@ for (const row of rows) {
   const from = String(row.from || '').replace(/\/+$/, '');
   const to = String(row.to || '');
   if (to === '/' || !to) problems.push(`${from}: redirects to the homepage`);
-  if (!fs.existsSync(path.join(distRoot, to.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: target ${to} is not a built page`);
-  if (fs.existsSync(path.join(distRoot, from.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: is a live page and must not be redirected`);
+  if (!existsExactCase(distRoot, path.join(to.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: target ${to} is not a built page`);
+  if (existsExactCase(distRoot, path.join(from.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: is a live page and must not be redirected`);
   for (const variant of [from, from + '/']) {
     if (!lines.has(`${variant} ${to} 301`)) problems.push(`missing in dist/_redirects: "${variant} ${to} 301"`);
   }
