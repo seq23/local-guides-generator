@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { getPackKeyFromPageSet } = require('../lib/pack_site_config');
 const siteTerms = require('../lib/site_terms');
+const { textOf, BASIC_ENTITIES } = require('../lib/html_text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -30,10 +31,8 @@ const CLAUSES = {
   'liability-cap': { means: 'liability is capped at $100', test: (t) => /\$\s?100\b/.test(t) && /\bliab/i.test(t) },
 };
 
-function text(html) {
-  return String(html || '').replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
-}
+// Visible text through the repo's one HTML parser (lib/html_text.js), entities decoded.
+const text = (html) => textOf(html, { decode: { named: { ...BASIC_ENTITIES, rsquo: "'" } } });
 
 function clauseHtml(html, id) {
   const m = String(html).match(new RegExp('<section\\b[^>]*data-terms-clause="' + id + '"[^>]*>([\\s\\S]*?)<\\/section>', 'i'));
