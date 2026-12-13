@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { scriptBodies } = require('../lib/html_text');
 const { existsExactCase } = require('../lib/state_routes');
+const { gitAdds } = require('../lib/workflow_text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 function fail(msg) { console.error(`SITE HYGIENE REGISTRY FAIL: ${msg}`); process.exit(1); }
@@ -62,7 +63,7 @@ console.log(`SITE HYGIENE REGISTRY CONTRACT PASS (${reg.build_steps.length} step
     if (!fs.existsSync(path.join(ROOT, step))) fail(`${step} missing`);
     if (!wf.includes(step)) fail(`${si.workflow} no longer runs ${step}`);
   }
-  if (!new RegExp(`git add [^\\n]*${RegExp.escape(si.workflow_commits)}`).test(wf)) fail(`${si.workflow} no longer commits ${si.workflow_commits}`);
+  if (!gitAdds(wf, si.workflow_commits)) fail(`${si.workflow} no longer commits ${si.workflow_commits}`);
   for (const s of si.sources) if (!fs.existsSync(path.join(ROOT, s))) fail(`search source ${s} missing`);
   const sites = JSON.parse(read('data/search_intelligence/sites.json')).sites;
   if (!sites.length) fail('sites.json lists no site');

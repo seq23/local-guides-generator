@@ -87,12 +87,6 @@ function stripTemplateLines(content, dir) {
 
 // ---- the audit's measure -------------------------------------------------
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', middot: '·', bull: '•', hellip: '…' };
-function decode(s) {
-  return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
-    if (e[0] === '#') { const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return Number.isFinite(n) ? String.fromCodePoint(n) : m; }
-    return ENTITIES[e.toLowerCase()] ?? m;
-  });
-}
 function visibleText(html) {
   return textOf(html, { skip: ['script', 'style', 'noscript'], decode: { named: ENTITIES, hex: true } });
 }
