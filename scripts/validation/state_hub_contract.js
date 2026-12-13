@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 const fs = require('fs');
 const path = require('path');
+const { existsExactCase } = require('../lib/state_routes');
 
 function activePageSetIsPi() {
   try {
@@ -18,11 +19,11 @@ function run() {
   }
   const statesDir = path.join(process.cwd(), 'dist', 'states');
   if (!fs.existsSync(statesDir)) throw new Error('STATE HUB CONTRACT FAIL\nmissing dist/states directory');
-  const samples = ['TN', 'TX', 'MA'];
+  const samples = ['tn', 'tx', 'ma'];
   const bad = [];
   for (const st of samples) {
     const fp = path.join(statesDir, st, 'index.html');
-    if (!fs.existsSync(fp)) { bad.push('missing ' + path.relative(process.cwd(), fp)); continue; }
+    if (!existsExactCase(statesDir, path.join(st, 'index.html'))) { bad.push('missing ' + path.relative(process.cwd(), fp)); continue; }
     const html = fs.readFileSync(fp, 'utf8');
     ['data-pi-best-lawyer-answer="true"','data-pi-how-to-choose="true"','data-pi-state-directory="true"','data-disciplinary-lookup="true"'].forEach((n) => {
       if (!html.includes(n)) bad.push(`states/${st}/index.html missing ${n}`);

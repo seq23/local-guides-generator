@@ -27,6 +27,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { normalizeStateRoute } = require('../lib/state_routes');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SI = path.join(ROOT, 'data', 'search_intelligence');
@@ -42,7 +43,7 @@ const SERVED = new Set(['strengthened', 'intent_mismatch', 'no_page', 'position_
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const round1 = (n) => Math.round(n * 10) / 10;
-const routeOf = (url) => { try { return new URL(url).pathname; } catch (_) { return String(url || ''); } };
+const routeOf = (url) => { try { return normalizeStateRoute(new URL(url).pathname); } catch (_) { return normalizeStateRoute(String(url || '')); } };
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { return d; } };
 
 function loadIntents() {
