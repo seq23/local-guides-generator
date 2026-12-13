@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-12..2026-12-09",
-  "gsc_collected_at": "2026-12-12T06:59:48+00:00",
+  "gsc_window": "2026-11-13..2026-12-10",
+  "gsc_collected_at": "2026-12-13T05:37:47+00:00",
   "measurement_rule": "Every target carries a source (gsc_export | measured_demand) and a positive measured number. Anything unmeasured is dropped with its reason.",
-  "target_count": 45,
+  "target_count": 48,
   "targets_by_source": {
     "measured_demand": 2,
-    "gsc_export": 43
+    "gsc_export": 46
   },
   "dropped_count": 0,
   "dropped": [],
@@ -40,13 +40,13 @@
       "query": "uscis medical exam",
       "normalized_query": "uscis medical exam",
       "source": "gsc_export",
-      "impressions": 29,
+      "impressions": 30,
       "clicks": 0,
-      "average_position": 85.4,
+      "average_position": 85.5,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 29,
-        "window": "2026-11-12..2026-12-09"
+        "value": 30,
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -60,7 +60,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 16,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -68,13 +68,13 @@
       "query": "form i-693 doctor",
       "normalized_query": "form i 693 doctor",
       "source": "gsc_export",
-      "impressions": 14,
+      "impressions": 15,
       "clicks": 0,
-      "average_position": 74.1,
+      "average_position": 73.8,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 14,
-        "window": "2026-11-12..2026-12-09"
+        "value": 15,
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -88,7 +88,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 10,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -102,7 +102,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 6,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -116,7 +116,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 6,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -130,7 +130,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -144,7 +144,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/",
       "other_measurements": [
@@ -165,9 +165,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
+    },
+    {
+      "query": "501 pennsylvania avenue greer sc 29650",
+      "normalized_query": "501 pennsylvania avenue greer sc 29650",
+      "source": "gsc_export",
+      "impressions": 3,
+      "clicks": 0,
+      "average_position": 45.7,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 3,
+        "window": "2026-11-13..2026-12-10"
+      },
+      "owner_route": "/states/SC/"
     },
     {
       "query": "civil surgeon uscis",
@@ -179,7 +193,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
+      },
+      "owner_route": "/"
+    },
+    {
+      "query": "i 693 medical examination",
+      "normalized_query": "i 693 medical examination",
+      "source": "gsc_export",
+      "impressions": 3,
+      "clicks": 0,
+      "average_position": 78.3,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 3,
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -193,35 +221,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-12..2026-12-09"
-      },
-      "owner_route": "/"
-    },
-    {
-      "query": "501 pennsylvania avenue greer sc 29650",
-      "normalized_query": "501 pennsylvania avenue greer sc 29650",
-      "source": "gsc_export",
-      "impressions": 2,
-      "clicks": 0,
-      "average_position": 39.5,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 2,
-        "window": "2026-11-12..2026-12-09"
-      },
-      "owner_route": "/states/SC/"
-    },
-    {
-      "query": "i 693 medical examination",
-      "normalized_query": "i 693 medical examination",
-      "source": "gsc_export",
-      "impressions": 2,
-      "clicks": 0,
-      "average_position": 87.5,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 2,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -235,7 +235,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -249,7 +249,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -263,7 +263,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -277,7 +277,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/VT/"
     },
@@ -291,7 +291,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/SC/"
     },
@@ -305,7 +305,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/SC/"
     },
@@ -319,7 +319,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
+      },
+      "owner_route": "/"
+    },
+    {
+      "query": "civil surgeon immigration medical exam",
+      "normalized_query": "civil surgeon immigration medical exam",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 68,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -333,7 +347,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/guides/uscis-fees-timelines-and-what-to-ask/"
     },
@@ -347,7 +361,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -361,9 +375,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/NH/"
+    },
+    {
+      "query": "how long does the i-693 exam take",
+      "normalized_query": "how long does the i 693 exam take",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 80,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-13..2026-12-10"
+      },
+      "owner_route": "/"
     },
     {
       "query": "i 693 cost",
@@ -375,7 +403,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -389,7 +417,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
+      },
+      "owner_route": "/"
+    },
+    {
+      "query": "i-693 medical exam jamaica",
+      "normalized_query": "i 693 medical exam jamaica",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 85,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -403,7 +445,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/WA/"
     },
@@ -417,7 +459,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/WA/"
     },
@@ -431,7 +473,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/SC/"
     },
@@ -445,7 +487,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -459,7 +501,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -473,7 +515,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/SC/"
     },
@@ -487,7 +529,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -501,7 +543,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -515,7 +557,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -529,7 +571,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -543,7 +585,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -557,7 +599,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -571,7 +613,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -585,7 +627,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/RI/"
     },
@@ -599,7 +641,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/"
     },
@@ -613,7 +655,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/WA/"
     },
@@ -627,7 +669,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/VT/"
     },
@@ -641,7 +683,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-12..2026-12-09"
+        "window": "2026-11-13..2026-12-10"
       },
       "owner_route": "/states/VT/"
     }
