@@ -76,6 +76,7 @@ const piOffer = require("./lib/pi_offer");
 const trtAffiliates = require("./lib/trt_affiliates");
 const sponsorCatalog = require("./helpers/sponsor_catalog");
 const { getPackSiteConfig, getPackKeyFromPageSet, PARENT_COMPANY, CONTACT_EMAIL } = require("./lib/pack_site_config");
+const siteTerms = require("./lib/site_terms");
 const entityGraph = require("./lib/entity_graph");
 const internalQueryPolicy = require("./lib/internal_query_policy");
 const siteLeadForm = require("./lib/site_lead_form");
@@ -5337,6 +5338,7 @@ function renderGlobalPage(baseTemplate, footerHtml, connectionBubbleTemplate, pr
     .split("%%SENIOR_AREA_LINKS%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaLinksHtml() : "")
     .split("%%SENIOR_HOSPITAL_LIST%%").join(senior.isSeniorLiving(verticalKey) ? senior.hospitalListHtml() : "")
     .split("%%SENIOR_SEARCHES%%").join(senior.isSeniorLiving(verticalKey) ? seniorFanout.searchesHtml((globalPage.route || '/').replace(/^\/*/, '/').replace(/\/*$/, '/')) : "")
+    .split("%%CRISIS_LINE%%").join(siteTerms.termsCrisisSection(verticalKey))
     .split("%%BRAND_NAME%%").join(brandName)
     .split("%%PARENT_COMPANY%%").join(escapeHtml(PARENT_COMPANY))
     .split("%%CONTACT_EMAIL%%").join(escapeHtml(CONTACT_EMAIL))
@@ -6479,7 +6481,8 @@ const ALL_US_STATES = readJson(path.join(DATA_DIR, "us_states.json"));
     // (pi_offer.PI_LISTING_DISCLOSURE; spry brain 1 Nov 2026, her call 27 Nov 2026);
     // scripts/validation/pi_trust_tone_contract.js checks it on the built pages.
     .replace("We do not guarantee outcomes and do not endorse providers.", isPersonalInjury(verticalKey) ? PI_NO_ENDORSE_LINE : "We do not guarantee outcomes and do not endorse providers.");
-  const footerHtml = applySiteChromeToFooter(senior.isSeniorLiving(verticalKey) ? senior.footerFor(footerHtmlShared) : footerHtmlShared, verticalKey, pageSet);
+  // neuroevalguides: the 988 line on every page (lib/site_terms.js).
+  const footerHtml = applySiteChromeToFooter(siteTerms.applyToFooter(senior.isSeniorLiving(verticalKey) ? senior.footerFor(footerHtmlShared) : footerHtmlShared, verticalKey), verticalKey, pageSet);
   if (/%%[A-Z_]+%%/.test(footerHtml)) throw new Error('footer.html has an unreplaced token: ' + footerHtml.match(/%%[A-Z_]+%%/)[0]);
 
   // Sponsors data (optional)
@@ -6587,6 +6590,7 @@ function loadNextStepsSponsor(citySlug) {
     'disclaimer',
     'editorial-policy',
     'privacy',
+    'terms',
     'for-providers'
   ]);
 

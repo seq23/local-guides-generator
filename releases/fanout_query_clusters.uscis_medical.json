@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-09T23:27:44.679Z",
+  "generatedAt": "2026-12-13T03:47:06.823Z",
   "verticalKey": "uscis_medical",
   "pageSetFile": "data/page_sets/examples/uscis_medical_v1.json",
-  "totalPages": 188,
+  "totalPages": 189,
   "records": [
     {
       "pageKind": "global-detail",
@@ -525,6 +525,46 @@
             },
             {
               "query": "find help with Request assistance",
+              "href": "/next-steps/",
+              "label": "Get matched with a provider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageKind": "global-detail",
+      "route": "/terms/",
+      "title": "Terms of use",
+      "topic": "Terms of use",
+      "groups": [
+        {
+          "id": "primary",
+          "label": "Primary route",
+          "items": [
+            {
+              "query": "Terms of use",
+              "href": "/terms/",
+              "label": "This page"
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "Related decision paths",
+          "items": [
+            {
+              "query": "how to compare civil surgeons",
+              "href": "/guides/document-checklist/",
+              "label": "Guides hub"
+            },
+            {
+              "query": "questions to ask about Terms of use",
+              "href": "/faq/",
+              "label": "FAQ"
+            },
+            {
+              "query": "find help with Terms of use",
               "href": "/next-steps/",
               "label": "Get matched with a provider"
             }

@@ -61,7 +61,7 @@ function classify(route, pageFamily) {
   if (route === '/' || route === '/guides/' || route === '/faq/' || route === '/request-assistance/' || route === '/next-steps/') return 'core';
   if (/^\/guides\/.+\/$/.test(route)) return 'guides';
   if (/^\/states\/$/i.test(route) || /^\/states\/[a-z]{2}\/$/i.test(route) || /^\/personal-injury\/[a-z]{2}\/$/i.test(route)) return 'states';
-  if (/^\/[a-z0-9-]+\/$/.test(route) && !['/about/','/contact/','/methodology/','/editorial-policy/','/privacy/','/disclaimer/','/for-providers/'].includes(route)) return 'cities';
+  if (/^\/[a-z0-9-]+\/$/.test(route) && !['/about/','/contact/','/methodology/','/editorial-policy/','/privacy/','/terms/','/disclaimer/','/for-providers/'].includes(route)) return 'cities';
   return 'core';
 }
 

@@ -52,6 +52,7 @@ function run({ site } = {}) {
     'for-providers.json',
     'methodology.json',
     'privacy.json',
+    'terms.json',
   ]);
 
   const offenders = [];
