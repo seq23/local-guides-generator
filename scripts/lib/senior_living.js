@@ -317,10 +317,15 @@ function nextStepsLocalHtml(city) {
     : pool.filter((f) => f.miles != null && keep(f)).sort((a, b) => a.miles - b.miles).slice(0, 5);
   if (!list.length) return '';
   const place = city.kind === 'hospital' ? esc(city.hospital_name || city.city) : esc(city.city);
-  const rows = list.map((f) => '<li>' + esc(titleCaseName(f.name)) + ', ' + esc(titleCaseName(String(f.city || ''))) +
-    ' - ' + f.miles.toFixed(1) + ' mi, ' + esc(f.phone || 'no phone listed') +
-    (f.memory_care ? ', secured memory care' + (typeof f.secured_beds === 'number' ? ' (' + f.secured_beds + ' secured beds)' : '') : '') +
-    (typeof f.total_beds === 'number' ? ', licensed for ' + f.total_beds + ' residents' : '') + '</li>').join('');
+  const market = esc(city.marketLabel || city.city || place);
+  const rows = list.map((f) => '<tr>' +
+    '<td><strong>' + esc(titleCaseName(f.name)) + '</strong></td>' +
+    '<td>' + esc(titleCaseName(String(f.city || ''))) + ', ' + esc(String(f.state || '')) + '</td>' +
+    '<td>' + f.miles.toFixed(1) + ' mi</td>' +
+    '<td><a href="' + telHref(f.phone) + '">' + esc(f.phone || 'Not listed') + '</a></td>' +
+    '<td>' + (f.memory_care ? (typeof f.secured_beds === 'number' ? 'Yes (' + f.secured_beds + ' secured)' : 'Yes') : 'No') + '</td>' +
+    '<td>' + (typeof f.total_beds === 'number' ? String(f.total_beds) : 'See registry') + '</td>' +
+    '</tr>').join('');
   const hosp = city.kind === 'hospital' ? null : nearestHospitals(city)[0];
   // What is inside ten miles, counted from the same rows: the numbers are this
   // place's own, which is the point of the block.
@@ -343,9 +348,28 @@ function nextStepsLocalHtml(city) {
   const intro = isMemoryCarePage(city)
     ? 'The ' + list.length + ' largest secured memory care units within 15 miles of ' + place + ', most secured beds first, with the phone number each filed with the state:'
     : 'The ' + list.length + ' licensed communities' + (isAssistedLivingPage(city) ? ' without a secured memory care unit (assisted living only)' : '') + ' closest to ' + place + ', nearest first, with the phone number each filed with the state:';
+  // Town-specific numbered steps (Search Readiness d2): each step names this
+  // place's own communities, distances, ZIP and nearest hospital so it gives a
+  // real process without adding shared boilerplate across the 84 next-steps pages.
+  const first = list[0];
+  const second = list[1] || list[0];
+  const mcFirst = list.find((f) => f.memory_care);
+  const zipTag = city.primary_zip ? 'ZIP ' + esc(city.primary_zip) : market;
+  const steps = [
+    'Call ' + esc(titleCaseName(first.name)) + ' in ' + esc(titleCaseName(first.city)) + ' (' + first.miles.toFixed(1) + ' mi from ' + place + ', ' + esc(first.phone || 'see directory') + ') to confirm current ' + topicFor(city) + ' openings.',
+    second !== first
+      ? 'Compare with ' + esc(titleCaseName(second.name)) + ' (' + second.miles.toFixed(1) + ' mi' + (typeof second.total_beds === 'number' ? ', ' + second.total_beds + ' licensed beds' : '') + (mcFirst && mcFirst !== first ? '; nearest secured memory care here: ' + esc(titleCaseName(mcFirst.name)) + ' at ' + mcFirst.miles.toFixed(1) + ' mi' : '') + ').'
+      : 'Ask ' + esc(titleCaseName(first.name)) + ' for a written monthly rate at your parent\u2019s care level.',
+    hosp
+      ? 'Keep discharge notes and medication lists ready — especially near ' + esc(hosp.hospital_name) + ' (' + hosp.miles.toFixed(1) + ' mi from ' + zipTag + ') — before requesting an assessment.'
+      : 'Request the discharge summary and medication list from ' + place + ' (' + zipTag + ') before touring.',
+    'Submit the ' + market + ' matching form below or inspect all rows on <a href="/' + esc(city.slug) + '/">' + market + ' directory</a>.'
+  ];
   return '<section class="section" data-next-steps-local="true"><div class="card"><h2>Who to call first near ' + place + '</h2>' +
     '<p>' + intro + '</p>' +
-    '<ul data-next-steps-local-providers="true">' + rows + '</ul>' +
+    '<div class="table-wrap"><table class="data-table" data-next-steps-local-providers="true"><thead><tr><th scope="col">Community</th><th scope="col">City</th><th scope="col">Distance</th><th scope="col">Phone</th><th scope="col">Memory care</th><th scope="col">Licensed beds</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<h3>Steps to narrow options near ' + place + '</h3>' +
+    '<ol data-next-steps-steps="true">' + steps.map((s) => '<li>' + s + '</li>').join('') + '</ol>' +
     within +
     (hosp ? '<p>Nearest hospital with a page here: <a href="/' + esc(hosp.slug) + '/">' + esc(hosp.hospital_name) + '</a>, ' + hosp.miles.toFixed(1) + ' miles.</p>' : '') +
     src +
@@ -866,6 +890,115 @@ function pageTopicTokens(city) {
   };
 }
 
+// State-hub facts, comparison table, and verification steps for /states/{tn,ms,ar}/
+// (Search Readiness d2: numbered steps + comparison table backed by real registry data).
+function stateLocalFacts(abbr, sname, stateCities) {
+  const ab = String(abbr || '').toUpperCase();
+  if (!['TN', 'MS', 'AR'].includes(ab)) return null;
+  const doc = loadFacilities();
+  const allFacilities = doc.facilities || [];
+  const pages = Array.isArray(stateCities) && stateCities.length ? stateCities : loadPages().filter((p) => p.state === ab);
+  const fetched = String(doc.fetched_at || '').slice(0, 10);
+  const tnUrl = doc.source && doc.source.registry_index;
+  const msUrl = doc.source && doc.source.ms_registry;
+
+  if (ab === 'TN' || ab === 'MS') {
+    const inState = allFacilities.filter((f) => f.state === ab);
+    const mcCount = inState.filter((f) => f.memory_care).length;
+    const totalBeds = sumBeds(inState, 'total_beds');
+    const securedBeds = sumBeds(inState, 'secured_beds');
+    const byTown = new Map();
+    for (const f of inState) {
+      const town = titleCaseName(f.city || '');
+      if (!byTown.has(town)) byTown.set(town, { town, count: 0, mc: 0, beds: 0, secured: 0 });
+      const row = byTown.get(town);
+      row.count += 1;
+      if (f.memory_care) row.mc += 1;
+      if (typeof f.total_beds === 'number') row.beds += f.total_beds;
+      if (typeof f.secured_beds === 'number') row.secured += f.secured_beds;
+    }
+    const cityPageByTown = new Map(
+      pages.filter((p) => p.kind === 'city' && !p.neighborhood_of).map((p) => [String(p.licensed_city || p.city || '').toLowerCase(), p])
+    );
+    const townRows = [...byTown.values()]
+      .sort((a, b) => b.count - a.count || a.town.localeCompare(b.town))
+      .map((r) => {
+        const match = cityPageByTown.get(r.town.toLowerCase());
+        const guideCell = match ? '<a href="/' + esc(match.slug) + '/">' + esc(match.marketLabel) + '</a>' : '<span class="muted">Included in nearby pages</span>';
+        const bedsCell = r.beds > 0 ? String(r.beds) + (r.secured > 0 ? ' (' + r.secured + ' secured)' : '') : 'See MSDH listing';
+        return '<tr><th scope="row">' + esc(r.town) + '</th><td>' + r.count + '</td><td>' + r.mc + '</td><td>' + bedsCell + '</td><td>' + guideCell + '</td></tr>';
+      }).join('');
+    const hospitals = pages.filter((p) => p.kind === 'hospital').slice(0, 3);
+    const agency = ab === 'TN'
+      ? 'Tennessee Health Facilities Commission (THFC)'
+      : 'Mississippi State Department of Health (MSDH)';
+    const licenceName = ab === 'TN' ? 'Assisted Care Living Facilities' : 'Personal Care Homes';
+    const agencyUrl = ab === 'TN' ? tnUrl : msUrl;
+    const counties = ab === 'TN' ? 'Shelby, Tipton and Fayette counties' : 'DeSoto and Marshall counties';
+    const answer = ab === 'TN'
+      ? 'In Tennessee, the Tennessee Health Facilities Commission licenses ' + inState.length + ' Assisted Care Living Facilities across Shelby, Tipton and Fayette counties in our directory, with ' + totalBeds + ' licensed beds and ' + mcCount + ' communities reporting ' + securedBeds + ' secured memory care beds across Memphis, Germantown, Collierville and surrounding towns.'
+      : 'In northern Mississippi, the Mississippi State Department of Health lists ' + inState.length + ' licensed Personal Care Homes across DeSoto and Marshall counties in our directory, ' + mcCount + ' of them with a licensed Alzheimer\u2019s/Dementia Care Unit across Southaven, Olive Branch, Hernando and Holly Springs.';
+    const steps = ab === 'TN'
+      ? [
+        'Verify each Tennessee community\u2019s Assisted Care Living Facility licence and latest inspection survey through the <a href="' + esc(tnUrl) + '" rel="nofollow noopener" target="_blank">THFC licensure reports</a> (<a href="/guides/tennessee-assisted-living-inspection-records/">how to read a Tennessee survey</a>).',
+        'Pick a town below — Memphis, Germantown, Collierville, Bartlett or Cordova — to compare all ' + inState.length + ' licensed communities, bed counts and ' + mcCount + ' secured memory care units.',
+        'Ask whether a community accepts <a href="/guides/when-the-money-runs-out-tenncare-choices/">TennCare CHOICES</a> if private funds may run out, and get the assessed care-level fee in writing.',
+        'For hospital discharges' + (hospitals.length ? ' from ' + hospitals.map((h) => '<a href="/' + esc(h.slug) + '/">' + esc(h.hospital_name) + '</a>').join(', ') : '') + ', print the free <a href="/resources/binders/">Parent &amp; Move-In Binder</a> before touring.'
+      ]
+      : [
+        'Confirm each Mississippi Personal Care Home\u2019s active licence and Alzheimer\u2019s/Dementia Care Unit status in the <a href="' + esc(msUrl) + '" rel="nofollow noopener" target="_blank">MSDH facility search</a>.',
+        'Compare communities in Southaven, Olive Branch and Hernando alongside nearby Shelby County, TN options when proximity to Memphis doctors matters.',
+        'Ask each Personal Care Home about all-in monthly care tiers and Mississippi Medicaid waiver availability (<a href="/guides/how-families-pay-for-assisted-living/">how families pay for assisted living</a>).',
+        'For discharges' + (hospitals.length ? ' from ' + hospitals.map((h) => '<a href="/' + esc(h.slug) + '/">' + esc(h.hospital_name) + '</a>').join(' or ') : '') + ', bring the discharge summary and <a href="/resources/binders/">free Move-In Binder</a> to every tour.'
+      ];
+    const html = '<section class="section" data-state-local-facts="senior_living">' +
+      '<h2>Licensed ' + esc(licenceName) + ' in ' + esc(sname) + ' (' + esc(counties) + ')</h2>' +
+      '<div class="table-wrap"><table class="data-table" data-state-senior-table="true">' +
+        '<caption>' + esc(agency) + ' directory coverage by town</caption>' +
+        '<thead><tr><th scope="col">Town</th><th scope="col">Licensed communities</th><th scope="col">Memory care</th><th scope="col">Licensed beds</th><th scope="col">Local guide</th></tr></thead>' +
+        '<tbody>' + townRows + '</tbody>' +
+      '</table></div>' +
+      '<h3>Steps to verify and compare communities in ' + esc(sname) + '</h3>' +
+      '<ol data-state-senior-steps="true">' + steps.map((s) => '<li>' + s + '</li>').join('') + '</ol>' +
+      '<p class="muted" data-state-local-source="true">Source: <a href="' + esc(agencyUrl) + '" rel="nofollow noopener" target="_blank">' + esc(agency) + '</a>' + (fetched ? ', fetched ' + esc(fetched) : '') + '.</p>' +
+      '</section>';
+    return { answer, html };
+  }
+
+  // Arkansas (Crittenden County — West Memphis, Marion, Earle, Baptist Crittenden):
+  // facilities in our directory are licensed across the river in TN and MS.
+  const arRows = pages.slice().sort((a, b) => String(a.marketLabel || a.slug).localeCompare(String(b.marketLabel || b.slug))).map((p) => {
+    const near = facilitiesForPage(p);
+    const closest = near[0];
+    const mc = near.find((f) => f.memory_care);
+    return '<tr>' +
+      '<th scope="row"><a href="/' + esc(p.slug) + '/">' + esc(linkLabelFor(p)) + '</a></th>' +
+      '<td>' + esc(p.primary_zip || '') + '</td>' +
+      '<td>' + (closest ? esc(titleCaseName(closest.name)) + ' (' + esc(closest.city) + ', ' + esc(closest.state) + ', ' + closest.miles.toFixed(1) + ' mi)' : 'See guide') + '</td>' +
+      '<td>' + (mc ? esc(titleCaseName(mc.name)) + ' (' + mc.miles.toFixed(1) + ' mi)' : 'See guide') + '</td>' +
+      '</tr>';
+  }).join('');
+  const answer = 'Crittenden County, Arkansas is directly across the river from Memphis, and families in West Memphis, Marion and Earle often compare Tennessee and Mississippi communities alongside Arkansas-licensed homes. Arkansas licenses assisted living separately through the Arkansas Department of Human Services, while this directory lists the nearest licensed Tennessee and Mississippi facilities with straight-line distances.';
+  const steps = [
+    'Check Arkansas-licensed assisted living facilities through the Arkansas Department of Human Services Office of Long Term Care, and compare with nearby Tennessee and Mississippi communities in our table above.',
+    'Review travel time across the I-40 and I-55 bridges from West Memphis, Marion or Earle when planning weekly family visits.',
+    'Confirm whether Arkansas Medicaid (Living Choices Assisted Living) or private-pay rules apply if your parent moves across the state line (<a href="/guides/how-families-pay-for-assisted-living/">how families pay</a>).',
+    'For discharges from <a href="/baptist-memorial-hospital-crittenden/">Baptist Memorial Hospital-Crittenden</a>, gather the discharge packet and use the <a href="/resources/binders/">free Move-In Binder</a>.'
+  ];
+  const html = '<section class="section" data-state-local-facts="senior_living">' +
+    '<h2>Crittenden County, Arkansas areas and nearest licensed communities</h2>' +
+    '<div class="table-wrap"><table class="data-table" data-state-senior-table="true">' +
+      '<caption>Nearest Tennessee and Mississippi licensed communities from Crittenden County, AR</caption>' +
+      '<thead><tr><th scope="col">Arkansas area</th><th scope="col">ZIP</th><th scope="col">Closest licensed community</th><th scope="col">Nearest memory care</th></tr></thead>' +
+      '<tbody>' + arRows + '</tbody>' +
+    '</table></div>' +
+    '<h3>Steps for Arkansas families comparing Memphis-area senior care</h3>' +
+    '<ol data-state-senior-steps="true">' + steps.map((s) => '<li>' + s + '</li>').join('') + '</ol>' +
+    '<p class="muted" data-state-local-source="true">Sources: <a href="' + esc(tnUrl) + '" rel="nofollow noopener" target="_blank">Tennessee Health Facilities Commission</a> and <a href="' + esc(msUrl) + '" rel="nofollow noopener" target="_blank">Mississippi State Department of Health</a>' + (fetched ? ', fetched ' + esc(fetched) : '') + '; straight-line miles.</p>' +
+    '</section>';
+  return { answer, html };
+}
+
 module.exports.facilitiesForPage = facilitiesForPage;
 module.exports.loadPages = loadPages;
 module.exports.nearbyHtml = nearbyHtml;
@@ -875,4 +1008,5 @@ module.exports.hospitalListHtml = hospitalListHtml;
 module.exports.cityFaqItem = cityFaqItem;
 module.exports.pageTopicTokens = pageTopicTokens;
 module.exports.topicFor = topicFor;
+module.exports.stateLocalFacts = stateLocalFacts;
 module.exports.NEIGHBORHOOD_MILES = NEIGHBORHOOD_MILES;

@@ -45,7 +45,7 @@ for (const site of sites) {
   const gsc = read(path.join(dir, 'gsc_search_analytics_export.json'), null);
   if (!gsc) { console.log(`NAMED STOP: ${site.host} has no gsc_search_analytics_export.json yet; plan not rebuilt`); continue; }
   const window = `${gsc.start_date}..${gsc.end_date}`;
-  const routeOf = (url) => { try { return new URL(url).pathname; } catch (_) { return url; } };
+  const routeOf = DF.routeOf;
 
   // Targets.
   const ownerFor = new Map();

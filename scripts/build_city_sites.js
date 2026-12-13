@@ -20,7 +20,7 @@
  * - Building a single active pack after prepare_site.js has resolved site state.
  */
 
-const { stateRoute, stateAbbrFromRoute } = require('./lib/state_routes');
+const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
 const senior = require("./lib/senior_living");
@@ -1567,7 +1567,7 @@ function foldedGeneratedRoutes() {
     if (fs.existsSync(p)) {
       for (const row of (readJson(p).folded || [])) {
         if (row && row.generated_route === true && row.route) {
-          out.add('/' + String(row.route).replace(/^\/+|\/+$/g, '') + '/');
+          out.add(normalizeStateRoute('/' + String(row.route).replace(/^\/+|\/+$/g, '') + '/'));
         }
       }
     }
@@ -1579,7 +1579,7 @@ function foldedGeneratedRoutes() {
 }
 
 function isFoldedRoute(route) {
-  const r = '/' + String(route || '').replace(/^\/+|\/+$/g, '') + '/';
+  const r = normalizeStateRoute('/' + String(route || '').replace(/^\/+|\/+$/g, '') + '/');
   return foldedGeneratedRoutes().has(r);
 }
 
@@ -3664,6 +3664,106 @@ function renderNextStepsDefinitionHtml(marketScoped, marketLabel, seniorLiving, 
     ' details yourself.</p>';
 }
 
+function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
+  const vk = String(verticalKey || '').toLowerCase();
+  const byVertical = {
+    dentistry: {
+      heading: 'How to move from research to a confirmed dental visit',
+      steps: [
+        'Write down the procedure or symptom and note whether you need a general dentist, an oral surgeon or specialist, or an urgent appointment.',
+        'Ask each office for an itemized written treatment plan showing procedure codes, total fee, insurance or discount-plan coverage, and what follow-up visits cost.',
+        'Verify the dentist’s active license and any public board actions in your state dental board lookup before paying a deposit.',
+        'Submit the callback form below to request contact, or call two offices directly to compare availability and written estimates.'
+      ],
+      compareLabel: 'Dental cost, insurance, and treatment guides',
+      toolsLabel: 'Dental FAQ and license-check links'
+    },
+    pi: {
+      heading: 'How to move from research to choosing a personal injury lawyer',
+      steps: [
+        'Write down the incident date, injury timeline, insurance claim numbers, and any medical or police records you already have.',
+        'Verify any attorney’s active license and public discipline history in your state bar lookup before scheduling a consultation.',
+        'Ask for the written contingency fee percentage, any trial step-up, and how case expenses are handled if the claim does not recover.',
+        'Submit the callback form below or contact two firms from your state directory to compare who handles the file day to day.'
+      ],
+      compareLabel: 'Fee, timeline, and lawyer-comparison guides',
+      toolsLabel: 'Personal injury FAQ and bar lookup tools'
+    },
+    uscis_medical: {
+      heading: 'How to move from research to booking your Form I-693 exam',
+      steps: [
+        'Confirm your vaccination records, government photo ID, and current Form I-693 edition before calling any clinic.',
+        'Verify the doctor is listed on the official USCIS Find a Civil Surgeon tool — regular primary-care doctors cannot sign Form I-693.',
+        'Ask for an itemized quote covering the exam fee, required blood/urine lab tests, any missing vaccines, and sealed-envelope turnaround time.',
+        'Submit the callback form below or call two civil surgeons in your area to confirm openings and total turnaround.'
+      ],
+      compareLabel: 'I-693 cost, checklist, and timing guides',
+      toolsLabel: 'USCIS medical exam FAQ and civil-surgeon lookup'
+    },
+    neuro: {
+      heading: 'How to move from research to booking a neuro evaluation',
+      steps: [
+        'Define the referral question — ADHD, autism, learning profile, or cognitive testing — and gather prior school or medical records.',
+        'Ask each clinic for an itemized hours estimate, the CPT billing codes used, and whether feedback and a written report are included.',
+        'Verify the clinician’s state license and whether the practice accepts your insurance or provides an out-of-network superbill.',
+        'Submit the callback form below or contact two local practices to compare waitlists, telehealth rules, and report turnaround.'
+      ],
+      compareLabel: 'Evaluation pricing, insurance, and report guides',
+      toolsLabel: 'Neuro evaluation FAQ and verification tools'
+    },
+    trt: {
+      heading: 'How to move from research to comparing hormone and wellness clinics',
+      steps: [
+        'Confirm which baseline blood panels you need (such as total and free testosterone, estradiol, hematocrit, or thyroid markers) before signing a plan.',
+        'Ask for the full monthly cost in writing, including lab work, follow-up visits, medication, and cancellation terms.',
+        'Verify the prescribing clinician’s state medical license and confirm whether an in-person or telehealth exam is required in your state.',
+        'Submit the callback form below or contact two clinics directly to compare lab protocols and transparent pricing.'
+      ],
+      compareLabel: 'TRT pricing, lab-work, and clinic comparison guides',
+      toolsLabel: 'Hormone clinic FAQ and lookup tools'
+    },
+    senior_living: {
+      heading: 'How to move from research to touring licensed senior care homes',
+      steps: [
+        'Write down the daily help your parent needs (bathing, dressing, medications, or secured memory care) and your realistic monthly budget.',
+        'Check each community’s state license and recent inspection record in the Tennessee or Mississippi registry before touring.',
+        'Compare all-in monthly pricing by care level, staffing ratios at night, and whether the community accepts TennCare CHOICES or Medicaid waivers.',
+        'Submit the matching form below for free introductions, or call communities directly from your town directory.'
+      ],
+      compareLabel: 'Senior care cost, tour-questions, and Medicaid guides',
+      toolsLabel: 'Senior care FAQ and state inspection guides'
+    }
+  };
+  const cfg = byVertical[vk] || {
+    heading: 'How to move from research to a confirmed choice',
+    steps: [
+      'Write down the specific service you need, your timing, and your main constraints.',
+      'Check licensing, scope, and written pricing before sharing sensitive personal details.',
+      'Compare at least two providers using the same checklist of questions.',
+      'Submit the callback form below or contact providers directly once your criteria are clear.'
+    ],
+    compareLabel: 'Education-first comparison guides',
+    toolsLabel: 'Self-serve FAQ and verification tools'
+  };
+  return (
+    '<div class="card" data-next-steps-process="true">' +
+      '<h2>' + escapeHtml(cfg.heading) + '</h2>' +
+      '<ol data-next-steps-steps="true">' +
+        cfg.steps.map((s) => '<li>' + escapeHtml(s) + '</li>').join('') +
+      '</ol>' +
+      '<h3>Compare your three paths</h3>' +
+      '<div class="table-wrap"><table class="data-table" data-next-steps-compare-table="true">' +
+        '<thead><tr><th scope="col">Path</th><th scope="col">Best when</th><th scope="col">What you get</th><th scope="col">Where to go</th></tr></thead>' +
+        '<tbody>' +
+          '<tr><th scope="row">Request a provider callback</th><td>You know what you need and want a provider to reach out.</td><td>Direct routing to an active provider category with no obligation.</td><td><a href="#request-assistance-form">Jump to the full form</a></td></tr>' +
+          '<tr><th scope="row">Compare options first</th><td>Cost, timing, or questions to ask are still unsettled.</td><td>' + escapeHtml(cfg.compareLabel) + '.</td><td><a href="' + escapeHtml(compareHref) + '">Compare Options</a></td></tr>' +
+          '<tr><th scope="row">Use lookup tools</th><td>You want to verify licenses or quick answers yourself.</td><td>' + escapeHtml(cfg.toolsLabel) + '.</td><td><a href="' + escapeHtml(toolsHref) + '">Use Lookup Tools</a></td></tr>' +
+        '</tbody>' +
+      '</table></div>' +
+    '</div>'
+  );
+}
+
 function renderDedicatedNextStepsHubHtml(opts) {
   var compareHref = String(opts && opts.compareHref ? opts.compareHref : '/guides/');
   var trainingBanner = (String(process.env.LKG_ENV || '').toLowerCase() === 'training' && String(process.env.PAGE_SET_FILE || '').endsWith('starter_v1.json'))
@@ -3681,6 +3781,9 @@ function renderDedicatedNextStepsHubHtml(opts) {
   // a sentence anyone would write. Callers that really are market-scoped say so.
   var marketScoped = !(opts && opts.marketScoped === false);
   var pageTitle = String(opts && opts.pageTitle ? opts.pageTitle : 'Next steps');
+  var globalProcessHtml = !marketScoped
+    ? renderGlobalNextStepsProcessHtml(opts && opts.verticalKey, compareHref, toolsHref)
+    : '';
   return (
     trainingBanner +
     '<section class="hero" data-next-steps-page-hero="true">' +
@@ -3700,6 +3803,7 @@ function renderDedicatedNextStepsHubHtml(opts) {
           composeNextStepsAnswer(marketScoped, marketLabel, String(opts && opts.localLead ? opts.localLead : ''))
         ]) + '</p>' +
       '</div>' +
+      globalProcessHtml +
       // The page's own facts (providers listed for this market, the USCIS field
       // office) sit right under the answer, before the shared form.
       String(opts && opts.localHtml ? opts.localHtml : '') +
@@ -5772,7 +5876,8 @@ if (route === 'admin') {
       toolsHref: buildTrackedHref('/faq/', { intent: 'self_serve', button: 'next_steps_page_tools', vertical: verticalKey, page_kind: 'next_steps', page_slug: 'next-steps' }),
       requestAssistanceHtml: extractRequestAssistanceHtml(pageSet, verticalKey),
       sponsorRouting: sponsorship.getActiveVerticalLeadRouting(verticalKey),
-      seniorLiving: senior.isSeniorLiving(verticalKey)
+      seniorLiving: senior.isSeniorLiving(verticalKey),
+      verticalKey
     });
     if (senior.isSeniorLiving(verticalKey)) mainHtml = mainHtml.split('%%SENIOR_INTAKE%%').join(senior.intakeSlotForSite());
   } else {

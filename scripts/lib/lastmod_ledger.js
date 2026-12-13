@@ -161,7 +161,13 @@ function hashableBody(html) {
     .replace(
       /<form id="senior-intake" aria-label="Senior care matching" (data-vertical="senior-living" data-city="[^"]*" data-zip="[^"]*")><\/form>/g,
       '<div id="senior-intake" $1></div>'
-    );
+    )
+    // Lowercasing /states/<st>/ URLs (Search Readiness b11) is a URL hygiene
+    // fix, not an editorial refresh of every page that links to a state hub.
+    // Keep the historical uppercase representation in the content hash so
+    // untouched home, city and state pages hold their real lastmod dates.
+    .replace(/\/states\/([a-z]{2})\//g, (_, st) => `/states/${st.toUpperCase()}/`)
+    .replace(/(%2Fstates%2F|states%2F)([a-z]{2})(%2F|&|"|'|$)/g, (_, pre, st, post) => `${pre}${st.toUpperCase()}${post}`);
 }
 
 function contentHash(html) {

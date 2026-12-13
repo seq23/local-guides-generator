@@ -28,6 +28,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { existsExactCase } = require('../lib/state_routes');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const distRoot = process.env.LKG_DIST_DIR ? path.resolve(process.env.LKG_DIST_DIR) : path.join(repoRoot, 'dist');
@@ -78,8 +79,8 @@ for (const row of rows) {
   const to = String(row.to || '');
   if (!from) continue;
   sources.push(from);
-  if (!fs.existsSync(path.join(distRoot, to.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: target ${to} is not a built page`);
-  if (fs.existsSync(path.join(distRoot, from.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: is still a built page`);
+  if (!existsExactCase(distRoot, path.join(to.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: target ${to} is not a built page`);
+  if (existsExactCase(distRoot, path.join(from.replace(/^\/+/, ''), 'index.html'))) problems.push(`${from}: is still a built page`);
 }
 
 if (sources.length) {
