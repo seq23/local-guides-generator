@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-13..2026-12-10",
+  "gsc_window": "2026-11-14..2026-12-11",
   "totals": {
     "clicks": 6,
-    "impressions": 1317,
+    "impressions": 1306,
     "ctr": 0.0046,
-    "position": 51.1
+    "position": 50.9
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 230,
+      "family_impressions": 232,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 259,
+      "impressions": 261,
       "clicks": 0,
-      "position": 67.6,
+      "position": 67.5,
       "strengthened": true
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 68,
       "clicks": 0,
-      "position": 74.5,
+      "position": 74.8,
       "strengthened": true
     },
     {
@@ -42,11 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 75,
+      "impressions": 74,
       "clicks": 0,
-      "position": 25.5,
+      "position": 24.6,
       "strengthened": true
     },
     {
@@ -55,11 +55,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 47,
+      "impressions": 45,
       "clicks": 0,
-      "position": 51.8,
+      "position": 52,
       "strengthened": true
     },
     {
@@ -68,11 +68,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 42,
       "clicks": 0,
-      "position": 45.8,
+      "position": 47.4,
       "strengthened": true
     },
     {
@@ -81,11 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 49,
+      "impressions": 48,
       "clicks": 0,
-      "position": 48.2,
+      "position": 48.9,
       "strengthened": true
     },
     {
@@ -94,11 +94,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 212,
+      "family_impressions": 210,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 35,
+      "impressions": 34,
       "clicks": 0,
-      "position": 57.7,
+      "position": 58.2,
       "strengthened": true
     },
     {
@@ -109,9 +109,9 @@
       ],
       "family_impressions": 86,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json",
-      "impressions": 93,
+      "impressions": 92,
       "clicks": 0,
-      "position": 43.2,
+      "position": 42.8,
       "strengthened": false
     },
     {
@@ -134,16 +134,18 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 12,
-      "Discovered - currently not indexed": 9,
-      "Submitted and indexed": 43,
-      "URL is unknown to Google": 3
+      "Crawled - currently not indexed": 11,
+      "Discovered - currently not indexed": 16,
+      "Duplicate, Google chose different canonical than user": 2,
+      "Submitted and indexed": 27,
+      "URL is unknown to Google": 11
     },
     "buckets": {
-      "crawled_not_indexed": 12,
-      "discovered_not_indexed": 9,
-      "indexed": 43,
-      "unknown": 3
+      "crawled_not_indexed": 11,
+      "discovered_not_indexed": 16,
+      "indexed": 27,
+      "other": 2,
+      "unknown": 11
     }
   }
 }
