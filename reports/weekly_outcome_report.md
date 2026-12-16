@@ -1,15 +1,15 @@
-# Weekly outcome report — 2026-12-10
+# Weekly outcome report — 2026-12-16
 
-Week over week against 2026-12-03.
+Week over week against 2026-12-10.
 
 | Site | Clicks | Δ | Impressions | Δ | Avg position | Coverage |
 |---|---:|---:|---:|---:|---:|---|
-| uscisexam.com | 0 | — | 144 | +33% | 77.8 | OK |
-| theaccidentguides.com | 0 | — | 6136 | +3% | 61.2 | OK |
-| dentistryguides.com | 7 | +40% | 1281 | +17% | 50.8 | OK |
-| hormonesivhair.com | 0 | — | 536 | +43% | 64.4 | OK |
-| neuroevalguides.com | 13 | +86% | 763 | +47% | 20.5 | OK |
-| memphisseniorcarehomes.com | 15 | +275% | 10443 | +181% | 56.1 | OK |
+| uscisexam.com | 0 | — | 174 | +21% | 76.7 | OK |
+| theaccidentguides.com | 0 | — | 5534 | -10% | 61.0 | OK |
+| dentistryguides.com | 6 | -14% | 1311 | +2% | 50.7 | OK |
+| hormonesivhair.com | 0 | — | 623 | +16% | 65.0 | OK |
+| neuroevalguides.com | 14 | +8% | 940 | +23% | 22.0 | OK |
+| memphisseniorcarehomes.com | 18 | +20% | 18511 | +77% | 56.9 | OK |
 
 ## No site is red this week
 
