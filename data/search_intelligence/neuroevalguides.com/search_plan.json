@@ -1,27 +1,27 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-15..2026-12-12",
+  "gsc_window": "2026-11-16..2026-12-13",
   "totals": {
     "clicks": 14,
-    "impressions": 933,
-    "ctr": 0.015,
-    "position": 21.7
+    "impressions": 940,
+    "ctr": 0.0149,
+    "position": 22
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
     {
-      "route": "/states/ak/",
+      "route": "/states/ct/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 91,
+      "family_impressions": 99,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 30,
-      "clicks": 0,
-      "position": 10.3,
+      "impressions": 94,
+      "clicks": 1,
+      "position": 25.2,
       "strengthened": true
     },
     {
@@ -31,25 +31,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 91,
+      "family_impressions": 99,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 54,
+      "impressions": 55,
       "clicks": 1,
-      "position": 21.6,
+      "position": 21.4,
       "strengthened": true
     },
     {
-      "route": "/states/ct/",
+      "route": "/states/ak/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 91,
+      "family_impressions": 99,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 90,
-      "clicks": 1,
-      "position": 24.1,
+      "impressions": 31,
+      "clicks": 0,
+      "position": 10.4,
       "strengthened": true
     },
     {
@@ -59,11 +59,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 91,
+      "family_impressions": 99,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 8,
+      "impressions": 9,
       "clicks": 0,
-      "position": 12.8,
+      "position": 13.3,
       "strengthened": true
     },
     {
@@ -72,11 +72,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 64,
+      "family_impressions": 66,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-overview.json",
-      "impressions": 80,
+      "impressions": 83,
       "clicks": 0,
-      "position": 63.7,
+      "position": 63.1,
       "strengthened": false
     },
     {
@@ -85,11 +85,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 62,
+      "family_impressions": 65,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-cost-by-state.json",
-      "impressions": 218,
+      "impressions": 222,
       "clicks": 6,
-      "position": 23.8,
+      "position": 24,
       "strengthened": true
     },
     {
@@ -99,9 +99,9 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 23,
+      "family_impressions": 22,
       "source": "data/page_sets/examples/neuro_global_pages/guides_hospital-vs-private-neuropsych-testing.json",
-      "impressions": 100,
+      "impressions": 99,
       "clicks": 1,
       "position": 7.8,
       "strengthened": true
@@ -112,11 +112,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 12,
+      "family_impressions": 8,
       "source": "data/page_sets/examples/neuro_global_pages/guides_huntsville-adhd-testing-prices.json",
-      "impressions": 36,
+      "impressions": 32,
       "clicks": 0,
-      "position": 11.8,
+      "position": 11,
       "strengthened": true
     },
     {
@@ -129,7 +129,7 @@
       "source": "data/page_sets/examples/neuro_global_pages/guides_how-to-choose-a-neuro-evaluation-provider.json",
       "impressions": 9,
       "clicks": 0,
-      "position": 5.9,
+      "position": 5.8,
       "strengthened": false
     },
     {
@@ -140,9 +140,9 @@
       ],
       "family_impressions": 1,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-children-vs-adults.json",
-      "impressions": 25,
+      "impressions": 27,
       "clicks": 0,
-      "position": 6.9,
+      "position": 7.7,
       "strengthened": false
     }
   ],
@@ -153,16 +153,16 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 68,
-      "Discovered - currently not indexed": 35,
-      "Submitted and indexed": 46,
-      "URL is unknown to Google": 48
+      "Crawled - currently not indexed": 67,
+      "Discovered - currently not indexed": 32,
+      "Submitted and indexed": 49,
+      "URL is unknown to Google": 49
     },
     "buckets": {
-      "crawled_not_indexed": 68,
-      "discovered_not_indexed": 35,
-      "indexed": 46,
-      "unknown": 48
+      "crawled_not_indexed": 67,
+      "discovered_not_indexed": 32,
+      "indexed": 49,
+      "unknown": 49
     }
   }
 }
