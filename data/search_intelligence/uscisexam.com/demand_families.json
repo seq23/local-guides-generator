@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-15..2026-12-12",
-  "gsc_collected_at": "2026-12-15T11:14:56+00:00",
+  "gsc_window": "2026-11-16..2026-12-13",
+  "gsc_collected_at": "2026-12-16T07:00:40+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 132,
+      "impressions": 137,
       "status": "no_page"
     },
     {
@@ -47,47 +47,47 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 132,
+      "impressions": 137,
       "best_position": 53,
-      "weighted_position": 78.8,
+      "weighted_position": 78.4,
       "top_query": "uscis medical exam",
-      "query_count": 28,
+      "query_count": 25,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 30,
-          "position": 83
+          "impressions": 31,
+          "position": 83.3
         },
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 17,
-          "position": 73.2
+          "impressions": 19,
+          "position": 73.1
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 13,
-          "position": 83.2
+          "impressions": 15,
+          "position": 83.1
         },
         {
           "query": "immigration medical exam form",
           "route": "/",
-          "impressions": 11,
-          "position": 76
+          "impressions": 12,
+          "position": 75.8
+        },
+        {
+          "query": "uscis medical exam requirements",
+          "route": "/",
+          "impressions": 8,
+          "position": 73.9
         },
         {
           "query": "i-693 medical exam",
           "route": "/",
           "impressions": 7,
           "position": 79.3
-        },
-        {
-          "query": "uscis medical exam requirements",
-          "route": "/",
-          "impressions": 7,
-          "position": 78
         },
         {
           "query": "i 693 medical exam",
@@ -120,16 +120,16 @@
           "position": 70.7
         },
         {
+          "query": "how long does the i-693 exam take",
+          "route": "/",
+          "impressions": 3,
+          "position": 81.7
+        },
+        {
           "query": "i 693 medical examination",
           "route": "/",
           "impressions": 3,
           "position": 78.3
-        },
-        {
-          "query": "how long does the i-693 exam take",
-          "route": "/",
-          "impressions": 2,
-          "position": 81
         },
         {
           "query": "medical exam uscis form",
@@ -141,7 +141,7 @@
           "query": "medical uscis",
           "route": "/",
           "impressions": 2,
-          "position": 94
+          "position": 97.5
         },
         {
           "query": "uscis immigration medical exam form",
@@ -180,28 +180,10 @@
           "position": 85
         },
         {
-          "query": "us medical exam",
-          "route": "/",
-          "impressions": 1,
-          "position": 90
-        },
-        {
-          "query": "us medical exams",
-          "route": "/",
-          "impressions": 1,
-          "position": 100
-        },
-        {
           "query": "uscis examination",
           "route": "/",
           "impressions": 1,
           "position": 70
-        },
-        {
-          "query": "uscis i-693 form",
-          "route": "/",
-          "impressions": 1,
-          "position": 74
         },
         {
           "query": "uscis medical examination form",
@@ -225,9 +207,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 132,
-          "page_impressions": 150,
-          "page_position": 78.2
+          "family_impressions": 137,
+          "page_impressions": 155,
+          "page_position": 77.9
         }
       ],
       "rank": 1,
@@ -341,8 +323,8 @@
         {
           "route": "/states/vt/",
           "family_impressions": 4,
-          "page_impressions": 5,
-          "page_position": 71.8
+          "page_impressions": 6,
+          "page_position": 74
         },
         {
           "route": "/states/wa/",
@@ -408,8 +390,8 @@
         {
           "route": "/",
           "family_impressions": 6,
-          "page_impressions": 150,
-          "page_position": 78.2
+          "page_impressions": 155,
+          "page_position": 77.9
         }
       ],
       "rank": 3,
@@ -445,8 +427,8 @@
         {
           "route": "/",
           "family_impressions": 1,
-          "page_impressions": 150,
-          "page_position": 78.2
+          "page_impressions": 155,
+          "page_position": 77.9
         }
       ],
       "rank": 4,
