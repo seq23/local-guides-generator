@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-16..2026-12-13",
+  "gsc_window": "2026-11-17..2026-12-14",
   "totals": {
     "clicks": 0,
-    "impressions": 174,
+    "impressions": 175,
     "ctr": 0,
-    "position": 76.7
+    "position": 76.3
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [],
@@ -14,15 +14,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 17,
-      "Discovered - currently not indexed": 95,
+      "Discovered - currently not indexed": 97,
       "Submitted and indexed": 12,
-      "URL is unknown to Google": 64
+      "URL is unknown to Google": 62
     },
     "buckets": {
       "crawled_not_indexed": 17,
-      "discovered_not_indexed": 95,
+      "discovered_not_indexed": 97,
       "indexed": 12,
-      "unknown": 64
+      "unknown": 62
     }
   }
 }
