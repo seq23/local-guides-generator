@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-11-16..2026-12-13",
+  "gsc_window": "2026-11-17..2026-12-14",
   "totals": {
     "clicks": 0,
-    "impressions": 623,
+    "impressions": 628,
     "ctr": 0,
-    "position": 65
+    "position": 64.4
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 131,
+      "impressions": 3,
       "clicks": 0,
-      "position": 62.9,
+      "position": 64,
       "strengthened": false
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 113,
+      "impressions": 112,
       "clicks": 0,
-      "position": 72,
+      "position": 71.3,
       "strengthened": false
     },
     {
@@ -42,7 +42,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 52,
       "clicks": 0,
@@ -55,11 +55,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 32,
+      "impressions": 33,
       "clicks": 0,
-      "position": 70.2,
+      "position": 70.3,
       "strengthened": false
     },
     {
@@ -68,11 +68,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 21,
+      "impressions": 23,
       "clicks": 0,
-      "position": 76.5,
+      "position": 76.3,
       "strengthened": false
     },
     {
@@ -81,24 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 17,
+      "impressions": 18,
       "clicks": 0,
-      "position": 62.6,
-      "strengthened": false
-    },
-    {
-      "route": "/states/md/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 388,
-      "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 27,
-      "clicks": 0,
-      "position": 41.3,
+      "position": 59.2,
       "strengthened": false
     },
     {
@@ -107,11 +94,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 388,
+      "family_impressions": 395,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 11,
+      "impressions": 13,
       "clicks": 0,
-      "position": 68.7,
+      "position": 68.8,
+      "strengthened": false
+    },
+    {
+      "route": "/states/md/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 395,
+      "source": "data/page_sets/examples/trt_v1.json",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 68,
       "strengthened": false
     },
     {
@@ -120,11 +120,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 120,
+      "family_impressions": 116,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_does-insurance-cover-testosterone-therapy.json",
-      "impressions": 137,
+      "impressions": 133,
       "clicks": 0,
-      "position": 80.7,
+      "position": 80.4,
       "strengthened": false
     },
     {
@@ -133,11 +133,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 7,
+      "family_impressions": 8,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_hormone-therapy-cost-what-is-published.json",
-      "impressions": 20,
+      "impressions": 22,
       "clicks": 0,
-      "position": 19.8,
+      "position": 19.7,
       "strengthened": false
     },
     {
@@ -174,8 +174,8 @@
     "/states/wa/",
     "/states/il/",
     "/states/ca/",
-    "/states/md/",
     "/states/ct/",
+    "/states/md/",
     "/guides/does-insurance-cover-testosterone-therapy/",
     "/guides/hormone-therapy-cost-what-is-published/"
   ],
