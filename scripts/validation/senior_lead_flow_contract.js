@@ -35,7 +35,11 @@ const REQUIRED = [
   'seat checkout: a real buyer gets one Stripe session, with an idempotency key a retry reuses',
   'funnel events: per-IP and daily caps, body limit, and a cap-store outage inserts nothing',
   'admin token: a near miss or an unset token never opens tick or funnel',
-  'admin token and webhook signature are compared through the constant-time HMAC path'
+  'admin token and webhook signature are compared through the constant-time HMAC path',
+  'every product good in live mode: OK, 200, both checked, nothing broken',
+  'a missing price is BROKEN, 503, and names that product only',
+  'Stripe outage (network down, 500, 429) is UNKNOWN 503, never OK',
+  'live check: a broken checkout fails (exit 1) with NAMED STOP [CHECKOUT_NOT_CONFIGURED] naming the product'
 ];
 
 function fail(msg) { console.error(`SENIOR LEAD FLOW FAIL: ${msg}`); process.exit(1); }

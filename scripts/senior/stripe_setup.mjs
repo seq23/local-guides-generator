@@ -8,7 +8,7 @@
  * `wrangler pages secret put` (the caller deletes the file). Prints ids only, never a secret.
  */
 import fs from 'node:fs';
-import { stripe, FLAT_LOOKUP_KEY, SEAT_LOOKUP_KEY, FLAT_PRODUCT_NAME, SEAT_PRODUCT_NAME } from '../../lib/senior/stripe.mjs';
+import { stripe, FLAT_LOOKUP_KEY, SEAT_LOOKUP_KEY, FLAT_PRODUCT_NAME, SEAT_PRODUCT_NAME, FLAT_AMOUNT_CENTS, SEAT_AMOUNT_CENTS } from '../../lib/senior/stripe.mjs';
 
 const WEBHOOK_URL = 'https://memphisseniorcarehomes.com/api/senior-stripe-webhook';
 const env = { STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY };
@@ -37,10 +37,10 @@ async function price(productId, lookupKey, spec) {
 const out = { mode };
 const flat = await product(FLAT_PRODUCT_NAME, 'One family lead from Memphis Senior Care Homes: full contact details, released on payment.');
 out.flat_product = flat.id;
-out.flat_price = (await price(flat.id, FLAT_LOOKUP_KEY, { unit_amount: 80000, nickname: 'Senior family lead (flat) $800' })).id;
+out.flat_price = (await price(flat.id, FLAT_LOOKUP_KEY, { unit_amount: FLAT_AMOUNT_CENTS, nickname: 'Senior family lead (flat) $800' })).id;
 const seat = await product(SEAT_PRODUCT_NAME, 'Exclusive first look at every fitting family lead in the Memphis area. 6-month term, 60-day trial.');
 out.seat_product = seat.id;
-out.seat_price = (await price(seat.id, SEAT_LOOKUP_KEY, { unit_amount: 24900, recurring: { interval: 'month' }, nickname: 'Exclusive lead routing - Memphis $249/month' })).id;
+out.seat_price = (await price(seat.id, SEAT_LOOKUP_KEY, { unit_amount: SEAT_AMOUNT_CENTS, recurring: { interval: 'month' }, nickname: 'Exclusive lead routing - Memphis $249/month' })).id;
 
 if (wantWebhook) {
   const hooks = await stripe(env, 'GET', 'webhook_endpoints', { limit: 100 });

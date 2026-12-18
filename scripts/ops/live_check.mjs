@@ -22,6 +22,10 @@
  *   - IndexNow key file     200 and its body is the key name
  *   - homepage JSON-LD      parses, and carries Organization and WebSite
  *   - the canonical host    answers 200 without redirecting away from itself
+ *   - checkout (only the host that sells, CHECKOUT_HOSTS): GET /api/senior-checkout-health
+ *                           says OK in live mode for every product on sale; anything
+ *                           else fails with NAMED STOP [CHECKOUT_NOT_CONFIGURED]
+ *                           (lib/senior/checkout_health.mjs; added 18 Dec 2026)
  *
  * What it deliberately does not do. It never writes, never deploys and never
  * calls a model (the repo's zero-paid policy: see CLAUDE.md). A 401/403/429
@@ -32,17 +36,24 @@
  * the host and the file rather than "live check failed".
  *
  * Usage: node scripts/ops/live_check.mjs [--host <host>] [--timeout-ms 15000]
+ *        node scripts/ops/live_check.mjs --checkout-only [--checkout-origin <origin>] [--checkout-retry-ms 30000]
+ *   (--checkout-only runs just the checkout check; --checkout-origin points it at another
+ *   origin, which the test uses to prove the exit code against a local server.)
  */
 import fs from 'node:fs';
+import { CHECKOUT_HOSTS, judgeCheckoutHealth } from '../../lib/senior/checkout_health.mjs';
 
 const UA = 'local-guides-live-check/1.0 (+https://theindustryguides.com)';
 const args = process.argv.slice(2);
 const onlyHost = (() => { const i = args.indexOf('--host'); return i >= 0 ? args[i + 1] : ''; })();
 const TIMEOUT = (() => { const i = args.indexOf('--timeout-ms'); return i >= 0 ? Number(args[i + 1]) : 20000; })();
 
+const checkoutOnly = args.includes('--checkout-only');
+const checkoutOrigin = (() => { const i = args.indexOf('--checkout-origin'); return i >= 0 ? args[i + 1] : ''; })();
+
 const cfg = JSON.parse(fs.readFileSync('distribution.config.json', 'utf8'));
 const hosts = (cfg.indexnow?.hosts || []).filter((h) => !onlyHost || h === onlyHost);
-if (!hosts.length) {
+if (!hosts.length && !checkoutOnly) {
   console.error('live_check: no hosts to check (distribution.config.json indexnow.hosts).');
   process.exit(1);
 }
@@ -71,6 +82,28 @@ async function get(url, { method = 'GET' } = {}) {
     }
   }
   return { status: 0, url, type: '', body: '', error: last ? String(last.message || last) : 'unreachable' };
+}
+
+/**
+ * Checkout health of a selling host: the route's verdict. Cloudflare Pages builds on push, in
+ * parallel with the workflow that triggers this check, so a route that is missing or unreadable
+ * is retried (6 tries, 30 s apart, --checkout-retry-ms) before it counts: a deploy still
+ * landing is not a defect, a route still missing after 2.5 minutes is. A readable BROKEN or
+ * UNKNOWN verdict is Stripe's real answer and is never retried away.
+ */
+const RETRY_MS = (() => { const i = args.indexOf('--checkout-retry-ms'); return i >= 0 ? Number(args[i + 1]) : 30000; })();
+async function checkCheckout(host, origin) {
+  checks += 1;
+  let why = '';
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    const r = await get(`${origin}/api/senior-checkout-health`);
+    let readable = false;
+    try { readable = typeof JSON.parse(r.body).status === 'string'; } catch { readable = false; }
+    why = r.status === 0 ? `the health route is unreachable (${r.error})` : judgeCheckoutHealth({ httpStatus: r.status, body: r.body });
+    if (!why || readable) break;
+    if (attempt < 5) await new Promise((res) => setTimeout(res, RETRY_MS));
+  }
+  if (why) fail(host, '/api/senior-checkout-health', `NAMED STOP [CHECKOUT_NOT_CONFIGURED]: ${why}`);
 }
 
 const locs = (xml) => [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
@@ -169,12 +202,15 @@ async function checkHost(host) {
   }
 }
 
-for (const host of hosts) {
+if (checkoutOnly) {
+  await checkCheckout('checkout', checkoutOrigin || `https://${CHECKOUT_HOSTS[0]}`);
+} else for (const host of hosts) {
   // Sequential on purpose: six hosts is small, and a burst of parallel requests
   // against our own edge is the kind of thing that produces a flake and then a
   // false red.
   // eslint-disable-next-line no-await-in-loop
   await checkHost(host);
+  if (CHECKOUT_HOSTS.includes(host)) await checkCheckout(host, `https://${host}`);
 }
 
 notes.forEach((n) => console.log(`  !! ${n}`));
@@ -183,4 +219,4 @@ if (failures.length) {
   failures.forEach((f) => console.error(`  - ${f}`));
   process.exit(1);
 }
-console.log(`✅ LIVE CHECK PASS — ${hosts.length} host(s), ${checks} checks: crawl files, icons, og image, IndexNow key, sitemaps non-empty and on-host, homepage Organization + WebSite.`);
+console.log(`✅ LIVE CHECK PASS — ${checkoutOnly ? 'checkout only' : `${hosts.length} host(s)`}, ${checks} checks: ${checkoutOnly ? 'every product on sale can open a live checkout.' : 'checkout health, crawl files, icons, og image, IndexNow key, sitemaps non-empty and on-host, homepage Organization + WebSite.'}`);
