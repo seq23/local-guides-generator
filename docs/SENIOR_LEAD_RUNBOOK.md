@@ -40,5 +40,6 @@ The site publishes this file at `/data/facilities.json`.
 
 ## Clock, secrets, setup
 - **Clock:** `.github/workflows/senior_tick.yml` POSTs `/api/senior-tick` every 15 minutes. It handles 72-hour releases, teaser retries and the day 30/60/90 follow-ups.
+- **Checkout health (18 Dec 2026):** `GET /api/senior-checkout-health` answers 200 `{"status":"OK","mode":"live","checked":2,"broken":[]}` only while both products (flat $800 lead, $249/month seat) have an active price found by lookup key with the exact amount and billing shape, an active product, and `livemode` matching the key. `BROKEN` or `UNKNOWN` (Stripe unreachable) is 503. `scripts/ops/live_check.mjs` reads it after every deploy and fails with `NAMED STOP [CHECKOUT_NOT_CONFIGURED]`. A new product on sale goes into `CHECKOUT_PRODUCTS` in `lib/senior/checkout_health.mjs`; a new selling host into `CHECKOUT_HOSTS`.
 - **Pages secrets:** `STRIPE_SECRET_KEY` (live in production, test in preview), `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `SENIOR_POSTAL_ADDRESS` and `SENIOR_TICK_TOKEN` (also a GitHub secret). `lib/senior/env.mjs` explains each name. The D1 binding and `LEAD_TO` are set by `scripts/senior/bind_pages.sh`.
 - **Stripe:** `scripts/senior/stripe_setup.mjs` is idempotent and safe to re-run. The webhook signing secret is in the vault as `stripe-industry-guides-webhook-secret`.
