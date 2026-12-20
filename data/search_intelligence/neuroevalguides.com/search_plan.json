@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-17..2026-12-14",
+  "gsc_window": "2026-11-20..2026-12-17",
   "totals": {
-    "clicks": 15,
-    "impressions": 963,
-    "ctr": 0.0156,
-    "position": 22.3
+    "clicks": 16,
+    "impressions": 1017,
+    "ctr": 0.0157,
+    "position": 24.4
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 103,
+      "family_impressions": 112,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 94,
-      "clicks": 1,
-      "position": 25.5,
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
       "strengthened": true
     },
     {
@@ -31,11 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 103,
+      "family_impressions": 112,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 54,
+      "impressions": 48,
       "clicks": 1,
-      "position": 22.6,
+      "position": 23.1,
       "strengthened": true
     },
     {
@@ -45,11 +45,67 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 103,
+      "family_impressions": 112,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 32,
+      "impressions": 30,
       "clicks": 0,
-      "position": 10.1,
+      "position": 10.6,
+      "strengthened": true
+    },
+    {
+      "route": "/states/wy/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 112,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 67,
+      "strengthened": true
+    },
+    {
+      "route": "/states/ma/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 112,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 5.3,
+      "strengthened": true
+    },
+    {
+      "route": "/states/wi/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 112,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 2.5,
+      "strengthened": true
+    },
+    {
+      "route": "/states/mt/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 112,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 6.5,
       "strengthened": true
     },
     {
@@ -58,11 +114,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 73,
+      "family_impressions": 95,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-overview.json",
-      "impressions": 92,
+      "impressions": 118,
       "clicks": 0,
-      "position": 62.4,
+      "position": 61.1,
       "strengthened": false
     },
     {
@@ -71,11 +127,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 66,
+      "family_impressions": 81,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-cost-by-state.json",
-      "impressions": 226,
+      "impressions": 251,
       "clicks": 7,
-      "position": 24.2,
+      "position": 25.1,
       "strengthened": true
     },
     {
@@ -85,11 +141,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 23,
+      "family_impressions": 25,
       "source": "data/page_sets/examples/neuro_global_pages/guides_hospital-vs-private-neuropsych-testing.json",
-      "impressions": 102,
+      "impressions": 106,
       "clicks": 1,
-      "position": 7.6,
+      "position": 7.8,
       "strengthened": true
     },
     {
@@ -98,11 +154,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 7,
+      "family_impressions": 8,
       "source": "data/page_sets/examples/neuro_global_pages/guides_huntsville-adhd-testing-prices.json",
-      "impressions": 31,
+      "impressions": 33,
       "clicks": 0,
-      "position": 11.2,
+      "position": 11.8,
       "strengthened": true
     },
     {
@@ -115,7 +171,7 @@
       "source": "data/page_sets/examples/neuro_global_pages/guides_how-to-choose-a-neuro-evaluation-provider.json",
       "impressions": 9,
       "clicks": 0,
-      "position": 5.8,
+      "position": 6.3,
       "strengthened": false
     },
     {
@@ -126,9 +182,9 @@
       ],
       "family_impressions": 2,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-children-vs-adults.json",
-      "impressions": 29,
+      "impressions": 36,
       "clicks": 0,
-      "position": 7.4,
+      "position": 7.5,
       "strengthened": false
     }
   ],
@@ -139,16 +195,16 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 65,
-      "Discovered - currently not indexed": 29,
-      "Submitted and indexed": 52,
-      "URL is unknown to Google": 51
+      "Crawled - currently not indexed": 62,
+      "Discovered - currently not indexed": 32,
+      "Submitted and indexed": 54,
+      "URL is unknown to Google": 49
     },
     "buckets": {
-      "crawled_not_indexed": 65,
-      "discovered_not_indexed": 29,
-      "indexed": 52,
-      "unknown": 51
+      "crawled_not_indexed": 62,
+      "discovered_not_indexed": 32,
+      "indexed": 54,
+      "unknown": 49
     }
   }
 }
