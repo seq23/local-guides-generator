@@ -56,3 +56,20 @@ test('PI state hub FAQ is the state\'s own census, never the shared fee question
   for (const r of [a, b]) for (const f of r.faq) assert.doesNotMatch(f.q, /contingency fee|verify before signing/i);
   assert.ok(a.faq.every((f) => /Utah/.test(f.q)), 'every question names the state');
 });
+
+test('strengthened neuro state hubs leave Montana and Wyoming locally distinct', () => {
+  const { pairwiseSimilarity } = require('../../scripts/lib/template_text.js');
+  const { renderStateStrengtheningHtml } = require('../../scripts/search_intelligence/render_blocks.js');
+  const { state_hub: template } = require('../../data/page_sets/examples/neuro_v1.json').search_strengthening;
+  const pages = [['MT', 'Montana'], ['WY', 'Wyoming']].map(([id, name]) => {
+    const facts = forState('neuro', id, name, []);
+    assert.ok(facts?.answer && facts.html, `${id} must have local facts`);
+    const spec = JSON.parse(JSON.stringify(template).replaceAll('%%STATE%%', name));
+    const section = renderStateStrengtheningHtml(spec);
+    assert.match(section, /data-search-strengthening="state_hub"/);
+    return { id, html: `<main>${section}<p>${facts.answer}</p>${facts.html}</main>` };
+  });
+  const [pair] = pairwiseSimilarity(pages);
+  assert.ok(pair, 'both state pages must be compared');
+  assert.ok(pair.sim <= 0.5, `${pair.a}/${pair.b} similarity is ${pair.sim.toFixed(3)}`);
+});
