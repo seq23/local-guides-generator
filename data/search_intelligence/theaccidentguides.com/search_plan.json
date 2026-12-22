@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "theaccidentguides.com",
-  "gsc_window": "2026-11-21..2026-12-18",
+  "gsc_window": "2026-11-22..2026-12-19",
   "totals": {
     "clicks": 0,
-    "impressions": 5449,
+    "impressions": 5383,
     "ctr": 0,
-    "position": 60.5
+    "position": 60.3
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 49,
+      "impressions": 88,
       "clicks": 0,
-      "position": 71.5,
+      "position": 72.4,
       "strengthened": true
     },
     {
@@ -31,11 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 53,
+      "impressions": 54,
       "clicks": 0,
-      "position": 48.9,
+      "position": 49.2,
       "strengthened": true
     },
     {
@@ -45,11 +45,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 25,
+      "impressions": 33,
       "clicks": 0,
-      "position": 53.8,
+      "position": 55.6,
       "strengthened": true
     },
     {
@@ -59,7 +59,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 5,
       "clicks": 0,
@@ -73,25 +73,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 78,
+      "impressions": 75,
       "clicks": 0,
-      "position": 70.5,
-      "strengthened": true
-    },
-    {
-      "route": "/states/ks/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 4293,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 14,
-      "clicks": 0,
-      "position": 73.4,
+      "position": 70.7,
       "strengthened": true
     },
     {
@@ -101,53 +87,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 16,
+      "impressions": 22,
       "clicks": 0,
-      "position": 67.6,
+      "position": 69.5,
       "strengthened": true
     },
     {
-      "route": "/states/al/",
+      "route": "/states/ks/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 17,
+      "impressions": 22,
       "clicks": 0,
-      "position": 78.1,
-      "strengthened": true
-    },
-    {
-      "route": "/states/co/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 4293,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 9,
-      "clicks": 0,
-      "position": 78.4,
-      "strengthened": true
-    },
-    {
-      "route": "/states/ny/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 4293,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 179,
-      "clicks": 0,
-      "position": 48.8,
+      "position": 72.7,
       "strengthened": true
     },
     {
@@ -157,11 +115,53 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 19,
+      "impressions": 22,
       "clicks": 0,
-      "position": 61.9,
+      "position": 62.8,
+      "strengthened": true
+    },
+    {
+      "route": "/states/ny/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 4205,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 174,
+      "clicks": 0,
+      "position": 48.6,
+      "strengthened": true
+    },
+    {
+      "route": "/states/al/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 4205,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 22,
+      "clicks": 0,
+      "position": 78.2,
+      "strengthened": true
+    },
+    {
+      "route": "/states/co/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 4205,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 9,
+      "clicks": 0,
+      "position": 78.4,
       "strengthened": true
     },
     {
@@ -171,25 +171,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 2,
       "clicks": 0,
       "position": 75.5,
-      "strengthened": true
-    },
-    {
-      "route": "/states/wi/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 4293,
-      "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 23,
-      "clicks": 0,
-      "position": 73.3,
       "strengthened": true
     },
     {
@@ -199,11 +185,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 9,
+      "impressions": 11,
       "clicks": 0,
-      "position": 76.7,
+      "position": 76.5,
+      "strengthened": true
+    },
+    {
+      "route": "/states/wi/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 4205,
+      "source": "data/page_sets/examples/pi_v1.json",
+      "impressions": 25,
+      "clicks": 0,
+      "position": 73,
       "strengthened": true
     },
     {
@@ -213,11 +213,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 8,
+      "impressions": 9,
       "clicks": 0,
-      "position": 13.4,
+      "position": 22,
       "strengthened": true
     },
     {
@@ -227,11 +227,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 2,
+      "impressions": 3,
       "clicks": 0,
-      "position": 9,
+      "position": 9.7,
       "strengthened": true
     },
     {
@@ -241,11 +241,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 14,
+      "impressions": 16,
       "clicks": 0,
-      "position": 12.1,
+      "position": 12,
       "strengthened": true
     },
     {
@@ -255,11 +255,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 12,
+      "impressions": 15,
       "clicks": 0,
-      "position": 74.8,
+      "position": 74.9,
       "strengthened": true
     },
     {
@@ -269,7 +269,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
       "impressions": 1,
       "clicks": 0,
@@ -283,11 +283,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 4293,
+      "family_impressions": 4205,
       "source": "data/page_sets/examples/pi_v1.json",
-      "impressions": 3,
+      "impressions": 4,
       "clicks": 0,
-      "position": 8.3,
+      "position": 8,
       "strengthened": true
     },
     {
@@ -296,11 +296,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 332,
+      "family_impressions": 334,
       "source": "data/page_sets/examples/pi_global_pages/questions-to-ask-a-personal-injury-lawyer.json",
-      "impressions": 352,
+      "impressions": 354,
       "clicks": 0,
-      "position": 83.4,
+      "position": 83.3,
       "strengthened": false
     },
     {
@@ -309,9 +309,9 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 257,
+      "family_impressions": 261,
       "source": "data/page_sets/examples/pi_global_pages/evidence-checklist-after-an-accident.json",
-      "impressions": 348,
+      "impressions": 352,
       "clicks": 0,
       "position": 49.5,
       "strengthened": true
@@ -322,11 +322,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 87,
+      "family_impressions": 85,
       "source": "data/page_sets/examples/pi_global_pages/personal-injury-fees-explained.json",
-      "impressions": 111,
+      "impressions": 109,
       "clicks": 0,
-      "position": 57.8,
+      "position": 57.3,
       "strengthened": true
     },
     {
@@ -335,11 +335,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 38,
+      "family_impressions": 39,
       "source": "data/page_sets/examples/pi_global_pages/when-to-call-a-personal-injury-lawyer.json",
-      "impressions": 51,
+      "impressions": 52,
       "clicks": 0,
-      "position": 86.7,
+      "position": 87.1,
       "strengthened": true
     }
   ],
@@ -349,15 +349,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 86,
-      "Discovered - currently not indexed": 18,
-      "Submitted and indexed": 151,
-      "URL is unknown to Google": 6
+      "Discovered - currently not indexed": 13,
+      "Submitted and indexed": 152,
+      "URL is unknown to Google": 10
     },
     "buckets": {
       "crawled_not_indexed": 86,
-      "discovered_not_indexed": 18,
-      "indexed": 151,
-      "unknown": 6
+      "discovered_not_indexed": 13,
+      "indexed": 152,
+      "unknown": 10
     }
   }
 }
