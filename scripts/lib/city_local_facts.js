@@ -65,10 +65,20 @@ function stateName(city) {
 const aOrAn = (word) => (/^[aeiou]/i.test(String(word)) ? 'an ' : 'a ') + word;
 
 // ---- personal injury: FARS ----------------------------------------------
+function roadsList(list) {
+  return (list || []).filter((x) => x && x[0] && x[1] > 1).slice(0, 3)
+    .map(([name, k]) => esc(name.replace(/\s+/g, ' ')) + ' (' + k + ')');
+}
+
 function roadsText(list) {
-  const r = (list || []).filter((x) => x && x[0] && x[1] > 1).slice(0, 3);
-  if (!r.length) return '';
-  return r.map(([name, k]) => esc(name.replace(/\s+/g, ' ')) + ' (' + k + ')').join(', ');
+  return roadsList(list).join(', ');
+}
+
+// Ranked roads and counties are a list on the page, not one running sentence (d2,
+// 23 Dec 2026).
+function listed(attr, lead, items, after) {
+  return '<div ' + attr + '><p>' + lead + ':</p><ul>' + items.map((x) => '<li>' + x + '</li>').join('') + '</ul>' +
+    (after ? '<p>' + after + '.</p>' : '') + '</div>';
 }
 
 function pi(city) {
@@ -107,7 +117,7 @@ function pi(city) {
     row('In the dark', (x) => n(x.in_dark_conditions)) +
     row('On a Saturday or Sunday', (x) => n(x.on_weekends)) +
     '</tbody></table>';
-  const roadLine = roads ? '<p data-city-fars-roads="true">Roads with the most fatal crashes in ' + esc(place) + ' in ' + y1 + ': ' + roads + '.</p>' : '';
+  const roadLine = roads ? listed('data-city-fars-roads="true"', 'Roads with the most fatal crashes in ' + esc(place) + ' in ' + y1, roadsList(c1.top_trafficways)) : '';
   const month = c1.top_month && c1.top_month[1] > 1 ? '<p>The worst month in ' + y1 + ' was ' + esc(c1.top_month[0]) + ', with ' + n(c1.top_month[1]) + ' fatal crashes.</p>' : '';
   const html = '<section class="section" data-city-local-facts="pi">' +
     '<h2>How many fatal crashes happen in ' + esc(place) + '?</h2>' +
@@ -173,9 +183,10 @@ function piState(abbr, sname, builtSlugs) {
   // nested </section> ended the shell early for the section passes after it.
   const html = '<div class="card" data-state-local-facts="pi">' +
     '<h2>How many fatal crashes happen in ' + st + '?</h2>' + table +
-    (roads ? '<p data-state-fars-roads="true">' + st + ' roads with the most fatal crashes in ' + y1 + ': ' + roads + (month ? '; peak month ' + month : '') + '.</p>' : '') +
+    (roads ? listed('data-state-fars-roads="true"', st + ' roads with the most fatal crashes in ' + y1, roadsList(s1.top_trafficways), month ? 'Peak month ' + month : '') : '') +
     (pos >= 0 ? '<p data-state-fars-rank="true">' + st + ' ranked ' + ordinal(pos + 1) + ' of ' + ranked.length + ' for fatal crashes in ' + y1 + (share ? ', ' + share + '% of them pedestrian' : '') + '.</p>' : '') +
-    (roads0 || month0 ? '<p data-state-fars-prior="true">' + y0 + ': ' + [roads0, month0 ? 'peak month ' + month0 : ''].filter(Boolean).join('; ') + '.</p>' : '') +
+    (roads0 ? listed('data-state-fars-prior="true"', String(y0), roadsList(s0.top_trafficways), month0 ? 'Peak month ' + month0 : '')
+      : month0 ? '<p data-state-fars-prior="true">' + y0 + ': peak month ' + month0 + '.</p>' : '') +
     cityList +
     (lookupUrl ? '<p>Before you sign with a firm, look the lawyer up in the ' + st + ' <a href="' + esc(lookupUrl) + '" rel="nofollow noopener">attorney licence and discipline records</a>.</p>' : '') +
     '<p class="muted" data-state-local-source="true">Source: <a href="' + FARS_URL + '" rel="nofollow noopener">NHTSA FARS</a>, ' + y1 + (y0 ? ' and ' + y0 : '') + '. Fatal crashes only; counts, not rates.</p>' +
@@ -308,7 +319,7 @@ function dentistryState(ab, sname, cities) {
     '<tr><th scope="row">Counties touched</th><td>' + n(h.counties_with_designation) + '</td></tr>' +
     '<tr><th scope="row">Dentists needed</th><td>' + dentists + '</td></tr>' +
     '</tbody></table>' +
-    (top.length ? '<p data-state-hpsa-counties="true">' + st + ' counties with the highest dental shortage scores (0-26, higher is worse): ' + top.join(', ') + '.</p>' : '') +
+    (top.length ? listed('data-state-hpsa-counties="true"', st + ' counties with the highest dental shortage scores (0-26, higher is worse)', top) : '') +
     (des.length ? '<p>Highest-scored ' + st + ' designations:</p><ol data-state-hpsa-designations="true">' + des.map((d) => '<li>' + esc(String(d.name).replace(/^LI-/, 'Low-income residents, ').replace(/^MSFW-/, 'Farmworkers, ')) + (d.county ? ', ' + esc(d.county) : '') + ' (' + d.score + ')</li>').join('') + '</ol>' : '') +
     (cityRows ? '<ul class="neutral-list" data-state-hpsa-cities="true">' + cityRows + '</ul>' : '') +
     '<p>Check your own address in <a href="' + HRSA_FIND_URL + '" rel="nofollow noopener">HRSA\u2019s HPSA Find</a>.</p>' +
