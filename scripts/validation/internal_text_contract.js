@@ -1,10 +1,15 @@
 /* eslint-disable no-console */
-// Internal notes must not reach a public page. Reads the built pages in dist/.
+// Internal notes must not reach a public page. Reads everything in dist/.
 // build_all_packs.js runs this once per site, because each pack overwrites dist/.
-// /admin/ is the operator page (noindex, not in the sitemap) and is not read.
+// The check that cannot miss a note: each note is kept in its page source's
+// internal_notes list, and none of those strings may be in any built text file
+// (page text, attribute, comment, script, structured data, feed or data file).
+// The word patterns below are a second net for a note typed straight into a page.
 const fs = require('fs');
 const path = require('path');
+const { Parser } = require('htmlparser2');
 const { textOf } = require('../lib/html_text');
+const { allNotes } = require('../lib/page_content');
 
 const INTERNAL = [
   ['owned routes list', /\bowned (routes?|[a-z]+ routes)\b/i],
@@ -27,9 +32,50 @@ function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) walk(f, out);
-    else if (e.name.endsWith('.html')) out.push(f);
+    else out.push(f);
   }
   return out;
+}
+
+const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|pdf|zip|mp4|webm|mp3)$/i;
+const unescapeCode = (s) => s
+  .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+  .replace(/\\[nrt]/g, ' ')
+  .replace(/\\(["'\\/])/g, '$1');
+const squash = (s) => s.toLowerCase().replace(/\s+/g, '');
+
+// Every string a browser would read out of the markup: text (joined across inline
+// tags), attribute values and comments, with entities decoded.
+function readOut(markup) {
+  const text = [];
+  const other = [];
+  const parser = new Parser({
+    ontext(t) { text.push(t); },
+    onattribute(_, value) { other.push(value); },
+    oncomment(c) { other.push(c); },
+  }, { decodeEntities: true });
+  parser.end(markup);
+  return { text: text.join(''), other: other.join('\u0000') };
+}
+
+function noteProblems(dist, files, notes) {
+  const needles = notes.map(({ note, file }) => {
+    const needle = squash(readOut(note).text);
+    if (!needle) throw new Error(`INTERNAL TEXT CONTRACT FAIL: a note in ${file} has no words to look for`);
+    return { needle, file };
+  });
+  const bad = [];
+  if (!needles.length) return bad;
+  for (const file of files) {
+    if (BINARY.test(file)) continue;
+    const code = unescapeCode(fs.readFileSync(file, 'utf8'));
+    const { text, other } = readOut(code);
+    const haystack = [code, text, other].map(squash).join('\u0000');
+    for (const n of needles) {
+      if (haystack.includes(n.needle)) bad.push(`${path.relative(dist, file)}: carries an internal note from ${n.file}`);
+    }
+  }
+  return bad;
 }
 
 // The senior site sells nothing, so its /for-providers/ must carry no price (23 Dec 2026).
@@ -55,13 +101,13 @@ function offerProblems(html, free) {
 function run(ctx) {
   const repoRoot = (ctx && ctx.repoRoot) || path.resolve(__dirname, '..', '..');
   const dist = path.join(repoRoot, 'dist');
-  const pages = fs.existsSync(dist) ? walk(dist) : [];
+  const files = fs.existsSync(dist) ? walk(dist) : [];
+  const pages = files.filter((f) => f.endsWith('.html'));
   if (!pages.length) throw new Error('INTERNAL TEXT CONTRACT FAIL: no built pages in dist/, nothing was checked');
-  const bad = [];
+  const bad = noteProblems(dist, files, allNotes(repoRoot));
   let offerSeen = false;
   for (const file of pages) {
     const rel = path.relative(dist, file);
-    if (rel.startsWith(`admin${path.sep}`)) continue;
     const html = fs.readFileSync(file, 'utf8');
     const full = textOf(html);
     const text = rel === path.join('privacy', 'index.html') ? full.replace(PROCESSOR_SENTENCE, '') : full;
@@ -76,10 +122,10 @@ function run(ctx) {
   }
   if (!offerSeen) bad.push('for-providers/index.html was not built');
   if (bad.length) throw new Error(`INTERNAL TEXT CONTRACT FAIL (${bad.length})\n${bad.slice(0, 25).join('\n')}`);
-  console.log(`INTERNAL TEXT CONTRACT PASS: ${pages.length} built pages read`);
+  console.log(`INTERNAL TEXT CONTRACT PASS: ${pages.length} built pages and ${files.length} files read`);
 }
 
-module.exports = { run };
+module.exports = { run, noteProblems };
 if (require.main === module) {
   try { run(); } catch (e) { console.error(e.message); process.exit(1); }
 }

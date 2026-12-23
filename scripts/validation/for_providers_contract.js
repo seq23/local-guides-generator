@@ -34,7 +34,7 @@ function run(ctx){
 
   if (fs.existsSync(distFp)) {
     const html = fs.readFileSync(distFp, 'utf8');
-    if ((html.match(/id=["']canonical-ad-inventory-v1["']/g) || []).length !== 1) fail('dist/for-providers/index.html must contain exactly one canonical inventory JSON block.');
+    if (/canonical-ad-inventory|CANONICAL_AD_INVENTORY/i.test(html)) fail('dist/for-providers/index.html must not carry the internal ad inventory block; it stays in the doc.');
     if (/data-sponsored-placement="(top|mid|bottom)"/.test(html)) fail('dist/for-providers/index.html must not render live sponsor placement blocks.');
     if ((html.match(/<h2>Start a sponsorship inquiry<\/h2>/g) || []).length !== 1) fail('dist/for-providers/index.html must contain exactly one sponsorship inquiry heading.');
   }

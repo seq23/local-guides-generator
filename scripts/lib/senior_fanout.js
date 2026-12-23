@@ -77,8 +77,8 @@ function searchesHtml(route, limit = 40) {
   if (!qs.length) return '';
   const shown = qs.slice(0, limit);
   return '<section class="section senior-searches" data-senior-searches="' + qs.length + '">' +
-    '<h2>Searches this page answers</h2>' +
-    '<p class="muted">Families reach this page by searching for things like:</p>' +
+    '<h2>Questions this page helps with</h2>' +
+    '<p class="muted">For example:</p>' +
     '<ul class="senior-search-list">' + shown.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>' +
     '</section>';
 }

@@ -15,7 +15,6 @@
  * - Updated data/site.json for the active pack.
  *
  * Side effects:
- * - Can rewrite for-providers canonical inventory content.
  * - Fails hard on placeholder or missing site URLs.
  *
  * Use this when:
@@ -37,61 +36,6 @@ function die(msg) {
 
 function ensureDir(p) {
   if (!fs.existsSync(p)) fs.mkdirSync(p, { recursive: true });
-}
-
-function syncForProvidersCanonicalInventory() {
-  const canonicalDoc = path.join(
-    repoRoot,
-    "docs/runbooks/monetization_ads_buyouts/02_CANONICAL_AD_SYSTEM_AND_CHECKLIST.md"
-  );
-  const forProvidersJson = path.join(repoRoot, "data/global_pages/for-providers.json");
-
-  if (!fs.existsSync(canonicalDoc)) {
-    die(`ERROR: Missing canonical doc: ${canonicalDoc}`);
-  }
-  if (!fs.existsSync(forProvidersJson)) {
-    die(`ERROR: Missing for-providers source: ${forProvidersJson}`);
-  }
-
-  const md = fs.readFileSync(canonicalDoc, "utf8");
-  const fenceRe = /```json\s*\n(\{[\s\S]*?"version"\s*:\s*"CANONICAL_AD_INVENTORY_V1"[\s\S]*?\})\s*\n```/m;
-  const m = md.match(fenceRe);
-  if (!m) {
-    die(
-      "ERROR: Could not find canonical inventory JSON fence (version CANONICAL_AD_INVENTORY_V1) in canonical doc."
-    );
-  }
-
-  let canonical;
-  try {
-    canonical = JSON.parse(m[1]);
-  } catch (e) {
-    die(`ERROR: Canonical inventory JSON is not valid JSON. ${String(e)}`);
-  }
-
-  let fp;
-  try {
-    fp = JSON.parse(fs.readFileSync(forProvidersJson, "utf8"));
-  } catch (e) {
-    die(`ERROR: for-providers.json is not valid JSON. ${String(e)}`);
-  }
-
-  const html = String(fp.main_html || "");
-  const scriptRe = /(<script[^>]+id="canonical-ad-inventory-v1"[^>]*>)([\s\S]*?)(<\/script>)/m;
-  const sm = html.match(scriptRe);
-  if (!sm) {
-    die(
-      'ERROR: for-providers.json main_html missing <script id="canonical-ad-inventory-v1"> tag.'
-    );
-  }
-
-  const pretty = JSON.stringify(canonical, null, 2);
-  const nextHtml = html.replace(scriptRe, `$1\n${pretty}\n$3`);
-  if (nextHtml !== html) {
-    fp.main_html = nextHtml;
-    fs.writeFileSync(forProvidersJson, JSON.stringify(fp, null, 2) + "\n", "utf8");
-    console.log("==> Synced /for-providers/ canonical ad inventory JSON from canonical doc.");
-  }
 }
 
 function readExistingSite() {
@@ -183,9 +127,6 @@ const pageSetAbs = path.join(repoRoot, PAGE_SET_FILE_CANONICAL);
 if (!fs.existsSync(pageSetAbs)) {
   die(`ERROR: PAGE_SET_FILE does not exist: ${PAGE_SET_FILE_CANONICAL}`);
 }
-
-// Enforce sales parity deterministically: keep /for-providers/ embedded inventory in sync.
-syncForProvidersCanonicalInventory();
 
 ensureDir(dataDir);
 
