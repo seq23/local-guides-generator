@@ -76,6 +76,17 @@ test('request-assistance: valid token passes; per-IP and per-site daily limits a
   assert.equal((await postRA(mod, { env: { LEAD_LIMITS: kv3 }, host: 'uscisexam.com', body: { ...RA_BODY, provider_type: 'USCIS Medical Exam Provider' } })).status, 200, 'the ceiling is per site');
 });
 
+// The numbers are written out on purpose: a test that reads CAPS would pass at any cap.
+test('request-assistance: one address may send 20 a day, so the 7th is accepted and the 21st is refused', async () => {
+  const mod = await loadRequestAssistance('ra-guard-20-');
+  const kv = makeKV();
+  for (let n = 1; n <= 20; n += 1) assert.equal((await postRA(mod, { env: { LEAD_LIMITS: kv } })).status, 200, `request ${n}`);
+  const over = await postRA(mod, { env: { LEAD_LIMITS: kv } });
+  assert.equal(over.status, 429, 'request 21');
+  assert.equal(vendors(over.calls).length, 0);
+  assert.equal(LIMITS['request-assistance'].daily, 150);
+});
+
 test('senior-lead: no token 400, bad token 403, over the per-IP limit 429', async () => {
   const w = makeWorld();
   const none = await w.submit({}, { headers: { 'x-turnstile-token': '' } });
