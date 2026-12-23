@@ -314,13 +314,18 @@ async function relayLeadByEmail({ env, record, stored, reason }) {
 
 
 
+function plainStateRefusal(request, body) {
+  const stop = stateStop(verticalForHost(new URL(request.url).host), normalizeZip(body.zip || ''));
+  return stop && stop.error === 'state_not_served' ? stop : null;
+}
+
 export async function onRequestPost(context) {
   const ct = String(context.request.headers.get('content-type') || '').toLowerCase();
   if (ct.includes('application/json')) {
     return handleLead(context, await context.request.json().catch(() => ({})));
   }
   // The page's submit script did not run: same pipeline, answered with a page.
-  if (isPlainPost(ct)) return handlePlainPost(context, handleLead);
+  if (isPlainPost(ct)) return handlePlainPost(context, handleLead, plainStateRefusal);
   return json({ ok: false, error: 'content_type' }, { status: 415 });
 }
 

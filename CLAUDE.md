@@ -60,4 +60,5 @@ report — never a daily new-page build (owner ruling 1 Nov 2026). See [docs/sea
 
 Add a fix, add a validator, register it in `data/contracts/validator_tiering_policy.json`, and
 prove it negatively (break it, watch it fail, restore it). `npm run validate:all` is what CI
-runs; `.github/workflows/validate.yml` is the merge gate and stays under five minutes.
+runs; `.github/workflows/validate.yml` is the merge gate. It takes about six minutes (the builds
+and the browser form test) and is stopped at twelve.

@@ -88,12 +88,29 @@ test('storage down is never a thank-you: the page says it was not saved and keep
   assert.match(r.html, /hello@theindustryguides\.com/);
 });
 
-test('the ZIP stops for WA, NV and CT apply to the plain post', async () => {
-  for (const zip of ['98101', '89101', '06103']) {
-    const r = await post({ ...FIELDS, ...TOKEN, provider_type: 'Hormone / Wellness Clinic', zip }, { host: 'hormonesivhair.com' });
-    assert.equal(r.status, 403, zip);
-    assert.match(r.html, /can&#39;t take requests from your state/, zip);
-    assert.equal(r.seen.length, 0, zip);
+test('a WA, NV or CT ZIP is refused politely at once, with no invitation to email', async () => {
+  // Without a token too: the check page offers the email address, so she is never sent to it.
+  for (const host of ['hormonesivhair.com', 'neuroevalguides.com']) {
+    const provider_type = host === 'hormonesivhair.com' ? 'Hormone / Wellness Clinic' : 'ADHD / autism evaluation or therapy provider';
+    for (const zip of ['98101', '89101', '06103']) {
+      for (const token of [TOKEN, {}]) {
+        const r = await post({ ...FIELDS, ...token, provider_type, service_needed: 'both', zip }, { host });
+        assert.equal(r.status, 403, zip);
+        assert.match(r.html, /can&#39;t take requests from your state/, zip);
+        assert.doesNotMatch(r.html, /mailto:|email us|@theindustryguides|<form/i, zip);
+        assert.equal(r.seen.length, 0, zip);
+      }
+    }
+  }
+});
+
+test('only the stopped states lose the email line: other ZIPs and other sites go on to the check', async () => {
+  for (const [host, zip] of [['hormonesivhair.com', '37918'], ['neuroevalguides.com', '06390'], ['theaccidentguides.com', '98101']]) {
+    const provider_type = host === 'hormonesivhair.com' ? 'Hormone / Wellness Clinic' : host === 'neuroevalguides.com' ? 'ADHD / autism evaluation or therapy provider' : FIELDS.provider_type;
+    const r = await post({ ...FIELDS, provider_type, service_needed: 'both', zip }, { host });
+    assert.equal(r.status, 200, `${host} ${zip}`);
+    assert.match(r.html, /You can also email us/, `${host} ${zip}`);
+    assert.match(r.html, /<a href="\/privacy\/">Privacy<\/a>/, `${host} ${zip}`);
   }
 });
 
