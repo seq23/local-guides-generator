@@ -473,6 +473,8 @@ for (const t of STATE_PAGES) {
       for (const [i, [what, , words]] of answers.entries()) {
         await button.click();
         await error.filter({ hasText: words }).waitFor();
+        const shownAt = await restingY(error);
+        assert.ok(shownAt >= 0 && shownAt < 760, `${what}: the reason is on screen, not at ${shownAt}`);
         assert.match(await error.textContent(), /Your request did not go through/, what);
         assert.equal(await error.locator('svg').isVisible(), true, what);
         assert.equal(await panel.isVisible(), false, what);
