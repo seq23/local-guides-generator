@@ -98,6 +98,22 @@ function verticalForHost(host) {
   return preview && HOST_VERTICAL[preview[1]] ? HOST_VERTICAL[preview[1]] : '';
 }
 
+// Sites whose requests are about health conditions do not take them from these
+// states yet. ZIP prefixes: Washington 980-994, Nevada 889-898, Connecticut
+// 060-069 except 06390 (Fishers Island, New York). The list lives here only;
+// the forms just show the message the server sends back.
+const STATE_STOP_SITES = new Set(['neuro', 'trt']);
+const STATE_STOP_MESSAGE = "We can't take requests from your state yet. You can still use the guide and contact a provider directly.";
+
+export function stateStop(site, zip) {
+  if (!STATE_STOP_SITES.has(site)) return null;
+  const z = String(zip || '').slice(0, 5);
+  if (!z) return { error: 'zip_required', message: 'Please enter your 5-digit ZIP code.' };
+  const p = Number(z.slice(0, 3));
+  const stopped = (p >= 980 && p <= 994) || (p >= 889 && p <= 898) || (p >= 60 && p <= 69 && z !== '06390');
+  return stopped ? { error: 'state_not_served', message: STATE_STOP_MESSAGE } : null;
+}
+
 function json(body, init = {}) {
   return new Response(JSON.stringify(body), {
     status: init.status || 200,
@@ -357,6 +373,11 @@ export async function onRequestPost(context) {
         return '';
       }
     })();
+
+    const stop = stateStop(verticalForHost(host), zip);
+    if (stop) {
+      return json({ ok: false, ...stop }, { status: stop.error === 'zip_required' ? 400 : 403 });
+    }
 
     // Blocked lead domains (owner, 26 Oct 2026): dropped quietly, with the
     // same answer the honeypot gets, so the sender learns nothing.

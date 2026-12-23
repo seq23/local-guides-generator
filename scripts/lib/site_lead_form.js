@@ -45,6 +45,31 @@ function decodeText(s) {
   return String(s || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+// Sites that cannot take requests from every state, so they have to ask for the
+// ZIP code. functions/api/request-assistance.js refuses by ZIP (stateStop).
+const ZIP_REQUIRED = new Set(['neuro', 'trt']);
+
+function zipRequired(verticalKey) {
+  return ZIP_REQUIRED.has(String(verticalKey || '').toLowerCase());
+}
+
+// Makes the request page's ZIP field required and drops every "optional" claim
+// about it. Throws when an anchor is gone, so the old wording can never ship.
+function requireZip(html, verticalKey) {
+  let out = String(html || '');
+  if (!zipRequired(verticalKey) || !out) return out;
+  const swaps = [
+    ['ZIP code (optional)</span>', 'ZIP code</span>'],
+    ['name="zip" inputmode="numeric"', 'name="zip" required inputmode="numeric"'],
+    ['Add a phone number or ZIP code only if you want to.', 'Add your ZIP code. Add a phone number only if you want to.']
+  ];
+  for (const [from, to] of swaps) {
+    if (!out.includes(from)) throw new Error('site_lead_form: request-assistance page lost "' + from + '" for ' + verticalKey);
+    out = out.split(from).join(to);
+  }
+  return out;
+}
+
 const SELECT_RE = /(<select\b[^>]*\bid="provider_type"[^>]*>)([\s\S]*?)(<\/select>)/i;
 
 /** The provider_type options of a form: [{ text, selected, disabled, value }]. */
@@ -86,4 +111,4 @@ function applyOwnVerticalFirst(html, verticalKey) {
   return out;
 }
 
-module.exports = { OWN_PROVIDER_TYPES, ownProviderTypes, providerOptions, applyOwnVerticalFirst };
+module.exports = { zipRequired, requireZip, OWN_PROVIDER_TYPES, ownProviderTypes, providerOptions, applyOwnVerticalFirst };

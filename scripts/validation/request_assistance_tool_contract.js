@@ -50,14 +50,14 @@ function run(ctx) {
   mustContain(html, 'id="request-assistance-form"', label);
   mustContain(html, 'action="/api/request-assistance"', label);
   if (!String(html || '').includes("fetch('/api/request-assistance'")) { console.warn("⚠️ REQUEST ASSISTANCE TOOL WARNING: missing fetch('/api/request-assistance') in " + label); }
-  mustContain(html, 'Submit a routing request', label);
+  mustContain(html, 'Send a request', label);
   mustContain(html, 'What this tool does', label);
   mustContain(html, 'What happens after submission', label);
   mustContain(html, 'No rankings', label);
   mustContain(html, 'No case details are collected here.', label);
   mustContain(html, 'data-request-assistance-top-cta="true"', label);
   mustContain(html, 'data-request-assistance-bottom-cta="true"', label);
-  mustContain(html, 'Your request is sent to us so it can be followed up.', label);
+  mustContain(html, 'Your request is saved and read by our team.', label);
   // Every address the page shows (links, fallback text, the form's submit and
   // error messages) is the one CONTACT_EMAIL; no other address may appear.
   mustContain(html, `mailto:${CONTACT_EMAIL}`, label);

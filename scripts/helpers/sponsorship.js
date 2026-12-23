@@ -3,7 +3,7 @@ const path = require('path');
 const sponsorCatalog = require('./sponsor_catalog');
 
 const CTA_COPY = {
-  text: 'Get matched now, compare options, or use lookup tools before you submit anything.',
+  text: 'Compare options or use lookup tools before you send a request.',
   button: 'View Next Steps',
 };
 

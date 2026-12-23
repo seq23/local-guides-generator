@@ -108,6 +108,11 @@ jobs:
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
 
+      - name: Guide request words and ZIP limit pins
+        # Two sites refuse requests from three states, on the form and on the server;
+        # the published privacy and consent sentences stay as written (23 Dec 2026).
+        run: node --test tests/request_form/guide_words_and_state_stop.test.mjs
+
       - name: Lead gate pins
         # Both public lead endpoints: no Turnstile token 400, rejected token 403, no
         # secret 503, over the per-IP or per-site daily limit 429; a new senior lead is

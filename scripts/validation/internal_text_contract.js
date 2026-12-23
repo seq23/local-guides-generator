@@ -19,6 +19,10 @@ const INTERNAL = [
   ['system name', /airtable|\/api\/request-assistance(?![^<]*")/i],
 ];
 
+// A privacy page has to say who stores a request. That one sentence, on that one
+// page, may name the company; anywhere else the name is still an internal note.
+const PROCESSOR_SENTENCE = 'Companies that run our website, database and email store or carry it for us: Cloudflare, Airtable, Resend and our email provider.';
+
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, e.name);
@@ -48,7 +52,8 @@ function run(ctx) {
     const rel = path.relative(dist, file);
     if (rel.startsWith(`admin${path.sep}`)) continue;
     const html = fs.readFileSync(file, 'utf8');
-    const text = textOf(html);
+    const full = textOf(html);
+    const text = rel === path.join('privacy', 'index.html') ? full.replace(PROCESSOR_SENTENCE, '') : full;
     for (const [name, pattern] of INTERNAL) {
       const hit = text.match(pattern) || (name === 'sales page contract' && html.match(pattern));
       if (hit) bad.push(`${rel}: ${name} ("${hit[0]}")`);

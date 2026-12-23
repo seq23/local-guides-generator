@@ -230,7 +230,7 @@ function applyToForProvidersHtml(html) {
     'Evaluation practices, therapy practices, and practices that do both can all take a featured listing, at the same price: $249 a month per metro, with the first two months free.</p>' +
     '<p>Every provider card says which service it offers, so a family looking for therapy finds therapy and a family looking for testing finds testing. Your listing carries one of these tags:</p>' +
     '<ul class="provider-service-tags" data-neuro-service-tags="true">' + tags.map((t) => '<li>' + serviceTagHtml(t) + '</li>').join('') + '</ul>' +
-    '<p class="muted">Callback requests ask the family first whether they want an evaluation, therapy, or both, and that answer travels with the request we forward to you.</p>' +
+    '<p class="muted">Our request forms ask the family whether they want an evaluation, therapy, or both. A request reaches you only once the family says yes to you, and that answer travels with it.</p>' +
     '</section>\n';
   out = out.replace(anchor, section + anchor);
   const firmType = 'Firm%20type%3A%0A';

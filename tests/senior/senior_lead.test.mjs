@@ -31,7 +31,7 @@ test('teaser body contains no PII', async () => {
     assert.ok(!all.replace(/\D/g, '').includes(digits), 'teaser leaks phone digits');
   }
   const lead = w.db.q('SELECT * FROM leads')[0];
-  assert.deepEqual(Object.keys(teaserFields(lead)).sort(), ['area', 'budget_band', 'care_tier', 'memory_care', 'timeline', 'who_for']);
+  assert.deepEqual(Object.keys(teaserFields(lead)).sort(), ['area', 'budget_band', 'care_tier', 'memory_care', 'timeline']);
   assert.match(teaserFields(lead).area, /381xx/);
 });
 
@@ -51,7 +51,10 @@ test('accepts cap at five and later clicks are late', async () => {
   const w = world();
   const r = await w.lead({ budget_band: '4500_6000' });
   const ids = w.db.q('SELECT facility_id FROM teasers WHERE lead_id = ? ORDER BY id', r.body.lead_id).map((x) => x.facility_id);
-  assert.equal(ids.length, 6, 'fixture needs six fitting communities');
+  assert.equal(ids.length, 5, 'six communities fit this one; only five ever hear of it');
+  // A teaser queued before the five limit existed can still be clicked late.
+  const extra = FACILITIES.find((f) => f.email && !ids.includes(f.id));
+  w.db.q('INSERT INTO teasers (lead_id, facility_id, facility_email, created_at, token) VALUES (?, ?, ?, ?, ?)', r.body.lead_id, extra.id, extra.email, w.now, 'sixth-teaser-token');
   for (const id of ids.slice(0, 5)) {
     const g = await w.call('handleAccept', 'GET', `/api/senior-accept?t=${w.tokenFor(r.body.lead_id, id)}&o=rent`);
     assert.equal(g.status, 200);
@@ -59,10 +62,10 @@ test('accepts cap at five and later clicks are late', async () => {
     const p = await w.call('handleAccept', 'POST', `/api/senior-accept?t=${w.tokenFor(r.body.lead_id, id)}&o=rent`);
     assert.match(p.body, /Accepted/);
     const rel = w.to(FACILITIES.find((f) => f.id === id).email).find((s) => /Family lead details/.test(s.subject));
-    assert.ok(rel && rel.text.includes(PII.phone) && rel.text.includes(PII.name), 'release carries the full lead');
+    assert.ok(rel && rel.text.includes(PII.phone) && rel.text.includes(PII.name), 'release carries the contact details');
     assert.match(rel.text, /Terms accepted .*one month's rent/);
   }
-  const sixth = ids[5];
+  const sixth = extra.id;
   const p6 = await w.call('handleAccept', 'POST', `/api/senior-accept?t=${w.tokenFor(r.body.lead_id, sixth)}&o=rent`);
   assert.match(p6.body, /This lead has been taken/);
   const f6 = await w.call('handleAccept', 'POST', `/api/senior-accept?t=${w.tokenFor(r.body.lead_id, sixth)}&o=flat`);
@@ -75,6 +78,10 @@ test('accepts cap at five and later clicks are late', async () => {
 test('flat payment releases once and a payment after the cap is refunded and late', async () => {
   const w = world();
   const r = await w.lead({ budget_band: '4500_6000' });
+  const early = w.db.q('SELECT facility_id FROM teasers WHERE lead_id = ?', r.body.lead_id).map((x) => x.facility_id);
+  const extra = FACILITIES.find((f) => f.email && !early.includes(f.id));
+  // A sixth teaser can only be one queued before the five limit existed.
+  w.db.q('INSERT INTO teasers (lead_id, facility_id, facility_email, created_at, token) VALUES (?, ?, ?, ?, ?)', r.body.lead_id, extra.id, extra.email, w.now, 'sixth-teaser-token');
   const ids = w.db.q('SELECT facility_id, token FROM teasers WHERE lead_id = ? ORDER BY id', r.body.lead_id);
   const start = await w.call('handleAccept', 'POST', `/api/senior-accept?t=${ids[0].token}&o=flat`);
   assert.equal(start.status, 303);
@@ -135,7 +142,7 @@ test('seat-active routing sends only to the seat holder', async () => {
   assert.deepEqual(w.to(PII.email).map((s) => s.subject), ['Please confirm your request (Memphis Senior Care Homes)'], 'the family gets only the confirmation email');
   const nonOwner = w.sent.filter((s) => s.to[0] !== 'owner@example.net' && s.to[0] !== PII.email);
   assert.deepEqual(nonOwner.map((s) => s.to[0]), ['mc-east@example.org']);
-  assert.ok(nonOwner[0].text.includes(PII.phone), 'the seat holder gets the full lead');
+  assert.ok(nonOwner[0].text.includes(PII.phone), 'the seat holder gets the contact details');
   assert.match(nonOwner[0].text, /Working it: .*a=working/);
   assert.match(nonOwner[0].text, /Pass: .*a=pass/);
   // A lead the seat holder does not fit goes straight to the open round.
@@ -369,4 +376,38 @@ test('funnel refuses without the token and returns no PII', async () => {
   const keys = [];
   (function walk(o) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { keys.push(k); walk(v); } })(f);
   for (const k of keys) assert.ok(!/email|phone|name|token|facility/i.test(k), `funnel response has a ${k} field`);
+});
+
+test('a community receives only what the consent box names', async () => {
+  const w = world({ seat: ACTIVE_SEAT });
+  await w.lead({ payers: ['private_pay', 'va'], tags: ['faith', 'smoking'], dementia: 'yes', wanders: 'yes', memory_care: 1 });
+  const offer = w.to('mc-east@example.org')[0].text;
+  for (const want of [PII.name, PII.phone, PII.email, 'Care level: tier', 'Memory care needed: yes', 'Monthly budget:', 'Timeline:']) {
+    assert.ok(offer.includes(want), `seat offer misses ${want}`);
+  }
+  for (const never of [PII.senior_first_name, 'Paying with', 'Preferences', 'dementia', 'wanders', '38117', 'bathing', 'dressing', 'Who it is for']) {
+    assert.ok(!offer.includes(never), `a community must not receive ${never}`);
+  }
+  // Our own team still gets everything.
+  assert.ok(w.to('owner@example.net').some((s) => s.text.includes('Paying with') && s.text.includes(PII.senior_first_name)));
+});
+
+test('the seat holder counts towards the five communities', async () => {
+  const w = world({ seat: ACTIVE_SEAT });
+  await w.lead({ budget_band: '4500_6000' });
+  const tok = w.db.q("SELECT token FROM seat_events WHERE event = 'offered'")[0].token;
+  await w.call('handleSeat', 'POST', `/api/senior-seat?t=${tok}&a=pass`, { form: { why: 'No availability' } });
+  assert.equal(w.teasers().length, 4, 'one seat holder plus four teasers');
+});
+
+test('the confirmation email says what will be shared, with whom, and who may pay', async () => {
+  const w = world();
+  await w.lead();
+  const mail = w.to(PII.email)[0].text;
+  assert.ok(mail.includes('What we will share: your name, phone, email, care level, memory care, budget and timing.'));
+  assert.ok(mail.includes('With whom: up to five communities that may fit. They may contact you.'));
+  assert.ok(mail.includes('A community may pay us. You never pay us.'));
+  const w2 = world({ seat: ACTIVE_SEAT });
+  await w2.lead();
+  assert.ok(w2.to(PII.email)[0].text.includes('With whom: Memory Gardens East first, and no more than five communities that may fit in all.'));
 });

@@ -1734,7 +1734,7 @@ function buildRequestAssistanceContext(verticalKey, ctx) {
   return { label, labelLower, src, pt, href, nextStepsHref, pageKind, pageSlug, marketSlug, intentType, buttonSource, verticalKey };
 }
 
-// Senior-living families are matched with a community, not "a provider".
+// Senior-living families ask about communities, not "a provider".
 function conversionCopyForContext(pageType, verticalKey, ctx) {
   const copy = conversionCopyForContextBase(pageType, verticalKey, ctx);
   if (!senior.isSeniorLiving(verticalKey) || !copy || typeof copy !== 'object') return copy;
@@ -1763,9 +1763,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'city-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider in ' + escapeHtml(marketShort),
-      body: 'Use the callback path after you review the local framework, directory examples, and FAQs for ' + escapeHtml(marketShort) + '.',
-      button: 'Get Matched With a Provider',
+      heading: 'Send a request about providers in ' + escapeHtml(marketShort),
+      body: 'Send a request after you review the local framework, directory examples, and FAQs for ' + escapeHtml(marketShort) + '.',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1785,9 +1785,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'state-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider in ' + escapeHtml(marketLabel || 'this state'),
+      heading: 'Send a request about providers in ' + escapeHtml(marketLabel || 'this state'),
       body: 'Read the ' + escapeHtml(marketLabel || 'state') + ' city pages first.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1795,9 +1795,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'guides-hub-primary') {
     return {
       eyebrow: 'Use the guides, then act',
-      heading: 'Use the guides, then get matched with a provider',
-      body: 'When you are ready to move from research to action, use the callback path to hear from a relevant ' + escapeHtml(lowerProvider) + '.',
-      button: 'Get Matched With a Provider',
+      heading: 'Use the guides, then send us a request',
+      body: 'When you are ready to move from research to action, send us a request about a ' + escapeHtml(lowerProvider) + '.',
+      button: 'Send a Request',
       variant: 'primary'
     };
   }
@@ -1825,9 +1825,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'global-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider',
-      body: 'This site is educational first, but you can still use the callback path after you narrow into the right state, city, or guide.',
-      button: 'Get Matched With a Provider',
+      heading: 'Send a request',
+      body: 'This site is educational first, but you can still send a request after you narrow into the right state, city, or guide.',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1835,9 +1835,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'guide-primary') {
     return {
       eyebrow: 'Use the guide, then decide',
-      heading: 'Use this guide, then get matched with a provider',
-      body: 'If this guide answers the basics and you want to hear from a relevant ' + escapeHtml(lowerProvider) + ', use the callback path.',
-      button: 'Get Matched With a Provider',
+      heading: 'Use this guide, then send us a request',
+      body: 'If this guide answers the basics and you want help finding a ' + escapeHtml(lowerProvider) + ', send us a request.',
+      button: 'Send a Request',
       variant: 'primary'
     };
   }
@@ -1854,9 +1854,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
 
   return {
     eyebrow: 'Need help?',
-    heading: 'Get matched with a provider',
-    body: 'Use the callback path when you want a relevant provider to reach out.',
-    button: 'Get Matched With a Provider',
+    heading: 'Send a request',
+    body: 'Send us a request when you want help finding a provider.',
+    button: 'Send a Request',
     variant: 'inline'
   };
 }
@@ -3509,7 +3509,7 @@ function renderNextStepsZoneHtml(opts) {
     '<section class="section next-steps-zone" data-next-steps-zone="true">' +
     '<div class="card">' +
     '<h2>Next steps</h2>' +
-    '<p class="muted" data-next-steps-teaser="true">Use the dedicated next-steps page when you want the full callback form, comparison path, and lookup tools in one place.</p>' +
+    '<p class="muted" data-next-steps-teaser="true">Use the dedicated next-steps page when you want the full request form, comparison path, and lookup tools in one place.</p>' +
     '<div class="actions"><a class="button button-primary" data-next-steps-cta="true" href="' + escapeHtml(href) + '">View Next Steps</a></div>' +
     '</div>' +
     '</section>'
@@ -3562,7 +3562,7 @@ function applyVerticalRequestAssistanceForm(html, verticalKey) {
   let out = html;
   if (vk === 'neuro') out = neuroServices.applyToRequestAssistanceHtml(out);
   if (vk === 'trt') out = trtAffiliates.applyToRequestAssistanceHtml(out);
-  return siteLeadForm.applyOwnVerticalFirst(out, vk);
+  return siteLeadForm.requireZip(siteLeadForm.applyOwnVerticalFirst(out, vk), vk);
 }
 
 function stripRequestAssistanceHero(requestAssistanceHtml) {
@@ -3612,9 +3612,8 @@ function stripRequestAssistanceDuplicateProse(requestAssistanceHtml) {
 function renderRequestAssistanceDetailLinkHtml() {
   return '<section class="section" data-request-assistance-detail="true">' +
     '<p class="muted" data-request-assistance-detail-link="true">' +
-    'What this request is for, who it suits, what happens after you submit it and the' +
-    ' limits that apply are set out in full on <a href="/request-assistance/">the request a' +
-    ' provider callback page</a>.</p></section>';
+    'What happens after you send a request, and the limits that apply, are on ' +
+    '<a href="/request-assistance/">the request page</a>.</p></section>';
 }
 
 // The definition paragraph under the next-steps H1.
@@ -3653,14 +3652,14 @@ function renderNextStepsDefinitionHtml(marketScoped, marketLabel, seniorLiving, 
   if (seniorLiving) {
     return '<p class="muted" data-next-steps-definition="true">' + subject +
       ' is where a family choosing senior care homes for a parent takes the next step:' +
-      ' a short care-needs request so licensed assisted living or memory care communities can call back,' +
+      ' a short care-needs request so licensed assisted living or memory care communities can be asked about,' +
       ' the guides on cost and TennCare, and the licensed communities listed for ' +
       (marketScoped ? escapeHtml(marketLabel) : 'the Memphis area') + '.</p>';
   }
   return '<p class="muted" data-next-steps-definition="true">' + subject +
     ' is where you take the next step after reading:' +
-    ' the provider callback form, the guides on cost and timing, and the self-serve' +
-    ' lookup tools, so you can ask a provider to contact you, keep comparing, or check' +
+    ' the request form, the guides on cost and timing, and the self-serve' +
+    ' lookup tools, so you can send us a request, keep comparing, or check' +
     ' the details yourself.</p>';
 }
 
@@ -3673,7 +3672,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Write down the procedure or symptom and note whether you need a general dentist, an oral surgeon or specialist, or an urgent appointment.',
         'Ask each office for an itemized written treatment plan showing procedure codes, total fee, insurance or discount-plan coverage, and what follow-up visits cost.',
         'Verify the dentist’s active license and any public board actions in your state dental board lookup before paying a deposit.',
-        'Submit the callback form below to request contact, or call two offices directly to compare availability and written estimates.'
+        'Send us a request with the form below, or call two offices directly to compare availability and written estimates.'
       ],
       compareLabel: 'Dental cost, insurance, and treatment guides',
       toolsLabel: 'Dental FAQ and license-check links'
@@ -3684,7 +3683,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Write down the incident date, injury timeline, insurance claim numbers, and any medical or police records you already have.',
         'Verify any attorney’s active license and public discipline history in your state bar lookup before scheduling a consultation.',
         'Ask for the written contingency fee percentage, any trial step-up, and how case expenses are handled if the claim does not recover.',
-        'Submit the callback form below or contact two firms from your state directory to compare who handles the file day to day.'
+        'Send us a request with the form below, or contact two firms from your state directory to compare who handles the file day to day.'
       ],
       compareLabel: 'Fee, timeline, and lawyer-comparison guides',
       toolsLabel: 'Personal injury FAQ and bar lookup tools'
@@ -3695,7 +3694,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Confirm your vaccination records, government photo ID, and current Form I-693 edition before calling any clinic.',
         'Verify the doctor is listed on the official USCIS Find a Civil Surgeon tool — regular primary-care doctors cannot sign Form I-693.',
         'Ask for an itemized quote covering the exam fee, required blood/urine lab tests, any missing vaccines, and sealed-envelope turnaround time.',
-        'Submit the callback form below or call two civil surgeons in your area to confirm openings and total turnaround.'
+        'Send us a request with the form below, or call two civil surgeons in your area to confirm openings and total turnaround.'
       ],
       compareLabel: 'I-693 cost, checklist, and timing guides',
       toolsLabel: 'USCIS medical exam FAQ and civil-surgeon lookup'
@@ -3706,7 +3705,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Define the referral question — ADHD, autism, learning profile, or cognitive testing — and gather prior school or medical records.',
         'Ask each clinic for an itemized hours estimate, the CPT billing codes used, and whether feedback and a written report are included.',
         'Verify the clinician’s state license and whether the practice accepts your insurance or provides an out-of-network superbill.',
-        'Submit the callback form below or contact two local practices to compare waitlists, telehealth rules, and report turnaround.'
+        'Send us a request with the form below, or contact two local practices to compare waitlists, telehealth rules, and report turnaround.'
       ],
       compareLabel: 'Evaluation pricing, insurance, and report guides',
       toolsLabel: 'Neuro evaluation FAQ and verification tools'
@@ -3717,7 +3716,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Confirm which baseline blood panels you need (such as total and free testosterone, estradiol, hematocrit, or thyroid markers) before signing a plan.',
         'Ask for the full monthly cost in writing, including lab work, follow-up visits, medication, and cancellation terms.',
         'Verify the prescribing clinician’s state medical license and confirm whether an in-person or telehealth exam is required in your state.',
-        'Submit the callback form below or contact two clinics directly to compare lab protocols and transparent pricing.'
+        'Send us a request with the form below, or contact two clinics directly to compare lab protocols and transparent pricing.'
       ],
       compareLabel: 'TRT pricing, lab-work, and clinic comparison guides',
       toolsLabel: 'Hormone clinic FAQ and lookup tools'
@@ -3740,7 +3739,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
       'Write down the specific service you need, your timing, and your main constraints.',
       'Check licensing, scope, and written pricing before sharing sensitive personal details.',
       'Compare at least two providers using the same checklist of questions.',
-      'Submit the callback form below or contact providers directly once your criteria are clear.'
+      'Send us a request with the form below, or contact providers directly once your criteria are clear.'
     ],
     compareLabel: 'Education-first comparison guides',
     toolsLabel: 'Self-serve FAQ and verification tools'
@@ -3755,7 +3754,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
       '<div class="table-wrap"><table class="data-table" data-next-steps-compare-table="true">' +
         '<thead><tr><th scope="col">Path</th><th scope="col">Best when</th><th scope="col">What you get</th><th scope="col">Where to go</th></tr></thead>' +
         '<tbody>' +
-          '<tr><th scope="row">Request a provider callback</th><td>You know what you need and want a provider to reach out.</td><td>A way to ask for a call back, with no obligation.</td><td><a href="#request-assistance-form">Jump to the full form</a></td></tr>' +
+          '<tr><th scope="row">Send us a request</th><td>You know what you need and want help with the next step.</td><td>A way to ask us for help, with no obligation.</td><td><a href="#request-assistance-form">Jump to the full form</a></td></tr>' +
           '<tr><th scope="row">Compare options first</th><td>Cost, timing, or questions to ask are still unsettled.</td><td>' + escapeHtml(cfg.compareLabel) + '.</td><td><a href="' + escapeHtml(compareHref) + '">Compare Options</a></td></tr>' +
           '<tr><th scope="row">Use lookup tools</th><td>You want to verify licenses or quick answers yourself.</td><td>' + escapeHtml(cfg.toolsLabel) + '.</td><td><a href="' + escapeHtml(toolsHref) + '">Use Lookup Tools</a></td></tr>' +
         '</tbody>' +
@@ -3815,7 +3814,7 @@ function renderDedicatedNextStepsHubHtml(opts) {
       // why Google left most of them "Crawled - currently not indexed".
       '<div class="grid" data-next-steps-cards="true">' +
         '<div class="card" data-next-steps-card="direct-match">' +
-          '<h3>Get matched with a provider</h3>' +
+          '<h3>Send a request</h3>' +
           '<p class="actions"><a class="button button-primary" data-next-steps-primary="true" href="#request-assistance-form">Jump to the full form</a></p>' +
         (sponsorRouting && sponsorRouting.sponsor_slug ? ('<p class="muted" data-next-steps-sponsor-routing="true">' + escapeHtml(buildSponsorDisclosureLine()) + ' • Routed to ' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'the active sponsor')) + '.</p>' + (getSurfaceAsset(sponsorRouting, 'mid') ? '<p class="next-steps-sponsor-media"><img src="/' + escapeHtml(String(getSurfaceAsset(sponsorRouting, 'mid')).replace(/^data\//,'')) + '" alt="' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'Sponsor')) + ' sponsor creative" loading="lazy" decoding="async" /></p>' : '')) : '') +
         '</div>' +
@@ -3843,7 +3842,7 @@ function applyVerticalLeadRoutingToRequestAssistanceHtml(requestAssistanceHtml, 
   const sponsorWebsite = sponsorRouting.sponsor_website || '#request-assistance-form';
   const sponsorImage = getSurfaceAsset(sponsorRouting, 'top');
   const imageHtml = sponsorImage ? '<p class="ra-sponsored-media"><img src="/' + escapeHtml(String(sponsorImage).replace(/^data\//,'')) + '" alt="' + escapeHtml(String(sponsorName)) + ' sponsor creative" loading="lazy" decoding="async" /></p>' : '';
-  const note = '<section class="section sponsored-cta-surface" data-request-assistance-sponsor="true" data-sponsored-surface="top-cta"><div class="card"><p class="kicker">' + escapeHtml(disclosure) + '</p><h2>' + escapeHtml(String(sponsorName)) + '</h2><p class="muted">This request-assistance form is currently routed to the active sponsor.</p>' + imageHtml + sponsorPhone + '<p class="actions"><a class="button button-primary" data-sponsored-cta="true" href="' + escapeHtml(String(sponsorWebsite)) + '">Contact ' + escapeHtml(String(sponsorName)) + '</a></p></div></section>';
+  const note = '<section class="section sponsored-cta-surface" data-request-assistance-sponsor="true" data-sponsored-surface="top-cta"><div class="card"><p class="kicker">' + escapeHtml(disclosure) + '</p><h2>' + escapeHtml(String(sponsorName)) + '</h2><p class="muted">This page currently has a sponsor.</p>' + imageHtml + sponsorPhone + '<p class="actions"><a class="button button-primary" data-sponsored-cta="true" href="' + escapeHtml(String(sponsorWebsite)) + '">Contact ' + escapeHtml(String(sponsorName)) + '</a></p></div></section>';
   if (!html.includes('data-request-assistance-sponsor="true"')) {
     html = html.replace(/(<section class="section" data-request-assistance-form-primary="true">)/, note + '\n$1');
   }
@@ -4003,16 +4002,16 @@ function nextStepsLocalLead(verticalKey, city) {
 // The next-steps answer: the local clause, then as much of the three paths as
 // keeps it inside the 40-60 words answer_shape_contract.js measures.
 function composeNextStepsAnswer(marketScoped, marketLabel, lead) {
-  const generic = (marketScoped ? 'In ' + escapeHtml(marketLabel) + ', three' : 'Three') + ' paths lead out of this page: send the callback form below if you already want a provider to contact you, open the education-first guides if cost, timing, or questions to ask are still unsettled, or use the lookup tools if you would rather verify things yourself first.';
+  const generic = (marketScoped ? 'In ' + escapeHtml(marketLabel) + ', three' : 'Three') + ' paths lead out of this page: send the form below if you already want help reaching a provider, open the education-first guides if cost, timing, or questions to ask are still unsettled, or use the lookup tools if you would rather verify things yourself first.';
   if (!marketScoped || !lead) return generic;
   const count = (t) => (String(t).replace(/<[^>]+>/g, ' ').match(/[A-Za-z0-9][\w'’-]*/g) || []).length;
   const head = 'In ' + escapeHtml(marketLabel) + ', ' + escapeHtml(lead) + '.';
   // Shortest tail first: the tail is the part every city's answer shares, so it
   // gets only the words the 40-word floor needs (Search Readiness q1, 7 Nov 2026).
   const tails = [
-    ' Send the callback form below to be contacted.',
-    ' Send the callback form below if you want a provider to contact you, or open the guides first.',
-    ' Send the callback form below if you want a provider to contact you, or open the guides if cost, timing, or questions to ask are still unsettled.',
+    ' Send the form below and we will read your request.',
+    ' Send the form below if you want help reaching a provider, or open the guides first.',
+    ' Send the form below if you want help reaching a provider, or open the guides if cost, timing, or questions to ask are still unsettled.',
   ];
   for (const t of tails) { const n = count(head + t); if (n >= 40 && n <= 60) return head + t; }
   return generic;
@@ -5781,7 +5780,7 @@ if (route === 'admin') {
         cityLinks: [
           { href: '/faq/', label: 'FAQ', description: 'Clarify definitions and common questions.' },
           { href: '/methodology/', label: 'Methodology', description: 'Editorial and verification boundaries.' },
-          { href: '/request-assistance/', label: 'Get matched with a provider', description: 'Owned callback route after the right guide is clear.' }
+          { href: '/request-assistance/', label: 'Send a request', description: 'Owned callback route after the right guide is clear.' }
         ]
       });
       if (mainHtml.includes('data-citation-summary-type="guides-hub"')) {
@@ -6400,7 +6399,7 @@ function renderCitationSummaryZoneHtml(opts) {
       (keyPoints.length
         ? '<ul data-citation-key-points="true">' + keyPoints.map((k) => '<li>' + k + '</li>').join('') + '</ul>'
         : '<ul class="visually-hidden" data-citation-key-points="true"><li>Use an official verification source when licensing, credentials, or lookup requirements need to be confirmed.</li></ul>') +
-      '<p class="muted" data-citation-routing-links="true">More: <a href="' + escapeHtml(hrefs.guides) + '">guides</a> · <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a> · <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a> · <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
+      '<p class="muted" data-citation-routing-links="true">More: <a href="' + escapeHtml(hrefs.guides) + '">guides</a> · <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a> · <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a> · <a href="' + escapeHtml(hrefs.requestAssistance) + '">send a request</a>.</p>' +
       '</section>'
     );
   }
@@ -6500,7 +6499,7 @@ function renderCitationSummaryZoneHtml(opts) {
       '<li>Each guide covers pricing, trust, red flags, requirements, or next steps for its topic.</li>' +
       '<li>The FAQ and methodology pages explain definitions and how to read this site.</li>' +
       '</ul>' +
-      '<p class="visually-hidden" data-citation-routing-links="true">More help: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
+      '<p class="visually-hidden" data-citation-routing-links="true">More help: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">send a request</a>.</p>' +
       '</section>'
     );
   }
@@ -6819,7 +6818,7 @@ function loadNextStepsSponsor(citySlug) {
     // fees), so it overrides /for-providers/.
     // /about/ too: the shared page says "not a referral service", which is
     // untrue for a site paid referral fees by communities.
-    if (sharedRoutes.has(r) && !(['for-providers', 'about'].includes(r) && senior.isSeniorLiving(verticalKey))) continue;
+    if (sharedRoutes.has(r) && !(['for-providers', 'about', 'privacy'].includes(r) && senior.isSeniorLiving(verticalKey))) continue;
     byRoute.set(r, gp);
   }
 
