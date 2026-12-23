@@ -70,6 +70,27 @@ for (const width of [320, 390]) {
   }
 }
 
+// The walk above is worth nothing unless it can fail, so it is run on broken pages.
+test('the walk reports each fault it looks for, and nothing on a sound page', async () => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 800 } });
+  const page = await context.newPage();
+  const see = async (body) => {
+    await page.setContent(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body>${body}</body>`);
+    return page.evaluate(look, 320);
+  };
+  const facts = '<section data-senior-facts>Local facts, read 23 December 2026 <a href="https://example.gov/">source</a></section>';
+  const form = '<form id="senior-intake"><button>Send</button></form>';
+  assert.deepEqual(await see(facts + form), []);
+  assert.deepEqual(await see(form), ['no visible local facts']);
+  assert.deepEqual(await see('<section data-senior-facts>Local facts</section>' + form), ['local facts show no read date', 'local facts link no source']);
+  assert.deepEqual(await see(facts), ['no visible request form']);
+  assert.deepEqual(await see(facts + `<div hidden>${form}</div>`), ['no visible request form']);
+  assert.deepEqual(await see(facts + `<div inert>${form}</div>`), ['the request form is hidden or inert']);
+  assert.deepEqual(await see(facts + form + '<details class="fanout-query-cluster"></details>'), ['a search-phrase list is still on the page']);
+  assert.match((await see(facts + form + '<div style="width:400px">wide</div>'))[0], /^the page scrolls sideways/);
+  await context.close();
+});
+
 test('every page named for a picture is one of the pages walked', () => {
   for (const slug of PICTURED) assert.ok(CITIES.some((c) => c.slug === slug), slug);
 });
