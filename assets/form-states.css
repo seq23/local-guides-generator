@@ -1,0 +1,19 @@
+/* Sending, sent and not-sent states of the request forms (assets/form-states.js). */
+form[action="/api/request-assistance"][hidden], .fs-panel[hidden], .fs-error[hidden] { display: none !important; }
+
+button[aria-busy="true"] { cursor: progress !important; }
+button[aria-busy="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 10px; vertical-align: -0.15em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: fs-spin .8s linear infinite; }
+@keyframes fs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation: none; } }
+
+.fs-panel { box-sizing: border-box; margin: 16px 0; padding: 32px 20px; border: 2px solid #15803d; border-radius: 16px; background: #f0fdf4; text-align: center; }
+.fs-panel .fs-icon { width: 64px; height: 64px; }
+.fs-panel h3 { margin: 12px 0 8px; font-size: 24px; line-height: 1.25; color: #14532d !important; }
+.fs-panel p { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #14532d !important; }
+.fs-panel p a { color: #14532d !important; text-decoration: underline; overflow-wrap: anywhere; }
+.fs-again { min-height: 44px; padding: 10px 18px; border: 2px solid #15803d; border-radius: 10px; background: #fff; color: #14532d; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+
+.fs-error { box-sizing: border-box; grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border: 2px solid #b91c1c; border-radius: 12px; background: #fef2f2; font-size: 16px; line-height: 1.45; }
+.fs-error .fs-icon { flex: none; width: 26px; height: 26px; }
+.fs-error strong { display: block; color: #7f1d1d; }
+.fs-error p { margin: 4px 0 0; font-size: 16px; color: #7f1d1d !important; overflow-wrap: anywhere; }
