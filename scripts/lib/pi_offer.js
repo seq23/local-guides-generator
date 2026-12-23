@@ -22,6 +22,7 @@ const PI_LISTING_DISCLOSURE = 'We do not endorse or recommend any lawyer. Listin
 
 const PI_PRICE = '$499/month per firm';
 const PI_PRICE_LINE = '$499/month per firm, statewide listing. Not exclusive: other firms may list too.';
+const PI_HEADLINE = 'Featured listing: $499 a month per firm, statewide, first two months free';
 // 120-160 characters: the meta description limit every page is held to.
 const PI_DESCRIPTION = 'Featured listings for injury law firms: ' + PI_PRICE + ', statewide. Not exclusive: other firms may list too. First two months free.';
 
@@ -78,8 +79,9 @@ function applyToForProvidersHtml(html) {
   out = out.replace(hero, '$1A featured listing is a labelled sponsor slot on the state page people use when they look for an injury lawyer, showing your firm\'s name, phone number and website. It is a fixed monthly fee: ' + PI_PRICE_LINE + ' The first two months are free.$2');
   out = replaceSection(out, '<section class="section for-providers-commercial"', COMMERCIAL_SECTION);
   out = replaceSection(out, '<section class="section for-providers-exclusive"', '');
-  out = replaceSection(out, '<section class="section">\n  <h2>How sponsor ownership works</h2>', '');
-  out = replaceSection(out, '<section class="section for-providers-mechanics"', '');
+  const headline = /(<section class="hero for-providers-hero">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/;
+  if (!headline.test(out)) throw new Error('pi_offer: for-providers page has no headline to rewrite');
+  out = out.replace(headline, (m, open, close) => open + PI_HEADLINE + close);
   const inquiry = section(out, '<section class="section for-providers-inquiry"');
   if (!inquiry) throw new Error('pi_offer: for-providers page has no inquiry section');
   const inquiryText = /<p class="muted">[\s\S]*?<\/p>/;

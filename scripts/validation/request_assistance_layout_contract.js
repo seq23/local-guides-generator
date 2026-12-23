@@ -44,7 +44,7 @@ function run(ctx = {}) {
     fail('form must live inside the primary form panel before explanatory sections');
   }
   if (!html.includes('Submit a routing request')) fail('missing submit-a-routing-request headline');
-  if (!html.includes('Primary action')) fail('missing primary action label');
+  if (!html.includes('ra-primary-label')) fail('missing primary action label');
   if (!html.includes('Before you submit')) fail('missing before-you-submit guidance label');
   if (!(html.includes('Start your request') || html.includes('Request a Provider Call Back'))) fail('missing top CTA label');
   // The bottom CTA names the one public contact address and links to it.

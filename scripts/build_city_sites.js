@@ -3612,7 +3612,7 @@ function stripRequestAssistanceDuplicateProse(requestAssistanceHtml) {
 function renderRequestAssistanceDetailLinkHtml() {
   return '<section class="section" data-request-assistance-detail="true">' +
     '<p class="muted" data-request-assistance-detail-link="true">' +
-    'What this routing request is for, who it suits, what happens after you submit it and the' +
+    'What this request is for, who it suits, what happens after you submit it and the' +
     ' limits that apply are set out in full on <a href="/request-assistance/">the request a' +
     ' provider callback page</a>.</p></section>';
 }
@@ -3658,10 +3658,10 @@ function renderNextStepsDefinitionHtml(marketScoped, marketLabel, seniorLiving, 
       (marketScoped ? escapeHtml(marketLabel) : 'the Memphis area') + '.</p>';
   }
   return '<p class="muted" data-next-steps-definition="true">' + subject +
-    ' is the decision hub that gathers the three ways out of research and into action:' +
-    ' the provider callback form, the education-first guides on cost and timing, and the' +
-    ' self-serve lookup tools, so you can request contact, keep comparing, or verify the' +
-    ' details yourself.</p>';
+    ' is where you take the next step after reading:' +
+    ' the provider callback form, the guides on cost and timing, and the self-serve' +
+    ' lookup tools, so you can ask a provider to contact you, keep comparing, or check' +
+    ' the details yourself.</p>';
 }
 
 function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
@@ -3755,7 +3755,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
       '<div class="table-wrap"><table class="data-table" data-next-steps-compare-table="true">' +
         '<thead><tr><th scope="col">Path</th><th scope="col">Best when</th><th scope="col">What you get</th><th scope="col">Where to go</th></tr></thead>' +
         '<tbody>' +
-          '<tr><th scope="row">Request a provider callback</th><td>You know what you need and want a provider to reach out.</td><td>Direct routing to an active provider category with no obligation.</td><td><a href="#request-assistance-form">Jump to the full form</a></td></tr>' +
+          '<tr><th scope="row">Request a provider callback</th><td>You know what you need and want a provider to reach out.</td><td>A way to ask for a call back, with no obligation.</td><td><a href="#request-assistance-form">Jump to the full form</a></td></tr>' +
           '<tr><th scope="row">Compare options first</th><td>Cost, timing, or questions to ask are still unsettled.</td><td>' + escapeHtml(cfg.compareLabel) + '.</td><td><a href="' + escapeHtml(compareHref) + '">Compare Options</a></td></tr>' +
           '<tr><th scope="row">Use lookup tools</th><td>You want to verify licenses or quick answers yourself.</td><td>' + escapeHtml(cfg.toolsLabel) + '.</td><td><a href="' + escapeHtml(toolsHref) + '">Use Lookup Tools</a></td></tr>' +
         '</tbody>' +
@@ -5845,7 +5845,7 @@ if (route === 'admin') {
     }));
   }
 
-  if (!route.startsWith('resources/binders') && route !== '' && route !== 'guides' && !route.startsWith('guides/') && !route.endsWith('next-steps') && route !== 'request-assistance' && route !== 'methodology' && route !== 'faq' && !mainHtml.includes('data-decision-routing-block="true"')) {
+  if (!route.startsWith('resources/binders') && route !== '' && route !== 'guides' && !route.startsWith('guides/') && !route.endsWith('next-steps') && route !== 'request-assistance' && route !== 'methodology' && route !== 'faq' && route !== 'for-providers' && !mainHtml.includes('data-decision-routing-block="true"')) {
     const genericDistributionHtml = renderInternalDistributionZoneHtml({
       kind: 'home',
       title,
@@ -5926,7 +5926,9 @@ if (route === 'admin') {
   // The homepage does not show the "Related search paths" grid (owner-approved
   // layout, 14 Oct 2026); its cluster is still built and recorded by the fanout
   // emitter like every page's.
-  if (globalFanoutHtml && !isHomeV2 && !route.startsWith('resources/binders') && !mainHtml.includes('data-fanout-query-cluster="true"')) {
+  // Nor do the utility pages: searches built from "Privacy" or "Advertising &
+  // Provider Info" read as internal text. /for-providers/ leads with its offer.
+  if (globalFanoutHtml && !isHomeV2 && !NO_RELATED_PAGES_ROUTES.has(route) && !route.startsWith('resources/binders') && !mainHtml.includes('data-fanout-query-cluster="true"')) {
     mainHtml += "\n" + globalFanoutHtml;
   }
 
@@ -6137,6 +6139,8 @@ function renderStateNaturalizationGuidesHtml(verticalKey, globalPagesDir) {
   );
 }
 
+const NO_RELATED_PAGES_ROUTES = new Set(['for-providers', 'request-assistance', 'methodology', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'editorial-policy', 'verification']);
+
 function renderInternalDistributionZoneHtml(opts) {
   const kind = String((opts && opts.kind) || '').trim();
   const title = escapeHtml(String((opts && opts.title) || 'Priority surfaces'));
@@ -6157,9 +6161,9 @@ function renderInternalDistributionZoneHtml(opts) {
   };
 
   const priorityIntroByKind = {
-    'home': 'Use these owned routes first when you want the clearest path into guides, next steps, and local markets.',
-    'guides-hub': 'Use these guide routes first when the question is still broad but not purely local.',
-    'city-home': 'Use this lighter routing block only after the main framework and next-steps CTA.',
+    'home': 'Not sure where to begin? Start with one of these pages.',
+    'guides-hub': 'Start with these guides if your question is not about one town.',
+    'city-home': 'Once you have read the checklist, these pages go further.',
     'state-home': 'Use this state page to compare firms, work through a neutral evaluation checklist, and verify official licensing and discipline resources.'
   };
   const priorityPrimary = primaryLinks.length ? primaryLinks : guideLinks;
@@ -6171,7 +6175,7 @@ function renderInternalDistributionZoneHtml(opts) {
   return (
     '<section class="section distribution-priority decision-routing-block" data-distribution-priority-block="true" data-decision-routing-block="true" data-distribution-kind="' + escapeHtml(kind) + '">' +
     '<h2>Start here</h2>' +
-    '<p class="muted">' + escapeHtml(priorityIntroByKind[kind] || 'Use these priority routes first.') + '</p>' +
+    '<p class="muted">' + escapeHtml(priorityIntroByKind[kind] || 'Start with one of these pages.') + '</p>' +
     linkList(priorityPrimary, 'data-distribution-priority-links') +
     hiddenCityLinks +
     '</section>'
@@ -6485,18 +6489,18 @@ function renderCitationSummaryZoneHtml(opts) {
       '<p data-citation-summary-lede="true" data-citation-summary-answer="true">' + composeAnswerSpan([
         'Open the guide that matches whatever is still unsettled: cost, requirements, what documents to bring, what to ask a provider, or what happens after.',
         // The page title carries a " | Brand" suffix; a sentence should not.
-        '<strong>' + title.replace(/\s*\|.*$/, '') + '</strong> is the index for those guides, and it is the right page only while the question is still broad.',
-        'The leaf guide carries the actual comparison, caution, and next step.'
+        '<strong>' + title.replace(/\s*\|.*$/, '') + '</strong> lists those guides. Start here while your question is still broad.',
+        'Each guide gives the comparison, the cautions, and the next step for its topic.'
       ]) + '</p>' +
       '<p class="answer-when">Most people use this page to narrow a broad topic into cost, red flags, questions to ask, requirements, or next steps, but the best next click depends on what still feels unclear.</p>' +
-      '<p class="answer-tradeoff">The hub is not the final answer; the goal is to route you into the one guide that makes the decision cleaner fastest.</p>' +
-      '<p class="answer-boundary">This page is educational and is designed to help you understand which decision path to open next.</p>' +
+      '<p class="answer-tradeoff">This list is only a starting point; open the one guide closest to your question.</p>' +
+      '<p class="answer-boundary">This page is educational and is designed to help you choose which guide to open next.</p>' +
       '<ul class="visually-hidden" data-citation-key-points="true">' +
       '<li>Use this page when the question is still broad and needs to be narrowed into a single guide.</li>' +
-      '<li>Leaf guides should carry the real pricing, trust, red-flag, requirements, or next-step answer blocks.</li>' +
-      '<li>The FAQ and methodology pages explain boundaries, definitions, and how to read the site safely.</li>' +
+      '<li>Each guide covers pricing, trust, red flags, requirements, or next steps for its topic.</li>' +
+      '<li>The FAQ and methodology pages explain definitions and how to read this site.</li>' +
       '</ul>' +
-      '<p class="visually-hidden" data-citation-routing-links="true">Primary owned routes: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
+      '<p class="visually-hidden" data-citation-routing-links="true">More help: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
       '</section>'
     );
   }
@@ -7300,8 +7304,8 @@ function loadNextStepsSponsor(citySlug) {
       cityLinks: []
     });
     const piHubMainHtml = (
-      '<section class="section answer-block" data-home-answer="true" data-short-answer="true"><p class="kicker">State routing hub</p><h1>Personal injury: browse by state</h1><p class="muted">Educational only. No rankings. No endorsements.</p><h2>Short answer</h2><p>This hub is the routing layer for personal injury questions that are still broad: it lists every state guide, the canonical personal injury guides, and the local market pages, so you can move to the right state or topic before you start comparing firms.</p><p class="answer-when"><strong>Use this hub when:</strong> you need to move from a broad question into the right state guide or canonical PI guide.</p><p class="answer-tradeoff"><strong>Common mistake:</strong> using a state browse page like a final answer instead of a routing layer.</p></section>' +
-      '<section class="section pi-hub-compare-block" data-pi-hub-compare="true"><h2>How to use this hub</h2><ol><li>Start with your state page if you are comparing firms.</li><li>Use the core PI guides if your question is about fees, evidence, consultations, or insurance calls.</li><li>Use official verification resources before contacting a firm.</li></ol></section>' +
+      '<section class="section answer-block" data-home-answer="true" data-short-answer="true"><p class="kicker">Browse by state</p><h1>Personal injury: browse by state</h1><p class="muted">Educational only. No rankings. No endorsements.</p><h2>Short answer</h2><p>This page is for personal injury questions that are still broad: it lists every state guide, the main personal injury guides, and the local market pages, so you can move to the right state or topic before you start comparing firms.</p><p class="answer-when"><strong>Use this page when:</strong> you need to move from a broad question into the right state guide or personal injury guide.</p><p class="answer-tradeoff"><strong>Common mistake:</strong> treating a list of states as a final answer instead of a starting point.</p></section>' +
+      '<section class="section pi-hub-compare-block" data-pi-hub-compare="true"><h2>How to use this page</h2><ol><li>Start with your state page if you are comparing firms.</li><li>Use the main personal injury guides if your question is about fees, evidence, consultations, or insurance calls.</li><li>Use official verification resources before contacting a firm.</li></ol></section>' +
       marketsStatusListHtml +
       piHubRoutingHtml +
       (piHubFanoutHtml ? ('\n' + piHubFanoutHtml) : '')

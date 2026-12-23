@@ -421,8 +421,8 @@ function defaultClusterItems(ctx) {
   }
 
   return [
-    { groupId: 'primary', groupLabel: 'Related search paths', query: subject || `${plural} guide`, href: route, label: 'This page' },
-    { groupId: 'next', groupLabel: 'Related search paths', query: `find a ${noun}`, href: routeSet ? routeSet.nextSteps : '/request-assistance/', label: 'Get matched with a provider' }
+    { groupId: 'primary', groupLabel: 'Related pages', query: subject || `${plural} guide`, href: route, label: 'This page' },
+    { groupId: 'next', groupLabel: 'Related pages', query: `find a ${noun}`, href: routeSet ? routeSet.nextSteps : '/request-assistance/', label: 'Get matched with a provider' }
   ];
 }
 
@@ -498,11 +498,11 @@ function buildFanoutCluster(ctx, pageSet) {
     // treatment fit" four times on every dentistry city page, which the Monday
     // quality sample reads as template filler (Search Readiness q1, 7 Nov 2026,
     // dentistryguides.com/dallas-tx/). The first group's id keeps the anchor.
-    const key = String(item.groupLabel || 'Related search paths').trim().toLowerCase();
+    const key = String(item.groupLabel || 'Related pages').trim().toLowerCase();
     if (!byGroup.has(key)) {
       const group = {
         id: String(item.groupId || 'group').trim() || 'group',
-        label: String(item.groupLabel || 'Related search paths').trim() || 'Related search paths',
+        label: String(item.groupLabel || 'Related pages').trim() || 'Related pages',
         items: []
       };
       byGroup.set(key, group);
@@ -548,7 +548,7 @@ function renderFanoutClusterHtml(cluster) {
       // Links only: the explanatory line, the summary meta and the "→ <label>"
       // after each link were the same prose on every page, and the block was
       // ~22-29% of a city or next-steps page (Search Readiness q1, 6 Nov 2026).
-      '<summary><span>Related search paths</span></summary>' +
+      '<summary><span>Related pages</span></summary>' +
       '<div class="accordion-panel">' +
         groupHtml +
       '</div>' +

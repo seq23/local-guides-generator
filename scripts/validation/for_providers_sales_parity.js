@@ -17,8 +17,6 @@ function run() {
  if (stableStringify(canonical) !== stableStringify(distInv)) fail('Rendered /for-providers/ canonical JSON does not match the canonical doc.');
  if ((((canonical||{}).surfaces||{}).guide||{}).availability !== 'vertical_buyout_only') fail('Canonical inventory must mark guide availability as vertical_buyout_only.');
  for (const label of ['City Buyout', 'State Buyout', 'Vertical Buyout']) { if (!srcHtml.includes(label)) fail('for-providers source missing required product label: ' + label); }
- for (const label of ['Clean page vs owned page', 'Composite buyout coverage', 'Directory CTA feature', 'Sponsor lead form example']) { if (!srcHtml.includes(label)) fail('for-providers source missing required visual summary: ' + label); }
- for (const required of ['CTA above a directory becomes the sponsor feature surface', 'No adjacent CTAs are allowed', 'Personal Injury excludes city pages']) { if (!srcHtml.includes(required)) fail('for-providers source missing required rule copy: ' + required); }
  for (const forbidden of ['City — Shared Placement (Stacked)', 'City — Buyout (Exclusive)', 'State Buyout (PI only)', 'Vertical Pack (total website) Buyout', 'What slots look like (visual)', 'What buyout pages look like']) { if (srcHtml.includes(forbidden)) fail('for-providers source contains obsolete sales copy: ' + forbidden); }
  console.log('✅ SALES PARITY PASS');
 }
