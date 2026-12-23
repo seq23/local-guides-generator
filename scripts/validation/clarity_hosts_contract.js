@@ -5,6 +5,9 @@
  * project id, the shipped loader carries the active host's id, and every
  * eligible rendered page outside skip_files loads it, with none on information
  * pages in all six publications scoped by the Search Readiness repairs.
+ *
+ * While `enabled` is not true in data/clarity_projects.json, the opposite is
+ * required: no built page or script may load Clarity at all, admin included.
  */
 const fs = require('fs');
 const path = require('path');
@@ -22,6 +25,17 @@ for (const host of publicHosts()) {
   if (EXPECTED[host] && EXPECTED[host] !== id) fail(`${host} maps to ${id}, expected ${EXPECTED[host]}`);
 }
 const host = activeHost();
+if (cfg.enabled !== true) {
+  const loads = /data-clarity-loader|clarity-loader\.js|clarity\.ms/i;
+  if (!fs.existsSync(DIST)) fail('output root missing');
+  const files = fs.readdirSync(DIST, { recursive: true }).map(String).filter((f) => /\.(html|m?js)$/.test(f));
+  const htmlCount = files.filter((f) => f.endsWith('.html')).length;
+  if (!htmlCount) fail('no built pages to check');
+  const on = files.filter((f) => loads.test(fs.readFileSync(path.join(DIST, f), 'utf8')));
+  if (on.length) fail(`switched off, but ${on.length} built file(s) still load Clarity, e.g. ${on.slice(0, 3).join(', ')}`);
+  console.log(`CLARITY HOSTS CONTRACT PASS (switched off; ${host} ${htmlCount} pages, none loads Clarity)`);
+  process.exit(0);
+}
 if (!cfg.projects[host]) { console.log(`CLARITY HOSTS: NAMED SKIP - ${host} is not a public host`); process.exit(0); }
 const loader = path.join(DIST, 'assets', 'clarity-loader.js');
 if (!fs.existsSync(loader)) fail('assets/clarity-loader.js missing from output root');

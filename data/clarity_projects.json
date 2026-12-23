@@ -1,5 +1,7 @@
 {
   "_note": "Microsoft Clarity project ids, one per live domain built from this repo. Ids come from the portfolio registry at ~/GitHub/.clarity/clarity-project-ids.json. Each pack in scripts/build_all_packs.js renders one of these domains into dist/, so the loader resolves its id from location.hostname rather than from the active pack.",
+  "_switch": "enabled: true installs Clarity again on the next deploy. Anything else keeps it off every page.",
+  "enabled": false,
   "public_root": "dist",
   "projects": {
     "theaccidentguides.com": "y7l0ezo9ll",
