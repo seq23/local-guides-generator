@@ -96,6 +96,12 @@ function walk(dir, out) {
   return out;
 }
 
+// The senior questions are drawn by /assets/senior-intake.js into an empty form. If
+// that file is blocked or missing, say where to write instead of leaving a blank
+// space. In the head, so it listens before the file is asked for and no page's
+// Updated date moves.
+const INTAKE_FALLBACK = `<script data-intake-fallback>addEventListener('error',function(e){var s=e.target;if(!s||s.tagName!=='SCRIPT'||!/\\/senior-intake\\.js(\\?|$)/.test(s.src))return;function say(){var f=document.getElementById('senior-intake');if(!f||f.firstChild)return;var p=document.createElement('p'),a=document.createElement('a');a.href='mailto:hello@theindustryguides.com';a.textContent='hello@theindustryguides.com';p.append('The questions could not load. Refresh the page, or email ',a,' and a person will read it.');f.appendChild(p)}say();document.addEventListener('DOMContentLoaded',say)},true)</script>`;
+
 function install(html, block) {
   if (html.includes(MARKER)) return null;
   const idx = html.search(/<\/head>/i);
@@ -107,7 +113,8 @@ function install(html, block) {
   const lines = /property="og:image"/i.test(head)
     ? block.split('\n').filter((l) => !/og:image|twitter:image/.test(l)).join('\n')
     : block;
-  return head + lines + '\n' + rest;
+  const fallback = rest.includes('id="senior-intake"') ? INTAKE_FALLBACK + '\n' : '';
+  return head + lines + '\n' + fallback + rest;
 }
 
 function main() {

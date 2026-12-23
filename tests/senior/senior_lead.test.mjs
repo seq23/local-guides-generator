@@ -219,18 +219,23 @@ test('off-ramp leads are stored unsellable and still emailed', async () => {
   assert.equal(tier3.body.unsellable_reason, 'tier3_skilled_nursing');
   const medicaid = await w.lead({ payers: ['medicaid'] });
   assert.equal(medicaid.body.unsellable_reason, 'medicaid_only');
+  const sentBefore = w.sent.length;
+  // A post with no way to write back is nothing a person sent: not stored, not emailed.
+  // An old cached copy of the form posted exactly this when the screen opened.
   const anon = await w.lead({ name: '', phone: '', email: '', senior_first_name: '', consent_contact: false, consent_health: false, payers: ['medicaid'] });
-  assert.equal(anon.status, 200, 'an anonymous off-ramp is still stored');
-  assert.equal(anon.body.status, 'unsellable');
+  assert.equal(anon.status, 400);
+  assert.equal(anon.body.error, 'contact_required');
+  const untick = await w.lead({ consent_contact: false, payers: ['medicaid'] });
+  assert.equal(untick.body.error, 'consent');
+  assert.equal(w.sent.length, sentBefore, 'a refused post emails no one');
+  const noName = await w.lead({ name: '', payers: ['medicaid'] });
+  assert.equal(noName.body.status, 'unsellable', 'the off-ramp needs a way to write back, not a name');
   const rows = w.db.q('SELECT status, unsellable_reason FROM leads');
   assert.equal(rows.length, 3);
   assert.ok(rows.every((x) => x.status === 'unsellable' && x.unsellable_reason));
   assert.equal(w.teasers().length, 0);
   assert.equal(w.sent.filter((s) => s.to[0] !== 'owner@example.net').length, 0, 'nothing goes to any community');
   assert.equal(w.to('owner@example.net').filter((s) => /unsellable/.test(s.subject)).length, 3);
-  const add = await w.call('handleLead', 'POST', '/api/senior-lead', { json: { kind: 'family', who_for: 'parent', payers: ['medicaid'], name: 'Late Caller', phone: '9015550199', consent_contact: true, lead_id: anon.body.lead_id, edit_token: anon.body.edit_token } });
-  assert.equal(add.body.ok, true);
-  assert.ok(w.to('owner@example.net').some((s) => /contact added/.test(s.subject)));
 });
 
 test('guide attribution is kept on the lead', async () => {

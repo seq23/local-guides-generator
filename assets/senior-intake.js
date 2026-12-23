@@ -207,7 +207,7 @@
       return !!res && res.ok === true && (res.status === 'received' || res.status === 'unsellable');
     }
     function failWords(res) {
-      return ERRORS[res && res.error] || (res && res.message) || (res && res.ok ? 'We could not confirm that your request was saved. Please email hello@theindustryguides.com.' : 'Something went wrong. Please try again.');
+      return ERRORS[res && res.error] || (res && res.message) || (res && res.ok ? 'We could not confirm that your request was saved. Please email hello@theindustryguides.com.' : 'Something went wrong. Please try again, or email hello@theindustryguides.com.');
     }
 
     function honeypot() {
@@ -232,7 +232,7 @@
       contact_required: 'Please give a phone number or an email address.',
       email: 'Please check the email address.',
       name: 'Please give your name.',
-      network: 'We could not reach our server. Check your connection and try again.'
+      network: 'We could not reach our server. Check your connection and try again, or email hello@theindustryguides.com.'
     };
 
     function familyPayload() {
@@ -343,12 +343,8 @@
           honeypot(), err, btn));
       },
       offramp: function () {
+        // Opening this screen sends nothing: the answers leave the phone only with the button below.
         var reason = M.offRampReason(lead());
-        if (!s.offrampPosted) {
-          s.offrampPosted = true;
-          var p = s.a.who_for === 'professional' ? null : familyPayload();
-          if (p) post(p, function (res) { if (res && res.ok) { s.result = res; } });
-        }
         var why = reason === 'tier3_skilled_nursing'
           ? 'Help with five or more daily tasks is usually more care than assisted living provides. A skilled nursing facility, or skilled care at home, is likely the better fit, and these free public services can help you find it.'
           : 'Most assisted living in Tennessee is paid privately. If care will be paid by Medicaid or TennCare, TennCare CHOICES covers nursing-home care, or care at home and in the community, for people who qualify. These free public services can help.';
@@ -360,7 +356,6 @@
           set('name', name.value.trim()); set('phone', phone.value.trim()); set('email', email.value.trim());
           var p = familyPayload();
           p.name = s.a.name; p.phone = s.a.phone; p.email = s.a.email; p.consent_contact = !!s.a.consent_contact;
-          if (s.result && s.result.lead_id && s.result.edit_token) { p.lead_id = s.result.lead_id; p.edit_token = s.result.edit_token; }
           btn.disabled = true;
           post(p, function (res) {
             btn.disabled = false;
