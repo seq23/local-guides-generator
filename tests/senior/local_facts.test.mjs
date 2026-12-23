@@ -97,8 +97,11 @@ test('the built-page check catches a page that drops the facts, a source, the fo
   fails(good.replace('id="senior-intake"', ''), /request form is missing/);
   fails(good.replace(/<p class="muted small" data-fact-source="true">.*?<\/p>/g, ''), /no source line/);
   fails(good.replaceAll('Licensed - On Probation', 'Licensed'), /On Probation/);
-  // One list without its source, while the others keep theirs.
-  fails(good.replace(/<p class="muted small" data-fact-source="true">.*?<\/p>/, ''), /no source under/);
+  // The licence status note, then one list, without its source while the others keep theirs.
+  const sourceLines = [...good.matchAll(/<p class="muted small" data-fact-source="true">.*?<\/p>/g)];
+  const without = (m) => good.slice(0, m.index) + good.slice(m.index + m[0].length);
+  fails(without(sourceLines[0]), /no source under the licence status note/);
+  fails(without(sourceLines.at(-1)), /no source under "Paying for care"/);
   fails(good.replaceAll('data-facts-price=', 'data-x='), /no state price/);
   fails(good + '<p>The median in Tennessee at $67,140.</p>', /\$67,140 as the Tennessee median/);
   const north = '<form id="senior-intake"></form>' + page('methodist-north-hospital');

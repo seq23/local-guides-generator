@@ -118,6 +118,9 @@ function checkPage(city, html, facts) {
   const section = block.slice(0, block.indexOf('</section>'));
   if (!section.includes('data-fact-source="true"')) bad('local facts carry no source line');
   if (!section.includes(localFacts.longDate(facts.read))) bad('local facts carry no read date');
+  // The licence status note sits above the first list and needs its own source.
+  const head = section.split('<h3>')[0];
+  if (head.includes('data-status-note="true"') && !head.includes('data-fact-source="true"')) bad('no source under the licence status note');
   for (const part of section.split('<h3>').slice(1)) {
     if (!part.includes('data-fact-source="true"')) bad(`no source under "${part.slice(0, part.indexOf('<'))}"`);
   }
