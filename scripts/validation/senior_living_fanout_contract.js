@@ -35,6 +35,13 @@ function check(records, universe, routeExists) {
   return out;
 }
 
+// The searches route the site. They are never printed on a page: a list of them read as keyword stuffing (23 Dec 2026).
+const PRINTED_LIST = /data-senior-searches|Questions this page helps with|%%SENIOR_SEARCHES%%/;
+function htmlPages(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory()
+    ? htmlPages(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []));
+}
+
 const problems = [];
 const universe = fan.loadUniverse();
 const srcRecords = fan.fanoutRecords();
@@ -54,6 +61,9 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
     builtCount = recs.length;
     const exists = (r) => fs.existsSync(path.join(DIST, String(r).replace(/^\/|\/$/g, ''), 'index.html'));
     problems.push(...check(recs, universe, exists));
+  }
+  for (const file of htmlPages(DIST)) {
+    if (PRINTED_LIST.test(fs.readFileSync(file, 'utf8'))) problems.push(`${path.relative(DIST, file)}: prints the search-phrase list`);
   }
 }
 

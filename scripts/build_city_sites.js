@@ -4934,7 +4934,6 @@ function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryC
       .split('%%SENIOR_CITY_INTRO%%').join(senior.cityIntroHtml(city))
       .split('%%SENIOR_INTAKE%%').join(senior.intakeSlotForCity(city))
       .split('%%SENIOR_DIRECTORY%%').join(senior.directoryHtml(city))
-      .split('%%SENIOR_SEARCHES%%').join(seniorFanout.searchesHtml('/' + city.slug + '/'))
       .split('%%SENIOR_LOCAL%%').join(senior.cityLocalHtml(city));
   }
 
@@ -5457,7 +5456,6 @@ function renderGlobalPage(baseTemplate, footerHtml, connectionBubbleTemplate, pr
     .split("%%SENIOR_AREA_GRID%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaGridHtml() : "")
     .split("%%SENIOR_AREA_LINKS%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaLinksHtml() : "")
     .split("%%SENIOR_HOSPITAL_LIST%%").join(senior.isSeniorLiving(verticalKey) ? senior.hospitalListHtml() : "")
-    .split("%%SENIOR_SEARCHES%%").join(senior.isSeniorLiving(verticalKey) ? seniorFanout.searchesHtml((globalPage.route || '/').replace(/^\/*/, '/').replace(/\/*$/, '/')) : "")
     .split("%%CRISIS_LINE%%").join(siteTerms.termsCrisisSection(verticalKey))
     .split("%%BRAND_NAME%%").join(brandName)
     .split("%%PARENT_COMPANY%%").join(escapeHtml(PARENT_COMPANY))
