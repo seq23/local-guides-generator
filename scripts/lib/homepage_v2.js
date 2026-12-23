@@ -470,7 +470,7 @@ function render(ctx) {
     out.push(
       '<section class="section hp-band" id="match" data-home-callback="true" data-connection-bubble="true">' +
         '<div class="hp-wrap">' +
-          '<h2>Tell us what your parent needs. We will connect you with licensed communities that fit.</h2>' +
+          '<h2>Tell us what your parent needs. We look for licensed communities that fit.</h2>' +
           (parts.neverPayText ? '<p class="hp-band-note" data-home-neutrality="true">' + esc(parts.neverPayText) + '</p>' : '') +
           '<p class="hp-actions"><a class="hp-btn hp-btn--light" href="#senior-intake" data-home-callback-cta="true">Start the questions</a></p>' +
           '<div class="hp-band-panel">' + parts.intakeHtml.replace(/<h2[^>]*>[\s\S]*?<\/h2>\s*/i, '') + '</div>' +
