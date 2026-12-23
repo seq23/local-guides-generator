@@ -4,6 +4,7 @@
 // /admin/ is the operator page (noindex, not in the sitemap) and is not read.
 const fs = require('fs');
 const path = require('path');
+const { textOf } = require('../lib/html_text');
 
 const INTERNAL = [
   ['owned routes list', /\bowned (routes?|[a-z]+ routes)\b/i],
@@ -27,13 +28,6 @@ function walk(dir, out = []) {
   return out;
 }
 
-const visible = (html) => html
-  .replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&#39;|&rsquo;/g, "'")
-  .replace(/&amp;/g, '&')
-  .replace(/\s+/g, ' ');
-
 function offerProblems(html) {
   const bad = [];
   const main = html.slice(html.search(/<main\b/i));
@@ -54,7 +48,7 @@ function run(ctx) {
     const rel = path.relative(dist, file);
     if (rel.startsWith(`admin${path.sep}`)) continue;
     const html = fs.readFileSync(file, 'utf8');
-    const text = visible(html);
+    const text = textOf(html);
     for (const [name, pattern] of INTERNAL) {
       const hit = text.match(pattern) || (name === 'sales page contract' && html.match(pattern));
       if (hit) bad.push(`${rel}: ${name} ("${hit[0]}")`);
