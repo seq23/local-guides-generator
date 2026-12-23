@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   validate:
-    timeout-minutes: 12  # build ~3m + checks ~1m + the browser walk ~2m; fault detector, not a budget
+    # Three jobs run side by side so the merge gate stays under five minutes (search readiness h5,
+    # 23 Dec 2026). A new step goes in the job whose build it reads; do not chain the jobs with `needs`,
+    # which would add their times together.
+    timeout-minutes: 12  # build ~3m + checks ~1m; fault detector, not a budget
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -27,23 +30,14 @@ jobs:
           node-version: '24'
           cache: 'npm'
       - run: npm ci
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install offline print test dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0
-          python -m pip install -r tests/senior/print-requirements.txt
-      - name: Check Search Console inspection retries
-        run: |
-          python -m pip install google-api-python-client
-          python -m unittest discover -s tests/operations -p test_gsc_inspection.py
       - run: node scripts/build_all_packs.js
-        env:
-          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
-      - name: Binder HTML print layout
-        run: python tests/senior/print_layout_test.py
+      # An author who cannot build the six sites takes the freshness ledger from here and commits it.
+      - name: Keep the freshness ledger the build wrote
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lastmod-ledger
+          path: data/cadence/lastmod_ledger.json
       - run: LKG_VALIDATE_DIST=1 npm run validate:all
       - name: Search loop engine (seq23/search-loop@v1) for the canonical loop's tests
         uses: actions/checkout@v6
@@ -107,17 +101,8 @@ jobs:
         # failed before 26 Oct 2026, when one commit to a pack manifest put the
         # same lastmod on every city, state and guide URL of four sites.
         run: npm run test:lastmod-sources
-      - name: Senior request flow pins (nothing reaches a community while sharing is off)
-        run: npm run test:senior
-
-      - name: No senior page says a family is passed to a community
-        # Builds the Memphis site and reads every page and llms file (23 Dec 2026).
-        run: |
-          PAGE_SET_FILE=data/page_sets/examples/senior_living_v1.json LKG_ENV=baseline npm run build
-          node scripts/validation/senior_no_passing_claims.js --built
-          node scripts/validation/site_terms_contract.js
-          node scripts/validation/internal_text_contract.js
-          git checkout -- data/site.json releases
+      - name: Put back the two files the build rewrote
+        run: git checkout -- data/site.json releases
 
       - name: Submit buttons are readable on all six sites
         run: node --test tests/site/submit_contrast.test.mjs
@@ -132,14 +117,6 @@ jobs:
         # A form sent without its page script still reaches us, through the same bot check,
         # ZIP stops and limits; a built page with a form and no script fails (23 Dec 2026).
         run: node --test tests/request_form/plain_post.test.mjs tests/request_form/form_submit_script.test.mjs
-
-      - name: Every form on every page type, filled and sent in a browser
-        # One page of each type on all six sites; the bot check is faked in this test only.
-        env:
-          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
-        run: |
-          npx playwright install --with-deps chromium
-          node --test --test-concurrency=1 tests/e2e/request_forms.e2e.mjs
 
       - name: Guide request words and ZIP limit pins
         # Two sites refuse requests from three states, on the form and on the server;
@@ -182,3 +159,90 @@ jobs:
         # reported only: it limits publishing, so the search loop's publish
         # lane holds it (owner ruling 2 Nov 2026).
         run: npm run cadence:gate -- --lane merge
+
+  forms-browser:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      # The browser downloads while the six sites build. `wait` returns the download's own exit
+      # status, so a failed install still fails this step.
+      - name: Build all six sites while the browser installs
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+        run: |
+          npx playwright install --with-deps chromium &
+          browser=$!
+          node scripts/build_all_packs.js
+          wait "$browser"
+
+      - name: Put back the two files the build rewrote
+        run: git checkout -- data/site.json releases
+
+      - name: Every form on every page type, filled and sent in a browser
+        # One page of each type on all six sites; the bot check is faked in this test only.
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+        run: |
+          node --test --test-concurrency=1 tests/e2e/request_forms.e2e.mjs
+
+      - name: All 84 Memphis local pages at 320 and 390 px, light and dark
+        # Facts, source, read date and request form on every page; no sideways scroll (23 Dec 2026).
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+          SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          node --test tests/senior/pages_browser.e2e.mjs
+
+      - name: Keep the pictures of the Memphis pages
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: memphis-page-pictures
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+
+  senior:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline print test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r tests/senior/print-requirements.txt
+      - name: Check Search Console inspection retries
+        run: |
+          python -m pip install google-api-python-client
+          python -m unittest discover -s tests/operations -p test_gsc_inspection.py
+      - name: Build the Memphis site
+        run: PAGE_SET_FILE=data/page_sets/examples/senior_living_v1.json LKG_ENV=baseline npm run build
+
+      - name: Binder HTML print layout
+        run: python tests/senior/print_layout_test.py
+      - name: Senior request flow pins (nothing reaches a community while sharing is off)
+        run: npm run test:senior
+
+      - name: No senior page says a family is passed to a community
+        # Reads every page and llms file of the Memphis site built above (23 Dec 2026).
+        run: |
+          node scripts/validation/senior_no_passing_claims.js --built
+          node scripts/validation/senior_local_facts_contract.js --built
+          node scripts/validation/site_terms_contract.js
+          node scripts/validation/internal_text_contract.js
+          git checkout -- data/site.json releases

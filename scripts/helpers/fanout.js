@@ -517,6 +517,7 @@ function buildFanoutCluster(ctx, pageSet) {
 
   return {
     pageKind: enriched.pageKind,
+    verticalKey: String(enriched.verticalKey || ''),
     route: routeWithSlash(enriched.route),
     title: String(enriched.title || '').trim(),
     topic: getTopicLabel(enriched),
@@ -526,6 +527,8 @@ function buildFanoutCluster(ctx, pageSet) {
 
 function renderFanoutClusterHtml(cluster) {
   if (!cluster || !Array.isArray(cluster.groups) || cluster.groups.length === 0) return '';
+  // Senior pages print no list of search phrases (the JSON export keeps them).
+  if (['senior_living', 'senior-living'].includes(cluster.verticalKey)) return '';
   const groupHtml = cluster.groups.map((group) => {
     const safeId = String(group.id || 'group').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
     const items = (group.items || []).map((item) => {
