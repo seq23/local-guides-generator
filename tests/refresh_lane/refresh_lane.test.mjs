@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { duePages, unwrapDeadLinks, deadLinks, openQuestions, entryProblems, outboundLinks, stalled, ORDER } from '../../scripts/automation/refresh_lane.mjs';
+import { duePages, unwrapDeadLinks, deadLinks, openQuestions, entryProblems, outboundLinks, stalled, noModelStreak, noProgressStreak, recordVisit, verdict, NO_PROGRESS_CEILING, ORDER } from '../../scripts/automation/refresh_lane.mjs';
 
 const require = createRequire(import.meta.url);
 const blocks = require('../../scripts/search_intelligence/render_blocks.js');
@@ -89,4 +89,56 @@ test('completed reviews with no eligible edit do not count as blocked work', () 
   const blocked = { ...reviewed, blocked: 1 };
   assert.equal(stalled([blocked, blocked, reviewed]), false);
   assert.equal(stalled([blocked, blocked, blocked]), true);
+});
+
+test('days the free models were all out are a note, never a stall; a model that answers and is refused still stalls', () => {
+  const out = { due: 88, checked: 3, refreshed: 0, blocked: 3, no_model: 3 };
+  assert.equal(stalled([out, out, out]), false);
+  assert.equal(stalled([{ ...out, no_model: 1 }, { ...out, no_model: 1 }, { ...out, no_model: 1 }]), true);
+  assert.equal(stalled([{ ...out, no_model: 0 }, { ...out, no_model: 0 }, { ...out, no_model: 0 }]), true);
+  assert.equal(noModelStreak([{ due: 1, refreshed: 1, blocked: 0 }, out, out]), 2);
+  assert.equal(noModelStreak([out, { ...out, refreshed: 1 }]), 0);
+});
+
+const outage = { due: 88, checked: 3, refreshed: 0, blocked: 3, no_model: 3 };
+const refused = { due: 88, checked: 3, refreshed: 0, blocked: 1, no_model: 0 };
+const census = (runs, extra = {}) => ({ due: 88, checked: 3, refreshed: 0, blocked: 3, noModel: 3, modelStop: 'NO_FREE_MODEL', runs, next_due: '2026-12-30', ...extra });
+
+test('a page the free models could not serve stays due; a changed or answered page is recorded', () => {
+  const lane = { pages: {} };
+  assert.equal(recordVisit(lane, 'u1', { today: '2026-12-23', changes: [], note: 'no question drafted: NO_FREE_MODEL', outage: true }), false);
+  assert.deepEqual(lane.pages, {});
+  assert.equal(recordVisit(lane, 'u2', { today: '2026-12-23', changes: ['dead link removed: x'], note: null, outage: true }), true);
+  assert.equal(lane.pages.u2.refreshed_at, '2026-12-23');
+  assert.equal(recordVisit(lane, 'u3', { today: '2026-12-23', changes: [], note: 'no real search lands on this page', outage: false }), true);
+  assert.equal(lane.pages.u3.checked_at, '2026-12-23');
+});
+
+test('an outage run before the ceiling is a note with exit 0 and its streak', () => {
+  const v = verdict(census([outage, outage]));
+  assert.equal(v.code, 0);
+  assert.match(v.lines.join('\n'), /NAMED NOTE \[REFRESH_NO_FREE_MODEL\].*run 2 in a row/);
+});
+
+test('seven runs in a row with nothing refreshed is a named stop that names the lanes and secrets, whatever the cause', () => {
+  const six = Array(NO_PROGRESS_CEILING - 1).fill(outage);
+  assert.equal(verdict(census(six)).code, 0);
+  const seven = Array(NO_PROGRESS_CEILING).fill(outage);
+  const v = verdict(census(seven));
+  assert.equal(v.code, 1);
+  assert.match(v.lines.join('\n'), /NAMED STOP \[REFRESH_NO_PROGRESS\].*GEMINI_API_KEY.*CF2_WORKERS_AI_TOKEN.*OPENROUTER_API_KEY/);
+  // alternating outage and refused days cannot hide: the stall guard is reset by each outage, the ceiling is not
+  const mixed = [refused, outage, refused, outage, refused, outage, refused];
+  assert.equal(stalled(mixed), false);
+  assert.equal(noProgressStreak(mixed), 7);
+  assert.equal(verdict(census(mixed, { noModel: 0, blocked: 1, modelStop: null })).code, 1);
+  // a day that refreshed anything resets it
+  assert.equal(noProgressStreak([...seven, { due: 88, refreshed: 1, blocked: 0 }]), 0);
+  assert.equal(verdict(census(seven, { refreshed: 1 })).code, 0);
+});
+
+test('a refused draft with a model answering still stops red after three runs', () => {
+  const v = verdict(census([refused, refused, refused], { noModel: 0, blocked: 1, modelStop: null }));
+  assert.equal(v.code, 1);
+  assert.match(v.lines.join('\n'), /REFRESH_STALLED/);
 });

@@ -98,6 +98,10 @@ jobs:
         if: ${{ !inputs.search_only && matrix.host == 'memphisseniorcarehomes.com' }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # The same $0 lanes the search loop reads: free Workers AI and the pooled free Gemini key.
+          CF2_ACCOUNT_ID: ${{ secrets.CF2_ACCOUNT_ID }}
+          CF2_WORKERS_AI_TOKEN: ${{ secrets.CF2_WORKERS_AI_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           node scripts/lib/free_llm_router.mjs --receipt
           node scripts/automation/refresh_lane.mjs
