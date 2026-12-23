@@ -14,7 +14,11 @@ function collectFiles(dir, results = []) {
   return results;
 }
 
-function run() {
+function run({ site } = {}) {
+  // Senior pages print no list of search phrases (23 Dec 2026), so no visible
+  // block is required there: senior_living_fanout_contract fails any page that
+  // prints one. The JSON export is still required.
+  const printsNoList = /senior_living/.test(String((site && site.pageSetFile) || ''));
   const repoRoot = path.join(__dirname, '..', '..');
   const distDir = path.join(repoRoot, 'dist');
   if (!fs.existsSync(distDir)) {
@@ -48,7 +52,7 @@ function run() {
   }
 
   const deduped = Array.from(new Set(required));
-  const missing = deduped.filter((fp) => !fs.readFileSync(fp, 'utf8').includes('data-fanout-query-cluster="true"'));
+  const missing = printsNoList ? [] : deduped.filter((fp) => !fs.readFileSync(fp, 'utf8').includes('data-fanout-query-cluster="true"'));
   const exportPath = path.join(distDir, '_fanout_query_clusters.json');
   const issues = [];
   if (!fs.existsSync(exportPath)) issues.push('missing dist/_fanout_query_clusters.json export artifact');

@@ -97,9 +97,14 @@ test('the built-page check catches a page that drops the facts, a source, the fo
   fails(good.replace('id="senior-intake"', ''), /request form is missing/);
   fails(good.replace(/<p class="muted small" data-fact-source="true">.*?<\/p>/g, ''), /no source line/);
   fails(good.replaceAll('Licensed - On Probation', 'Licensed'), /On Probation/);
+  // One list without its source, while the others keep theirs.
+  fails(good.replace(/<p class="muted small" data-fact-source="true">.*?<\/p>/, ''), /no source under/);
   fails(good.replaceAll('data-facts-price=', 'data-x='), /no state price/);
   fails(good + '<p>The median in Tennessee at $67,140.</p>', /\$67,140 as the Tennessee median/);
   const north = '<form id="senior-intake"></form>' + page('methodist-north-hospital');
   assert.deepEqual(contract.checkPage(city('methodist-north-hospital'), north, real), []);
   assert.match(contract.checkPage(city('methodist-north-hospital'), north.replace('data-senior-discharge="true"', ''), real).join('\n'), /before discharge/);
+  // A page that is not a town page still may not name a flagged community bare.
+  const bare = north.replaceAll('Licensed - On Probation', 'Licensed') + '<strong>American House Bartlett</strong>';
+  assert.match(contract.checkPage(city('methodist-north-hospital'), bare, real).join('\n'), /American House Bartlett is shown without/);
 });
