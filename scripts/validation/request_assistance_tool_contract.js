@@ -49,7 +49,6 @@ function run(ctx) {
   mustContain(html, 'data-request-assistance-what-happens-next="true"', label);
   mustContain(html, 'id="request-assistance-form"', label);
   mustContain(html, 'action="/api/request-assistance"', label);
-  if (!String(html || '').includes("fetch('/api/request-assistance'")) { console.warn("⚠️ REQUEST ASSISTANCE TOOL WARNING: missing fetch('/api/request-assistance') in " + label); }
   mustContain(html, 'Send a request', label);
   mustContain(html, 'What this tool does', label);
   mustContain(html, 'What happens after submission', label);
@@ -61,7 +60,14 @@ function run(ctx) {
   // Every address the page shows (links, fallback text, the form's submit and
   // error messages) is the one CONTACT_EMAIL; no other address may appear.
   mustContain(html, `mailto:${CONTACT_EMAIL}`, label);
-  mustContain(html, `Please try again later or email ${CONTACT_EMAIL}.`, label);
+  // The send and its sent / not-sent words are one shared script (assets/form-states.js).
+  mustContain(html, 'src="/assets/form-states.js"', label);
+  const senderPath = path.join(path.dirname(path.dirname(fp)), 'assets', 'form-states.js');
+  const senderLabel = path.relative(repoRoot, senderPath);
+  const sender = readText(senderPath);
+  mustContain(sender, "fetch('/api/request-assistance'", senderLabel);
+  mustContain(sender, `var EMAIL = '${CONTACT_EMAIL}';`, senderLabel);
+  mustContain(sender, 'Please try again later or email ', senderLabel);
   // Input placeholders (e.g. "you@yourmail.com") are example text, not an address shown as a contact.
   const shown = html.replace(/\splaceholder="[^"]*"/g, '');
   const otherAddresses = Array.from(new Set((shown.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [])
