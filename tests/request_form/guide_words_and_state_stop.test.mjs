@@ -96,9 +96,11 @@ test('the senior form heading and consent words take the form text colour', () =
 });
 
 // The request page heading sits on a dark panel, and the site colours h1 dark.
-test('the request page heading is white on its dark panel', () => {
-  const rule = read('data/global_pages/request-assistance.json').match(/\.ra-hero h1\{([^}]*)\}/);
-  assert.match(rule[1], /(^|[;\n])\s*color:#fff;/);
+test('the request page headings are white on their dark panel', () => {
+  for (const tag of ['h1', 'h3']) {
+    const rules = Array.from(read('data/global_pages/request-assistance.json').matchAll(new RegExp(`\\.ra-hero ${tag}\\{([^}]*)\\}`, 'g')));
+    assert.ok(rules.some((r) => /(^|[;\n])\s*color:#fff;/.test(r[1])), tag);
+  }
 });
 
 test('pages use the words the form uses, and the neuro offer says a family agrees first', () => {
