@@ -20,7 +20,7 @@ function run() {
   let checked = 0;
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
-    if (!html.includes('Get Matched With a Provider')) continue;
+    if (!html.includes('Send a Request')) continue;
     checked += 1;
     if (!html.includes('button=primary_cta') && !html.includes('button=inline_conversion_cta') && !html.includes('button=next_steps_page_primary') && !html.includes('button=connection_bubble')) {
       failures.push(`${file}: missing button source query param on conversion link`);

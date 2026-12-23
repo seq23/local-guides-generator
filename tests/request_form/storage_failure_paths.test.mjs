@@ -47,7 +47,7 @@ test('Airtable success still sends a notification, marked as a copy',async()=>{
   const before=globalThis.fetch;const calls=[];
   globalThis.fetch=withSiteverify(async(url,init)=>{calls.push({url:String(url),data:JSON.parse(init.body)});return new Response(hostMatches(url, 'airtable.com')?JSON.stringify({records:[{id:'rec-test'}]}):JSON.stringify({id:'test-notice'}),{status:200});});
   try{
-    const request=new Request('https://neuroevalguides.com/api/request-assistance',{method:'POST',headers:{'content-type':'application/json',...GUARD_HEADERS},body:JSON.stringify({provider_type:'ADHD / autism evaluation or therapy provider',service_needed:'evaluation',email:'synthetic@example.test',consent:'yes',vertical_key:'dentistry',page_slug:'/states/SD/'})});
+    const request=new Request('https://neuroevalguides.com/api/request-assistance',{method:'POST',headers:{'content-type':'application/json',...GUARD_HEADERS},body:JSON.stringify({zip:'57101',provider_type:'ADHD / autism evaluation or therapy provider',service_needed:'evaluation',email:'synthetic@example.test',consent:'yes',vertical_key:'dentistry',page_slug:'/states/SD/'})});
     const response=await mod.onRequestPost({request,env:{...GUARD_ENV,AIRTABLE_BASE_ID:'app-test',AIRTABLE_TABLE_NAME:'Leads',AIRTABLE_API_TOKEN:'fake',RESEND_API_KEY:'fake',LEAD_TO:'test@example.test'}});
     assert.equal(response.status,200);assert.deepEqual(await response.json(),{ok:true,storage:'airtable'});
     const fields=calls.find(x=>hostMatches(x.url, 'airtable.com')).data.records[0].fields;

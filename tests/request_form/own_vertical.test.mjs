@@ -141,7 +141,7 @@ async function post(mod, host, body) {
 
 test('a lead with no vertical_key gets the host site; source page fields reach the row', async () => {
   const mod = await loadEndpoint();
-  const r = await post(mod, 'neuroevalguides.com', { email: 'a@example.com', consent: 'on', provider_type: ns.NEURO_PROVIDER_TYPE, service_needed: 'evaluation', vertical_key: '', src: '/states/MA/boston/', page_slug: '/states/MA/boston/', button_source: 'request_page_referrer' });
+  const r = await post(mod, 'neuroevalguides.com', { email: 'a@example.com', consent: 'on', provider_type: ns.NEURO_PROVIDER_TYPE, service_needed: 'evaluation', zip: '02108', vertical_key: '', src: '/states/MA/boston/', page_slug: '/states/MA/boston/', button_source: 'request_page_referrer' });
   assert.equal(r.status, 200);
   assert.equal(r.fields.vertical_key, 'neuro');
   assert.equal(r.fields.provider_type, ns.NEURO_PROVIDER_TYPE);
@@ -149,7 +149,7 @@ test('a lead with no vertical_key gets the host site; source page fields reach t
   assert.equal(r.fields.page_slug, '/states/MA/boston/');
   assert.equal(r.fields.button_source, 'request_page_referrer');
   for (const [host, vk] of [['www.uscisexam.com', 'uscis_medical'], ['thedentistryguides.com', 'dentistry'], ['abc123.local-guides-generator-trt.pages.dev', 'trt'], ['theaccidentguides.com', 'pi']]) {
-    const x = await post(mod, host, { email: 'a@example.com', consent: 'on', provider_type: 'Personal Injury Attorney' });
+    const x = await post(mod, host, { email: 'a@example.com', zip: '78701', consent: 'on', provider_type: 'Personal Injury Attorney' });
     assert.equal(x.fields.vertical_key, vk, host);
   }
   // A bare /request-assistance/ submission on the umbrella site: blanks read "(not tagged)" in the email.
@@ -158,7 +158,7 @@ test('a lead with no vertical_key gets the host site; source page fields reach t
   assert.match(umbrella.mail, /^vertical_key: \(not tagged\)$/m);
   assert.match(umbrella.mail, /^page_slug: \(not tagged\)$/m);
   assert.doesNotMatch(umbrella.mail, /^[a-z_]+: $/m, 'no blank line in the lead email');
-  const explicit = await post(mod, 'neuroevalguides.com', { email: 'a@example.com', consent: 'on', provider_type: ns.NEURO_PROVIDER_TYPE, service_needed: 'both', vertical_key: 'neuro' });
+  const explicit = await post(mod, 'neuroevalguides.com', { email: 'a@example.com', consent: 'on', provider_type: ns.NEURO_PROVIDER_TYPE, service_needed: 'both', zip: '02108', vertical_key: 'neuro' });
   assert.equal(explicit.fields.vertical_key, 'neuro');
 });
 

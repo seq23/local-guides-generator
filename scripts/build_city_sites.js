@@ -1734,7 +1734,7 @@ function buildRequestAssistanceContext(verticalKey, ctx) {
   return { label, labelLower, src, pt, href, nextStepsHref, pageKind, pageSlug, marketSlug, intentType, buttonSource, verticalKey };
 }
 
-// Senior-living families are matched with a community, not "a provider".
+// Senior-living families ask about communities, not "a provider".
 function conversionCopyForContext(pageType, verticalKey, ctx) {
   const copy = conversionCopyForContextBase(pageType, verticalKey, ctx);
   if (!senior.isSeniorLiving(verticalKey) || !copy || typeof copy !== 'object') return copy;
@@ -1763,9 +1763,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'city-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider in ' + escapeHtml(marketShort),
+      heading: 'Send a request about providers in ' + escapeHtml(marketShort),
       body: 'Use the callback path after you review the local framework, directory examples, and FAQs for ' + escapeHtml(marketShort) + '.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1785,9 +1785,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'state-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider in ' + escapeHtml(marketLabel || 'this state'),
+      heading: 'Send a request about providers in ' + escapeHtml(marketLabel || 'this state'),
       body: 'Read the ' + escapeHtml(marketLabel || 'state') + ' city pages first.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1795,9 +1795,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'guides-hub-primary') {
     return {
       eyebrow: 'Use the guides, then act',
-      heading: 'Use the guides, then get matched with a provider',
+      heading: 'Use the guides, then send us a request',
       body: 'When you are ready to move from research to action, send us a request about a ' + escapeHtml(lowerProvider) + '.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'primary'
     };
   }
@@ -1825,9 +1825,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'global-inline') {
     return {
       eyebrow: 'Need help now?',
-      heading: 'Get matched with a provider',
+      heading: 'Send a request',
       body: 'This site is educational first, but you can still use the callback path after you narrow into the right state, city, or guide.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'inline'
     };
   }
@@ -1835,9 +1835,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'guide-primary') {
     return {
       eyebrow: 'Use the guide, then decide',
-      heading: 'Use this guide, then get matched with a provider',
+      heading: 'Use this guide, then send us a request',
       body: 'If this guide answers the basics and you want help finding a ' + escapeHtml(lowerProvider) + ', send us a request.',
-      button: 'Get Matched With a Provider',
+      button: 'Send a Request',
       variant: 'primary'
     };
   }
@@ -1854,9 +1854,9 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
 
   return {
     eyebrow: 'Need help?',
-    heading: 'Get matched with a provider',
+    heading: 'Send a request',
     body: 'Send us a request when you want help finding a provider.',
-    button: 'Get Matched With a Provider',
+    button: 'Send a Request',
     variant: 'inline'
   };
 }
@@ -3815,7 +3815,7 @@ function renderDedicatedNextStepsHubHtml(opts) {
       // why Google left most of them "Crawled - currently not indexed".
       '<div class="grid" data-next-steps-cards="true">' +
         '<div class="card" data-next-steps-card="direct-match">' +
-          '<h3>Get matched with a provider</h3>' +
+          '<h3>Send a request</h3>' +
           '<p class="actions"><a class="button button-primary" data-next-steps-primary="true" href="#request-assistance-form">Jump to the full form</a></p>' +
         (sponsorRouting && sponsorRouting.sponsor_slug ? ('<p class="muted" data-next-steps-sponsor-routing="true">' + escapeHtml(buildSponsorDisclosureLine()) + ' • Routed to ' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'the active sponsor')) + '.</p>' + (getSurfaceAsset(sponsorRouting, 'mid') ? '<p class="next-steps-sponsor-media"><img src="/' + escapeHtml(String(getSurfaceAsset(sponsorRouting, 'mid')).replace(/^data\//,'')) + '" alt="' + escapeHtml(String(sponsorRouting.sponsor_name || sponsorRouting.sponsor_slug || 'Sponsor')) + ' sponsor creative" loading="lazy" decoding="async" /></p>' : '')) : '') +
         '</div>' +
@@ -5781,7 +5781,7 @@ if (route === 'admin') {
         cityLinks: [
           { href: '/faq/', label: 'FAQ', description: 'Clarify definitions and common questions.' },
           { href: '/methodology/', label: 'Methodology', description: 'Editorial and verification boundaries.' },
-          { href: '/request-assistance/', label: 'Get matched with a provider', description: 'Owned callback route after the right guide is clear.' }
+          { href: '/request-assistance/', label: 'Send a request', description: 'Owned callback route after the right guide is clear.' }
         ]
       });
       if (mainHtml.includes('data-citation-summary-type="guides-hub"')) {
@@ -6400,7 +6400,7 @@ function renderCitationSummaryZoneHtml(opts) {
       (keyPoints.length
         ? '<ul data-citation-key-points="true">' + keyPoints.map((k) => '<li>' + k + '</li>').join('') + '</ul>'
         : '<ul class="visually-hidden" data-citation-key-points="true"><li>Use an official verification source when licensing, credentials, or lookup requirements need to be confirmed.</li></ul>') +
-      '<p class="muted" data-citation-routing-links="true">More: <a href="' + escapeHtml(hrefs.guides) + '">guides</a> · <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a> · <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a> · <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
+      '<p class="muted" data-citation-routing-links="true">More: <a href="' + escapeHtml(hrefs.guides) + '">guides</a> · <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a> · <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a> · <a href="' + escapeHtml(hrefs.requestAssistance) + '">send a request</a>.</p>' +
       '</section>'
     );
   }
@@ -6500,7 +6500,7 @@ function renderCitationSummaryZoneHtml(opts) {
       '<li>Each guide covers pricing, trust, red flags, requirements, or next steps for its topic.</li>' +
       '<li>The FAQ and methodology pages explain definitions and how to read this site.</li>' +
       '</ul>' +
-      '<p class="visually-hidden" data-citation-routing-links="true">More help: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">get matched with a provider</a>.</p>' +
+      '<p class="visually-hidden" data-citation-routing-links="true">More help: <a href="' + escapeHtml(hrefs.faq) + '">FAQ</a>, <a href="' + escapeHtml(hrefs.methodology) + '">methodology</a>, and <a href="' + escapeHtml(hrefs.requestAssistance) + '">send a request</a>.</p>' +
       '</section>'
     );
   }

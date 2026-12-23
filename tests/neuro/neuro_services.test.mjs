@@ -184,7 +184,7 @@ async function post(mod, body) {
   }
 }
 
-const base = { email: 'parent@example.com', consent: 'on', vertical_key: 'neuro', market_slug: 'boston-ma' };
+const base = { email: 'parent@example.com', zip: '02108', consent: 'on', vertical_key: 'neuro', market_slug: 'boston-ma' };
 
 test('the callback service choice reaches the lead record and the lead email', async () => {
   const mod = await loadEndpoint();

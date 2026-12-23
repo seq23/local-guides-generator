@@ -286,7 +286,7 @@ function buildSponsorBlocks(sponsor, manifest, cfMapForSlug=null) {
     ctaUrl: sponsor.cta_url,
     website: sponsor.website,
     disclosure: sponsor.disclosure,
-    primaryCtaText: sponsor.primary_cta_text || sponsor.cta_text || 'Get Matched With a Provider',
+    primaryCtaText: sponsor.primary_cta_text || sponsor.cta_text || 'Send a Request',
     callbackCtaText: sponsor.callback_cta_text || 'Start your request',
     nextStepsEnabled: sponsor.next_steps_enabled !== false,
     selfServeEnabled: sponsor.self_serve_enabled !== false,
