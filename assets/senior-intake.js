@@ -190,6 +190,18 @@
       return h('label', { class: 'si-check' }, cb, h('span', null, label));
     }
 
+    // Words shown beside the form, above the boxes.
+    function privacyLink() {
+      return h('a', { href: '/privacy/' }, 'Privacy');
+    }
+    function consentNote() {
+      return h('p', { class: 'si-consent-note' }, h('strong', null, 'Nothing goes to a community until you confirm.'),
+        ' We save your answers so our team can help. Communities may pay us; you never do. ', privacyLink());
+    }
+    function contactCheck() {
+      return check('consent_contact', h('strong', null, 'Memphis Senior Care Homes may call, text or email me about this request.'));
+    }
+
     function honeypot() {
       return h('div', { class: 'si-hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', id: 'si-website' })));
     }
@@ -317,8 +329,8 @@
         shell('How should they reach you?', 'A phone number or an email is enough.', h('div', null,
           field('Your name', name), field('Phone', phone), field('Email', email),
           s.a.who_for === 'myself' ? null : field('Their first name (optional)', senior),
-          check('consent_contact', 'I agree to be contacted by phone, text or email by up to five senior living communities and by Memphis Senior Care Homes about this request.'),
-          check('consent_health', 'I agree to share the care needs I described (care level, memory care, budget and timeline) with those communities.'),
+          consentNote(), contactCheck(),
+          check('consent_health', [h('strong', null, 'After I confirm, share my name, contact details and these care needs with up to five communities that may fit, and they may contact me:'), ' care level, memory care, budget and timing.']),
           honeypot(), err, btn));
       },
       offramp: function () {
@@ -350,7 +362,7 @@
         shell('Here is where to start', why, h('div', null, resourcesList(),
           h('h3', null, 'Want a person to talk it through with you?'),
           field('Your name', name), field('Phone', phone), field('Email', email),
-          check('consent_contact', 'I agree to be contacted by phone, text or email by Memphis Senior Care Homes about this request.'),
+          contactCheck(), h('p', { class: 'si-consent-note' }, privacyLink()),
           honeypot(), err, btn), { noProgress: true });
       },
       offramp_done: function () {
@@ -359,10 +371,10 @@
       thanks: function () {
         var c = s.result && s.result.confirm;
         var msg = c === 'email'
-          ? 'One last step: we sent you an email. Tap "Confirm my request" in it, and then communities that fit will contact you, usually within a day. You can still call any community on the list yourself.'
+          ? 'One last step: we sent you an email. Tap "Confirm my request" in it. After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.'
           : c === 'call'
-            ? 'We will call you to confirm the request is yours, then communities that fit will contact you. You can still call any community on the list yourself.'
-            : 'Communities that fit will contact you, usually within a day. We will check in with you in 30 days to see how it went. You can still call any community on the list yourself.';
+            ? 'We will call you to confirm the request is yours. After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.'
+            : 'After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.';
         shell(c === 'email' ? 'Check your email' : 'Your request is in', msg, h('p', { class: 'si-help' }, 'Reference: ' + ((s.result && s.result.lead_id) || '')), { noBack: true, noProgress: true });
       },
       pro_tier: function () {
@@ -383,7 +395,7 @@
       pro_contact: function () {
         var email = h('input', { type: 'email', autocomplete: 'work email', value: s.a.email || '' });
         var err = h('p', { class: 'si-error', role: 'alert' });
-        var btn = nextBtn('Send to fitting communities', function () {
+        var btn = nextBtn('Send my request', function () {
           set('email', email.value.trim());
           btn.disabled = true;
           post({ kind: 'professional', care_tier: s.a.care_tier, memory_care: s.a.memory_care, payer: s.a.payer, discharge_date: s.a.discharge_date || '', email: s.a.email, consent_contact: !!s.a.consent_contact, consent_health: !!s.a.consent_health, zip: root.getAttribute('data-zip') || '' }, function (res) {
@@ -392,10 +404,10 @@
             else err.textContent = ERRORS[res && res.error] || (res && res.message) || 'Something went wrong. Please try again.';
           });
         });
-        shell('Your work email', 'Communities reply to you. No patient or family details are collected here.', h('div', null,
+        shell('Your work email', 'Communities reply to you. No patient or family names are collected here.', h('div', null,
           field('Work email', email),
-          check('consent_contact', 'I agree to be contacted by up to five senior living communities and by Memphis Senior Care Homes about this placement.'),
-          check('consent_health', 'I have permission to share the care level, memory care need and payer described here.'),
+          consentNote(), contactCheck(),
+          check('consent_health', 'I have permission to share these details, and the family knows communities may contact them.'),
           honeypot(), err, btn));
       }
     };

@@ -28,6 +28,7 @@ const { stateRoute } = require('./state_routes');
  */
 
 const { SERVICE_QUESTION, serviceSelectHtml } = require('./neuro_services');
+const siteLeadForm = require('./site_lead_form');
 const { PI_LISTING_DISCLOSURE } = require('./pi_offer');
 
 // Who pays (her call 27 Nov 2026, "Free for now"): no provider pays to be listed today, so the
@@ -89,7 +90,7 @@ const SITES = {
     h1: 'Hormone therapy for men and women, explained: TRT, menopause and perimenopause HRT, what each one costs, and the labs a clinic should run first.',
     sub: 'Plain answers to the questions people ask before signing up with a TRT, menopause HRT, IV, peptide or hair clinic, with the source behind each one.',
     providersLead: 'Examples, not rankings. Every state and city page lists clinics near you, with the same checklist, whether you are looking into TRT or menopause and perimenopause HRT.',
-    callbackHeading: 'Get a callback from a TRT or menopause HRT clinic in your area.',
+    callbackHeading: 'Ask us about a TRT or menopause HRT clinic in your area.',
     callbackNote: ['Looking for menopause or perimenopause HRT? Choose “Menopause / women\'s HRT clinic” above. Before you book, read', '/guides/hormone-replacement-therapy-near-me/'],
     sources: 'U.S. Food and Drug Administration, Federation of State Medical Boards, Centers for Medicare & Medicaid Services',
     tiles: ['What tests are required before starting TRT?', 'How much does TRT usually cost per month?', 'Can TRT be done via telehealth?', 'Are peptide injections FDA-approved?', 'Are there risks or side effects with TRT?', 'Is TRT covered by insurance?'],
@@ -124,7 +125,7 @@ const SITES = {
       'Does insurance cover ADHD therapy?': '/guides/adhd-therapy-after-an-evaluation/',
       'Therapy, coaching or medication: which comes first for ADHD?': '/guides/adhd-therapy-vs-medication-vs-coaching/'
     },
-    callbackHeading: 'Get a callback from a provider in your area.',
+    callbackHeading: 'Ask us about a provider in your area.',
     serviceChoice: true,
     glance: [
       ['Full evaluation', 'How much does a neuropsychological evaluation usually cost?', '/guides/hospital-vs-private-neuropsych-testing/'],
@@ -441,7 +442,7 @@ function render(ctx) {
             (c.serviceTag ? '<p class="provider-card__service" data-provider-service-tag="' + esc(c.serviceTag) + '">' + esc(c.serviceTag) + '</p>' : '') +
             '<p class="provider-card__meta" data-provider-card-meta="true">' + esc([c.category, [c.city, c.state].filter(Boolean).join(', ')].filter(Boolean).join(' — ')) + '</p>' +
             '<p class="hp-verify provider-card__attributes" data-provider-card-attributes="true" data-provider-verify-line="true">' + esc(cfg.verify) + '</p>' +
-            '<a href="#match" data-provider-callback="true">Request a callback</a>' +
+            '<a href="#match" data-provider-callback="true">Send us a request</a>' +
           '</article>').join('') +
           '</div>' +
         '</div>' +
@@ -486,24 +487,24 @@ function render(ctx) {
     out.push(
       '<section class="section hp-band" id="match" data-home-callback="true" data-connection-bubble="true">' +
         '<div class="hp-wrap">' +
-          '<h2>' + esc(cfg.callbackHeading || ('Get a callback from ' + (/^[aeiou]/i.test(cfg.providerNoun) ? 'an ' : 'a ') + cfg.providerNoun + ' in your area.')) + '</h2>' +
-          '<p class="hp-band-note">One short request. We pass it to a provider near you. We never ask for case details here.</p>' +
+          '<h2>' + esc(cfg.callbackHeading || ('Ask us about ' + (/^[aeiou]/i.test(cfg.providerNoun) ? 'an ' : 'a ') + cfg.providerNoun + ' in your area.')) + '</h2>' +
+          '<p class="hp-band-note" data-request-note="true">Your request is saved and read by our team. We ask you before we give your details to a provider. Please don\'t include medical or case details. <a href="/privacy/">Privacy</a></p>' +
           (cfg.callbackNote ? '<p class="hp-band-note" data-home-womens-hrt="true">' + esc(cfg.callbackNote[0]) + ' <a href="' + esc(check(cfg.callbackNote[1])) + '">' + esc(titleOf(cfg.callbackNote[1])) + '</a>.</p>' : '') +
           '<form id="home-callback-form" class="hp-form" method="post" action="/api/request-assistance" data-home-callback-form="true">' +
             (cfg.serviceChoice ? '<label data-neuro-service-field="true"><span>' + esc(SERVICE_QUESTION) + '</span>' + serviceSelectHtml() + '</label>' : '') +
             '<label><span>' + (cfg.serviceChoice ? 'Provider type' : 'What do you need?') + '</span><select name="provider_type" required>' + options + '</select></label>' +
             '<label><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@yourmail.com" /></label>' +
-            '<label><span>ZIP (optional)</span><input name="zip" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" placeholder="ZIP" /></label>' +
+            '<label><span>' + (siteLeadForm.zipRequired(vk) ? 'ZIP' : 'ZIP (optional)') + '</span><input name="zip"' + (siteLeadForm.zipRequired(vk) ? ' required' : '') + ' inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" placeholder="ZIP" /></label>' +
             Object.entries(hidden).map(([k, v]) => '<input type="hidden" name="' + k + '" value="' + esc(v) + '" />').join('') +
             '<input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
-            '<label class="hp-consent"><input name="consent" type="checkbox" required /><span>I consent to be contacted by a provider regarding this request. I understand this site is educational only and does not provide professional advice.</span></label>' +
+            '<label class="hp-consent"><input name="consent" type="checkbox" required /><span><strong>Email or call me about this request.</strong> I understand this site gives general information, not medical or legal advice.</span></label>' +
             '<button type="submit" class="hp-btn hp-btn--light">Request a callback</button>' +
             '<span class="hp-status" role="status" aria-live="polite"></span>' +
           '</form>' +
           '<p class="hp-band-note" data-home-neutrality="true">' + esc(cfg.neutrality || NEUTRALITY) + ' Prefer the full form? <a href="/request-assistance/?' + 'pt=' + encodeURIComponent(pt) + '&amp;src=%2F&amp;intent=direct_match&amp;button=home_callback_band&amp;vertical=' + encodeURIComponent(ctx.verticalParam) + '&amp;page_kind=global&amp;page_slug=home">Use the request page</a>.</p>' +
         '</div>' +
       '</section>' +
-      '<script>(function(){var f=document.querySelector(\'[data-home-callback-form="true"]\');if(!f||!window.fetch)return;var s=f.querySelector(".hp-status"),b=f.querySelector("button");f.addEventListener("submit",function(e){e.preventDefault();if(s)s.textContent="";if(b)b.disabled=true;var p={};new FormData(f).forEach(function(v,k){p[k]=String(v||"")});fetch("/api/request-assistance",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(p)}).then(function(r){if(!r.ok)throw new Error("x");if(s)s.textContent="Submitted. If a provider is active for this category, they may contact you. If you do not hear back, email hello@theindustryguides.com.";f.reset()}).catch(function(){if(s)s.textContent="Could not submit right now. Please try again later or email hello@theindustryguides.com."}).then(function(){if(b)b.disabled=false})})})();</script>'
+      '<script>(function(){var f=document.querySelector(\'[data-home-callback-form="true"]\');if(!f||!window.fetch)return;var s=f.querySelector(".hp-status"),b=f.querySelector("button");f.addEventListener("submit",function(e){e.preventDefault();if(s)s.textContent="";if(b)b.disabled=true;var p={};new FormData(f).forEach(function(v,k){p[k]=String(v||"")});fetch("/api/request-assistance",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(p)}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){var e=new Error("x");e.show=j&&j.message;throw e});if(s)s.textContent="We have your request. A person will read it. To delete it, email hello@theindustryguides.com.";f.reset()}).catch(function(e){if(s)s.textContent=(e&&e.show)||"Could not submit right now. Please try again later or email hello@theindustryguides.com."}).then(function(){if(b)b.disabled=false})})})();</script>'
     );
   }
 
