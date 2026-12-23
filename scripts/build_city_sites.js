@@ -21,6 +21,7 @@
  */
 
 const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
+const { faqAnswerHtml } = require("./lib/faq_answer");
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -2885,7 +2886,7 @@ function ensureMinFaqItems(items, minCount, opts) {
   const seenQ = new Set();
   const seenA = new Set();
 
-  const pushIfUnique = (q, a) => {
+  const pushIfUnique = (q, a, list) => {
     const qq = String(q || "").trim();
     const aa = String(a || "").trim();
     if (!qq || !aa) return;
@@ -2894,25 +2895,25 @@ function ensureMinFaqItems(items, minCount, opts) {
     if (seenQ.has(kq) || seenA.has(ka)) return;
     seenQ.add(kq);
     seenA.add(ka);
-    out.push({ q: qq, a: aa });
+    out.push(list ? { q: qq, a: aa, list } : { q: qq, a: aa });
   };
 
   // Keep order, de-dupe
   for (const item of (items || [])) {
     if (!item) continue;
-    pushIfUnique(item.q, item.a);
+    pushIfUnique(item.q, item.a, item.list);
   }
 
   // Apply city tokens at the end (for city FAQs)
   if (kind === "city" && city) {
-    return out.map((x) => ({ q: applyCityTokens(String(x.q), city), a: applyCityTokens(String(x.a), city) }));
+    return out.map((x) => ({ ...x, q: applyCityTokens(String(x.q), city), a: applyCityTokens(String(x.a), city) }));
   }
   return out;
 }
 
 function getGlobalFaqItems(pageSet) {
   const items = pageSet && pageSet.faq && Array.isArray(pageSet.faq.global) ? pageSet.faq.global : [];
-  const clean = items.map((x) => ({ q: String(x.q || ""), a: String(x.a || "") })).filter((x) => x.q && x.a);
+  const clean = items.map((x) => ({ q: String(x.q || ""), a: String(x.a || ""), list: x.list })).filter((x) => x.q && x.a);
   // HARD LAW: 10–12 only
   return ensureMinFaqItems(clean, 10, { kind: "global" }).slice(0, 12);
 }
@@ -2988,7 +2989,8 @@ function getCityFaqItems(pageSet, city) {
   const clean = items
     .map((x) => ({
       q: applyCityTokens(String(x.q || ""), city),
-      a: applyCityTokens(String(x.a || ""), city)
+      a: applyCityTokens(String(x.a || ""), city),
+      list: x.list
     }))
     .filter((x) => x.q && x.a);
   // senior-living: the page's own fact-bearing question leads (nearest community,
@@ -3010,7 +3012,7 @@ function renderFaqCardsHtml(items) {
     return `
 <details class="faq-item">
   <summary>${escapeHtml(q)}</summary>
-  <div class="faq-answer"><p>${escapeHtml(a)}</p></div>
+  <div class="faq-answer">${faqAnswerHtml(a, item.list, escapeHtml)}</div>
 </details>`.trim();
   }).join("\n");
 }

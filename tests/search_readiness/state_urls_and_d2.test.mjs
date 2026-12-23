@@ -119,3 +119,44 @@ test('next-steps: the three paths are a list, and a local answer stays one parag
   const local = renderNextStepsAnswerHtml(true, 'Atlanta, GA', 'In Atlanta, GA, two providers are listed.');
   assert.equal(local, '<p data-next-steps-answer="true" data-citation-summary-answer="true">In Atlanta, GA, two providers are listed.</p>');
 });
+
+test('the oral surgery guide lists its imaging types, sedation levels and second-opinion triggers', () => {
+  const html = require('../../data/page_sets/examples/dentistry_global_pages/guides_oral-surgery.json').main_html;
+  for (const id of ['imaging-and-diagnosis', 'sedation-planning', 'second-opinion']) {
+    const section = html.split(`<h2 id="${id}">`)[1]?.split("<h2")[0];
+    assert.match(section ?? "", /<ul>\s*<li>[\s\S]*<\/li>\s*<\/ul>/, `${id}: the comparison is a list, not running prose`);
+  }
+});
+
+test('ranked roads and shortage counties are lists, not one running sentence', () => {
+  const facts = require('../../scripts/lib/city_local_facts.js');
+  const houston = require('../../data/page_sets/examples/cities_pi_v1.json').find((c) => c.slug === 'houston-tx');
+  const pages_ = [
+    [facts.forCity('pi', houston).html, 'data-city-fars-roads'],
+    [facts.piState('CO', 'Colorado', new Set()).html, 'data-state-fars-roads'],
+    [facts.piState('CO', 'Colorado', new Set()).html, 'data-state-fars-prior'],
+    [facts.forState('dentistry', 'CA', 'California', []).html, 'data-state-hpsa-counties'],
+  ];
+  for (const [html, attr] of pages_) {
+    assert.match(html, new RegExp(`<div ${attr}="true"><p>[^<]+:</p><ul><li>[^<]+</li><li>`), attr);
+  }
+});
+
+test('a PI city FAQ that names several things lists them, in the same words as its answer', () => {
+  const faq = require('../../data/page_sets/examples/pi_v1.json').faq.city.filter((x) => x.list);
+  assert.equal(faq.length, 2);
+  for (const item of faq) assert.ok(item.a.endsWith(item.list.join(' ')), item.a);
+  const { faqAnswerHtml: render } = require('../../scripts/lib/faq_answer.js');
+  const faqAnswerHtml = (a, list) => render(a, list, (x) => x);
+  assert.match(faqAnswerHtml(faq[0].a, faq[0].list), /^<p>Compare<\/p><ul><li>written fee terms,<\/li>/);
+  assert.equal(faqAnswerHtml('One short answer.', undefined), '<p>One short answer.</p>');
+  // The list has to reach the card: run the generator's own FAQ functions.
+  const built = fs.readFileSync(new URL('../../scripts/build_city_sites.js', import.meta.url), 'utf8');
+  const cut = (from, to) => built.slice(built.indexOf(from), built.indexOf(to));
+  const getCityFaqItems = new Function('applyCityTokens', 'cityLocalFacts', 'senior',
+    cut('function ensureMinFaqItems', 'function getGlobalFaqItems') +
+    cut('const CITY_FAQ_GENERIC_WITH_LOCAL', 'function renderFaqCardsHtml') + 'return getCityFaqItems;',
+  )((x) => x, { forCity: () => null }, { isSeniorLiving: () => false });
+  const cards = getCityFaqItems(require('../../data/page_sets/examples/pi_v1.json'), {});
+  assert.deepEqual(cards.find((x) => x.a.startsWith('Compare written'))?.list, faq[0].list);
+});
