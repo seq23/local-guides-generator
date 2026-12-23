@@ -17,6 +17,9 @@ const DIST = path.join(ROOT, 'dist');
 // MAX_AGE_DAYS the pages would be presenting last year as current, and it fails.
 const WARN_AGE_DAYS = 180;
 const MAX_AGE_DAYS = 270;
+// Federal warnings change monthly: the CMS file date on each nursing home.
+const CMS_WARN_AGE_DAYS = 90;
+const CMS_MAX_AGE_DAYS = 150;
 const ITEM_GROUPS = ['communities', 'adult_day', 'nursing_homes'];
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -68,6 +71,25 @@ function checkData(facts, repo, now = Date.now()) {
   for (const [name, m] of Object.entries(facts.medicaid || {})) needSource(`medicaid ${name}`, m.source);
   needSource('prices', facts.prices && facts.prices.source);
 
+  // A nursing home's warnings are keyed by its CMS number. null is "not checked";
+  // a missing field or a value we do not know how to say stops the build. CMS
+  // posts this file monthly, so it goes stale sooner than the rest.
+  const ccns = new Set();
+  for (const n of facts.nursing_homes || []) {
+    const where = `nursing home ${n.id}`;
+    if (!/^[0-9A-Z]{6}$/.test(String(n.ccn || ''))) problems.push(`${where}: no CMS number`);
+    else if (ccns.has(n.ccn)) problems.push(`${where}: CMS number ${n.ccn} is used twice`);
+    ccns.add(n.ccn);
+    if (![null, '', 'SFF', 'SFF Candidate'].includes(n.sff)) problems.push(`${where}: Special Focus status ${JSON.stringify(n.sff)} is not one we can say`);
+    if (![null, 'Y', 'N'].includes(n.abuse_icon)) problems.push(`${where}: abuse icon ${JSON.stringify(n.abuse_icon)} is not Y, N or not checked`);
+    if (!localFacts.longDate(n.cms_date)) problems.push(`${where}: no CMS file date`);
+    else {
+      const age = ageDays(n.cms_date, now);
+      if (age > CMS_MAX_AGE_DAYS) problems.push(`${where}: CMS file of ${n.cms_date} is ${age} days old (limit ${CMS_MAX_AGE_DAYS})`);
+      else if (age > CMS_WARN_AGE_DAYS) warnings.push(`${where}: CMS file of ${n.cms_date} is ${age} days old; reread before ${CMS_MAX_AGE_DAYS}`);
+    }
+  }
+
   // Every page in the set has an entry, and every entry points at real rows.
   const ids = Object.fromEntries([...ITEM_GROUPS, 'hospitals'].map((g) => [g, new Set((facts[g] || []).map((r) => r.id))]));
   for (const city of repo.cities) {
@@ -112,6 +134,40 @@ function wrongMedians(html, median) {
   return [...text.matchAll(re)].map((m) => Number(m[1].replace(/,/g, ''))).filter((n) => n !== median);
 }
 
+// A nursing home with a federal warning (or one we could not check) is never
+// named on any page without it: its name may appear only inside its own list
+// row, marked with its CMS number, and that row says what the data says.
+function checkWarnings(label, html, facts) {
+  const problems = [];
+  const bad = (why) => problems.push(`${label}: ${why}`);
+  const plain = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#x27;|&apos;/g, "'").replace(/\s+/g, ' ').toLowerCase();
+  const byCcn = new Map(facts.nursing_homes.map((n) => [n.ccn, n]));
+  const rest = html.replace(/<li data-ccn="([^"]*)">([\s\S]*?)<\/li>/g, (whole, ccn, body) => {
+    const n = byCcn.get(ccn);
+    if (!n) { bad(`a row carries CMS number "${ccn}", which is not in the data`); return ' '; }
+    const row = plain(body);
+    const has = (words) => row.includes(words.toLowerCase());
+    if (!has('<strong>' + n.name + '</strong>')) bad(`the row for CMS number ${ccn} does not name ${n.name}`);
+    if (!has('/care-compare/details/nursing-home/' + ccn + '/')) bad(`${n.name}: no Care Compare link`);
+    const sff = n.sff === 'SFF' || n.sff === 'SFF Candidate';
+    const candidate = n.sff === 'SFF Candidate';
+    if (sff !== has('Special Focus Facility')) bad(`${n.name}: the Special Focus warning does not match the data`);
+    if (sff && candidate !== has('Special Focus Facility candidate')) bad(`${n.name}: candidate and Special Focus Facility are mixed up`);
+    if ((n.abuse_icon === 'Y') !== has('marks this home with its abuse icon')) bad(`${n.name}: the abuse icon warning does not match the data`);
+    const unread = !(sff || n.sff === '') || !['Y', 'N'].includes(n.abuse_icon);
+    if (unread !== has('Not checked')) bad(`${n.name}: a field we could not read must say "Not checked", and only then`);
+    if ((!unread && !sff && n.abuse_icon === 'N') !== has('No Special Focus or abuse flag')) bad(`${n.name}: "no flag" does not match the data`);
+    if (!unread && !has('CMS file of ' + localFacts.longDate(n.cms_date))) bad(`${n.name}: the CMS file date is missing`);
+    return ' ';
+  });
+  const outside = plain(rest) + ' ' + plain(textOf(rest, { skip: [], sep: '' }));
+  for (const n of facts.nursing_homes) {
+    if (n.sff === '' && n.abuse_icon === 'N') continue;
+    if (outside.includes(plain(n.name))) bad(`${n.name} is named without its federal warnings`);
+  }
+  return problems;
+}
+
 function checkPage(city, html, facts) {
   const problems = [];
   const bad = (why) => problems.push(`${city.slug}: ${why}`);
@@ -120,6 +176,7 @@ function checkPage(city, html, facts) {
   const block = html.slice(html.indexOf('data-senior-facts="true"'));
   const section = block.slice(0, block.indexOf('</section>'));
   if (!section.includes('data-fact-source="true"')) bad('local facts carry no source line');
+  if (!section.includes('data-unknown="true"')) bad('local facts do not say what we do not know');
   if (!section.includes(localFacts.longDate(facts.read))) bad('local facts carry no read date');
   // The licence status note sits above the first list and needs its own source.
   const head = section.split('<h3>')[0];
@@ -166,6 +223,7 @@ function main() {
   const built = /senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsSync(path.join(DIST, 'index.html'));
   if (process.argv.includes('--built') && !built) fail(['--built was asked and dist/ does not hold the senior pack']);
   let pages = 0;
+  let read = 0;
   if (built) {
     for (const city of repo.cities) {
       const file = path.join(DIST, city.slug, 'index.html');
@@ -173,11 +231,17 @@ function main() {
       problems.push(...checkPage(city, fs.readFileSync(file, 'utf8'), facts));
       pages += 1;
     }
+    // Every page the site serves, not only the town and hospital ones.
+    for (const rel of fs.readdirSync(DIST, { recursive: true })) {
+      if (!String(rel).endsWith('.html')) continue;
+      problems.push(...checkWarnings(String(rel), fs.readFileSync(path.join(DIST, String(rel)), 'utf8'), facts));
+      read += 1;
+    }
   }
   warnings.slice(0, 10).forEach((w) => console.warn('⚠️  ' + w));
   if (problems.length) fail(problems);
-  console.log(`✅ SENIOR LOCAL FACTS CONTRACT PASS (${facts.communities.length} communities, ${facts.hospitals.length} hospitals, ${Object.keys(facts.pages).length} page entries${pages ? `; ${pages} built pages read` : ''})`);
+  console.log(`✅ SENIOR LOCAL FACTS CONTRACT PASS (${facts.communities.length} communities, ${facts.hospitals.length} hospitals, ${Object.keys(facts.pages).length} page entries${pages ? `; ${pages} town and hospital pages, ${read} pages read for nursing warnings` : ''})`);
 }
 
-module.exports = { checkData, checkPage, loadRepo, wrongMedians, MAX_AGE_DAYS };
+module.exports = { checkData, checkPage, checkWarnings, loadRepo, wrongMedians, MAX_AGE_DAYS };
 if (require.main === module) main();

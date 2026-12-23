@@ -39,6 +39,10 @@ function look(width) {
     if (!/read \d{1,2} [A-Z][a-z]+ \d{4}/i.test(facts.innerText)) out.push('local facts show no read date');
     if (!facts.querySelector('a[href^="https://"]')) out.push('local facts link no source');
   }
+  for (const warning of document.querySelectorAll('[data-cms-warning]')) {
+    const boxes = [...warning.getClientRects()];
+    if (!shown(warning) || boxes.some((r) => r.left < -1 || r.right > width + 1)) { out.push('a federal warning is hidden or cut off'); break; }
+  }
   const form = document.querySelector('form#senior-intake');
   if (!shown(form)) out.push('no visible request form');
   else if (form.closest('[hidden],[inert],[aria-hidden="true"]')) out.push('the request form is hidden or inert');
@@ -88,6 +92,9 @@ test('the walk reports each fault it looks for, and nothing on a sound page', as
   assert.deepEqual(await see(facts + `<div inert>${form}</div>`), ['the request form is hidden or inert']);
   assert.deepEqual(await see(facts + form + '<details class="fanout-query-cluster"></details>'), ['a search-phrase list is still on the page']);
   assert.match((await see(facts + form + '<div style="width:400px">wide</div>'))[0], /^the page scrolls sideways/);
+  const long = '<strong data-cms-warning="flag">Federal warning: a line long enough that it cannot fit across a phone when it may not wrap</strong>';
+  assert.deepEqual(await see(facts + form + `<div>${long}</div>`), []);
+  assert.deepEqual(await see(facts + form + `<div style="overflow:hidden;white-space:nowrap">${long}</div>`), ['a federal warning is hidden or cut off']);
   await context.close();
 });
 

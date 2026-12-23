@@ -113,3 +113,103 @@ test('the built-page check catches a page that drops the facts, a source, the fo
   const bare = north.replaceAll('Licensed - On Probation', 'Licensed') + '<strong>American House Bartlett</strong>';
   assert.match(contract.checkPage(city('methodist-north-hospital'), bare, real).join('\n'), /American House Bartlett is shown without/);
 });
+
+// Federal warnings. Every nursing home the site names carries what CMS records
+// about it, and a field we could not read is never shown as "no warnings".
+const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;'), titleCaseName: String };
+const warningFor = (n) => localFacts.cmsWarningHtml(n, helpers);
+const flagged = (n) => n.sff === 'SFF' || n.sff === 'SFF Candidate' || n.abuse_icon === 'Y';
+const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+
+test('every nursing home in the data shows its own CMS warnings, with the date and a Care Compare link', () => {
+  for (const n of real.nursing_homes) {
+    const w = warningFor(n);
+    assert.ok(w.includes(`https://www.medicare.gov/care-compare/details/nursing-home/${n.ccn}/`), n.name);
+    assert.ok(w.includes(`CMS file of ${localFacts.longDate(n.cms_date)}`), n.name);
+    assert.equal(/data-cms-warning="flag">Federal warning:/.test(w), flagged(n), n.name);
+    assert.equal(/Special Focus Facility candidate/.test(w), n.sff === 'SFF Candidate', n.name);
+    assert.equal(/abuse icon\. Inspectors cited it/.test(w), n.abuse_icon === 'Y', n.name);
+    assert.equal(/No Special Focus or abuse flag/.test(w), !flagged(n), n.name);
+  }
+  // Read off the CMS file of 1 November 2026 by CMS number. A newer file replaces this list.
+  if (real.nursing_homes.every((n) => n.cms_date === '2026-11-01')) {
+    assert.deepEqual(real.nursing_homes.filter(flagged).map((n) => n.ccn).sort(), ['045217', '445220', '445283', '445331', '445522']);
+  }
+});
+
+test('a CMS field we could not read says "Not checked", never "no flag"', () => {
+  const clean = real.nursing_homes.find((n) => !flagged(n));
+  for (const change of [{ sff: undefined }, { sff: null }, { sff: 'Yes' }, { abuse_icon: null }, { abuse_icon: undefined }, { cms_date: undefined }]) {
+    const w = warningFor({ ...clean, ...change });
+    assert.match(w, /data-cms-warning="unknown">Not checked: we could not read/, JSON.stringify(change));
+    assert.doesNotMatch(w, /No Special Focus or abuse flag/, JSON.stringify(change));
+  }
+});
+
+test('on every page each named home carries its warnings, and the list is not offered as a recommendation', () => {
+  let rows = 0;
+  for (const c of repo.cities) {
+    const html = page(c.slug);
+    assert.deepEqual(contract.checkWarnings(c.slug, html, real), [], c.slug);
+    if (!html.includes('data-facts-list="nursing"')) continue;
+    rows += html.split('<li data-ccn=').length - 1;
+    assert.match(html, /nearest first by straight-line distance\. That is why they are listed: it is not a recommendation\./, c.slug);
+  }
+  assert.ok(rows > 0);
+});
+
+test('the warning check catches a dropped warning, a wrong one, and a home named without them', () => {
+  const html = page('bartlett-tn');
+  const home = real.nursing_homes.find((n) => n.ccn === '445220');
+  const clean = real.nursing_homes.find((n) => !flagged(n) && html.includes(`data-ccn="${n.ccn}"`));
+  const why = (bad) => contract.checkWarnings('x', bad, real).join('\n');
+  assert.ok(html.includes('data-ccn="445220"'));
+  assert.match(why(html.replace(/<strong data-cms-warning="flag">[\s\S]*?<\/strong>/, '')), /Special Focus warning does not match/);
+  assert.match(why(html.replace(`<li data-ccn="${clean.ccn}">`, `<li data-ccn="${clean.ccn}">Federal warning: CMS marks this home with its abuse icon. `)), /abuse icon warning does not match/);
+  assert.match(why(html + `<p>Also try ${home.name.replace(/&/g, '&amp;')}.</p>`), /is named without its federal warnings/);
+  assert.match(why(html.replace('/care-compare/details/nursing-home/445220/', '/care-compare/')), /no Care Compare link/);
+});
+
+test('the data check refuses a home with no CMS number, an unknown value or an old CMS file', () => {
+  const flag = (f) => f.nursing_homes.find((n) => n.ccn === '445220');
+  assert.match(problemsFor((f) => { delete flag(f).ccn; }), /CMS number/);
+  assert.match(problemsFor((f) => { flag(f).sff = 'Maybe'; }), /Special Focus/);
+  assert.match(problemsFor((f) => { delete flag(f).abuse_icon; }), /abuse icon/);
+  assert.match(problemsFor((f) => { delete flag(f).cms_date; }), /CMS file date/);
+  assert.match(problemsFor((f) => { flag(f).cms_date = '2026-01-01'; }), /CMS file/);
+});
+
+test('every facts block says we do not know who has a room or what each charges', () => {
+  for (const c of repo.cities) {
+    const lines = page(c.slug).match(/data-unknown="true">We do not know who has a room today or what each community( or nursing home)? charges\. Ask about both when you call\./g);
+    assert.equal(lines && lines.length, 1, c.slug);
+  }
+  const good = '<form id="senior-intake"></form>' + page('bartlett-tn');
+  assert.match(contract.checkPage(city('bartlett-tn'), good.replace('data-unknown="true"', ''), real).join('\n'), /room|unknown/i);
+});
+
+test('American House Bartlett is never put forward without its probation', () => {
+  const bare = /American House Bartlett(?! \(Tennessee lists its licence as)/i;
+  let seen = 0;
+  for (const c of repo.cities) {
+    const list = page(c.slug).match(/<p><strong>Closest licensed communities:<\/strong>[\s\S]*?<\/p>/)?.[0] || '';
+    const next = lib.nextStepsLocalHtml(c);
+    const steps = next.match(/<ol data-next-steps-steps="true">[\s\S]*?<\/ol>/)?.[0] || '';
+    for (const part of [lib.cityIntroHtml(c), lib.nextStepsLead(c), lib.nextStepsAnswerLead(c), list, steps]) {
+      if (/American House Bartlett/i.test(part)) seen += 1;
+      assert.doesNotMatch(visible(part), bare, c.slug);
+    }
+    for (const row of next.match(/<tr>[\s\S]*?<\/tr>/g) || []) {
+      if (/American House Bartlett/i.test(row)) assert.match(row, /State status: Licensed - On Probation/, c.slug);
+    }
+  }
+  assert.ok(seen >= 5, `American House Bartlett seen ${seen} times`);
+});
+
+test('the price and VA support links go to a page that shows the figure or number', () => {
+  const pdf = real.sources.carescout.url;
+  assert.match(pdf, /\.pdf$/);
+  assert.ok(page('bartlett-tn').includes(`href="${pdf}"`));
+  assert.ok(require('../../data/page_sets/examples/senior_living_global_pages/guides_how-to-choose-a-senior-care-home-memphis.json').main_html.includes(pdf));
+  assert.match(page('memphis-va-medical-center'), /href="https:\/\/www\.caregiver\.va\.gov\/"[^>]*>VA Caregiver Support<\/a>, read/);
+});
