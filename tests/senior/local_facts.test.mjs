@@ -185,7 +185,7 @@ test('every facts block says we do not know who has a room or what each charges'
     assert.equal(lines && lines.length, 1, c.slug);
   }
   const good = '<form id="senior-intake"></form>' + page('bartlett-tn');
-  assert.match(contract.checkPage(city('bartlett-tn'), good.replace('data-unknown="true"', ''), real).join('\n'), /room|unknown/i);
+  assert.match(contract.checkPage(city('bartlett-tn'), good.replace('data-unknown="true"', ''), real).join('\n'), /do not say what we do not know/);
 });
 
 test('American House Bartlett is never put forward without its probation', () => {
