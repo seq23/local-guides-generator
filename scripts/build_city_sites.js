@@ -96,7 +96,7 @@ const CITY_CONTENT_DIR = path.join(DATA_DIR, "city_content");
 const templateText = require("./lib/template_text");
 const cityLocalFacts = require("./lib/city_local_facts");
 const { linkNamedSources } = require("./lib/guide_source_links");
-const { textOf, removeElements } = require("./lib/html_text");
+const { textOf, removeElements, elementRanges } = require("./lib/html_text");
 const PI_STATE_ATTORNEY_SELECTION_DEFAULTS_PATH = path.join(DATA_DIR, "pi_state_attorney_selection_defaults.json");
 const PI_CITY_ATTORNEY_SELECTION_OVERRIDES_PATH = path.join(DATA_DIR, "pi_city_attorney_selection_overrides.json");
 const US_STATES_PATH = path.join(DATA_DIR, "us_states.json");
@@ -4809,8 +4809,9 @@ function reorderMainSections(html, mode) {
   // December 2026). Code scripts left between blocks are re-seated after
   // </main>, where they run the same and are not page content
   // (lib/lastmod_ledger.js). Data blocks (ld+json) are left as they were.
-  const looseScripts = (mainInner.replace(blockRe, '').match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [])
-    .filter((tag) => !/^<script\b[^>]*\btype=["']application\//i.test(tag))
+  const between = mainInner.replace(blockRe, '');
+  const looseScripts = elementRanges(between, (name, a) => name === 'script' && !/^application\//i.test(a.type || ''))
+    .map(([start, end]) => between.slice(start, end))
     .join('\n');
 
   const used = new Set();

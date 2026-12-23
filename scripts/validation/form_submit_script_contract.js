@@ -17,6 +17,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { removeElements, scriptBodies } = require('../lib/html_text');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const distRoot = process.env.LKG_DIST_DIR ? path.resolve(process.env.LKG_DIST_DIR) : path.join(repoRoot, 'dist');
@@ -36,15 +37,14 @@ function attrs(tag) {
 
 /** Problems on one built page, and how many lead forms it carries. */
 function checkPage(html, { hasFile, apiNames }) {
-  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const clean = removeElements(html, [], '', { comments: true });
   const sources = [];
   const inline = [];
-  const markup = clean.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (_, a, body) => {
-    const at = attrs(`<script ${a}>`);
-    if (at.src) sources.push(at.src.split('?')[0]);
-    else if (!at.type || /javascript|module/i.test(at.type)) inline.push(body);
-    return '';
-  });
+  for (const { attribs, text } of scriptBodies(clean)) {
+    if (attribs.src) sources.push(attribs.src.split('?')[0]);
+    else if (!attribs.type || /javascript|module/i.test(attribs.type)) inline.push(text);
+  }
+  const markup = removeElements(clean, 'script');
   const problems = [];
   let leadForms = 0;
   for (const src of sources) {
