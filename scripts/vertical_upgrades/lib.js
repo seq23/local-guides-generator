@@ -95,8 +95,7 @@ function profileConfig(vertical) {
             `If the office jumps from imaging to financing without slowing down to explain urgency, alternatives, and long-term maintenance, ask more questions before saying yes.`
           ]),
           sectionHtml('next-steps', 'What to do next', [
-            `Use this page as a checklist for the next consultation. Bring your imaging, ask the questions above, and compare whether the explanation feels more specific and calmer after the visit.`,
-            `City pages and provider pages should route readers here when they need cost context, red-flag filtering, or a specialist-versus-generalist decision.`
+            `Use this page as a checklist for the next consultation. Bring your imaging, ask the questions above, and compare whether the explanation feels more specific and calmer after the visit.`
           ])
         ].join('');
       }
@@ -251,11 +250,11 @@ function profileConfig(vertical) {
         const desc = escapeHtml(description || `${title} should help a person understand timing, evidence, and what practical mistake to avoid next.`);
         return [
           sectionHtml('definition', 'Quick answer', [
-            `${safeTitle} should function as calm decision support. The page should help a reader understand what matters, what does not, and what to do next without hype or ambulance-chasing tone.`,
+            `${safeTitle} should function as calm decision support. What helps is knowing what matters, what does not, and what to do next, without hype or pressure.`,
             `${desc}`
           ]),
           sectionHtml('when-to-call', 'When to call a lawyer and when to handle health first', [
-            `PI pages should be explicit that medical safety comes first when emergency care or urgent evaluation is needed. Legal help becomes useful when evidence, liability, insurer contact, documentation, or case-type complexity starts to matter.`,
+            `Medical safety comes first when emergency care or urgent evaluation is needed. Legal help becomes useful when evidence, liability, insurer contact, documentation, or case-type complexity starts to matter.`,
             `That timing guidance is what separates a serious decision page from a generic legal article.`
           ]),
           sectionHtml('cost', 'Fees, costs, and what people misunderstand', [
@@ -263,7 +262,7 @@ function profileConfig(vertical) {
             `If a page only pushes urgency and never explains fee structure or tradeoffs, trust drops fast.`
           ]),
           sectionHtml('evidence', 'Evidence, timing, and documentation', [
-            `Documentation matters because evidence gets weaker as memories fade, vehicles are repaired, scene conditions change, and insurer narratives harden. The page should tell a reader what to preserve and why.`
+            `Documentation matters because evidence gets weaker as memories fade, vehicles are repaired, scene conditions change, and insurer narratives harden. Know what to preserve and why.`
           ], [
             'Preserve photos, witness information, records, bills, and timelines.',
             'Track symptoms and treatment changes in a dated, factual way.',
@@ -278,7 +277,7 @@ function profileConfig(vertical) {
             'What would make a good lawyer say this is not the right case for them?'
           ]),
           sectionHtml('red-flags', 'Red flags and trust checks', [
-            `PI trust depends on tone and specificity. The page should help a reader avoid high-pressure intake framing, vague fee explanations, unrealistic value promises, or instructions that put marketing ahead of medical care and documentation.`,
+            `PI trust depends on tone and specificity. Watch for high-pressure intake calls, vague fee explanations, unrealistic value promises, or instructions that put marketing ahead of medical care and documentation.`,
             `If the content sounds more excited about signing than about helping the reader make a careful decision, the tone is wrong.`
           ]),
           sectionHtml('next-steps', 'What to do next', [

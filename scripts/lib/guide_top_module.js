@@ -50,7 +50,6 @@ function renderGuideTopModule(route, contractEntry, enhancement, pageHtml) {
   const mistake = escapeHtml((enhancement && enhancement.mistake) || 'Do not rely on a vague summary when the real decision turns on a few practical checks.');
   const good = escapeHtml((enhancement && enhancement.good) || 'A strong page should make the decision path, the tradeoffs, and the next questions easy to see.');
   const ask = escapeHtml((enhancement && enhancement.ask) || 'What is the best next question, comparison, or document check before I commit?');
-  const intent = escapeHtml(contractEntry.exact_opening_intent || '');
   let inner = '';
   if (topType === 'top_checklist') {
     inner = '<ul class="top-module-checklist">' +
@@ -108,7 +107,6 @@ function renderGuideTopModule(route, contractEntry, enhancement, pageHtml) {
   }
   return '<section class="section guide-section guide-top-module" data-guide-section="true" data-guide-top-module="true" data-guide-top-module-type="' + escapeHtml(topType) + '">' +
     '<h2>' + heading + '</h2>' +
-    (intent ? '<p class="answer-when"><strong>Opening intent:</strong> ' + intent + '</p>' : '') +
     inner +
     '</section>';
 }
