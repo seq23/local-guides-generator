@@ -17,8 +17,14 @@
  * - src, intent_type, button_source, vertical_key, page_kind, page_slug, market_slug (optional)
  * - website (honeypot; must remain empty)
  *
+ * Two ways in, one pipeline (lib/plain_form.mjs):
+ * - JSON, from the page's submit script.
+ * - An ordinary application/x-www-form-urlencoded post, when that script did not
+ *   run. It is answered with a page: thank-you, or the bot check and a Send
+ *   button (a native post has no token), or the reason and the contact address.
+ *
  * Output:
- * - JSON success or validation-failure response.
+ * - JSON success or validation-failure response (a page for the ordinary post).
  * - `storage` reports where the lead actually went: "airtable" (system of
  *   record) or "email_fallback" (Airtable refused it; a person must re-enter
  *   it by hand). A 200 alone does not mean Airtable accepted the lead.
@@ -29,7 +35,8 @@
  *   never make a lead disappear silently.
  *
  * Failure modes:
- * - Unsupported content type
+ * - Unsupported content type (415)
+ * - Ordinary form post from another website's Origin (403)
  * - Invalid provider_type
  * - Missing email and phone
  * - Missing consent
@@ -43,6 +50,7 @@
 
 import { blockedDomainFor, logBlockedLead } from '../../lib/blocked_lead_domains.mjs';
 import { guardLead } from '../../lib/lead_guard.mjs';
+import { handlePlainPost, isPlainPost } from '../../lib/plain_form.mjs';
 
 const TEST_NOTE = 'NOT A LEAD: TEST submission on a Pages preview (Cloudflare test bot-check keys).';
 
@@ -307,16 +315,19 @@ async function relayLeadByEmail({ env, record, stored, reason }) {
 
 
 export async function onRequestPost(context) {
+  const ct = String(context.request.headers.get('content-type') || '').toLowerCase();
+  if (ct.includes('application/json')) {
+    return handleLead(context, await context.request.json().catch(() => ({})));
+  }
+  // The page's submit script did not run: same pipeline, answered with a page.
+  if (isPlainPost(ct)) return handlePlainPost(context, handleLead);
+  return json({ ok: false, error: 'content_type' }, { status: 415 });
+}
+
+async function handleLead(context, body) {
   try {
     const req = context.request;
     const env = context.env || {};
-
-    const ct = String(req.headers.get('content-type') || '').toLowerCase();
-    if (!ct.includes('application/json')) {
-      return json({ ok: false, error: 'content_type' }, { status: 415 });
-    }
-
-    const body = await req.json().catch(() => ({}));
 
     const website = String(body.website || '').trim();
     if (website) {

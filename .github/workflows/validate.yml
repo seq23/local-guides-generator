@@ -40,6 +40,8 @@ jobs:
           python -m pip install google-api-python-client
           python -m unittest discover -s tests/operations -p test_gsc_inspection.py
       - run: node scripts/build_all_packs.js
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
       - name: Binder HTML print layout
         run: python tests/senior/print_layout_test.py
       - run: LKG_VALIDATE_DIST=1 npm run validate:all
@@ -107,6 +109,19 @@ jobs:
         run: npm run test:lastmod-sources
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
+
+      - name: Plain form post and form-script check pins
+        # A form sent without its page script still reaches us, through the same bot check,
+        # ZIP stops and limits; a built page with a form and no script fails (23 Dec 2026).
+        run: node --test tests/request_form/plain_post.test.mjs tests/request_form/form_submit_script.test.mjs
+
+      - name: Every form on every page type, filled and sent in a browser
+        # One page of each type on all six sites; the bot check is faked in this test only.
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+        run: |
+          npx playwright install --with-deps chromium
+          node --test --test-concurrency=1 tests/e2e/request_forms.e2e.mjs
 
       - name: Guide request words and ZIP limit pins
         # Two sites refuse requests from three states, on the form and on the server;

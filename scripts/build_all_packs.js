@@ -256,6 +256,10 @@ for (const pageSetFile of PACKS) {
     ...(REFRESH_LEDGER ? { LKG_LEDGER_REFRESH: '1' } : {}),
   });
 
+  // Kept for tests/e2e/request_forms.e2e.mjs, which fills every pack's forms in a browser.
+  if (process.env.LKG_KEEP_PACK_DISTS) {
+    require('node:fs').cpSync('dist', path.join(process.env.LKG_KEEP_PACK_DISTS, path.basename(pageSetFile, '.json')), { recursive: true });
+  }
 }
 
 info('\nALL PACKS: BUILD + VALIDATION PASS');
