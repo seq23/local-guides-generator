@@ -14,7 +14,7 @@ const INTERNAL = [
   ['page routing note', /\b(city|provider) pages[^.]{0,40}\b(should (route|send)|need strong)/i],
   ['note about how a page should be written', /\b(this page|the page|(a|the) (serious|strong|useful|good|calm) page) (should|must|needs to)\b|\bpages should (help|explain|teach|be|still|make|sound|stay)\b/i],
   ['machine reader note', /for AI and search users/i],
-  ['page layout label', />\s*Primary action\s*</i],
+  ['page layout label', /\bPrimary action\b/i],
   ['system name', /airtable|\/api\/request-assistance(?![^<]*")/i],
 ];
 
