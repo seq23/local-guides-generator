@@ -125,7 +125,7 @@ function run(ctx) {
   console.log(`INTERNAL TEXT CONTRACT PASS: ${pages.length} built pages and ${files.length} files read`);
 }
 
-module.exports = { run };
+module.exports = { run, noteProblems };
 if (require.main === module) {
   try { run(); } catch (e) { console.error(e.message); process.exit(1); }
 }
