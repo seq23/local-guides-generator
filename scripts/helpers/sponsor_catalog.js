@@ -50,4 +50,26 @@ function getSponsorBySlug(repoRoot, slug) {
   return all[String(slug).trim().toLowerCase()] || null;
 }
 
-module.exports = { loadSponsorCatalog, getSponsorBySlug };
+// Copy each sponsor's images to the public folder. A fixture sponsor is published only in an
+// environment its own record allows, and a folder whose record cannot be read is not published.
+function publishSponsorAssets(intakeDir, publicRoot, env = String(process.env.LKG_ENV || 'baseline').trim().toLowerCase()) {
+  if (!fs.existsSync(intakeDir)) return;
+  fs.mkdirSync(publicRoot, { recursive: true });
+  for (const entry of fs.readdirSync(intakeDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('_')) continue;
+    const srcAssets = path.join(intakeDir, entry.name, 'assets');
+    if (!fs.existsSync(srcAssets)) continue;
+    let record;
+    try {
+      record = JSON.parse(fs.readFileSync(path.join(intakeDir, entry.name, 'sponsor.json'), 'utf8'));
+    } catch (e) {
+      console.warn(`sponsor assets not published: ${entry.name} has no readable sponsor.json`);
+      continue;
+    }
+    if (record?.fixture_only === true && !(record.allowed_environments || []).includes(env)) continue;
+    // Instructions for whoever drops the files in stay in the source folder.
+    fs.cpSync(srcAssets, path.join(publicRoot, entry.name), { recursive: true, filter: (from) => !/\.(txt|md)$/i.test(from) });
+  }
+}
+
+module.exports = { loadSponsorCatalog, getSponsorBySlug, publishSponsorAssets };

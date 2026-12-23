@@ -26,8 +26,6 @@ function run() {
     'indexnow-batch.txt',
     'indexnow-priority.txt',
     'distribution-priority-urls.txt',
-    'distribution-checklist.txt',
-    'distribution-readme.txt',
     'indexnow.json',
     'bing-submission.json',
     'search-console-notes.json',
@@ -35,6 +33,11 @@ function run() {
   ];
   for (const rel of required) {
     if (!fs.existsSync(path.join(dist, rel))) fail(`missing dist/${rel}`);
+  }
+
+  const ops = path.join(root, 'dist-ops');
+  for (const rel of ['distribution-checklist.txt', 'distribution-readme.txt']) {
+    if (!fs.existsSync(path.join(ops, rel))) fail(`missing dist-ops/${rel}`);
   }
 
   const manifest = readJson(path.join(dist, 'citation-manifest.json'));
@@ -64,7 +67,7 @@ function run() {
   if (!/Family:\s*guide-detail/i.test(priorityReview)) fail('distribution-priority-urls.txt missing guide-detail review block');
   if (!/Family:\s*city-home/i.test(priorityReview)) fail('distribution-priority-urls.txt missing city-home review block');
 
-  const checklist = readText(path.join(dist, 'distribution-checklist.txt'));
+  const checklist = readText(path.join(ops, 'distribution-checklist.txt'));
   if (!/indexnow-priority\.txt/i.test(checklist) || !/sitemap-fresh\.xml/i.test(checklist)) {
     fail('distribution-checklist.txt missing required submission instructions');
   }

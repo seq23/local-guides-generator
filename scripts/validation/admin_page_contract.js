@@ -11,6 +11,8 @@ const path = require('path');
 const OWNER_PATH = /(^|\/)admin(\.[a-z0-9]+)?(\/|$)/i;
 const OWNER_MARKUP = /data-admin-[a-z-]+=|href\s*=\s*["'](?:https?:\/\/[^"'\/]+)?\/admin(?:\.html)?(?=[\/"'?#])/i;
 const TEXT_FILE = /\.(html?|json|jsonl|txt|xml|js|css|csv|md|svg)$|(^|\/)_(redirects|headers)$/i;
+// Instructions to staff about a build belong in dist-ops/, beside dist/.
+const STAFF_FILE = /^distribution-(readme|checklist|summary)\.txt$/i;
 // Sponsor folders are for images; a note to whoever fills them is not for readers.
 const ASSET_NOTE = /^assets\/sponsors\/.*\.(txt|md)$/i;
 
@@ -30,13 +32,14 @@ function run({ repoRoot = process.cwd() } = {}) {
   const found = [];
   for (const { rel, abs } of walk(dist, '', [])) {
     if (OWNER_PATH.test(rel)) { found.push(`${rel}: an owner page is published`); continue; }
+    if (STAFF_FILE.test(rel)) { found.push(`${rel}: a staff working file is published`); continue; }
     if (ASSET_NOTE.test(rel)) { found.push(`${rel}: a text file of instructions is published with the sponsor images`); continue; }
     if (abs && TEXT_FILE.test(rel) && OWNER_MARKUP.test(fs.readFileSync(abs, 'utf8'))) found.push(`${rel}: carries owner-page markup or a link to it`);
   }
   if (found.length) {
     throw new Error(`ADMIN PAGE CONTRACT FAIL (${found.length}):\n - ${found.slice(0, 20).join('\n - ')}`);
   }
-  console.log('✅ ADMIN PAGE CONTRACT PASS (no owner page in dist)');
+  console.log('✅ ADMIN PAGE CONTRACT PASS (no owner page or staff file in dist)');
 }
 
 module.exports = { run };

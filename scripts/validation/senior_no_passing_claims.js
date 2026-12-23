@@ -9,8 +9,6 @@ const ROOT = path.join(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
 const SOURCES = path.join(ROOT, 'data', 'page_sets', 'examples', 'senior_living_global_pages');
 const MIN_PAGES = 40;
-// The gated, noindex operator page is one template shared by all six sites and is not for families.
-const SKIP = new Set(['admin/index.html']);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -43,7 +41,6 @@ if (built) {
   if (pages < MIN_PAGES) fail(`read ${pages} built pages; expected at least ${MIN_PAGES}.`);
   for (const file of files) {
     const rel = path.relative(DIST, file);
-    if (SKIP.has(rel)) continue;
     const raw = fs.readFileSync(file, 'utf8');
     judge(`dist/${rel}`, file.endsWith('.html') ? pageText(raw) : raw);
     read += 1;

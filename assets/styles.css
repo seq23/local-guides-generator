@@ -2458,3 +2458,13 @@ main { max-width: 1240px; }
 
 /* Links in the dark footer: the page accent (#2563EB) is 3.5:1 on #0F172A; light text is 15:1. */
 footer .footer-meta a, .site-footer .footer-meta a { color: rgba(255,255,255,0.92); text-decoration: underline; text-underline-offset: 2px; }
+
+/* The later .hero rules dropped this box's side padding, so its text touched the border. */
+.hero.for-providers-hero { padding: 20px 22px; }
+
+/* Phones: a comparison table scrolls inside its own box and words stay whole. */
+@media (max-width: 600px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; }
+  main table th, main table td, main table th *, main table td * { overflow-wrap: normal !important; word-break: normal !important; }
+  main table th, main table td { padding: 10px 8px; min-width: 6.5em; }
+}

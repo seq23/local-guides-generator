@@ -14,6 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const pageContent = require('../../scripts/lib/page_content.js');
 const notesContract = require('../../scripts/validation/internal_text_contract.js');
 const adminContract = require('../../scripts/validation/admin_page_contract.js');
+const { publishSponsorAssets } = require('../../scripts/helpers/sponsor_catalog.js');
 const { elementRanges } = require('../../scripts/lib/html_text.js');
 
 const NOTE = 'Ask the office about the Tuesday list before writing this section';
@@ -130,6 +131,33 @@ test('a link to the owner page, or its markup on another page, fails the build',
 test('instructions left in a sponsor image folder fail the build', () => {
   assert.throws(() => admin({ 'dist/assets/sponsors/x/PLACE_ASSETS_HERE.txt': 'Drop files here' }), /text file of instructions/);
   admin({ 'dist/assets/sponsors/x/logo.png': '' });
+});
+
+for (const file of ['distribution-readme.txt', 'distribution-checklist.txt', 'distribution-summary.txt']) {
+  test(`the staff file ${file} in the public build fails it`, () => {
+    assert.throws(() => admin({ [`dist/${file}`]: 'Submit these first' }), /staff working file/);
+  });
+}
+
+test('a fixture sponsor and an unreadable one are not published; a real one is', () => {
+  const intake = (slug, record) => ({
+    [`in/${slug}/sponsor.json`]: record,
+    [`in/${slug}/assets/logo.png`]: 'png',
+    [`in/${slug}/assets/PLACE_ASSETS_HERE.txt`]: 'Drop files here',
+  });
+  const fixture = JSON.stringify({ fixture_only: true, allowed_environments: ['training'] });
+  withRoot({ ...intake('sample', fixture), ...intake('real', '{}'), ...intake('broken', '{') }, (root) => {
+    publishSponsorAssets(path.join(root, 'in'), path.join(root, 'out'));
+    assert.deepEqual(fs.readdirSync(path.join(root, 'out')), ['real']);
+    assert.deepEqual(fs.readdirSync(path.join(root, 'out', 'real')), ['logo.png']);
+  });
+});
+
+test('the repo\'s own training sponsor is not published in a production build', () => {
+  withRoot({ 'out/.keep': '' }, (root) => {
+    publishSponsorAssets(path.join(ROOT, 'data/sponsor_intake/sponsors'), path.join(root, 'out'), 'baseline');
+    assert.equal(fs.existsSync(path.join(root, 'out', 'acme-law')), false);
+  });
 });
 
 test('a build that was not read is not a pass', () => {

@@ -42,7 +42,6 @@ const COMMERCIAL_SECTION =
   '        <li>Your firm shown as a featured firm on your state\'s page, with your name, phone number and website</li>\n' +
   '        <li>Not exclusive: other firms may list in the same state, and no firm can buy out a state or an area</li>\n' +
   '        <li>A fixed monthly fee. It never depends on cases, outcomes or fees you earn</li>\n' +
-  '        <li>Each month we send you the clicks on your phone and website buttons</li>\n' +
   '        <li>Month to month after the free period. No contract.</li>\n' +
   '      </ul>\n' +
   '      <div class="actions"><a class="btn primary" href="mailto:%%CONTACT_EMAIL%%?subject=Sponsorship%20Inquiry%20%E2%80%94%20Featured%20Listing&body=' + INQUIRY_BODY + '">Start the free two months</a></div>\n' +

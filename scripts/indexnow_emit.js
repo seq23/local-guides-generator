@@ -94,7 +94,10 @@ function emitDistributionArtifacts(distDir, cfg) {
     `Priority URL count: ${priorityUrls.length}`,
     `Batch URL count: ${batchUrls.length}`,
   ].join('\n');
-  writeText(path.join(distDir, 'distribution-checklist.txt'), checklist);
+  // Staff working files: written beside dist/, never into it, so no site publishes them.
+  const opsDir = path.join(distDir, '..', 'dist-ops');
+  fs.mkdirSync(opsDir, { recursive: true });
+  writeText(path.join(opsDir, 'distribution-checklist.txt'), checklist);
 
   const readme = [
     '# distribution-readme.txt',
@@ -113,7 +116,7 @@ function emitDistributionArtifacts(distDir, cfg) {
     '- Batch adds recently updated pages on top of priority surfaces.',
     '- Source of truth is citation-manifest.json.',
   ].join('\n');
-  writeText(path.join(distDir, 'distribution-readme.txt'), readme);
+  writeText(path.join(opsDir, 'distribution-readme.txt'), readme);
 
   const indexnowPayload = {
     host,
