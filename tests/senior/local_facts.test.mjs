@@ -104,6 +104,8 @@ test('the built-page check catches a page that drops the facts, a source, the fo
   fails(without(sourceLines.at(-1)), /no source under "Paying for care"/);
   fails(good.replaceAll('data-facts-price=', 'data-x='), /no state price/);
   fails(good + '<p>The median in Tennessee at $67,140.</p>', /\$67,140 as the Tennessee median/);
+  // A tag around the figure does not hide it.
+  fails(good + '<p>The median in Tennessee at <strong>$67,140</strong>.</p>', /\$67,140 as the Tennessee median/);
   const north = '<form id="senior-intake"></form>' + page('methodist-north-hospital');
   assert.deepEqual(contract.checkPage(city('methodist-north-hospital'), north, real), []);
   assert.match(contract.checkPage(city('methodist-north-hospital'), north.replace('data-senior-discharge="true"', ''), real).join('\n'), /before discharge/);

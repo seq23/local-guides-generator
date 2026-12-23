@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const localFacts = require('../lib/senior_local_facts');
+const { textOf } = require('../lib/html_text');
 
 const ROOT = path.join(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
@@ -104,7 +105,9 @@ function checkData(facts, repo, now = Date.now()) {
 }
 
 // Any "$NN,NNN" named as the Tennessee median must be the survey's figure.
-function wrongMedians(text, median) {
+// Takes HTML or plain text. Script bodies stay in: the FAQ answers sit in JSON-LD too.
+function wrongMedians(html, median) {
+  const text = textOf(html, { skip: [], sep: '' });
   const re = /median[^.$]{0,80}in Tennessee at \$([\d,]+)/g;
   return [...text.matchAll(re)].map((m) => Number(m[1].replace(/,/g, ''))).filter((n) => n !== median);
 }
@@ -139,7 +142,7 @@ function checkPage(city, html, facts) {
     if (!html.includes('data-senior-discharge="true"')) bad('no "what to ask before discharge" list');
     else if (h && h.discharge_line && !html.includes(h.discharge_line.phone)) bad(`the discharge line ${h.discharge_line.phone} is missing`);
   }
-  for (const n of wrongMedians(html.replace(/<[^>]+>/g, ''), facts.prices.assisted_living_year.TN)) bad(`names $${n.toLocaleString('en-US')} as the Tennessee median`);
+  for (const n of wrongMedians(html, facts.prices.assisted_living_year.TN)) bad(`names $${n.toLocaleString('en-US')} as the Tennessee median`);
   return problems;
 }
 
@@ -155,7 +158,7 @@ function main() {
 
   const dir = path.join(ROOT, 'data', 'page_sets', 'examples', 'senior_living_global_pages');
   for (const f of fs.readdirSync(dir)) {
-    const text = fs.readFileSync(path.join(dir, f), 'utf8').replace(/<[^>]+>/g, '');
+    const text = fs.readFileSync(path.join(dir, f), 'utf8');
     for (const n of wrongMedians(text, facts.prices.assisted_living_year.TN)) problems.push(`${f}: names $${n.toLocaleString('en-US')} as the Tennessee median`);
   }
 
