@@ -150,6 +150,9 @@ for (const pageSetFile of PACKS) {
   // a promoted city must have research behind it. Checked before either runs, so the
   // failure names the cause (a city promoted without research) rather than the
   // symptom (a sitemap that cannot satisfy both rules). This is what broke main.
+  // Read this site's built pages before the next pack overwrites dist/.
+  run('node', ['scripts/validation/internal_text_contract.js'], {});
+
   run('node', ['scripts/validation/promoted_city_research_contract.js'], {});
 
   // Robots policy BEFORE sitemap_emit, so a noindexed page is never advertised.
