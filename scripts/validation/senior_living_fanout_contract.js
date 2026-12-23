@@ -35,8 +35,7 @@ function check(records, universe, routeExists) {
   return out;
 }
 
-// Guide pages never print the search-phrase list: it read as keyword stuffing (23 Dec 2026).
-// Town pages still print theirs: without it too many of them read the same.
+// No page prints the search-phrase list: it read as keyword stuffing (23 Dec 2026).
 const PRINTED_LIST = /data-senior-searches|Questions this page helps with|%%SENIOR_SEARCHES%%/;
 function htmlPages(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -64,9 +63,9 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
     const exists = (r) => fs.existsSync(path.join(DIST, String(r).replace(/^\/|\/$/g, ''), 'index.html'));
     problems.push(...check(recs, universe, exists));
   }
-  const guidePages = htmlPages(path.join(DIST, 'guides'));
-  if (!guidePages.length) problems.push('no built guide pages to check for the search-phrase list');
-  for (const file of guidePages) {
+  const builtPages = htmlPages(DIST);
+  if (builtPages.length <= cities.length) problems.push('too few built pages to check for the search-phrase list');
+  for (const file of builtPages) {
     if (PRINTED_LIST.test(fs.readFileSync(file, 'utf8'))) problems.push(`${path.relative(DIST, file)}: prints the search-phrase list`);
   }
 }

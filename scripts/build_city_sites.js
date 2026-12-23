@@ -4934,7 +4934,6 @@ function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryC
       .split('%%SENIOR_CITY_INTRO%%').join(senior.cityIntroHtml(city))
       .split('%%SENIOR_INTAKE%%').join(senior.intakeSlotForCity(city))
       .split('%%SENIOR_DIRECTORY%%').join(senior.directoryHtml(city))
-      .split('%%SENIOR_SEARCHES%%').join(seniorFanout.searchesHtml('/' + city.slug + '/'))
       .split('%%SENIOR_LOCAL%%').join(senior.cityLocalHtml(city));
   }
 

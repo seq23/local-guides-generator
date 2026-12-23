@@ -16,6 +16,7 @@
  * The vertical's public id is `senior-living` (data/contracts/velocity_vertical_aliases.json);
  * the page-set file name gives the internal pack key `senior_living`.
  */
+const localFacts = require('./senior_local_facts');
 const fs = require('fs');
 const path = require('path');
 
@@ -150,7 +151,7 @@ function cityIntroHtml(city) {
   const own = list.filter((f) => String(f.city || '').toLowerCase() === String(city.licensed_city || city.city).toLowerCase()).length;
   const nearest = list[0];
   const lead = city.state === 'AR'
-    ? 'Families in ' + esc(city.marketLabel) + ' often look east across the river. This directory lists communities licensed in Tennessee and Mississippi; Arkansas licenses its own separately. Below are the ' + list.length + ' licensed communities nearest to ' + esc(city.city) + ', ' + mc + ' of them with memory care.'
+    ? 'Families in ' + esc(city.marketLabel) + ' often look east across the river. This directory lists communities licensed in Tennessee and Mississippi; Arkansas licenses its own, and those we found nearby are listed under the table. In the table are the ' + list.length + ' licensed communities nearest to ' + esc(city.city) + ', ' + mc + ' of them with memory care.'
     : (own
       ? esc(city.city) + ' has ' + own + ' licensed assisted living ' + (own === 1 ? 'community' : 'communities') + ' in the ' + (city.state === 'MS' ? 'Mississippi' : 'Tennessee') + ' registry. Below ' + (own === 1 ? 'it is' : 'they are') + ' listed first, then the nearest others, ' + mc + ' of the ' + list.length + ' with memory care.'
       : 'The ' + (city.state === 'MS' ? 'Mississippi' : 'Tennessee') + ' registry lists no assisted living community with ' + aAn(esc(city.city)) + ' address' + (city.county ? ' (' + esc(city.county) + ')' : '') + ', so below are the ' + list.length + ' licensed communities nearest to ' + esc(city.city) + ', ' + mc + ' of them with memory care. The closest is ' + esc(titleCaseName(nearest.name)) + ' in ' + esc(nearest.city) + ', ' + nearest.miles.toFixed(1) + ' miles away; every row shows its distance.');
@@ -161,7 +162,16 @@ function telHref(phone) {
   return 'tel:+1' + String(phone || '').replace(/\D/g, '');
 }
 
+const factHelpers = { esc, titleCaseName, telHref };
+
+// The discharge questions (hospital pages), the licensed directory, then the
+// sourced local facts.
 function directoryHtml(city) {
+  return localFacts.dischargeListHtml(city, factHelpers) + directoryTableHtml(city) +
+    localFacts.localFactsHtml(city, facilitiesForPage(city), factHelpers);
+}
+
+function directoryTableHtml(city) {
   const doc = loadFacilities();
   const list = facilitiesForPage(city);
   const rows = list.map((f) => {
@@ -177,7 +187,7 @@ function directoryHtml(city) {
       // Readiness q1 slot test). The type is named once, under the table.
       (f.license_number_kind === 'registry_key'
         ? '<td>MSDH</td>'
-        : '<td>' + esc(f.license_type) + '<br><span class="muted">Licence ' + esc(f.license_number) + '</span></td>') +
+        : '<td>' + esc(f.license_type) + '<br><span class="muted">Licence ' + esc(f.license_number) + '</span>' + localFacts.statusCellHtml(f, factHelpers) + '</td>') +
       '<td>' + site + '</td>' +
       '<td>' + esc(dist) + '</td>' +
       '</tr>';
@@ -455,11 +465,9 @@ function hospitalLocalHtml(city) {
   return '<section class="section senior-local" data-senior-local="true" data-decision-routing-block="true">' +
     '<h2>Leaving ' + esc(city.hospital_name) + ' for assisted living</h2>' +
     (city.hospital_note ? '<p data-senior-hospital-note="true"><strong>About this hospital:</strong> ' + esc(city.hospital_note) + '</p>' : '') +
-    '<p><strong>Who to talk to:</strong> every unit at ' + esc(city.hospital_name) + ' has a case manager or discharge planner. Tell them on the first day that your parent cannot safely go home alone and that you are looking at assisted living, and ask whether your parent is an inpatient or under observation, because only inpatient days count toward Medicare\'s three-day rule for a rehab stay.</p>' +
     '<p><strong>Closest community:</strong> ' + (nearest ? esc(titleCaseName(nearest.name)) + ', ' + nearest.miles.toFixed(1) + ' miles away, ' + esc(nearest.phone) : 'see the directory above') + '. ' +
     (mc.length ? 'The nearest with secured memory care is ' + esc(titleCaseName(mc[0].name)) + ' (' + mc[0].miles.toFixed(1) + ' miles). ' : '') +
     'A community close to the hospital keeps follow-up appointments short in the first weeks, when they are most frequent.</p>' +
-    '<p><strong>What every community will ask for:</strong> the discharge summary, a reconciled medication list showing what changed in hospital, physician orders confirming your parent can be cared for in assisted living, and a recent TB screening. Ask the case manager to send these to the communities you choose; with them ready, many communities can assess within a day or two of an opening.</p>' +
     '<p><strong>If rehab comes first:</strong> a skilled nursing stay after the hospital gives you a few weeks to tour. Use the <a href="/guides/questions-to-ask-on-a-tour/">tour questions</a>, check each licence (<a href="/guides/tennessee-assisted-living-inspection-records/">how</a>) and plan the money (<a href="/guides/how-families-pay-for-assisted-living/">how families pay</a>).</p>' +
     '<p><strong>If you would rather be near home:</strong> families often choose a community near where they live rather than near the hospital. The closest city pages are ' + nearCities.map((c) => '<a href="/' + c.slug + '/">' + esc(c.marketLabel) + '</a>').join(', ') + '. Short answers to common questions are on the <a href="/faq/">FAQ</a>.</p>' +
     '</section>';
