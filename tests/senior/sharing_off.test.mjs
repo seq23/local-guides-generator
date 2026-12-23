@@ -208,3 +208,96 @@ test('a listing subscription that arrives while off tells the owner not to switc
   await paidEvent(w, { id: 'cs_seat', subscription: 'sub_1', metadata: { kind: 'senior_seat', facility_id: 'mc-east' } });
   assert.match(w.to('owner@example.net')[0].text, /SHARING IS OFF/);
 });
+
+// ---- a request still waiting for a written reply is named until someone marks it ----
+const OWNER = 'owner@example.net';
+const runTick = (w) => w.call('handleTick', 'POST', '/api/senior-tick', { headers: { 'x-senior-tick-token': TICK } });
+async function at(w, iso) {
+  w.now = iso;
+  w.sent.length = 0;
+  const r = await runTick(w);
+  return { r, mail: w.sent.filter((s) => s.subject.startsWith('Senior leads waiting')) };
+}
+/** A deployed-as-is world holding one request that arrived at `arrived`. */
+async function waitingWorld(arrived, over) {
+  const w = makeWorld({ production: true, start: arrived });
+  const r = await w.submit(over);
+  assert.equal(r.status, 200);
+  return { w, id: r.body.lead_id };
+}
+const markPath = (text) => new URL(text.match(/https:\S+answered=\S+/)[0]);
+
+test('the reminder names a request one business day old, with no family detail, once a day until marked', async () => {
+  const { w, id } = await waitingWorld('2026-10-13T15:00:00.000Z'); // Tuesday 10am Central
+  assert.deepEqual((await at(w, '2026-10-14T14:00:00.000Z')).mail, [], 'not yet a day old');
+  const first = await at(w, '2026-10-14T16:00:00.000Z');
+  assert.equal(first.r.body.waiting.named, 1);
+  assert.equal(first.mail.length, 1);
+  assert.deepEqual(first.mail[0].to, [OWNER]);
+  assert.match(first.mail[0].text, new RegExp(`${id} \\(arrived 2026-10-13\\)`));
+  for (const private_ of [PII.name, PII.email, PII.phone, PII.senior_first_name, '38117', 'medications']) assert.ok(!first.mail[0].text.includes(private_) && !first.mail[0].subject.includes(private_), private_);
+  assert.deepEqual((await at(w, '2026-10-14T20:00:00.000Z')).mail, [], 'one a day');
+  const next = await at(w, '2026-10-15T14:00:00.000Z');
+  assert.equal(next.mail.length, 1, 'named again the next day');
+
+  const link = markPath(next.mail[0].text);
+  const shown = await w.call('handleConfirm', 'GET', link.pathname + link.search);
+  assert.equal(shown.status, 200);
+  assert.match(shown.body, /<form method="post"[\s\S]*I have written back/);
+  assert.equal((await at(w, '2026-10-16T14:00:00.000Z')).mail.length, 1, 'opening the link marks nothing');
+  const marked = await w.call('handleConfirm', 'POST', link.pathname + link.search);
+  assert.equal(marked.status, 200);
+  assert.match(marked.body, /Marked as written back/);
+  assert.deepEqual((await at(w, '2026-10-19T14:00:00.000Z')).mail, []);
+  assert.equal(w.db.q('SELECT status FROM leads')[0].status, 'received', 'the weekly counts still see it as received');
+});
+
+test('the reference a family is given cannot mark their request answered', async () => {
+  const { w, id } = await waitingWorld('2026-10-13T15:00:00.000Z');
+  for (const q of [`answered=${id}`, `answered=${id}&k=`, `answered=${id}&k=${'0'.repeat(32)}`]) {
+    assert.equal((await w.call('handleConfirm', 'POST', `/api/senior-confirm?${q}`)).status, 404, q);
+  }
+  const k = await F.answerSignature(w.env, 'SL-NOPE');
+  assert.equal((await w.call('handleConfirm', 'POST', `/api/senior-confirm?answered=SL-NOPE&k=${k}`)).status, 404, 'a request we do not hold');
+  assert.equal((await at(w, '2026-10-15T14:00:00.000Z')).mail.length, 1);
+});
+
+test('a Friday afternoon request is not late over the weekend, and nothing is sent before 8am Central', async () => {
+  const { w } = await waitingWorld('2026-10-16T20:00:00.000Z'); // Friday 3pm Central
+  for (const t of ['2026-10-17T20:30:00.000Z', '2026-10-18T20:30:00.000Z', '2026-10-19T19:00:00.000Z']) assert.deepEqual((await at(w, t)).mail, [], t);
+  assert.deepEqual((await at(w, '2026-10-20T12:30:00.000Z')).mail, [], 'Tuesday 7:30am');
+  assert.equal((await at(w, '2026-10-20T13:30:00.000Z')).mail.length, 1, 'Tuesday 8:30am');
+  assert.deepEqual((await at(w, '2026-10-24T15:00:00.000Z')).mail, [], 'never on a Saturday');
+});
+
+test('one business day, across weekends and the November clock change', () => {
+  const due = (iso) => F.replyDueAt(iso);
+  assert.equal(due('2026-10-15T15:00:00.000Z'), '2026-10-16T15:00:00.000Z'); // Thursday -> Friday
+  assert.equal(due('2026-10-16T15:00:00.000Z'), '2026-10-19T15:00:00.000Z'); // Friday -> Monday
+  assert.equal(due('2026-10-17T15:00:00.000Z'), '2026-10-19T15:00:00.000Z'); // Saturday -> Monday
+  assert.equal(due('2026-10-18T15:00:00.000Z'), '2026-10-19T15:00:00.000Z'); // Sunday -> Monday
+  assert.equal(due('2026-10-30T15:00:00.000Z'), '2026-11-02T15:00:00.000Z'); // over the change
+  assert.equal(due('2026-10-17T04:30:00.000Z'), '2026-10-20T04:30:00.000Z'); // Friday 11:30pm Central, already Saturday in UTC -> Monday night
+});
+
+test('a public-services request with contact details is named; a row nobody can answer is not', async () => {
+  const { w, id } = await waitingWorld('2026-10-13T15:00:00.000Z', { payers: ['medicaid'] });
+  assert.equal(w.db.q('SELECT status FROM leads')[0].status, 'unsellable');
+  w.db.q("INSERT INTO leads (id, created_at, kind, who_for, care_tier, status) VALUES ('SL-NOCONTACT', '2026-10-01T15:00:00.000Z', 'family', 'parent', 3, 'unsellable')");
+  const { mail } = await at(w, '2026-10-15T14:00:00.000Z');
+  assert.match(mail[0].subject, /: 1$/);
+  assert.ok(mail[0].text.includes(id) && !mail[0].text.includes('SL-NOCONTACT'));
+});
+
+test('a reminder that cannot be sent fails the tick and goes out on the next one', async () => {
+  const { w } = await waitingWorld('2026-10-13T15:00:00.000Z');
+  const up = globalThis.fetch;
+  globalThis.fetch = async (u, i) => (String(u).startsWith('https://api.resend.com/') ? new Response('down', { status: 500 }) : up(u, i));
+  const down = await at(w, '2026-10-15T14:00:00.000Z').finally(() => { globalThis.fetch = up; });
+  assert.equal(down.r.status, 500);
+  assert.equal(down.r.body.ok, false);
+  assert.equal(down.r.body.waiting.failed, 'resend_500');
+  const back = await at(w, '2026-10-15T15:00:00.000Z');
+  assert.equal(back.r.status, 200);
+  assert.equal(back.mail.length, 1);
+});
