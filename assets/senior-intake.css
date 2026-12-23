@@ -20,6 +20,13 @@
 #senior-intake .si-choice-note { font-size: 14px; color: var(--si-muted); }
 #senior-intake .si-next { width: 100%; min-height: 54px; font: inherit; font-weight: 600; color: var(--si-accent-ink); background: var(--si-accent); border: 0; border-radius: 10px; cursor: pointer; margin-top: 8px; }
 #senior-intake .si-next[disabled] { opacity: .6; cursor: progress; }
+#senior-intake .si-next[aria-busy="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 10px; vertical-align: -0.15em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: si-spin .8s linear infinite; }
+@keyframes si-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #senior-intake .si-next[aria-busy="true"]::after { animation: none; } }
+#senior-intake .si-done { text-align: center; border: 2px solid var(--si-accent); }
+#senior-intake .si-done ul { text-align: left; }
+#senior-intake .si-done-icon { display: block; width: 64px; height: 64px; margin: 0 auto 8px; }
+#senior-intake .si-done-icon svg { display: block; width: 100%; height: 100%; }
 #senior-intake .si-field { display: block; margin: 0 0 14px; }
 #senior-intake .si-field span { display: block; font-weight: 600; margin-bottom: 4px; }
 #senior-intake .si-field input { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--si-ink); background: var(--si-bg); border: 1.5px solid var(--si-line); border-radius: 8px; }

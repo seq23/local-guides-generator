@@ -112,4 +112,6 @@ body.hp-body .hp-section.answer-block { background: transparent; border: 0; box-
 body.hp-body .hp-lead { margin: -8px 0 20px; }
 body.hp-body .hp-section.answer-block { max-width: none; width: auto; margin: 0; padding: 48px 0; }
 body.hp-body .hp-section.answer-block::before, body.hp-body .hp-band::before { content: none; display: none; }
-body.hp-body .hp-form .hp-consent input { width: auto; flex: 0 0 auto; margin: 4px 0 0; }
+body.hp-body .hp-form .hp-consent { min-height: 44px; }
+body.hp-body .hp-form .hp-consent input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; padding: 0; }
+body.hp-body .hp-form select, body.hp-body .hp-form input:not([type="checkbox"]), body.hp-body .hp-form button { font-size: 16px; }

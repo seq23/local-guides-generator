@@ -60,7 +60,7 @@ async function api(fn, env, route) {
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
-async function openSite(browser, pack, { javaScript = true, stripSubmitScript = false, blockBotCheck = false, blockIntake = false, width = 390, colorScheme = 'light' } = {}) {
+async function openSite(browser, pack, { javaScript = true, blockFormScript = false, blockBotCheck = false, blockIntake = false, width = 390, colorScheme = 'light' } = {}) {
   const dir = path.join(PACKS_DIR, pack);
   const origin = new URL(fs.readFileSync(path.join(dir, 'index.html'), 'utf8').match(/<link rel="canonical" href="([^"]+)"/)[1]).origin;
   const context = await browser.newContext({ javaScriptEnabled: javaScript, viewport: { width, height: 800 }, colorScheme });
@@ -71,6 +71,8 @@ async function openSite(browser, pack, { javaScript = true, stripSubmitScript = 
     if (url.origin !== origin) return route.abort();
     // A blocker or a dropped connection takes the senior question file.
     if (blockIntake && url.pathname === '/assets/senior-intake.js') return route.abort();
+    // The bug of 8 April 2026, on purpose: the page gets no working submit script.
+    if (blockFormScript && url.pathname === '/assets/form-states.js') return route.abort();
     if (url.pathname === '/api/request-assistance') {
       serverPosts += 1;
       return api(requestFn, { ...GUARD_ENV, AIRTABLE_BASE_ID: 'app', AIRTABLE_TABLE_NAME: 'Leads', AIRTABLE_API_TOKEN: 'fake', RESEND_API_KEY: 'fake', LEAD_TO: 'test@example.test' }, route);
@@ -80,9 +82,7 @@ async function openSite(browser, pack, { javaScript = true, stripSubmitScript = 
     let file = path.join(dir, decodeURIComponent(url.pathname));
     if (url.pathname.endsWith('/')) file = path.join(file, 'index.html');
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
-    let body = fs.readFileSync(file);
-    // The bug of 8 April 2026, on purpose: the page arrives without its submit script.
-    if (stripSubmitScript && file.endsWith('.html')) body = String(body).replace(/<script>((?!<\/script>)[^])*?\/api\/request-assistance((?!<\/script>)[^])*?<\/script>/g, '');
+    const body = fs.readFileSync(file);
     return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body });
   });
   return { context, page: await context.newPage(), origin };
@@ -180,7 +180,7 @@ for (const { pack, types } of all) {
 
     if (t.kind === 'senior') continue;
     test(`${pack} ${t.key}: still sent when the page's submit script is missing`, async () => {
-      const { context, page, origin } = await openSite(browser, pack, { stripSubmitScript: true, width: 320, colorScheme: 'dark' });
+      const { context, page, origin } = await openSite(browser, pack, { blockFormScript: true, width: 320, colorScheme: 'dark' });
       try {
         await page.goto(origin + t.url);
         const before = stored.length;
@@ -217,7 +217,7 @@ test('with JavaScript off the check page says it was not sent and gives the emai
 });
 
 test('with the bot check blocked the check page says so and gives the email address', async () => {
-  const { context, page, origin } = await openSite(browser, 'pi_v1', { stripSubmitScript: true, blockBotCheck: true });
+  const { context, page, origin } = await openSite(browser, 'pi_v1', { blockFormScript: true, blockBotCheck: true });
   try {
     await page.goto(`${origin}/request-assistance/`);
     const before = stored.length;
@@ -374,4 +374,246 @@ test('offline, a failed server and a broken store all show our email address, an
     await error.evaluate((e) => { e.textContent = ''; });
   }
   assert.deepEqual(w.stored(), []);
+}));
+
+// ---- what the person sees after Send (23 Dec 2026) ----
+// Her words: "there is no state to let me know its workingo or its done and it worked".
+const formSelector = (kind) => (kind === 'home' ? '[data-home-callback-form="true"]' : '#request-assistance-form');
+const PI = pageTypes('pi_v1');
+const STATE_PAGES = [
+  PI.find((t) => t.kind === 'request' && t.url === '/request-assistance/'),
+  PI.find((t) => t.kind === 'request' && t.key.startsWith('states/*/next-steps')),
+  PI.find((t) => t.kind === 'home')
+];
+assert.ok(STATE_PAGES.every(Boolean), `request page, next-steps page and homepage forms must all be built: ${PI.map((t) => t.key)}`);
+
+async function states(url, kind, answer, run, { width = 390, clock = false } = {}) {
+  const { context, page, origin } = await openSite(browser, 'pi_v1', { width });
+  try {
+    if (clock) await page.clock.install();
+    const posts = [];
+    await page.route('**/api/request-assistance', (route) => { posts.push(route.request().postData()); return answer(route, posts.length); });
+    await page.goto(origin + url);
+    const sel = formSelector(kind);
+    const panel = page.locator(`${sel} + .fs-panel`);
+    assert.equal(await panel.count(), 1, 'the sent panel is on the page');
+    assert.equal(await panel.isVisible(), false, 'and nobody sees it before sending');
+    const button = page.locator(`${sel} button[type="submit"]`);
+    const error = page.locator(`${sel} .fs-error`);
+    const label = (await button.textContent()).trim();
+    assert.equal(label, 'Send my request');
+    await run({ page, sel, panel, button, error, label, posts });
+  } finally { await context.close(); }
+}
+
+const json = (status, body) => (route) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+
+for (const t of STATE_PAGES) {
+  test(`${t.url}: says it is sending, sends once, says it worked, and offers the way back`, async () => {
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await states(t.url, t.kind, async (route) => { await held; return json(200, { ok: true })(route); }, async ({ page, sel, panel, button, label, posts }) => {
+      await fillRequest(page, t.kind);
+      await button.click();
+      await page.locator(`${sel} button[aria-busy="true"]`).waitFor();
+      assert.equal((await button.textContent()).trim(), 'Sending…');
+      assert.equal(await button.isDisabled(), true);
+      await button.click({ force: true });
+      await page.locator(`${sel} [name="email"]`).press('Enter');
+      await page.evaluate((s) => document.querySelector(s).requestSubmit(), sel);
+      await page.waitForTimeout(500);
+      assert.equal(posts.length, 1, 'one request leaves however often Send is pressed');
+      assert.equal(await panel.isVisible(), false, 'nothing says it worked before the answer');
+      release();
+      await panel.waitFor();
+      assert.equal(await page.locator(sel).isVisible(), false);
+      assert.equal(await panel.getByRole('heading', { name: 'We have your request' }).isVisible(), true);
+      assert.equal((await panel.locator('p').textContent()).trim(), 'A person will read it. To delete it, email hello@theindustryguides.com.');
+      assert.equal(await panel.locator('svg').isVisible(), true);
+      assert.equal(await panel.evaluate((p) => p === document.activeElement), true, 'focus moves to the answer');
+      const box = await panel.boundingBox();
+      assert.ok(box.y >= 0 && box.y < 800, `the answer is on screen, not at ${box.y}`);
+      assert.equal(new URL(page.url()).search, '');
+      await panel.getByRole('button', { name: 'Send another request' }).click();
+      assert.equal(await page.locator(sel).isVisible(), true);
+      assert.equal(await panel.isVisible(), false);
+      assert.equal(await page.locator(`${sel} [name="email"]`).inputValue(), '');
+      assert.equal((await button.textContent()).trim(), label);
+      assert.equal(await button.isDisabled(), false);
+      await page.reload();
+      assert.equal(await panel.isVisible(), false, 'a reload never shows it as sent');
+      assert.equal(posts.length, 1);
+    });
+  });
+
+  test(`${t.url}: a refusal or a failure is never shown as sent, keeps what was typed, and is not sent again`, async () => {
+    const answers = [
+      ['a refusal with the server\'s own words', json(403, { ok: false, error: 'state_not_served', message: 'SERVER WORDS for this refusal.' }), 'SERVER WORDS for this refusal.'],
+      ['a refusal with a code only', json(400, { ok: false, error: 'consent' }), 'Please tick the box so we can contact you'],
+      ['a server error page', (route) => route.fulfill({ status: 500, contentType: 'text/html', body: '<h1>oops</h1>' }), 'Please try again later or email hello@theindustryguides.com.'],
+      ['a 200 that is not an answer', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>hello</h1>' }), 'We could not confirm that your request was saved.'],
+      ['a 200 that does not say ok', json(200, {}), 'We could not confirm that your request was saved.'],
+      ['a refusal that says ok', json(500, { ok: true }), 'Please try again later or email hello@theindustryguides.com.'],
+      ['a dropped connection', (route) => route.abort('internetdisconnected'), 'Please try again later or email hello@theindustryguides.com.']
+    ];
+    await states(t.url, t.kind, (route, n) => answers[n - 1][1](route), async ({ page, sel, panel, button, error, label, posts }) => {
+      await fillRequest(page, t.kind);
+      for (const [i, [what, , words]] of answers.entries()) {
+        await button.click();
+        await error.filter({ hasText: words }).waitFor();
+        assert.match(await error.textContent(), /Your request did not go through/, what);
+        assert.equal(await error.locator('svg').isVisible(), true, what);
+        assert.equal(await panel.isVisible(), false, what);
+        assert.equal(await page.locator(sel).isVisible(), true, what);
+        assert.equal(await page.locator(`${sel} [name="email"]`).inputValue(), EMAIL, what);
+        assert.equal(await page.locator(`${sel} [name="consent"]`).isChecked(), true, what);
+        assert.equal(await button.isDisabled(), false, what);
+        assert.equal((await button.textContent()).trim(), label, what);
+        const [e, b] = [await error.boundingBox(), await button.boundingBox()];
+        assert.ok(e.y < b.y && b.y - (e.y + e.height) < 80, `${what}: the reason sits by the button`);
+        assert.equal(posts.length, i + 1, `${what}: nothing is sent again by itself`);
+      }
+    });
+  });
+}
+
+test('no answer in twenty seconds says so, lets go of the button and sends nothing more', async () => {
+  const t = STATE_PAGES[0];
+  await states(t.url, t.kind, () => {}, async ({ page, sel, panel, button, error, label, posts }) => {
+    await fillRequest(page, t.kind);
+    await button.click();
+    await page.waitForTimeout(500);
+    await page.clock.fastForward(17000);
+    assert.equal((await button.textContent()).trim(), 'Sending…', 'still waiting before twenty seconds');
+    await page.clock.fastForward(4000);
+    await error.filter({ hasText: 'No answer came back, so we cannot confirm it arrived.' }).waitFor();
+    assert.equal(await panel.isVisible(), false);
+    assert.equal(await button.isDisabled(), false);
+    assert.equal((await button.textContent()).trim(), label);
+    assert.equal(await page.locator(`${sel} [name="email"]`).inputValue(), EMAIL);
+    await page.clock.fastForward(120000);
+    assert.equal(posts.length, 1);
+  }, { clock: true });
+});
+
+test('a page brought back by the Back button mid-send is not left stuck on Sending', async () => {
+  const t = STATE_PAGES[0];
+  await states(t.url, t.kind, () => {}, async ({ page, button, error, label }) => {
+    await fillRequest(page, t.kind);
+    await button.click();
+    await page.waitForTimeout(300);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+    await error.filter({ hasText: 'No answer came back' }).waitFor();
+    assert.equal(await button.isDisabled(), false);
+    assert.equal((await button.textContent()).trim(), label);
+  });
+});
+
+// The consent box sits beside its words, nothing typed is under 16px (phones zoom), and the
+// next-steps form is styled like the request page it copies.
+test('every request form on every site: box beside its words, 44px to tap, 16px fields, no sideways scroll', async () => {
+  let checked = 0;
+  for (const { pack, types } of all) {
+    for (const t of types.filter((x) => x.kind !== 'senior')) {
+      for (const width of [320, 390, 1280]) {
+        const { context, page, origin } = await openSite(browser, pack, { width });
+        try {
+          await page.goto(origin + t.url);
+          const where = `${pack} ${t.url} at ${width}`;
+          const m = await page.evaluate((sel) => {
+            const form = document.querySelector(sel);
+            const box = form.querySelector('[name="consent"]');
+            const label = box.closest('label');
+            const range = document.createRange();
+            range.setStartAfter(box);
+            range.setEnd(label, label.childNodes.length);
+            const words = [...range.getClientRects()].find((r) => r.width > 20);
+            const b = box.getBoundingClientRect();
+            const small = [...form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]), select, textarea')]
+              .filter((el) => el.offsetParent && parseFloat(getComputedStyle(el).fontSize) < 16).map((el) => el.name);
+            const zip = form.querySelector('[name="zip"]');
+            const note = form.querySelector('[data-request-note]');
+            return {
+              box: { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width },
+              words: words && { left: words.left, top: words.top, bottom: words.bottom },
+              tap: label.getBoundingClientRect().height,
+              small,
+              gap: zip && note ? note.getBoundingClientRect().top - zip.getBoundingClientRect().bottom : null,
+              sideways: document.documentElement.scrollWidth > window.innerWidth
+            };
+          }, formSelector(t.kind));
+          assert.ok(m.words, `${where}: the consent words`);
+          assert.ok(m.box.width >= 18 && m.box.width <= 28, `${where}: the box is a box, ${m.box.width}px wide`);
+          assert.ok(m.words.left >= m.box.right && m.words.left - m.box.right < 32, `${where}: words beside the box, gap ${m.words.left - m.box.right}`);
+          assert.ok(m.words.top < m.box.bottom && m.words.bottom > m.box.top, `${where}: words on the same line as the box`);
+          assert.ok(m.tap >= 44, `${where}: ${m.tap}px to tap`);
+          assert.deepEqual(m.small, [], `${where}: fields under 16px`);
+          if (m.gap !== null) assert.ok(m.gap >= 8, `${where}: ${m.gap}px under the ZIP field`);
+          assert.equal(m.sideways, false, `${where}: sideways scroll`);
+          checked += 1;
+        } finally { await context.close(); }
+      }
+    }
+  }
+  assert.ok(checked >= 36, `only ${checked} form views checked`);
+});
+
+test('the next-steps form looks like the request page form', async () => {
+  const looks = [];
+  for (const t of STATE_PAGES.slice(0, 2)) {
+    const { context, page, origin } = await openSite(browser, 'pi_v1', { width: 390 });
+    try {
+      await page.goto(origin + t.url);
+      looks.push(await page.evaluate(() => Object.fromEntries(['select', 'input[name="email"]', 'button[type="submit"]'].map((s) => {
+        const c = getComputedStyle(document.querySelector(`#request-assistance-form ${s}`));
+        return [s, [c.fontSize, c.borderRadius, c.borderTopWidth, c.paddingTop, c.paddingLeft, c.backgroundColor, c.display].join(' ')];
+      }))));
+    } finally { await context.close(); }
+  }
+  assert.deepEqual(looks[1], looks[0]);
+});
+
+// ---- the Memphis questions after Send ----
+test('the Memphis questions say they are sending, send once, and end on a marked done screen', () => intake(async (w) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  let count = 0;
+  await w.page.route('**/api/senior-lead', async (route) => {
+    count += 1;
+    await held;
+    return api({ onRequestPost: (c) => seniorLead(c, w.my.deps()) }, w.my.env, route);
+  });
+  await w.family({ payer: 'Medicaid or TennCare' });
+  await w.contact();
+  await w.tap('Ask a person to call me');
+  const button = w.form.locator('.si-next[aria-busy="true"]');
+  await button.waitFor();
+  assert.equal((await button.textContent()).trim(), 'Sending…');
+  assert.equal(await button.isDisabled(), true);
+  assert.equal(await w.form.locator('.si-back').isDisabled(), true, 'Back waits with it');
+  await button.click({ force: true });
+  await w.page.waitForTimeout(300);
+  assert.equal(count, 1);
+  assert.equal(await w.form.locator('.si-done-icon').count(), 0);
+  release();
+  await w.form.getByText('We have your request.').waitFor();
+  assert.equal(await w.form.locator('.si-done-icon').isVisible(), true);
+  const icon = await w.form.locator('.si-done-icon').boundingBox();
+  assert.ok(icon.y >= 0 && icon.y < 800, `the done screen is in view, not at ${icon.y}`);
+}));
+
+test('the Memphis questions give up after twenty seconds and keep the answers', () => intake(async (w) => {
+  let count = 0;
+  await w.page.route('**/api/senior-lead', () => { count += 1; });
+  await w.family({ payer: 'Medicaid or TennCare' });
+  await w.contact();
+  await w.page.clock.install();
+  await w.tap('Ask a person to call me');
+  await w.page.waitForTimeout(300);
+  await w.page.clock.fastForward(21000);
+  await w.form.locator('.si-error').filter({ hasText: 'No answer came back' }).waitFor();
+  assert.equal(await w.form.getByLabel('Phone').inputValue(), '901-555-0142');
+  assert.equal(await w.form.locator('.si-next:not([disabled])').count(), 1);
+  assert.equal(await w.form.locator('.si-done-icon').count(), 0);
+  assert.equal(count, 1);
 }));

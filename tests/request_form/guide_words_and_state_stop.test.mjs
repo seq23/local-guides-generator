@@ -105,7 +105,7 @@ test('the request page headings are white on their dark panel', () => {
 
 test('pages use the words the form uses, and the neuro offer says a family agrees first', () => {
   const source = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
-  assert.ok(source('scripts/lib/homepage_v2.js').includes('>Start your request</button>'));
+  assert.ok(source('scripts/lib/homepage_v2.js').includes('>Send my request</button>'));
   assert.doesNotMatch(source('scripts/lib/homepage_v2.js'), />Request a callback</);
   assert.doesNotMatch(source('scripts/build_city_sites.js'), /callback path/i);
   const neuro = source('scripts/lib/neuro_services.js');

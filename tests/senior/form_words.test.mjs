@@ -16,6 +16,7 @@ class Node {
   constructor(tag, text = '') { this.tag = tag; this.text = text; this.attrs = {}; this.children = []; this.on = {}; this.value = ''; this.checked = false; this.className = ''; }
   setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'value') this.value = String(v); if (k === 'checked') this.checked = true; }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  removeAttribute(k) { delete this.attrs[k]; }
   addEventListener(ev, fn) { this.on[ev] = fn; }
   appendChild(c) { this.children.push(c); return c; }
   set innerHTML(v) { this.children = []; }
@@ -56,7 +57,7 @@ async function openForm({ answer } = {}) {
     createElement: (t) => new Node(t), createTextNode: (t) => new Node('#text', t)
   };
   const window = { SeniorMatch: M, location: { search: '', pathname: '/request-assistance/' }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto };
-  vm.runInNewContext(SRC, { document, window, fetch, URLSearchParams, Uint8Array });
+  vm.runInNewContext(SRC, { document, window, fetch, URLSearchParams, Uint8Array, setTimeout, clearTimeout });
   await settle();
 
   const text = () => root.textContent.replace(/\s+/g, ' ').trim();

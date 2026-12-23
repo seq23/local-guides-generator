@@ -738,6 +738,10 @@ const ATTR_CARRY_TAG = '<script src="/assets/attr-carry.js" data-attr-carry="tru
 // /assets/lead-guard.js adds it to the forms' own fetch calls (lib/lead_guard.mjs checks it).
 // Deferred and head-only, so it never changes a page's <main> hash or lastmod.
 const LEAD_GUARD_TAG = '<script src="/assets/lead-guard.js" defer data-lead-guard="true"></script>';
+// The sending, sent and not-sent states of every form that posts a request
+// (assets/form-states.js, .css). Added to the pages that have one, last in the
+// head, so lead-guard (first) has wrapped fetch before it runs.
+const FORM_STATES_TAG = '<link rel="stylesheet" href="/assets/form-states.css" /><script src="/assets/form-states.js" defer data-form-states="true"></script>';
 function moveInternalQueryToData(html) {
   let out = String(html).replace(/<a\b[^>]*>/gi, (tag) => {
     const m = tag.match(/\bhref=(["'])(\/(?!\/)[^"'?#]*)\?([^"'#]*)(#[^"']*)?\1/i);
@@ -761,6 +765,9 @@ function moveInternalQueryToData(html) {
   }
   if (/<head\b/i.test(out) && !out.includes('data-lead-guard="true"')) {
     out = out.replace(/<head\b[^>]*>/i, (h) => h + LEAD_GUARD_TAG);
+  }
+  if (out.includes('action="/api/request-assistance"') && !out.includes('data-form-states="true"')) {
+    out = out.replace(/<\/head>/i, () => FORM_STATES_TAG + '</head>');
   }
   return out;
 }
@@ -3776,6 +3783,9 @@ function renderDedicatedNextStepsHubHtml(opts) {
   requestAssistanceHtml = stripRequestAssistanceDuplicateProse(requestAssistanceHtml);
   if (requestAssistanceHtml.trim()) requestAssistanceHtml += renderRequestAssistanceDetailLinkHtml();
   requestAssistanceHtml = applyVerticalLeadRoutingToRequestAssistanceHtml(requestAssistanceHtml, sponsorRouting);
+  // The form's styles are scoped to the request page's wrapper <div>, which
+  // reorderMainSections does not keep: each section carries the class itself.
+  requestAssistanceHtml = requestAssistanceHtml.replace(/<section class="section"/g, '<section class="section request-assistance-shell"');
   var marketLabel = String(opts && opts.marketLabel ? opts.marketLabel : 'this market');
   // The global /next-steps/ page is not scoped to a market - it passes the brand
   // name as a stand-in - and "In USCIS Exam Guides, three paths lead out" is not
@@ -4815,6 +4825,12 @@ function reorderMainSections(html, mode) {
   const looseScripts = elementRanges(between, (name, a) => name === 'script' && !/^application\//i.test(a.type || ''))
     .map(([start, end]) => between.slice(start, end))
     .join('\n');
+  // The request form's own <style> is loose too, and next-steps pages showed
+  // the form unstyled without it.
+  const formStyles = elementRanges(between, (name) => name === 'style')
+    .map(([start, end]) => between.slice(start, end))
+    .filter((block) => block.includes('.request-assistance-shell'))
+    .join('\n');
 
   const used = new Set();
   function take(predicate) {
@@ -4908,7 +4924,8 @@ function reorderMainSections(html, mode) {
 
   const newMain = mainMatch[0].replace(mainInner, '\n' + ordered.join('\n\n') + '\n');
   const out = html.replace(mainMatch[0], newMain);
-  return looseScripts ? out.replace(/<\/main>/i, () => '</main>\n' + looseScripts) : out;
+  const loose = [formStyles, looseScripts].filter(Boolean).join('\n');
+  return loose ? out.replace(/<\/main>/i, () => '</main>\n' + loose) : out;
 }
 
 // The shared footer carries the disclosures. Look for the footer itself: looking for one of its

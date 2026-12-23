@@ -46,7 +46,7 @@ function run(ctx = {}) {
   if (!html.includes('Send a request')) fail('missing send-a-request headline');
   if (!html.includes('ra-primary-label')) fail('missing primary action label');
   if (!html.includes('Before you submit')) fail('missing before-you-submit guidance label');
-  if (!(html.includes('Start your request') || html.includes('Request a Provider Call Back'))) fail('missing top CTA label');
+  if (!(html.includes('Send my request') || html.includes('Request a Provider Call Back'))) fail('missing top CTA label');
   // The bottom CTA names the one public contact address and links to it.
   const bottomCtaLabel = `href="mailto:${CONTACT_EMAIL}" data-request-assistance-bottom-cta="true">Email ${CONTACT_EMAIL}</a>`;
   if (!html.includes(bottomCtaLabel)) fail(`missing bottom CTA label: ${bottomCtaLabel}`);
