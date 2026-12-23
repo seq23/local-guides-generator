@@ -43,10 +43,15 @@ function statusCellHtml(facility, h) {
 function helpers(h) {
   const facts = loadFacts();
   const { esc } = h;
+  // One line under each block: the sources, grouped by the day they were read.
   const src = (...ids) => {
-    const parts = [...new Set(ids)].map((id) => facts.sources[id]).filter(Boolean)
-      .map((s) => '<a href="' + esc(s.url) + '" rel="nofollow noopener" target="_blank">' + esc(s.title) + '</a>, read ' + longDate(s.read));
-    return parts.length ? '<p class="muted small" data-fact-source="true">Source: ' + parts.join('; ') + '.</p>' : '';
+    const byDay = new Map();
+    for (const source of [...new Set(ids)].map((id) => facts.sources[id]).filter(Boolean)) {
+      const link = '<a href="' + esc(source.url) + '" rel="nofollow noopener" target="_blank">' + esc(source.short || source.title) + '</a>';
+      byDay.set(source.read, [...(byDay.get(source.read) || []), link]);
+    }
+    const lines = [...byDay].map(([day, links]) => 'Read ' + longDate(day) + ': ' + links.join('; '));
+    return lines.length ? '<p class="muted small" data-fact-source="true">' + lines.join('. ') + '.</p>' : '';
   };
   const byId = (rows) => new Map(rows.map((r) => [r.id, r]));
   const tel = (phone) => '<a href="' + h.telHref(phone) + '">' + esc(phone) + '</a>';
@@ -121,29 +126,31 @@ function adultDayHtml(city, page, h, x) {
     '</ul>' + x.src(...rows.map((a) => a.source));
 }
 
-function helpHtml(page, h, x) {
+// Who helps for free, what Medicaid covers and the statewide price, in one short
+// block: these are the same for every town in a state, so they stay brief and the
+// guides carry the detail.
+function payingHtml(page, h, x) {
   const county = x.facts.counties[page.county];
   if (!county) return '';
   const { esc } = h;
   const aging = county.aging;
   const medicaid = x.facts.medicaid[county.medicaid];
-  return '<h3>Free help and Medicaid in ' + esc(page.county.replace(/ (TN|MS|AR)$/, ' County, $1')) + '</h3><ul data-facts-list="help">' +
-    '<li><strong>' + esc(aging.name) + '</strong>: ' + x.tel(aging.phone) + (aging.phone_note ? ' (' + esc(aging.phone_note) + ')' : '') + '.</li>' +
-    (medicaid ? '<li><strong>' + esc(medicaid.program) + '</strong>: ' + esc(medicaid.facts) + ' ' + esc(medicaid.apply) +
-      (medicaid.guide ? ' <a href="' + esc(medicaid.guide) + '">Our guide</a>.' : '') + '</li>' : '') +
-    '</ul>' + x.src(aging.source, ...(medicaid ? [medicaid.source, medicaid.link_source].filter(Boolean) : []));
-}
-
-function priceHtml(page, h, x) {
   const state = String(page.county || '').slice(-2);
   const p = x.facts.prices;
   const month = p.assisted_living_month[state];
   const year = p.assisted_living_year[state];
-  if (!month || !year) return '';
   const names = { TN: 'Tennessee', MS: 'Mississippi', AR: 'Arkansas' };
   const usd = (n) => '$' + n.toLocaleString('en-US');
-  return '<h3>What it costs across ' + names[state] + '</h3><p data-facts-price="' + state + '">The ' + names[state] + ' median for assisted living is ' + usd(month) + ' a month (' + usd(year) + ' a year) in the ' + p.year +
-    ' CareScout survey. It is a statewide middle figure, not a quote from any community here and not a memory care price.</p>' + x.src(p.source);
+  const items = ['<li>Free help: <strong>' + esc(aging.name) + '</strong>, ' + x.tel(aging.phone) + (aging.phone_note ? ' (' + esc(aging.phone_note) + ')' : '') + '</li>'];
+  if (medicaid) {
+    items.push('<li><strong>' + esc(medicaid.program) + '</strong>: ' + esc(medicaid.facts) + (medicaid.apply ? ' ' + esc(medicaid.apply) : '') +
+      (medicaid.guide ? ' <a href="' + esc(medicaid.guide) + '">Our guide</a>.' : '') + '</li>');
+  }
+  if (month && year) {
+    items.push('<li data-facts-price="' + state + '">' + names[state] + ' median, assisted living: ' + usd(month) + ' a month, ' + usd(year) + ' a year (' + p.year + ' survey, not a quote).</li>');
+  }
+  return '<h3>Paying for care</h3><ul data-facts-list="help">' + items.join('') + '</ul>' +
+    x.src(aging.source, ...(medicaid ? [medicaid.source, medicaid.link_source].filter(Boolean) : []), ...(month && year ? [p.source] : []));
 }
 
 function placeName(city) {
@@ -164,11 +171,11 @@ function localFactsHtml(city, shown, h) {
   if (city.kind === 'care_type' && city.care_type === 'memory_care') {
     parts = [others, hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x)];
   } else if (city.kind === 'care_type') {
-    parts = [others, priceHtml(page, h, x), helpHtml(page, h, x)];
+    parts = [others, payingHtml(page, h, x)];
   } else if (city.kind === 'hospital') {
-    parts = [others, nursingHtml(city, page, h, x), priceHtml(page, h, x), helpHtml(page, h, x)];
+    parts = [others, nursingHtml(city, page, h, x), payingHtml(page, h, x)];
   } else {
-    parts = [others, nursingHtml(city, page, h, x), hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x), helpHtml(page, h, x), priceHtml(page, h, x)];
+    parts = [others, nursingHtml(city, page, h, x), hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x), payingHtml(page, h, x)];
   }
   const base = city.kind === 'care_type' ? '<p>Rehab homes, hospitals and county help for this town are on the <a href="/' + esc(city.base_slug) + '/">' + esc(city.marketLabel) + ' page</a>.</p>' : '';
   return open + statusNoteHtml(city, shown, h, x) + parts.join('') + base + '</section>';
@@ -191,15 +198,15 @@ function dischargeListHtml(city, h) {
     '<h2>What to ask before discharge from ' + esc(city.hospital_name) + '</h2>' +
     (hosp ? '<p><strong>Who to ask:</strong> ' + dischargeText(hosp, h, x) + ' <span class="muted">(' + hospitalSourceHtml(hosp, h) + ')</span></p>' : '') +
     '<ol>' +
-    '<li>Is my parent admitted as an inpatient, or under observation? Medicare says time under observation does not count toward the 3-day inpatient stay it looks for before covering a skilled nursing stay.</li>' +
-    '<li>What day is discharge planned, and who is the case manager?</li>' +
-    '<li>Does my parent need rehab in a skilled nursing facility first, and which ones take their insurance?</li>' +
-    '<li>Will you send the discharge summary, the medication list showing what changed, physician orders and any TB test result to the communities we choose?</li>' +
-    '<li>If we think this is too soon, how do we ask for a fast appeal? Medicare says the hospital gives a notice explaining how; ask for it if you have not seen it.</li>' +
-    '<li>If my parent goes home first, what equipment and home health have been ordered?</li>' +
+    '<li>Is my parent an inpatient or under observation? Medicare does not count observation time toward the 3-day stay for skilled nursing cover.</li>' +
+    '<li>What day is discharge, and who is the case manager?</li>' +
+    '<li>Is rehab needed first, and who takes our insurance?</li>' +
+    '<li>Will you send the discharge summary, medication changes, orders and TB result to the communities we choose?</li>' +
+    '<li>If this is too soon, how do we ask for a fast appeal?</li>' +
+    '<li>If home comes first, what equipment and home health are ordered?</li>' +
     '</ol>' +
-    '<p>Medicare does not pay for long-term care such as the monthly fee at an assisted living community.</p>' +
-    '<p class="muted small" data-fact-source="true">Source: Medicare.gov on ' + link(SNF_URL, 'skilled nursing care') + ', ' + link(APPEAL_URL, 'fast appeals') + ' and ' + link(LTC_URL, 'long-term care') + ', read ' + longDate(MEDICARE_READ) + '.</p>' +
+    '<p>Medicare does not pay the monthly fee for assisted living.</p>' +
+    '<p class="muted small" data-fact-source="true">Read ' + longDate(MEDICARE_READ) + ', Medicare.gov: ' + link(SNF_URL, 'skilled nursing') + ', ' + link(APPEAL_URL, 'fast appeals') + ', ' + link(LTC_URL, 'long-term care') + '.</p>' +
     '</section>';
 }
 

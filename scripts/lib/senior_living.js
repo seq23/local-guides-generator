@@ -128,25 +128,24 @@ function h1For(city) {
 function cityIntroHtml(city) {
   const list = facilitiesForPage(city);
   const mc = list.filter((f) => f.memory_care).length;
-  const def = '<p class="site-definition" data-site-definition="true" data-senior-definition="true">' +
-    'Assisted living is a licensed residence that helps with bathing, dressing, meals and medications while your parent keeps their own apartment. ' +
-    'Memory care is a secured unit with staff trained in dementia. A care home is the everyday name for either one; Tennessee licenses both as Assisted Care Living Facilities and Mississippi as Personal Care Homes.' +
-    '</p>';
+  // What assisted living and memory care ARE is defined once, on the home page
+  // (validate:homepage-definition). The same 56 words on every town page made
+  // neighbouring pages near-copies and pushed the local facts down the screen.
   if (city.kind === 'hospital') {
-    return '<section class="section senior-city-intro" data-senior-city-intro="hospital">' + def +
+    return '<section class="section senior-city-intro" data-senior-city-intro="hospital">' +
       '<p>If your parent is being discharged from <strong>' + esc(city.hospital_name) + '</strong> (' + esc(city.hospital_address) + ') and cannot safely go home, these are the ' + list.length + ' licensed assisted living communities closest to the hospital, ' + mc + ' of them with secured memory care beds. ' +
       'Ask the hospital case manager or discharge planner for the discharge summary, medication list and physician orders now: every community below will ask for them before it can assess your parent.</p>' +
       '<p class="muted">Read <a href="/guides/hospital-discharge-to-assisted-living-memphis/">From hospital to assisted living</a> for the timeline and what to have ready in 72 hours.</p>' +
       '</section>';
   }
-  if (city.kind === 'care_type') return '<section class="section senior-city-intro" data-senior-city-intro="' + esc(city.care_type) + '">' + def + careTypeLeadHtml(city, list) + '</section>';
+  if (city.kind === 'care_type') return '<section class="section senior-city-intro" data-senior-city-intro="' + esc(city.care_type) + '">' + careTypeLeadHtml(city, list) + '</section>';
   if (city.neighborhood_of) {
     const near = list.filter((f) => f.miles != null && f.miles <= NEIGHBORHOOD_MILES);
     const first = list[0];
     const lead = near.length
       ? esc(city.city) + ' is a Memphis neighbourhood, so the state registry files its communities under Memphis. ' + plural(near.length, 'licensed assisted living community lies', 'licensed assisted living communities lie') + ' within ' + NEIGHBORHOOD_MILES + ' miles of the centre of ' + esc(city.city) + ' (ZIP ' + esc(city.primary_zip) + '); below ' + (near.length === 1 ? 'it is' : 'they are') + ' listed first, then the nearest others, ' + mc + ' of the ' + list.length + ' with memory care.'
       : 'No licensed assisted living community lies within ' + NEIGHBORHOOD_MILES + ' miles of the centre of ' + esc(city.city) + ' (ZIP ' + esc(city.primary_zip) + '). Below are the ' + list.length + ' licensed communities nearest to it, ' + mc + ' of them with memory care; the closest is ' + esc(titleCaseName(first.name)) + ', ' + first.miles.toFixed(1) + ' miles away in ' + esc(first.city) + '.';
-    return '<section class="section senior-city-intro" data-senior-city-intro="neighborhood">' + def + '<p>' + lead + '</p></section>';
+    return '<section class="section senior-city-intro" data-senior-city-intro="neighborhood"><p>' + lead + '</p></section>';
   }
   const own = list.filter((f) => String(f.city || '').toLowerCase() === String(city.licensed_city || city.city).toLowerCase()).length;
   const nearest = list[0];
@@ -155,7 +154,7 @@ function cityIntroHtml(city) {
     : (own
       ? esc(city.city) + ' has ' + own + ' licensed assisted living ' + (own === 1 ? 'community' : 'communities') + ' in the ' + (city.state === 'MS' ? 'Mississippi' : 'Tennessee') + ' registry. Below ' + (own === 1 ? 'it is' : 'they are') + ' listed first, then the nearest others, ' + mc + ' of the ' + list.length + ' with memory care.'
       : 'The ' + (city.state === 'MS' ? 'Mississippi' : 'Tennessee') + ' registry lists no assisted living community with ' + aAn(esc(city.city)) + ' address' + (city.county ? ' (' + esc(city.county) + ')' : '') + ', so below are the ' + list.length + ' licensed communities nearest to ' + esc(city.city) + ', ' + mc + ' of them with memory care. The closest is ' + esc(titleCaseName(nearest.name)) + ' in ' + esc(nearest.city) + ', ' + nearest.miles.toFixed(1) + ' miles away; every row shows its distance.');
-  return '<section class="section senior-city-intro" data-senior-city-intro="city">' + def + '<p>' + lead + '</p></section>';
+  return '<section class="section senior-city-intro" data-senior-city-intro="city"><p>' + lead + '</p></section>';
 }
 
 function telHref(phone) {

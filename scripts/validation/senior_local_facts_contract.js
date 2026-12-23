@@ -121,6 +121,8 @@ function checkPage(city, html, facts) {
   for (const part of section.split('<h3>').slice(1)) {
     if (!part.includes('data-fact-source="true"')) bad(`no source under "${part.slice(0, part.indexOf('<'))}"`);
   }
+  // Every page but the memory care ones says what a month costs across the state.
+  if (city.care_type !== 'memory_care' && !section.includes('data-facts-price=')) bad('local facts carry no state price');
   // A community that is not plainly licensed is named with its status wherever it appears.
   for (const c of facts.communities.filter((r) => !localFacts.PLAIN_STATUS.includes(r.status))) {
     const page = facts.pages[city.slug];

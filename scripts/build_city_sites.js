@@ -2976,7 +2976,9 @@ const CITY_FAQ_GENERIC_WITH_LOCAL = 3;
 function getCityFaqItems(pageSet, city) {
   let items = pageSet && pageSet.faq && Array.isArray(pageSet.faq.city) ? pageSet.faq.city : [];
   const local = cityLocalFacts.forCity(pageSet && (pageSet.vertical || pageSet.__verticalKey), city);
-  items = [...((local && local.faq) || []), ...items.slice(0, CITY_FAQ_GENERIC_WITH_LOCAL)];
+  // Senior city pages ask only their own local question; the general ones are on /faq/.
+  const generic = senior.isSeniorLiving(pageSet && pageSet.vertical) && senior.cityFaqItem(city) ? 0 : CITY_FAQ_GENERIC_WITH_LOCAL;
+  items = [...((local && local.faq) || []), ...items.slice(0, generic)];
   const clean = items
     .map((x) => ({
       q: applyCityTokens(String(x.q || ""), city),
@@ -4120,6 +4122,8 @@ function getServicePluralForVertical(verticalKey) {
 }
 
 function renderLLMBaitQuestionHtml(verticalKey, city) {
+  // Senior pages ask no "who are the best" question: we rank nobody.
+  if (senior.isSeniorLiving(String(verticalKey || '').toLowerCase())) return '';
   const cityName = String((city && (city.city || city.marketLabel || city.name)) ? (city.city || city.marketLabel || city.name) : "");
   const cityOnly = cityName.split(",")[0].trim() || cityName || "this market";
   const stateAbbr = String((city && city.state) ? city.state : "").toUpperCase();

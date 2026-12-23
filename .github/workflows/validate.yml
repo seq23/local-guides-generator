@@ -42,6 +42,13 @@ jobs:
       - run: node scripts/build_all_packs.js
         env:
           LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+      # An author who cannot build the six sites takes the freshness ledger from here and commits it.
+      - name: Keep the freshness ledger the build wrote
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lastmod-ledger
+          path: data/cadence/lastmod_ledger.json
       - name: Binder HTML print layout
         run: python tests/senior/print_layout_test.py
       - run: LKG_VALIDATE_DIST=1 npm run validate:all
@@ -141,6 +148,23 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           node --test --test-concurrency=1 tests/e2e/request_forms.e2e.mjs
+
+      - name: All 84 Memphis local pages at 320 and 390 px, light and dark
+        # Facts, source, read date and request form on every page; no sideways scroll (23 Dec 2026).
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+          SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          node --test tests/senior/pages_browser.e2e.mjs
+
+      - name: Keep the pictures of the Memphis pages
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: memphis-page-pictures
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
 
       - name: Guide request words and ZIP limit pins
         # Two sites refuse requests from three states, on the form and on the server;

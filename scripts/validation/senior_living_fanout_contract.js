@@ -36,7 +36,7 @@ function check(records, universe, routeExists) {
 }
 
 // No page prints the search-phrase list: it read as keyword stuffing (23 Dec 2026).
-const PRINTED_LIST = /data-senior-searches|Questions this page helps with|%%SENIOR_SEARCHES%%/;
+const PRINTED_LIST = /data-senior-searches|Questions this page helps with|%%SENIOR_SEARCHES%%|data-fanout-query-cluster|data-llm-bait/;
 function htmlPages(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory()

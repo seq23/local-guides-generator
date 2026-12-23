@@ -58,8 +58,18 @@ test('every list of local facts names its source and the day it was read', () =>
     assert.ok(block, c.slug);
     const lists = block.split('<h3>').slice(1);
     assert.ok(lists.length, `${c.slug}: no fact list`);
-    for (const part of lists) assert.match(part, /data-fact-source="true">Source: .*read \d+ \w+ \d{4}/, c.slug);
+    for (const part of lists) assert.match(part, /data-fact-source="true">Read \d+ \w+ \d{4}: <a href="https:/, c.slug);
   }
+});
+
+test('town, assisted living and hospital pages say who helps and what it costs; memory care pages do not', () => {
+  for (const slug of ['bartlett-tn', 'assisted-living-bartlett-tn', 'methodist-north-hospital']) {
+    const html = page(slug);
+    assert.match(html, /Free help: <strong>Aging Commission of the Mid-South/, slug);
+    assert.match(html, /data-facts-price="TN">Tennessee median, assisted living: \$5,845 a month, \$70,140 a year \(2025 survey, not a quote\)/, slug);
+  }
+  assert.match(page('southaven-ms'), /data-facts-price="MS"/);
+  assert.doesNotMatch(page('memory-care-bartlett-tn'), /data-facts-price/);
 });
 
 test('a fact we do not hold is said to be missing, never filled in', () => {
