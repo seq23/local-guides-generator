@@ -4891,6 +4891,9 @@ function reorderMainSections(html, mode) {
       take(b => /data-localized-conclusion="true"/.test(b)),
       take(b => /data-city-decision-support="true"/.test(b)),
       take(b => /data-llm-bait="question"/.test(b)),
+      // Senior pages print no question block, so the town's own facts go here:
+      // they keep the two buttons apart and sit higher on a phone.
+      ...takeAll(b => /^<section[^>]*data-senior-(city-intro|intake-zone|directory|local|nearby)=/.test(b)),
       take(b => /data-sponsored-surface="mid-cta"/.test(b) || /data-inline-conversion-cta="true"/.test(b)),
       take(b => /data-guide-groups="true"/.test(b)),
       ...takeAll(b => /Verify a provider/.test(b) || /guides-compact/.test(b) || /data-start-here="true"/.test(b) || /data-faq="true"/.test(b)),
