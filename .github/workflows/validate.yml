@@ -108,6 +108,13 @@ jobs:
       - name: Senior request flow pins (nothing reaches a community while sharing is off)
         run: npm run test:senior
 
+      - name: No senior page says a family is passed to a community
+        # Builds the Memphis site and reads every page and llms file (23 Dec 2026).
+        run: |
+          PAGE_SET_FILE=data/page_sets/examples/senior_living_v1.json LKG_ENV=baseline npm run build
+          node scripts/validation/senior_no_passing_claims.js --built
+          git checkout -- data/site.json releases
+
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
 
