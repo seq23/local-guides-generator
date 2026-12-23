@@ -93,6 +93,22 @@ function checkSeoTopicCoverage() {
   return problems;
 }
 
+// The pages every guide site shares carry hand-written descriptions, so one short
+// line shows on all of them. Search Readiness b2 reads 120-160. A warning only.
+function globalPageDescriptionNotes(dir = path.join(repoRoot, 'data/global_pages')) {
+  const notes = [];
+  for (const name of fs.readdirSync(dir)) {
+    // home.json's description is on-page copy; the homepage writes its own meta.
+    if (!name.endsWith('.json') || name === 'home.json') continue;
+    const page = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+    const desc = String(page.meta_description || page.description || '');
+    // A template is measured once filled in, by the dist pass above.
+    if (!desc || desc.includes('%%')) continue;
+    if (desc.length < 120 || desc.length > 160) notes.push(`${name} (${desc.length} chars)`);
+  }
+  return notes;
+}
+
 function main() {
   const topicProblems = checkSeoTopicCoverage();
   if (topicProblems.length) {
@@ -157,6 +173,8 @@ function main() {
   for (const [t, routes] of titles) if (routes.length > 1) failures.push(`duplicate title x${routes.length} "${t}": ${routes.slice(0, 5).join(', ')}`);
   for (const [d, routes] of descs) if (routes.length > 1) failures.push(`duplicate description x${routes.length} "${d}": ${routes.slice(0, 5).join(', ')}`);
 
+  const shared = globalPageDescriptionNotes();
+  if (shared.length) console.warn(`SOFT LIMIT shared page description: ${shared.join(', ')} outside 120-160`);
   for (const [kind, lines] of Object.entries(notes)) {
     console.warn(`SOFT LIMIT ${kind} length: ${lines.length} page(s) within 10% of or past the target; first: ${lines.slice(0, 3).join(' | ')}`);
   }
