@@ -165,6 +165,7 @@ const SITES = {
     actionHref: '/resources/binders/',
     heroCtas: [['Get the free binder', '/resources/binders/']],
     advice: 'medical or legal',
+    providersLabel: 'For providers', // this site carries no advertising
     nav: [['Costs', '/guides/assisted-living-cost-memphis/'], ['Who pays', '/guides/how-families-pay-for-assisted-living/'], ['Memory care', '/guides/memory-care-when-is-it-time/']],
     eyebrow: 'Assisted living · memory care · Memphis, Germantown, Collierville, Bartlett, Cordova, DeSoto County',
     h1: 'Assisted living and memory care near Memphis: what they cost, who pays, and how to choose fast after a hospital discharge.',
@@ -298,7 +299,7 @@ const FOOTER_EXTRA = { pi: [['Personal Injury', '/personal-injury/']] };
 /** Footer for every page. The shared disclosures stay; the old header's links move here. */
 function renderFooterHtml(verticalKey, sharedFooterHtml) {
   const cfg = siteFor(verticalKey);
-  const links = [['Methodology', '/methodology/'], ['Advertising & Provider Info', '/for-providers/'], ['Contact', '/contact/']]
+  const links = [['Methodology', '/methodology/'], [cfg.providersLabel || 'Advertising & Provider Info', '/for-providers/'], ['Contact', '/contact/']]
     .concat(FOOTER_EXTRA[verticalKey] || []);
   const extra = '<nav class="footer-nav hp-footer-nav" aria-label="Site">' +
     links.map(([label, href]) => '<a href="' + esc(href) + '">' + esc(label) + '</a>').join('') +

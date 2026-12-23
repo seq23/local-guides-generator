@@ -9,9 +9,9 @@
  *    city and hospital-proximity page, nearest first;
  *  - the intake embed slot the lead backend mounts into (assets/senior-intake.js
  *    and functions/api/senior-* belong to the backend, never to this file);
- *  - the referral disclosure in the footer (this site is paid by communities, so
- *    the shared "not a referral service" line would be false here);
- *  - the /for-providers/ offer for this site.
+ *  - the "how we are paid" line in the footer and beside the directory. Since 23
+ *    Dec 2026 nothing is sold here and nothing about a family goes to a community
+ *    (lib/senior/sharing.mjs), and these words say exactly that.
  *
  * The vertical's public id is `senior-living` (data/contracts/velocity_vertical_aliases.json);
  * the page-set file name gives the internal pack key `senior_living`.
@@ -26,9 +26,11 @@ const FACILITIES_PATH = path.join(ROOT, 'data', 'listings', 'senior-living', 'fa
 const SEAT_SOURCE = path.join(ROOT, 'data', 'senior_seat.json');
 const HOME_CITY_SLUG = 'memphis-tn';
 const HOME_ZIP = '38104';
-const DISCLOSURE = 'Our guide is free to families. Senior living communities pay us a referral fee or a flat fee when they accept a family we introduce, and some buy sponsored placements.';
+const DISCLOSURE = 'We are not paid for this guide. It is free to families, no community pays us, and nothing you tell us is shared with any community.';
 
 // R-LEAD-09 (health-care counsel, Anti-Kickback Statute, 12 Dec 2026): fees only on private-pay move-ins.
+// No fee is charged or offered while nothing is sold, so no page shows this; it
+// must be on /for-providers/ again before any fee is offered.
 const PLACEMENT_FEE_RULE = 'We charge a placement fee only when a family pays privately. There is never a fee for a move-in paid in any part by Medicaid, Medicare or a VA benefit.';
 
 function isSeniorLiving(verticalKey) {
@@ -201,7 +203,7 @@ function directoryHtml(city) {
     // proves the marker is honest and the hash really ignores it.
     '<p class="muted small" data-shared-sources="true">Sources: <a href="' + esc(doc.source && doc.source.registry_index) + '" rel="nofollow noopener" target="_blank">Tennessee Health Facilities Commission licensure reports</a> and the <a href="' + esc(doc.source && doc.source.ms_registry) + '" rel="nofollow noopener" target="_blank">Mississippi State Department of Health facilities directory</a>, fetched ' + esc(fetched) + '. ' +
     'Check a licence and its survey history before you sign anything: <a href="/guides/tennessee-assisted-living-inspection-records/">how to read a Tennessee inspection record</a>.</p>' +
-    '<p class="muted small" data-senior-listing-disclosure="true"><strong>How we are paid:</strong> ' + DISCLOSURE + ' Paid or not, every licensed community appears here in distance order.</p>' +
+    '<p class="muted small" data-senior-listing-disclosure="true"><strong>How we are paid:</strong> ' + DISCLOSURE + ' Every licensed community appears here in distance order.</p>' +
     directoryJsonLd(city, list) +
     '</section>';
 }
@@ -464,10 +466,12 @@ function hospitalLocalHtml(city) {
 }
 
 function footerFor(footerHtml) {
-  // This site is paid by the communities it introduces families to, so the shared
-  // footer's "not ... a referral service" sentence would be untrue here.
+  // This site carries no advertising, so the shared advertising line and link
+  // label would be untrue here.
   return String(footerHtml)
     .replace('It is not a law firm, medical provider, or referral service.', 'It is not a senior living community or a medical provider.')
+    .replace(/<p><strong>Advertising disclosure\.<\/strong>[^<]*<\/p>\s*/, '')
+    .replace(/>Advertising &amp; Provider Info</g, '>For providers<')
     .replace('<div class="footer-meta">', '<p data-senior-disclosure="true"><strong>How we are paid.</strong> ' + DISCLOSURE + '</p>\n    <div class="footer-meta">');
 }
 
@@ -501,72 +505,16 @@ module.exports = {
   h1For, cityIntroHtml, directoryHtml, footerFor, copySeatFile, publishFacilities, cityLocalHtml, nextStepsLocalHtml, nextStepsLead, nextStepsAnswerLead, areaFactsSentence, directoryJsonLd,
 };
 
-// The three products this site sells to communities. Kept in code rather than in
-// the page JSON because they are this site's own prices, not cost figures about
-// care, and scripts/validation/senior_living_site_contract.js pins them.
-const PRODUCTS = [
-  {
-    id: 'exclusive-lead-routing',
-    name: 'Exclusive lead routing',
-    price: '$249/month',
-    terms: 'First 2 months free, then a 6-month term.',
-    points: [
-      'Every fitting Memphis-area family lead goes to you first, with full details.',
-      "Plus one month's rent when a family you receive moves in.",
-      'One community holds the seat at a time.',
-    ],
-    cta: 'mailto',
-  },
-  {
-    id: 'lead-flat',
-    name: 'A lead, flat',
-    price: '$800',
-    terms: 'Pay when you accept a teaser.',
-    points: [
-      'We email you a teaser: care level, memory needs, budget band, timing and area, with no contact details.',
-      'Accept it and you receive the family\'s full details and are charged the flat fee.',
-      'Decline it and you owe nothing.',
-    ],
-    cta: 'teaser',
-  },
-  {
-    id: 'lead-move-in',
-    name: 'A lead, on move-in',
-    price: "One month's rent",
-    terms: 'Accept the teaser and pay only if they move in.',
-    points: [
-      'Same teaser, same full details when you accept.',
-      "You pay one month's rent only if the family moves in.",
-      'If they do not move in, you owe nothing.',
-    ],
-    cta: 'teaser',
-  },
-];
-
-function productsHtml(contactEmail) {
-  const mail = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('Exclusive lead routing — Memphis Senior Care Homes') +
-    '&body=' + encodeURIComponent('Community name:\nLicence number:\nYour name and role:\nPhone:\nMemory care beds (yes/no):\nAreas you serve:\n');
-  const tiers = PRODUCTS.map((p) => '<div class="tier" data-senior-product="' + p.id + '">' +
-    '<h3>' + esc(p.name) + '</h3>' +
-    '<p class="price-anchor">' + esc(p.price) + '</p>' +
-    '<p><strong>' + esc(p.terms) + '</strong></p>' +
-    '<ul>' + p.points.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
-    (p.cta === 'mailto'
-      ? '<div class="actions"><a class="btn primary" href="' + esc(mail) + '">Ask about the exclusive seat</a></div>'
-      : '<p class="muted">The accept buttons are in each teaser email. Ask us to start sending teasers: <a href="mailto:' + esc(contactEmail) + '">' + esc(contactEmail) + '</a>.</p>') +
-    '</div>').join('');
-  return '<section class="section for-providers-commercial" data-offer="senior-living-leads" data-senior-products="' + PRODUCTS.length + '">' +
-    '<h2>Three ways to receive Memphis-area families</h2>' +
-    '<div class="tiers">' + tiers + '</div>' +
-    '<h3>What we do not promise</h3>' +
-    '<p>We do not guarantee a number of families. How many come in depends on the season, your care levels and your availability. Your listing in the directory is free, stays neutral and is never reordered because of a purchase.</p>' +
-    '<p data-placement-fee-rule="true">' + esc(PLACEMENT_FEE_RULE) + '</p>' +
-    '</section>';
-}
-
-module.exports.PRODUCTS = PRODUCTS;
 module.exports.PLACEMENT_FEE_RULE = PLACEMENT_FEE_RULE;
-module.exports.productsHtml = productsHtml;
+// Shared pages whose title or search description speaks of advertising or sponsors, which this
+// site does not carry. These fields replace theirs, so head tags, JSON-LD and the AI files agree.
+const SHARED_PAGE_WORDS = {
+  contact: { meta_description: 'Contact %%BRAND_NAME%% about %%TOPIC%%: correction requests, listing questions and site issues, by email.' },
+  'editorial-policy': { meta_description: 'How %%BRAND_NAME%% covers %%TOPIC%%: no advertising, no rankings, and how to request a correction.' },
+  methodology: { meta_description: 'How %%BRAND_NAME%% builds pages on %%TOPIC%%: official license-verification links, no advertising, and who operates the site.' },
+  admin: { title: 'Operator page | %%BRAND_NAME%%', description: 'Operator page.', meta_title: 'Operator page | %%BRAND_NAME%%', meta_description: 'Operator page for %%BRAND_NAME%%.' },
+};
+module.exports.sharedPageFor = (route, page) => ({ ...page, ...SHARED_PAGE_WORDS[route] });
 
 // Extra llms.txt block for this site: what it is, the directory, and how to cite.
 function llmsAboutLines(baseUrl) {
@@ -834,10 +782,10 @@ function nextStepsTopicWithinTitleBudget(city) {
 // tail steps down to the longest true wording that still fits, and up when
 // there is room. Every variant says the same three things the page does.
 const NEXT_STEPS_TAILS = [
-  ': settle care needs and budget, check state licences, and get free introductions to licensed communities.',
-  ': settle care needs and budget, check state licences, and get free introductions to communities.',
-  ': settle care needs and budget, check state licences, and get free introductions.',
-  ': settle care needs and budget, check licences, get free introductions.',
+  ': settle care needs and budget, check state licences, and see the licensed communities nearest you.',
+  ': settle care needs and budget, check state licences, and see nearby licensed communities.',
+  ': settle care needs and budget, check state licences, and call communities.',
+  ': settle care needs and budget, check licences, see nearby communities.',
 ];
 const META_MIN = 120;
 const META_MAX = 160;

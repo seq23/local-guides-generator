@@ -195,11 +195,19 @@
       return h('a', { href: '/privacy/' }, 'Privacy');
     }
     function consentNote() {
-      return h('p', { class: 'si-consent-note' }, h('strong', null, 'Nothing goes to a community until you confirm.'),
-        ' We save your answers so our team can help. Communities may pay us; you never do. ', privacyLink());
+      return h('p', { class: 'si-consent-note' }, h('strong', null, 'A person on our team at The Industry Guides reads what you send.'),
+        ' Nothing you tell us is shared with any community. You never pay us. ', privacyLink());
     }
-    function contactCheck() {
-      return check('consent_contact', h('strong', null, 'Memphis Senior Care Homes may call, text or email me about this request.'));
+    function contactCheck(words) {
+      return check('consent_contact', h('strong', null, words || 'A person on our team at The Industry Guides may read my answers, care needs included, and call, text or email me about this request.'));
+    }
+    // The one "we have it" answer the server gives while nothing is shared. Anything else
+    // (a filled honeypot, a refused address) is not a saved request and is never called one.
+    function sent(res) {
+      return !!res && res.ok === true && (res.status === 'received' || res.status === 'unsellable');
+    }
+    function failWords(res) {
+      return ERRORS[res && res.error] || (res && res.message) || (res && res.ok ? 'We could not confirm that your request was saved. Please email hello@theindustryguides.com.' : 'Something went wrong. Please try again.');
     }
 
     function honeypot() {
@@ -219,8 +227,8 @@
     }
 
     var ERRORS = {
-      consent: 'Please tick the box agreeing to be contacted.',
-      consent_health: 'Please tick the box agreeing to share the care needs you described.',
+      consent: 'Please tick the box so our team may read your answers and contact you.',
+      consent_health: 'Please tick the box saying you have permission to share these details.',
       contact_required: 'Please give a phone number or an email address.',
       email: 'Please check the email address.',
       name: 'Please give your name.',
@@ -232,7 +240,7 @@
       return {
         kind: 'family', who_for: a.who_for, zip: a.zip || '', radius: a.radius || 'anywhere', adl_tasks: a.adl_tasks || [],
         dementia: a.dementia || '', wanders: a.wanders || '', budget_band: a.budget_band || '', payers: a.payers || [],
-        timeline: a.timeline || '', tags: a.tags || [], shown_ids: (s.shown || []).slice(0, 200)
+        timeline: a.timeline || '', move_date: a.move_date || '', tags: a.tags || [], shown_ids: (s.shown || []).slice(0, 200)
       };
     }
 
@@ -285,7 +293,9 @@
           nextBtn('Next', function () { go('timeline'); })));
       },
       timeline: function () {
-        shell('When is a move needed?', null, choices('timeline', Object.keys(M.TIMELINES).map(function (k) { return [k, M.TIMELINES[k]]; }), 'tags'));
+        var day = h('input', { type: 'date', value: s.a.move_date || '', on: { change: function (e) { set('move_date', e.target.value); } } });
+        shell('When is a move needed?', null, h('div', null, field('Move date (optional)', day),
+          choices('timeline', Object.keys(M.TIMELINES).map(function (k) { return [k, M.TIMELINES[k]]; }), 'tags')));
       },
       tags: function () {
         shell('Anything that matters most? (optional)', 'Tick any that apply, or skip.', h('div', null,
@@ -297,14 +307,14 @@
         var r = facilities ? M.results(facilities, lead(), zips) : { matches: [], others: [] };
         s.shown = r.matches.map(function (f) { return f.id; });
         var body = h('div', null,
-          facilitiesError ? h('p', { class: 'si-note' }, 'We could not load the list just now. You can still ask communities to contact you.') : null,
+          facilitiesError ? h('p', { class: 'si-note' }, 'We could not load the list just now. You can still ask us to send you the ones that fit.') : null,
           h('p', { class: 'si-count' }, r.matches.length + (r.matches.length === 1 ? ' community fits' : ' communities fit') + ' what you described, nearest first.'),
           h('ul', { class: 'si-list' }, r.matches.map(facilityCard)),
           r.others.length ? h('details', { class: 'si-others' }, h('summary', null, 'Other communities in the area (' + r.others.length + ') - may not fit every need you described'), h('ul', { class: 'si-list' }, r.others.map(facilityCard))) : null,
           h('div', { class: 'si-cta' },
-            h('h3', null, 'Want up to five of these communities to contact you?'),
-            h('p', { class: 'si-help' }, 'Free for families. We share your contact details only with communities that fit, and only with your permission.'),
-            nextBtn('Yes, have them contact me', function () { go('contact'); }))
+            h('h3', null, 'Want us to send you the ones that fit?'),
+            h('p', { class: 'si-help' }, 'Free for families. A person on our team at The Industry Guides reads your answers and writes back with the licensed communities that may fit. Nothing is shared with any community.'),
+            nextBtn('Send me the ones that fit', function () { go('contact'); }))
         );
         shell('Communities that fit', null, body, { focus: true });
       },
@@ -314,23 +324,22 @@
         var email = h('input', { type: 'email', autocomplete: 'email', value: s.a.email || '' });
         var senior = h('input', { type: 'text', autocomplete: 'off', value: s.a.senior_first_name || '' });
         var err = h('p', { class: 'si-error', role: 'alert' });
-        var btn = nextBtn('Send my request', function () {
+        var btn = nextBtn('Send me the ones that fit', function () {
           set('name', name.value.trim()); set('phone', phone.value.trim()); set('email', email.value.trim()); set('senior_first_name', senior.value.trim());
           btn.disabled = true;
           var p = familyPayload();
           p.name = s.a.name; p.phone = s.a.phone; p.email = s.a.email; p.senior_first_name = s.a.senior_first_name;
-          p.consent_contact = !!s.a.consent_contact; p.consent_health = !!s.a.consent_health;
+          p.consent_contact = !!s.a.consent_contact;
           post(p, function (res) {
             btn.disabled = false;
-            if (res && res.ok) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
-            else err.textContent = ERRORS[res && res.error] || (res && res.message) || 'Something went wrong. Please try again.';
+            if (sent(res)) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
+            else err.textContent = failWords(res);
           });
         });
-        shell('How should they reach you?', 'A phone number or an email is enough.', h('div', null,
+        shell('Where should we write back?', 'A phone number or an email is enough.', h('div', null,
           field('Your name', name), field('Phone', phone), field('Email', email),
           s.a.who_for === 'myself' ? null : field('Their first name (optional)', senior),
           consentNote(), contactCheck(),
-          check('consent_health', [h('strong', null, 'After I confirm, share my name, contact details and these care needs with up to five communities that may fit, and they may contact me:'), ' care level, memory care, budget and timing.']),
           honeypot(), err, btn));
       },
       offramp: function () {
@@ -355,27 +364,22 @@
           btn.disabled = true;
           post(p, function (res) {
             btn.disabled = false;
-            if (res && res.ok) { storeClear(); s.step = 'offramp_done'; s.history = []; render(); }
-            else err.textContent = ERRORS[res && res.error] || (res && res.message) || 'Something went wrong. Please try again.';
+            if (sent(res)) { storeClear(); s.step = 'offramp_done'; s.history = []; render(); }
+            else err.textContent = failWords(res);
           });
         });
         shell('Here is where to start', why, h('div', null, resourcesList(),
           h('h3', null, 'Want a person to talk it through with you?'),
           field('Your name', name), field('Phone', phone), field('Email', email),
-          contactCheck(), h('p', { class: 'si-consent-note' }, privacyLink()),
+          consentNote(), contactCheck(),
           honeypot(), err, btn), { noProgress: true });
       },
       offramp_done: function () {
         shell('Thank you', 'We have your request. These free public services can help right away:', resourcesList(), { noBack: true, noProgress: true });
       },
       thanks: function () {
-        var c = s.result && s.result.confirm;
-        var msg = c === 'email'
-          ? 'One last step: we sent you an email. Tap "Confirm my request" in it. After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.'
-          : c === 'call'
-            ? 'We will call you to confirm the request is yours. After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.'
-            : 'After you confirm, communities that may fit can receive your contact details. You can still call any community on the list yourself.';
-        shell(c === 'email' ? 'Check your email' : 'Your request is in', msg, h('p', { class: 'si-help' }, 'Reference: ' + ((s.result && s.result.lead_id) || '')), { noBack: true, noProgress: true });
+        shell('We have your request', 'A person on our team at The Industry Guides reads it. Nothing you told us is shared with any community. You can still call any community on the list yourself.',
+          h('p', { class: 'si-help' }, 'Reference: ' + ((s.result && s.result.lead_id) || '')), { noBack: true, noProgress: true });
       },
       pro_tier: function () {
         shell('Care level', 'How many daily tasks (bathing, dressing, transferring, medications, mobility, eating) does the patient need help with?', choices('care_tier', [
@@ -395,19 +399,19 @@
       pro_contact: function () {
         var email = h('input', { type: 'email', autocomplete: 'work email', value: s.a.email || '' });
         var err = h('p', { class: 'si-error', role: 'alert' });
-        var btn = nextBtn('Send my request', function () {
+        var btn = nextBtn('Send me the ones that fit', function () {
           set('email', email.value.trim());
           btn.disabled = true;
           post({ kind: 'professional', care_tier: s.a.care_tier, memory_care: s.a.memory_care, payer: s.a.payer, discharge_date: s.a.discharge_date || '', email: s.a.email, consent_contact: !!s.a.consent_contact, consent_health: !!s.a.consent_health, zip: root.getAttribute('data-zip') || '' }, function (res) {
             btn.disabled = false;
-            if (res && res.ok) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
-            else err.textContent = ERRORS[res && res.error] || (res && res.message) || 'Something went wrong. Please try again.';
+            if (sent(res)) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
+            else err.textContent = failWords(res);
           });
         });
-        shell('Your work email', 'Communities reply to you. No patient or family names are collected here.', h('div', null,
+        shell('Your work email', 'We write back to you. No patient or family names are collected here.', h('div', null,
           field('Work email', email),
-          consentNote(), contactCheck(),
-          check('consent_health', 'I have permission to share these details, and the family knows communities may contact them.'),
+          consentNote(), contactCheck('A person on our team at The Industry Guides may email me about this request.'),
+          check('consent_health', 'I have permission to share these care details with your team.'),
           honeypot(), err, btn));
       }
     };

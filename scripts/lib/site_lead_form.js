@@ -59,7 +59,9 @@ function requireZip(html, verticalKey) {
   let out = String(html || '');
   if (!zipRequired(verticalKey) || !out) return out;
   const swaps = [
-    ['ZIP code (optional)</span>', 'ZIP code</span>'],
+    ['ZIP code (optional)</span>', 'ZIP code</span><span style="display:block;font-weight:400">Required: we can\'t serve some states yet.</span>'],
+    ['and optional ZIP context', 'and your ZIP code'],
+    ['and ZIP context.', 'and your ZIP code.'],
     ['name="zip" inputmode="numeric"', 'name="zip" required inputmode="numeric"'],
     ['Add a phone number or ZIP code only if you want to.', 'Add your ZIP code. Add a phone number only if you want to.']
   ];

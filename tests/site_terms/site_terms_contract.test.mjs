@@ -97,6 +97,11 @@ test('one page footer without the /terms/ link fails', (t) => {
   assert.match(run(t, 'pi', { 'guides/a/index.html': page('<h1>Guide</h1>', bare) }).join('\n'), /1\/3 page footers do not link \/terms\//);
 });
 
+test('a page that prints the site footer twice fails', (t) => {
+  const twice = footerFor('pi') + footerFor('pi');
+  assert.match(run(t, 'pi', { 'guides/a/index.html': page('<h1>Guide</h1>', twice) }).join('\n'), /1\/3 pages print the site footer twice/);
+});
+
 test('on neuro, a footer or /terms/ without the 988 line fails', (t) => {
   const plain = footerFor('dentistry');
   assert.match(run(t, 'neuro', { 'guides/a/index.html': page('<h1>Guide</h1>', plain) }).join('\n'), /lack the crisis line/);

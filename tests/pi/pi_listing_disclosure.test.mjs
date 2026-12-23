@@ -91,5 +91,7 @@ test('every PI directory carries the Attorney advertising label (R-LEAD-11, lega
 test('senior-care offer says fees are private-pay only (R-LEAD-09, legal safety text)', () => {
   const sl = require('../../scripts/lib/senior_living.js');
   assert.equal(sl.PLACEMENT_FEE_RULE, 'We charge a placement fee only when a family pays privately. There is never a fee for a move-in paid in any part by Medicaid, Medicare or a VA benefit.');
-  assert.match(sl.productsHtml('test@example.com'), /data-placement-fee-rule="true">We charge a placement fee only when a family pays privately/);
+  // Nothing is offered for sale today; the sentence is kept so it returns with any fee offer.
+  const provider = require('../../data/page_sets/examples/senior_living_global_pages/for-providers.json');
+  assert.doesNotMatch(provider.main_html, /\$\s?\d|placement fee|data-senior-product/i);
 });

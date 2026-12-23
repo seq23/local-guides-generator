@@ -254,6 +254,7 @@ export async function missingGuides(E, sites, raw, { mode, notes, publish, fetch
     const book = L.pages();
     const mine = items.filter((i) => siteFor(i, sites) === site);
     if (!mine.length) continue;
+    if (site.frozen) { notes.push(`MISSING-GUIDE ${site.site}: ${mine.length} listed topic(s), no new page built (frozen: ${site.frozen})`); continue; }
     const stateFile = path.join(L.dir, 'missing-guides.json');
     const state = readJson(stateFile, { schema: 'search-loop-missing-guides-v1', covered: [], dropped: [] });
     const existing = guidesIn(site.output.dir);
@@ -389,6 +390,9 @@ export async function checkRepair(E, sites, { mode, notes, chatImpl = chat, fetc
     const book = L.pages(); book.pages ||= [];
     const g = gscFor(site.site, today, E);
     const per = { checked: 0, strengthened: 0, undone: 0, families_served: 0 };
+    // A frozen site is still checked and reported, but no guide file on it is written.
+    const frozen = Boolean(site.frozen);
+    if (frozen) notes.push(`${site.site}: no guide is rewritten (frozen: ${site.frozen})`);
     if (g.notRead) notes.push(`${site.site}: not read: Search Console (${g.notRead})`);
     // Index status for the pace, from the URL Inspection rotation rotating_refresh.yml runs.
     for (const p of book.pages.filter((x) => x.status === 'live')) {
@@ -414,14 +418,14 @@ export async function checkRepair(E, sites, { mode, notes, chatImpl = chat, fetc
         for (const act of E.check.decide(p, snap, { rules, today })) {
           if (act === 'winner' && !p.winner) { p.winner = today; res.wins++; }
           if (act === 'keep') p.strengthen.verdict = { at: today, kept: true, position: snap.position };
-          if (act === 'undo') {
+          if (act === 'undo' && !frozen) {
             // Undo restores the guide as it was. A first strengthening of a family the build
             // requires served is held instead (demand_families_contract.js), and logged.
             const snapFile = path.join(L.dir, 'snapshots', `${p.strengthen.before_hash}.json`);
             if (p.strengthen.had_strengthening && fs.existsSync(snapFile)) { fs.writeFileSync(path.join(ROOT, p.rel), fs.readFileSync(snapFile)); p.strengthen.verdict = { at: today, undone: true, position: snap.position }; per.undone++; res.undone++; }
             else { p.strengthen.verdict = { at: today, held: true, position: snap.position, reason: 'first strengthening; the measured family must stay served' }; notes.push(`${site.site} ${p.route}: worse after strengthening (${snap.position} vs ${p.strengthen.baseline_position}); held — first strengthening, family must stay served`); }
           }
-          if (act === 'strengthen' && rules.strengthen) {
+          if (act === 'strengthen' && rules.strengthen && !frozen) {
             const s = await strengthenSource(E, site, L, p.rel, g.queriesFor(p.url).length ? g.queriesFor(p.url) : [p.query], { chatImpl, notes });
             if (s) { p.strengthen = { at: today, ...s, baseline_position: snap.position }; registerStrengthened(site, p.route, p.rel, m); per.strengthened++; res.strengthened++; }
           }
@@ -438,7 +442,7 @@ export async function checkRepair(E, sites, { mode, notes, chatImpl = chat, fetc
       const j = readJson(path.join(ROOT, rel), {});
       const m = g.map?.get(`${site.base_url}${f.page}`);
       if (j.search_strengthening) { registerStrengthened(site, f.page, rel, m); per.families_served++; res.families_served++; continue; }
-      if (!rules.strengthen) { notes.push(`${site.site} family "${f.family}" needs strengthening; mode=${mode} makes no rewrites`); continue; }
+      if (!rules.strengthen || frozen) { notes.push(`${site.site} family "${f.family}" needs strengthening; ${frozen ? 'the site is frozen' : `mode=${mode}`} makes no rewrites`); continue; }
       const s = await strengthenSource(E, site, L, rel, (f.queries || []).map((q) => q.query), { chatImpl, notes });
       if (!s) continue;
       registerStrengthened(site, f.page, rel, m);
@@ -447,7 +451,7 @@ export async function checkRepair(E, sites, { mode, notes, chatImpl = chat, fetc
       per.families_served++; res.families_served++; res.strengthened++; per.strengthened++;
     }
     // Existing guides (not in a family) near page one: strengthen once.
-    if (!g.notRead && rules.strengthen) {
+    if (!g.notRead && rules.strengthen && !frozen) {
       for (const x of guidesIn(site.output.dir)) {
         const m = g.map.get(`${site.base_url}${x.route}`);
         if (!m || m.position < E.check.NEAR_PAGE_ONE[0] || m.position > E.check.NEAR_PAGE_ONE[1] || m.impressions < 2) continue;
