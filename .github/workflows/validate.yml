@@ -115,6 +115,9 @@ jobs:
           node scripts/validation/senior_no_passing_claims.js --built
           git checkout -- data/site.json releases
 
+      - name: Submit buttons are readable on all six sites
+        run: node --test tests/site/submit_contrast.test.mjs
+
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
 
