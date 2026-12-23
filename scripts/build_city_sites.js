@@ -3727,7 +3727,7 @@ function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
         'Write down the daily help your parent needs (bathing, dressing, medications, or secured memory care) and your realistic monthly budget.',
         'Check each community’s state license and recent inspection record in the Tennessee or Mississippi registry before touring.',
         'Compare all-in monthly pricing by care level, staffing ratios at night, and whether the community accepts TennCare CHOICES or Medicaid waivers.',
-        'Submit the matching form below for free introductions, or call communities directly from your town directory.'
+        'Send us your request below and a person on our team writes back, or call communities directly from your town directory.'
       ],
       compareLabel: 'Senior care cost, tour-questions, and Medicaid guides',
       toolsLabel: 'Senior care FAQ and state inspection guides'
@@ -5417,6 +5417,7 @@ function applyHomeV2Chrome(html, verticalKey, brandName) {
 
 function renderGlobalPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryConversionTemplate, inlineConversionTemplate, globalPage, siteUrl, brandName, pageSet, globalSponsorsByStack, marketsStatusListHtml, ads, verticalKey) {
   const route = (globalPage.route || "").replace(/^\/+|\/+$/g, "");
+  if (senior.isSeniorLiving(pageSet && pageSet.vertical)) globalPage = senior.sharedPageFor(route, globalPage);
   const title = String(globalPage.title || "").split("%%BRAND_NAME%%").join(brandName);
   const description = String(globalPage.description || "").split("%%BRAND_NAME%%").join(brandName);
   // Search-facing <title>/<meta description> (see renderPage). %%TOPIC%% is the pack's seoTopic so
@@ -5436,7 +5437,6 @@ function renderGlobalPage(baseTemplate, footerHtml, connectionBubbleTemplate, pr
     .split("%%SENIOR_BINDER_PARENT%%").join(senior.isSeniorLiving(verticalKey) ? seniorBinders.printable('parent') : "")
     .split("%%SENIOR_BINDER_MOVE_IN%%").join(senior.isSeniorLiving(verticalKey) ? seniorBinders.printable('move-in') : "")
     .split("%%SENIOR_INTAKE%%").join(senior.isSeniorLiving(verticalKey) ? (route.startsWith('guides/') ? seniorBinders.cta('/' + route + '/').replace('<section ', '<section data-connection-bubble="true" ') : senior.intakeSlotForSite()) : "")
-    .split("%%SENIOR_PRODUCTS%%").join(senior.isSeniorLiving(verticalKey) ? senior.productsHtml(CONTACT_EMAIL) : "")
     .split("%%SENIOR_AREA_GRID%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaGridHtml() : "")
     .split("%%SENIOR_AREA_LINKS%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaLinksHtml() : "")
     .split("%%SENIOR_HOSPITAL_LIST%%").join(senior.isSeniorLiving(verticalKey) ? senior.hospitalListHtml() : "")
@@ -6814,10 +6814,8 @@ function loadNextStepsSponsor(citySlug) {
   }
   for (const gp of packPages) {
     const r = (gp.route || '').replace(/^\/+|\/+$/g, '');
-    // The senior-living site sells different products (lead routing, per-lead
-    // fees), so it overrides /for-providers/.
-    // /about/ too: the shared page says "not a referral service", which is
-    // untrue for a site paid referral fees by communities.
+    // The senior-living site keeps its own /for-providers/ (listing help, no
+    // sales), /about/ (who reads a request) and /privacy/ (what it stores).
     if (sharedRoutes.has(r) && !(['for-providers', 'about', 'privacy'].includes(r) && senior.isSeniorLiving(verticalKey))) continue;
     byRoute.set(r, gp);
   }

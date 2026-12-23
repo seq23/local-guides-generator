@@ -203,7 +203,9 @@ function main() {
     }
     forProvidersInquiry.run({ site });
     adminPageContract.run({ site });
-    forProvidersSalesParity.run({ site });
+    // The senior site sells nothing: its /for-providers/ is a free listing-help page with no
+    // inventory to match (senior_living_site_contract holds it to no price and no product).
+    if (!/senior_living/.test(String(site?.pageSetFile || ''))) forProvidersSalesParity.run({ site });
     guidesIndexLinks.run({ site });
     footerContract.run({ site });
     goldenMajorBlocks.run({ site });
