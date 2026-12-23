@@ -145,7 +145,7 @@ test('the two ZIP-limited request pages say the ZIP is required and why, never o
   for (const site of ['neuro', 'trt']) {
     const html = requireZip(page, site);
     assert.doesNotMatch(html, /optional ZIP|ZIP code \(optional\)|ZIP context|phone number or ZIP code only if/i, site);
-    assert.match(html, /Required: we can't take requests from some states yet/, site);
+    assert.match(html, /Required: we can't serve some states yet/, site);
     assert.match(html, /name="zip" required/, site);
   }
   // The other four take any ZIP or none, and keep saying so.
