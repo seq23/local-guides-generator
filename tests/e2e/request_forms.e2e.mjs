@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { loadRequestAssistance, GUARD_ENV, PASS_TOKEN } from '../request_form/load_endpoint.mjs';
 import { makeWorld } from '../senior/harness.mjs';
 import { handleLead as seniorLead } from '../../lib/senior/handlers.mjs';
+import { handleEvent as seniorEvent } from '../../lib/senior/funnel.mjs';
 
 const PACKS_DIR = process.env.LKG_KEEP_PACK_DISTS;
 assert.ok(PACKS_DIR && fs.existsSync(PACKS_DIR), 'set LKG_KEEP_PACK_DISTS to the folder build_all_packs.js filled; refusing to pass on nothing');
@@ -59,7 +60,7 @@ async function api(fn, env, route) {
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
-async function openSite(browser, pack, { javaScript = true, stripSubmitScript = false, blockBotCheck = false, width = 390, colorScheme = 'light' } = {}) {
+async function openSite(browser, pack, { javaScript = true, stripSubmitScript = false, blockBotCheck = false, blockIntake = false, width = 390, colorScheme = 'light' } = {}) {
   const dir = path.join(PACKS_DIR, pack);
   const origin = new URL(fs.readFileSync(path.join(dir, 'index.html'), 'utf8').match(/<link rel="canonical" href="([^"]+)"/)[1]).origin;
   const context = await browser.newContext({ javaScriptEnabled: javaScript, viewport: { width, height: 800 }, colorScheme });
@@ -68,6 +69,8 @@ async function openSite(browser, pack, { javaScript = true, stripSubmitScript = 
     const url = new URL(route.request().url());
     if (url.host === 'challenges.cloudflare.com') return blockBotCheck ? route.abort() : route.fulfill({ contentType: 'text/javascript', body: FAKE_TURNSTILE });
     if (url.origin !== origin) return route.abort();
+    // A blocker or a dropped connection takes the senior question file.
+    if (blockIntake && url.pathname === '/assets/senior-intake.js') return route.abort();
     if (url.pathname === '/api/request-assistance') {
       serverPosts += 1;
       return api(requestFn, { ...GUARD_ENV, AIRTABLE_BASE_ID: 'app', AIRTABLE_TABLE_NAME: 'Leads', AIRTABLE_API_TOKEN: 'fake', RESEND_API_KEY: 'fake', LEAD_TO: 'test@example.test' }, route);
@@ -225,3 +228,150 @@ test('with the bot check blocked the check page says so and gives the email addr
     assert.equal(stored.length, before);
   } finally { await context.close(); }
 });
+
+test('every senior page type shows a contact line when the question file is blocked, and none when it loads', async () => {
+  const types = pageTypes('senior_living_v1').filter((t) => t.kind === 'senior');
+  assert.ok(types.length, 'no senior question page was built');
+  for (const t of types) {
+    for (const blockIntake of [true, false]) {
+      const { context, page, origin } = await openSite(browser, 'senior_living_v1', { blockIntake, width: 320, colorScheme: 'dark' });
+      try {
+        await page.goto(`${origin}${t.url}`);
+        const line = page.locator('#senior-intake').getByText('The questions could not load.');
+        if (blockIntake) {
+          await line.waitFor();
+          assert.ok(await page.locator('#senior-intake a[href="mailto:hello@theindustryguides.com"]').isVisible(), t.url);
+          assert.equal(await line.count(), 1, t.url);
+        } else {
+          await page.locator('#senior-intake .si-title').first().waitFor();
+          assert.equal(await line.count(), 0, t.url);
+        }
+      } finally { await context.close(); }
+    }
+  }
+});
+
+// ---- the Memphis questions: nothing leaves the phone before Send ----
+// Each path runs on its own throwaway store with the switch exactly as deployed.
+const EVENT_KEYS = ['session', 'event', 'screen', 'page_kind', 'page_slug', 'src'];
+const ALL_DAILY_TASKS = ['Bathing', 'Dressing', 'Getting in and out of bed or a chair', 'Taking medications', 'Walking or getting around'];
+const HELLO = 'hello@theindustryguides.com';
+
+async function intake(run) {
+  const keep = globalThis.fetch;
+  const my = makeWorld({ production: true }); // points globalThis.fetch at its own capture
+  const url = pageTypes('senior_living_v1').find((t) => t.kind === 'senior').url;
+  const { context, page, origin } = await openSite(browser, 'senior_living_v1', { width: 320 });
+  const posts = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') posts.push({ path: new URL(r.url()).pathname, body: r.postData() || '' }); });
+  await page.route('**/api/senior-lead', (route) => api({ onRequestPost: (c) => seniorLead(c, my.deps()) }, my.env, route));
+  await page.route('**/api/senior-event', (route) => api({ onRequestPost: (c) => seniorEvent(c, my.deps()) }, my.env, route));
+  const form = page.locator('#senior-intake');
+  const tap = (name) => form.getByRole('button', { name }).first().click();
+  const first = () => form.locator('.si-choice').first().click();
+  const stored = () => my.env.SENIOR_DB.q('SELECT status FROM leads');
+  const nothingSentYet = async (where) => {
+    await page.waitForTimeout(600); // long enough for a post fired by the screen itself
+    const stray = posts.filter((p) => p.path !== '/api/senior-event');
+    assert.deepEqual(stray.map((p) => p.path), [], `${where}: a post before Send`);
+    for (const p of posts) assert.deepEqual(Object.keys(JSON.parse(p.body)).filter((k) => !EVENT_KEYS.includes(k)), [], `${where}: a step count carried an answer`);
+    assert.equal(stored().length, 0, `${where}: stored before Send`);
+    assert.equal(my.sent.length, 0, `${where}: emailed before Send`);
+  };
+  const family = async ({ tasks = ['Bathing'], payer = 'Savings or income' } = {}) => {
+    await tap(/^My parent/);
+    await form.locator('input[inputmode="numeric"]').fill('38117');
+    await tap('Anywhere in the Memphis area');
+    for (const t of tasks) await tap(t);
+    await tap('Next');
+    await tap('No'); // no diagnosis
+    await first(); // budget
+    await tap(payer);
+    await tap('Next');
+    await first(); // timing
+    await tap('See matching communities');
+  };
+  const contact = async () => {
+    const name = form.getByLabel('Your name');
+    await name.fill('TEST Person');
+    await form.getByLabel('Phone').fill('901-555-0142');
+    await form.locator('.si-check input').first().check();
+  };
+  try {
+    await page.goto(`${origin}${url}`);
+    await run({ page, form, tap, first, family, contact, nothingSentYet, stored, posts, my });
+  } finally {
+    await context.close();
+    globalThis.fetch = keep;
+  }
+}
+
+const sends = (posts) => posts.filter((p) => p.path === '/api/senior-lead').length;
+
+test('a family that fits: nothing is posted, stored or emailed until Send', () => intake(async (w) => {
+  await w.family();
+  await w.form.getByRole('heading', { name: 'Communities that fit' }).waitFor();
+  await w.nothingSentYet('results');
+  await w.tap('Send me the ones that fit');
+  await w.contact();
+  await w.nothingSentYet('contact step');
+  await w.tap('Send me the ones that fit');
+  await w.form.getByText('TEST Person').or(w.form.getByRole('heading', { name: /Thank you|request/i })).first().waitFor();
+  assert.equal(sends(w.posts), 1);
+  assert.deepEqual(w.stored(), [{ status: 'received' }]);
+}));
+
+for (const [label, answers] of [['Medicaid only', { payer: 'Medicaid or TennCare' }], ['five daily tasks', { tasks: ALL_DAILY_TASKS }]]) {
+  test(`${label}: the public services screen sends nothing until Ask a person to call me`, () => intake(async (w) => {
+    await w.family(answers);
+    await w.form.getByRole('heading', { name: 'Here is where to start' }).waitFor();
+    assert.ok(await w.form.locator('.si-resources li').count() > 0, 'the public services are still listed');
+    await w.nothingSentYet('public services screen');
+    await w.tap('Ask a person to call me');
+    await w.form.getByText('Please give a phone number or an email address.').waitFor();
+    assert.deepEqual(w.stored(), [], 'an empty press stores nothing');
+    assert.equal(w.my.sent.length, 0, 'an empty press emails no one');
+    await w.contact();
+    await w.tap('Ask a person to call me');
+    await w.form.getByText('We have your request.').waitFor();
+    assert.deepEqual(w.stored(), [{ status: 'unsellable' }]);
+    assert.ok(w.my.sent.length > 0, 'our team is told');
+  }));
+}
+
+for (const [label, payer, status] of [['a professional', 'Savings or income', 'received'], ['a professional, Medicaid', 'Medicaid or TennCare', 'unsellable']]) {
+  test(`${label}: nothing is posted, stored or emailed until Send`, () => intake(async (w) => {
+    await w.tap(/^Someone I care for professionally/);
+    await w.first(); // care level
+    await w.first(); // memory care
+    await w.tap(payer);
+    await w.tap('Next');
+    await w.form.getByLabel('Work email').fill(EMAIL);
+    for (const box of await w.form.locator('.si-check input').all()) await box.check();
+    await w.nothingSentYet('work email step');
+    await w.tap('Send me the ones that fit');
+    await w.form.getByRole('heading', { name: /Thank you|request/i }).first().waitFor();
+    assert.equal(sends(w.posts), 1);
+    assert.deepEqual(w.stored(), [{ status }]);
+  }));
+}
+
+test('offline, a failed server and a broken store all show our email address, and keep the answers', () => intake(async (w) => {
+  await w.family({ payer: 'Medicaid or TennCare' });
+  await w.contact();
+  const error = w.form.locator('.si-error');
+  const tries = [
+    ['offline', (route) => route.abort('internetdisconnected')],
+    ['server error', (route) => route.fulfill({ status: 500, body: 'error' })],
+    ['broken store', (route) => api({ onRequestPost: (c) => seniorLead(c, w.my.deps()) }, { ...w.my.env, SENIOR_DB: { prepare() { throw new Error('store down'); }, batch() { throw new Error('store down'); } } }, route)]
+  ];
+  for (const [label, answer] of tries) {
+    await w.page.route('**/api/senior-lead', answer, { times: 1 });
+    await w.tap('Ask a person to call me');
+    await w.form.locator('.si-next:not([disabled])').first().waitFor();
+    await assert.doesNotReject(error.filter({ hasText: HELLO }).waitFor(), label);
+    assert.equal(await w.form.getByLabel('Phone').inputValue(), '901-555-0142', label);
+    await error.evaluate((e) => { e.textContent = ''; });
+  }
+  assert.deepEqual(w.stored(), []);
+}));
