@@ -4803,6 +4803,15 @@ function reorderMainSections(html, mode) {
   const blockRe = /<(section|details)\b[\s\S]*?<\/\1>/gi;
   const blocks = mainInner.match(blockRe) || [];
   if (!blocks.length) return html;
+  // Only sections are moved, but a page's own script is not a section: the
+  // request form's submit script sits after the last one, and rebuilding <main>
+  // from blocks alone threw it away (every PI state next-steps page, April to
+  // December 2026). Code scripts left between blocks are re-seated after
+  // </main>, where they run the same and are not page content
+  // (lib/lastmod_ledger.js). Data blocks (ld+json) are left as they were.
+  const looseScripts = (mainInner.replace(blockRe, '').match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [])
+    .filter((tag) => !/^<script\b[^>]*\btype=["']application\//i.test(tag))
+    .join('\n');
 
   const used = new Set();
   function take(predicate) {
@@ -4895,7 +4904,8 @@ function reorderMainSections(html, mode) {
   }
 
   const newMain = mainMatch[0].replace(mainInner, '\n' + ordered.join('\n\n') + '\n');
-  return html.replace(mainMatch[0], newMain);
+  const out = html.replace(mainMatch[0], newMain);
+  return looseScripts ? out.replace(/<\/main>/i, () => '</main>\n' + looseScripts) : out;
 }
 
 function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryConversionTemplate, inlineConversionTemplate, page, city, siteUrl, brandName, pageSet, sponsorsByStack, sponsor, listings, ads, verticalKey) {
