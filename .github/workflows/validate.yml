@@ -122,6 +122,9 @@ jobs:
       - name: Submit buttons are readable on all six sites
         run: node --test tests/site/submit_contrast.test.mjs
 
+      - name: No internal note, sales status or owner page is public
+        run: node --test tests/site/public_notes.test.mjs
+
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
 

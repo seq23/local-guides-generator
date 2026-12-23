@@ -108,7 +108,7 @@ function renderRankedLinksHtml(siteUrl, route) {
   const host = hostOf(siteUrl);
   const pages = STRENGTHENED.filter((p) => p.host === host);
   if (!pages.length) return '';
-  return '<section class="section search-ranked-links" data-search-ranked-links="true"><h2>Guides readers find in search</h2><ul>' +
+  return '<section class="section search-ranked-links" data-search-ranked-links="true"><h2>More guides</h2><ul>' +
     pages.map((p) => '<li><a href="' + esc(p.route) + '">' + esc(JSON.parse(fs.readFileSync(path.join(ROOT, p.source), 'utf8')).title || p.route) + '</a></li>').join('') +
     '</ul></section>';
 }

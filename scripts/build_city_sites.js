@@ -6699,7 +6699,8 @@ function loadNextStepsSponsor(citySlug) {
         if (!fs.existsSync(srcAssets)) continue;
         const dstAssets = path.join(sponsorPublicRoot, entry.name);
         fs.mkdirSync(dstAssets, { recursive: true });
-        fs.cpSync(srcAssets, dstAssets, { recursive: true });
+        // Instructions for whoever drops the files in stay in the source folder.
+        fs.cpSync(srcAssets, dstAssets, { recursive: true, filter: (from) => !/\.(txt|md)$/i.test(from) });
       }
     }
   } catch (e) {}

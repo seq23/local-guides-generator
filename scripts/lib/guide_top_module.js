@@ -85,10 +85,10 @@ function renderGuideTopModule(route, contractEntry, enhancement, pageHtml) {
       '</tbody></table>';
   } else if (topType === 'top_decision_tree') {
     inner = '<ul class="top-module-decision-tree">' +
-      (row(ask, '<li><strong>If the page still feels too broad:</strong> use the next question path: ' + ask + '</li>') ||
-       (!fresh(good) && !fresh(mistake) ? '<li><strong>If the page still feels too broad:</strong> use the next question path: ' + ask + '</li>' : '')) +
+      (row(ask, '<li><strong>If you are still not sure where to start, ask this next:</strong> ' + ask + '</li>') ||
+       (!fresh(good) && !fresh(mistake) ? '<li><strong>If you are still not sure where to start, ask this next:</strong> ' + ask + '</li>' : '')) +
       row(good, '<li><strong>If the fit sounds strong:</strong> ' + good + '</li>') +
-      row(mistake, '<li><strong>If the page raises concern:</strong> ' + mistake + '</li>') +
+      row(mistake, '<li><strong>If something worries you:</strong> ' + mistake + '</li>') +
       '</ul>';
   } else if (topType === 'top_question_script') {
     inner = '<div class="top-module-script"><p><strong>Use these questions:</strong></p><ol>' +
