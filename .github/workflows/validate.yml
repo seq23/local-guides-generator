@@ -31,6 +31,13 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: node scripts/build_all_packs.js
+      # An author who cannot build the six sites takes the freshness ledger from here and commits it.
+      - name: Keep the freshness ledger the build wrote
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lastmod-ledger
+          path: data/cadence/lastmod_ledger.json
       - run: LKG_VALIDATE_DIST=1 npm run validate:all
       - name: Search loop engine (seq23/search-loop@v1) for the canonical loop's tests
         uses: actions/checkout@v6
@@ -184,6 +191,23 @@ jobs:
         run: |
           node --test --test-concurrency=1 tests/e2e/request_forms.e2e.mjs
 
+      - name: All 84 Memphis local pages at 320 and 390 px, light and dark
+        # Facts, source, read date and request form on every page; no sideways scroll (23 Dec 2026).
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+          SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          node --test tests/senior/pages_browser.e2e.mjs
+
+      - name: Keep the pictures of the Memphis pages
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: memphis-page-pictures
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+
   senior:
     timeout-minutes: 12
     runs-on: ubuntu-latest
@@ -218,6 +242,7 @@ jobs:
         # Reads every page and llms file of the Memphis site built above (23 Dec 2026).
         run: |
           node scripts/validation/senior_no_passing_claims.js --built
+          node scripts/validation/senior_local_facts_contract.js --built
           node scripts/validation/site_terms_contract.js
           node scripts/validation/internal_text_contract.js
           git checkout -- data/site.json releases

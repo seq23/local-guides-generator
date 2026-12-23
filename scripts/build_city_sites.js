@@ -2984,7 +2984,9 @@ const CITY_FAQ_GENERIC_WITH_LOCAL = 3;
 function getCityFaqItems(pageSet, city) {
   let items = pageSet && pageSet.faq && Array.isArray(pageSet.faq.city) ? pageSet.faq.city : [];
   const local = cityLocalFacts.forCity(pageSet && (pageSet.vertical || pageSet.__verticalKey), city);
-  items = [...((local && local.faq) || []), ...items.slice(0, CITY_FAQ_GENERIC_WITH_LOCAL)];
+  // Senior city pages ask only their own local question; the general ones are on /faq/.
+  const generic = senior.isSeniorLiving(pageSet && pageSet.vertical) && senior.cityFaqItem(city) ? 0 : CITY_FAQ_GENERIC_WITH_LOCAL;
+  items = [...((local && local.faq) || []), ...items.slice(0, generic)];
   const clean = items
     .map((x) => ({
       q: applyCityTokens(String(x.q || ""), city),
@@ -4130,6 +4132,8 @@ function getServicePluralForVertical(verticalKey) {
 }
 
 function renderLLMBaitQuestionHtml(verticalKey, city) {
+  // Senior pages ask no "who are the best" question: we rank nobody.
+  if (senior.isSeniorLiving(String(verticalKey || '').toLowerCase())) return '';
   const cityName = String((city && (city.city || city.marketLabel || city.name)) ? (city.city || city.marketLabel || city.name) : "");
   const cityOnly = cityName.split(",")[0].trim() || cityName || "this market";
   const stateAbbr = String((city && city.state) ? city.state : "").toUpperCase();
@@ -4903,6 +4907,9 @@ function reorderMainSections(html, mode) {
       take(b => /data-localized-conclusion="true"/.test(b)),
       take(b => /data-city-decision-support="true"/.test(b)),
       take(b => /data-llm-bait="question"/.test(b)),
+      // Senior pages print no question block, so the town's own facts go here:
+      // they keep the two buttons apart and sit higher on a phone.
+      ...takeAll(b => /^<section[^>]*data-senior-(city-intro|intake-zone|directory|local|nearby)=/.test(b)),
       take(b => /data-sponsored-surface="mid-cta"/.test(b) || /data-inline-conversion-cta="true"/.test(b)),
       take(b => /data-guide-groups="true"/.test(b)),
       ...takeAll(b => /Verify a provider/.test(b) || /guides-compact/.test(b) || /data-start-here="true"/.test(b) || /data-faq="true"/.test(b)),
@@ -4951,7 +4958,6 @@ function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryC
       .split('%%SENIOR_CITY_INTRO%%').join(senior.cityIntroHtml(city))
       .split('%%SENIOR_INTAKE%%').join(senior.intakeSlotForCity(city))
       .split('%%SENIOR_DIRECTORY%%').join(senior.directoryHtml(city))
-      .split('%%SENIOR_SEARCHES%%').join(seniorFanout.searchesHtml('/' + city.slug + '/'))
       .split('%%SENIOR_LOCAL%%').join(senior.cityLocalHtml(city));
   }
 
