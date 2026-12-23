@@ -220,8 +220,9 @@ function applyToRequestAssistanceHtml(html) {
 function applyToForProvidersHtml(html) {
   let out = String(html || '');
   if (!out) return out;
-  const anchor = '<section class="section notice" data-sales-page-contract="true">';
-  if (!out.includes(anchor)) throw new Error('neuro_services: for-providers page has no sales-page-contract section to put the evaluation-and-therapy section before');
+  // After the offer and its price, before the area-rights options.
+  const anchor = '<section class="section for-providers-exclusive"';
+  if (!out.includes(anchor)) throw new Error('neuro_services: for-providers page has no area-rights section to put the evaluation-and-therapy section before');
   const tags = [TAG_EVALUATION, TAG_THERAPY, TAG_BOTH];
   const section = '<section class="section" data-neuro-for-providers-services="true">' +
     '<h2>Evaluation practices and therapy practices both belong here</h2>' +

@@ -57,7 +57,7 @@ function run(ctx) {
   mustContain(html, 'No case details are collected here.', label);
   mustContain(html, 'data-request-assistance-top-cta="true"', label);
   mustContain(html, 'data-request-assistance-bottom-cta="true"', label);
-  mustContain(html, 'Airtable-backed routing workflow', label);
+  mustContain(html, 'Your request is sent to us so it can be followed up.', label);
   // Every address the page shows (links, fallback text, the form's submit and
   // error messages) is the one CONTACT_EMAIL; no other address may appear.
   mustContain(html, `mailto:${CONTACT_EMAIL}`, label);

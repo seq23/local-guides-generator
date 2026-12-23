@@ -19,9 +19,8 @@ function run(ctx){
 
   const src = JSON.parse(fs.readFileSync(srcFp, 'utf8'));
   const srcHtml = String(src.main_html || '');
-  if (/%%AD:for_providers_(top|mid|bottom)%%/.test(srcHtml)) fail('for-providers source must not contain for_providers ad tokens. This page is documentation only.');
-  if (!srcHtml.includes('data-sales-page-contract="true"')) fail('for-providers source missing sales-page contract notice.');
-  if (count(srcHtml, '<h1>Advertising &amp; Provider Info</h1>') !== 1) fail('for-providers source must contain exactly one H1.');
+  if (/%%AD:for_providers_(top|mid|bottom)%%/.test(srcHtml)) fail('for-providers source must not contain for_providers ad tokens. This page sells; it carries no ads.');
+  if (count(srcHtml, '<h1>') !== 1 || !/<h1>[^<]*\$249 a month[^<]*<\/h1>/.test(srcHtml)) fail('for-providers source must contain exactly one H1, and it must state the price.');
   if (count(srcHtml, '<h2>Start a sponsorship inquiry</h2>') !== 1) fail('for-providers source must contain exactly one sponsorship inquiry section.');
 
   const ad = JSON.parse(fs.readFileSync(adFp, 'utf8'));
@@ -38,7 +37,6 @@ function run(ctx){
     if ((html.match(/id=["']canonical-ad-inventory-v1["']/g) || []).length !== 1) fail('dist/for-providers/index.html must contain exactly one canonical inventory JSON block.');
     if (/data-sponsored-placement="(top|mid|bottom)"/.test(html)) fail('dist/for-providers/index.html must not render live sponsor placement blocks.');
     if ((html.match(/<h2>Start a sponsorship inquiry<\/h2>/g) || []).length !== 1) fail('dist/for-providers/index.html must contain exactly one sponsorship inquiry heading.');
-    if (!html.includes('data-sales-page-contract="true"')) fail('dist/for-providers/index.html missing sales-page contract notice.');
   }
 
   console.log('✅ FOR-PROVIDERS CONTRACT PASS (sales page matches ad inventory model; no duplicate blocks)');
