@@ -3,6 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 import { loadRequestAssistance, GUARD_ENV, GUARD_HEADERS, withSiteverify } from './load_endpoint.mjs';
 
@@ -87,8 +89,48 @@ test('no heading or button promises a match; each says a request is sent', () =>
 // Seen on a phone preview: the site's own colours made these unreadable in dark mode.
 test('the senior form heading and consent words take the form text colour', () => {
   const css = fs.readFileSync(new URL('../../assets/senior-intake.css', import.meta.url), 'utf8');
-  for (const part of ['.si-title', '.si-consent-note', '.si-consent-note strong']) {
+  for (const part of ['.si-title', '.si-count', '.si-cta h3', '.si-consent-note', '.si-consent-note strong']) {
     const rules = css.split('}').filter((r) => r.split('{')[0].includes(`#senior-intake ${part},`) || r.split('{')[0].trim().endsWith(`#senior-intake ${part}`));
     assert.ok(rules.some((r) => /\bcolor:\s*var\(--si-ink\)/.test(r)), `${part} sets no form text colour`);
   }
+});
+
+// The request page heading sits on a dark panel, and the site colours h1 dark.
+test('the request page heading is white on its dark panel', () => {
+  const rule = read('data/global_pages/request-assistance.json').match(/\.ra-hero h1\{([^}]*)\}/);
+  assert.match(rule[1], /(^|[;\n])\s*color:#fff;/);
+});
+
+test('pages use the words the form uses, and the neuro offer says a family agrees first', () => {
+  const source = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+  assert.ok(source('scripts/lib/homepage_v2.js').includes('>Start your request</button>'));
+  assert.doesNotMatch(source('scripts/lib/homepage_v2.js'), />Request a callback</);
+  assert.doesNotMatch(source('scripts/build_city_sites.js'), /callback path/i);
+  const neuro = source('scripts/lib/neuro_services.js');
+  assert.ok(neuro.includes('A request reaches you only once the family says yes to you'));
+  assert.doesNotMatch(neuro, /request we forward to you/);
+});
+
+test('only the privacy page, in that one sentence, may name who stores a request', () => {
+  const contract = require('../../scripts/validation/internal_text_contract.js');
+  const said = 'Companies that run our website, database and email store or carry it for us: Cloudflare, Airtable, Resend and our email provider.';
+  const check = (pages) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'internal-text-'));
+    const all = { 'for-providers/index.html': '<main><section><h1>Listing for $99 a month</h1></section></main>', ...pages };
+    for (const [rel, html] of Object.entries(all)) {
+      fs.mkdirSync(path.dirname(path.join(root, 'dist', rel)), { recursive: true });
+      fs.writeFileSync(path.join(root, 'dist', rel), html);
+    }
+    try { contract.run({ repoRoot: root }); } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  };
+  check({ 'privacy/index.html': `<main><p>${said}</p></main>` });
+  assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>Saved to the Airtable base.</p></main>` }), /system name/);
+  assert.throws(() => check({ 'about/index.html': `<main><p>${said}</p></main>` }), /about.index\.html: system name/);
+  assert.throws(() => check({ 'guides/privacy/index.html': `<main><p>${said}</p></main>` }), /system name/);
+  // The whole approved sentence, once: not the word, and not a sentence that only starts the same.
+  assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>${said}</p></main>` }), /system name/);
+  assert.throws(() => check({ 'privacy/index.html': `<main><p>${said.replace('Resend', 'Resend, the Airtable team')}</p></main>` }), /system name/);
+  assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>Posted to /api/request-assistance by hand.</p></main>` }), /system name/);
+  // Every other rule still reads that page.
+  assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>Primary action</p></main>` }), /page layout label/);
 });

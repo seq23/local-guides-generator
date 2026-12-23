@@ -498,7 +498,7 @@ function render(ctx) {
             Object.entries(hidden).map(([k, v]) => '<input type="hidden" name="' + k + '" value="' + esc(v) + '" />').join('') +
             '<input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
             '<label class="hp-consent"><input name="consent" type="checkbox" required /><span><strong>Email or call me about this request.</strong> I understand this site gives general information, not medical or legal advice.</span></label>' +
-            '<button type="submit" class="hp-btn hp-btn--light">Request a callback</button>' +
+            '<button type="submit" class="hp-btn hp-btn--light">Start your request</button>' +
             '<span class="hp-status" role="status" aria-live="polite"></span>' +
           '</form>' +
           '<p class="hp-band-note" data-home-neutrality="true">' + esc(cfg.neutrality || NEUTRALITY) + ' Prefer the full form? <a href="/request-assistance/?' + 'pt=' + encodeURIComponent(pt) + '&amp;src=%2F&amp;intent=direct_match&amp;button=home_callback_band&amp;vertical=' + encodeURIComponent(ctx.verticalParam) + '&amp;page_kind=global&amp;page_slug=home">Use the request page</a>.</p>' +

@@ -1764,7 +1764,7 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
     return {
       eyebrow: 'Need help now?',
       heading: 'Send a request about providers in ' + escapeHtml(marketShort),
-      body: 'Use the callback path after you review the local framework, directory examples, and FAQs for ' + escapeHtml(marketShort) + '.',
+      body: 'Send a request after you review the local framework, directory examples, and FAQs for ' + escapeHtml(marketShort) + '.',
       button: 'Send a Request',
       variant: 'inline'
     };
@@ -1826,7 +1826,7 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
     return {
       eyebrow: 'Need help now?',
       heading: 'Send a request',
-      body: 'This site is educational first, but you can still use the callback path after you narrow into the right state, city, or guide.',
+      body: 'This site is educational first, but you can still send a request after you narrow into the right state, city, or guide.',
       button: 'Send a Request',
       variant: 'inline'
     };
@@ -3612,9 +3612,8 @@ function stripRequestAssistanceDuplicateProse(requestAssistanceHtml) {
 function renderRequestAssistanceDetailLinkHtml() {
   return '<section class="section" data-request-assistance-detail="true">' +
     '<p class="muted" data-request-assistance-detail-link="true">' +
-    'What this request is for, who it suits, what happens after you submit it and the' +
-    ' limits that apply are set out in full on <a href="/request-assistance/">the request' +
-    ' page</a>.</p></section>';
+    'What happens after you send a request, and the limits that apply, are on ' +
+    '<a href="/request-assistance/">the request page</a>.</p></section>';
 }
 
 // The definition paragraph under the next-steps H1.
