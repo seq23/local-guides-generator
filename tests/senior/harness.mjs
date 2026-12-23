@@ -78,10 +78,12 @@ export function familyBody(over = {}) {
   };
 }
 
-export function makeWorld({ seat = { active: false }, start = '2026-10-13T12:00:00.000Z' } = {}) {
+// `share: true` runs the routing code (switched off in production, lib/senior/sharing.mjs).
+// `production: true` passes no switch at all, exactly as the deployed functions do.
+export function makeWorld({ seat = { active: false }, start = '2026-10-13T12:00:00.000Z', share = true, production = false } = {}) {
   const sent = [];
   const stripeCalls = [];
-  const world = { sent, stripeCalls, now: start, seat };
+  const world = { sent, stripeCalls, now: start, seat, share };
   const env = {
     SENIOR_DB: makeD1(), RESEND_API_KEY: 're_test', LEAD_TO: 'owner@example.net', SENIOR_POSTAL_ADDRESS: FAKE_POSTAL,
     STRIPE_SECRET_KEY: 'sk_test_fixture', STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET, SENIOR_TICK_TOKEN: TICK, SENIOR_SITE_ORIGIN: 'https://memphisseniorcarehomes.com',
@@ -110,7 +112,7 @@ export function makeWorld({ seat = { active: false }, start = '2026-10-13T12:00:
     throw new Error(`unexpected fetch ${u}`);
   };
   globalThis.fetch = world.fetch;
-  world.deps = () => ({ seat: world.seat, zips: ZIPS, facilities: FACILITIES, now: () => world.now });
+  world.deps = () => ({ seat: world.seat, zips: ZIPS, facilities: FACILITIES, now: () => world.now, ...(production ? {} : { share: world.share }) });
   world.call = async (handler, method, pathQ, { json, form, headers = {}, raw } = {}) => {
     const init = { method, headers: handler === 'handleLead' ? { 'x-turnstile-token': PASS_TOKEN, ...headers } : { ...headers } };
     if (json) { init.body = JSON.stringify(json); init.headers['content-type'] = 'application/json'; }

@@ -105,6 +105,9 @@ jobs:
         # failed before 26 Oct 2026, when one commit to a pack manifest put the
         # same lastmod on every city, state and guide URL of four sites.
         run: npm run test:lastmod-sources
+      - name: Senior request flow pins (nothing reaches a community while sharing is off)
+        run: npm run test:senior
+
       - name: Lead storage failure and fallback pins
         run: node --test tests/request_form/storage_failure_paths.test.mjs
 
