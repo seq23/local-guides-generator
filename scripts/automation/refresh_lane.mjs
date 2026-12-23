@@ -189,6 +189,42 @@ export function stalled(runs) {
   return last.length === 3 && last.every((r) => r.due > 0 && r.refreshed === 0 && (r.blocked ?? r.due) > (r.no_model ?? 0));
 }
 
+// Ceiling over EVERY cause: this many runs in a row with pages blocked and nothing refreshed is a named stop,
+// whether the days were outages, refused drafts or a mix (a note must never let the lane stay green forever).
+export const NO_PROGRESS_CEILING = 7;
+export const LANE_SECRETS = 'GEMINI_API_KEY (pooled free Gemini), CF2_ACCOUNT_ID + CF2_WORKERS_AI_TOKEN (free Workers AI), OPENROUTER_API_KEY (free OpenRouter)';
+export function noProgressStreak(runs) {
+  let n = 0;
+  for (let i = runs.length - 1; i >= 0 && runs[i].refreshed === 0 && (runs[i].blocked ?? runs[i].due) > 0; i--) n++;
+  return n;
+}
+
+// A page the free models could not serve (and nothing else changed on it) is not visited: it stays due.
+export function recordVisit(lane, url, { today, changes, note, outage }) {
+  if (outage && !changes.length) return false;
+  lane.pages[url] = { checked_at: today, ...(changes.length ? { refreshed_at: today, changes } : { changes: [] }), ...(note ? { note } : {}) };
+  return true;
+}
+
+// What the run says and how it exits once the census is known. Pure, so every branch is tested.
+export function verdict({ due, checked, refreshed, blocked, noModel, modelStop, runs, next_due }) {
+  if (!due) return { lines: [`NAMED NOTE [NOTHING_DUE] every guide was checked or changed within ${MIN_DAYS} days; the next comes due ${next_due}`], code: 0 };
+  if (refreshed) return { lines: [], code: 0 };
+  const lines = [];
+  const streak = noProgressStreak(runs);
+  if (streak >= NO_PROGRESS_CEILING) {
+    lines.push(`NAMED STOP [REFRESH_NO_PROGRESS] ${streak} runs in a row with pages blocked and nothing refreshed; lanes out or refused: ${LANE_SECRETS}; add or fix one of these secrets on this repo`);
+    return { lines, code: 1 };
+  }
+  if (noModel > 0 && noModel === blocked) {
+    lines.push(`NAMED NOTE [REFRESH_NO_FREE_MODEL] ${due} due, ${checked} checked, 0 changed; ${NO_MODEL} (run ${noModelStreak(runs)} in a row, a stop at ${NO_PROGRESS_CEILING}); the guides stay queued`);
+    return { lines, code: 0 };
+  }
+  lines.push(`NAMED STOP [REFRESH_NOTHING_CHANGED] ${due} due, ${checked} checked, 0 changed${modelStop ? `; ${modelStop}` : ''}`);
+  if (stalled(runs)) { lines.push('NAMED STOP [REFRESH_STALLED] three runs in a row with blocked edits and nothing refreshed'); return { lines, code: 1 }; }
+  return { lines, code: 0 };
+}
+
 export function noModelStreak(runs) {
   let n = 0;
   for (let i = runs.length - 1; i >= 0 && (runs[i].no_model ?? 0) > 0 && runs[i].refreshed === 0; i--) n++;
@@ -246,9 +282,7 @@ async function main() {
       }
     }
     if (changes.length || page.refresh_tried) writeJson(p.rel, page);
-    // A page the free models could not serve is not visited: it stays due for the next run, not parked for MIN_DAYS.
-    if (outage && !changes.length) { console.log(`SKIPPED   ${p.url} (${note}); stays due`); continue; }
-    lane.pages[p.url] = { checked_at: today, ...(changes.length ? { refreshed_at: today, changes } : { changes: [] }), ...(note ? { note } : {}) };
+    if (!recordVisit(lane, p.url, { today, changes, note, outage })) { console.log(`SKIPPED   ${p.url} (${note}); stays due`); continue; }
     if (changes.length) refreshed.push({ url: p.url, changes });
     console.log(`${changes.length ? 'REFRESHED' : 'CHECKED  '} ${p.url}${changes.length ? ' - ' + changes.join('; ') : ''}${note ? ` (${note})` : ''}`);
   }
@@ -259,16 +293,9 @@ async function main() {
   writeJson(LEDGER, lane);
 
   console.log(`OUTPUT ${refreshed.length} pages refreshed`);
-  if (!due.length) { console.log(`NAMED NOTE [NOTHING_DUE] every guide was checked or changed within ${MIN_DAYS} days; the next comes due ${next_due}`); return; }
-  if (!refreshed.length && noModel > 0 && noModel === blocked) {
-    // Every blocked page was blocked by the free models being out, nothing else: a named note (exit 0), with the streak.
-    console.log(`NAMED NOTE [REFRESH_NO_FREE_MODEL] ${due.length} due, ${Math.min(take, due.length)} checked, 0 changed; ${NO_MODEL} (run ${noModelStreak(lane.runs)} in a row); the guides stay queued`);
-    return;
-  }
-  if (!refreshed.length) {
-    console.log(`NAMED STOP [REFRESH_NOTHING_CHANGED] ${due.length} due, ${Math.min(take, due.length)} checked, 0 changed${modelStop ? `; ${modelStop}` : ''}`);
-    if (stalled(lane.runs)) { console.log('NAMED STOP [REFRESH_STALLED] three runs in a row with blocked edits and nothing refreshed'); process.exit(1); }
-  }
+  const v = verdict({ due: due.length, checked: Math.min(take, due.length), refreshed: refreshed.length, blocked, noModel, modelStop, runs: lane.runs, next_due });
+  v.lines.forEach((l) => console.log(l));
+  if (v.code) process.exit(v.code);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
