@@ -83,3 +83,12 @@ test('no heading or button promises a match; each says a request is sent', () =>
   assert.ok(read('data/global_pages/request-assistance.json').includes('Send a request without a long intake.'));
   assert.ok(read('data/page_sets/examples/senior_living_global_pages/request-assistance.json').includes('Ask about senior living communities'));
 });
+
+// Seen on a phone preview: the site's own colours made these unreadable in dark mode.
+test('the senior form heading and consent words take the form text colour', () => {
+  const css = fs.readFileSync(new URL('../../assets/senior-intake.css', import.meta.url), 'utf8');
+  for (const part of ['.si-title', '.si-consent-note', '.si-consent-note strong']) {
+    const rules = css.split('}').filter((r) => r.split('{')[0].includes(`#senior-intake ${part},`) || r.split('{')[0].trim().endsWith(`#senior-intake ${part}`));
+    assert.ok(rules.some((r) => /\bcolor:\s*var\(--si-ink\)/.test(r)), `${part} sets no form text colour`);
+  }
+});
