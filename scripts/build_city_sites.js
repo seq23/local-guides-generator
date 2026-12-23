@@ -4898,6 +4898,10 @@ function reorderMainSections(html, mode) {
   return html.replace(mainMatch[0], newMain);
 }
 
+// The shared footer carries the disclosures. Look for the footer itself: looking for one of its
+// sentences printed it twice on the senior site, whose footer has no advertising line.
+const hasSharedFooter = (html) => html.includes('data-global-footer="true"');
+
 function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryConversionTemplate, inlineConversionTemplate, page, city, siteUrl, brandName, pageSet, sponsorsByStack, sponsor, listings, ads, verticalKey) {
   const route = applyCityTokens(page.route || "", city).replace(/^\/+|\/+$/g, "");
   const title = applyCityTokens(page.title, city).split("%%MARKET_LABEL%%").join(city.marketLabel);
@@ -5272,7 +5276,7 @@ function stripForbiddenInlineBlocks(html) {
   if (route === '' && String(verticalKey || '').toLowerCase() === 'neuro' && out.includes('data-neuro-therapy-practices="true"')) {
     out = neuroServices.addTherapyJumpToHero(out, String(city.marketLabel || city.city || city.slug || 'this area'));
   }
-  if (!out.includes('<footer') || !out.includes('Advertising disclosure.') || !out.includes('No guarantees or endorsements.')) {
+  if (!hasSharedFooter(out)) {
     // Inject footerHtml immediately before </body> if missing.
     out = out.replace(/<\/body>/i, "\n" + footerHtml + "\n</body>");
   }
@@ -5960,7 +5964,7 @@ if (route === 'admin') {
   } else {
     out = reorderMainSections(out, route === '' ? 'home' : (route === 'guides' ? 'guides-hub' : (route.startsWith('states/') ? 'state' : '')));
   }
-  if (!out.includes('<footer') || !out.includes('Advertising disclosure.') || !out.includes('No guarantees or endorsements.')) {
+  if (!hasSharedFooter(out)) {
     // Inject footerHtml immediately before </body> if missing.
     out = out.replace(/<\/body>/i, "\n" + footerHtml + "\n</body>");
   }
@@ -7096,7 +7100,7 @@ function loadNextStepsSponsor(citySlug) {
   // Some regressions have produced city pages without the shared footer injection.
   let out = mapped;
   out = reorderMainSections(out, 'state');
-  if (!out.includes('<footer') || !out.includes('Advertising disclosure.') || !out.includes('No guarantees or endorsements.')) {
+  if (!hasSharedFooter(out)) {
     // Inject footerHtml immediately before </body> if missing.
     out = out.replace(/<\/body>/i, "\n" + footerHtml + "\n</body>");
   }

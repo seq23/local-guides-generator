@@ -88,6 +88,28 @@ test('a request still reaches the owner when the confirmation email cannot be se
   assert.match(w.to('owner@example.net')[0].text, /could NOT be sent/);
 });
 
+test('a request is still saved and shown as received when Airtable is down', async () => {
+  const w = makeWorld({ production: true });
+  Object.assign(w.env, { AIRTABLE_BASE_ID: 'appTEST', AIRTABLE_TABLE_NAME: 'Leads', AIRTABLE_API_TOKEN: 'pat_test' });
+  const real = globalThis.fetch;
+  let tried = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes('api.airtable.com')) { tried += 1; throw new Error('airtable down'); }
+    return real(url, init);
+  };
+  const r = await w.submit();
+  assert.equal(tried, 1);
+  assert.equal(r.status, 200);
+  assert.equal(w.db.q('SELECT status FROM leads')[0].status, 'received');
+});
+
+test('a request that cannot be stored is never answered as received', async () => {
+  const w = makeWorld({ production: true });
+  w.env.SENIOR_DB = { prepare() { throw new Error('database down'); }, batch() { throw new Error('database down'); } };
+  const r = await w.submit();
+  assert.ok(r.status >= 500, `status ${r.status}`);
+});
+
 test('the family move date is kept when it is a real day format, and dropped when not', async () => {
   const w = makeWorld({ production: true });
   await w.submit({ move_date: '2026-10-16' });

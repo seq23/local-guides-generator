@@ -113,6 +113,23 @@ test('pages use the words the form uses, and the neuro offer says a family agree
   assert.doesNotMatch(neuro, /request we forward to you/);
 });
 
+test('the senior site sells nothing: its provider page needs no price and must show none', () => {
+  const contract = require('../../scripts/validation/internal_text_contract.js');
+  const check = (pageSetFile, main) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'free-site-'));
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'dist', 'for-providers'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'site.json'), JSON.stringify({ pageSetFile }));
+    fs.writeFileSync(path.join(root, 'dist', 'for-providers', 'index.html'), main);
+    try { contract.run({ repoRoot: root }); } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  };
+  const senior = 'data/page_sets/examples/senior_living_v1.json';
+  const free = '<main><section><h1>Correct a listing or add your community</h1></section></main>';
+  check(senior, free);
+  assert.throws(() => check(senior, free.replace('</section>', '<p>$249 a month</p></section>')), /carries a price/);
+  assert.throws(() => check('data/page_sets/examples/pi_v1.json', free), /monthly price/);
+});
+
 test('only the privacy page, in that one sentence, may name who stores a request', () => {
   const contract = require('../../scripts/validation/internal_text_contract.js');
   const said = 'Companies that run our website, database and email store or carry it for us: Cloudflare, Airtable, Resend and our email provider.';

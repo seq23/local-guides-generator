@@ -113,6 +113,8 @@ jobs:
         run: |
           PAGE_SET_FILE=data/page_sets/examples/senior_living_v1.json LKG_ENV=baseline npm run build
           node scripts/validation/senior_no_passing_claims.js --built
+          node scripts/validation/site_terms_contract.js
+          node scripts/validation/internal_text_contract.js
           git checkout -- data/site.json releases
 
       - name: Submit buttons are readable on all six sites

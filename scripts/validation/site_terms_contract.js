@@ -78,16 +78,19 @@ function check({ distDir, packKey }) {
   let footers = 0;
   const noLink = [];
   const noCrisis = [];
+  const doubled = [];
   for (const fp of walk(distDir)) {
     const html = fs.readFileSync(fp, 'utf8');
     const foot = (html.match(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[\s\S]*?<\/footer>/gi) || []).join('\n');
     if (!foot) continue;
     footers += 1;
     const rel = path.relative(distDir, fp);
+    if ((html.match(/<footer\b[^>]*data-global-footer="true"/gi) || []).length > 1) doubled.push(rel);
     if (!/href=["']\/terms\/["']/i.test(foot)) noLink.push(rel);
     if (crisis && !text(foot).includes(siteTerms.CRISIS_LINE)) noCrisis.push(rel);
   }
   if (!footers) problems.push('checked zero page footers');
+  if (doubled.length) problems.push(`${doubled.length}/${footers} pages print the site footer twice, e.g. ${doubled.slice(0, 3).join(', ')}`);
   if (noLink.length) problems.push(`${noLink.length}/${footers} page footers do not link /terms/, e.g. ${noLink.slice(0, 3).join(', ')}`);
   if (noCrisis.length) problems.push(`${noCrisis.length}/${footers} page footers lack the crisis line, e.g. ${noCrisis.slice(0, 3).join(', ')}`);
   return { problems, footers };
