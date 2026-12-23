@@ -28,7 +28,12 @@ test('the facts in the repo pass on the day they were read', () => {
 
 test('a stale read warns first and then fails', () => {
   const at = (days) => contract.checkData(real, repo, NOW + days * DAY);
-  assert.deepEqual(at(200).problems, []);
+  // The CMS file of each nursing home goes stale sooner than our own reads.
+  const ours = (r) => r.problems.filter((p) => !/CMS file of/.test(p));
+  assert.deepEqual(at(60).problems, []);
+  assert.match(at(60).warnings.join('\n'), /CMS file of .* reread before/);
+  assert.match(at(100).problems.join('\n'), /CMS file of .* days old \(limit 150\)/);
+  assert.deepEqual(ours(at(200)), []);
   assert.ok(at(200).warnings.length > 0);
   assert.match(at(contract.MAX_AGE_DAYS + 2).problems.join('\n'), /stale, read/);
 });
