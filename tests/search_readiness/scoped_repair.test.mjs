@@ -49,7 +49,7 @@ test('the installer removes old blanket tags, preserves real conversion tags, an
   }
   // The HTML helper reads pages with htmlparser2: give the copy the repo's installed packages.
   fs.symlinkSync(fileURLToPath(new URL('../../node_modules', import.meta.url)), path.join(root, 'node_modules'), 'dir');
-  fs.writeFileSync(path.join(root, 'data/clarity_projects.json'), JSON.stringify({ projects: { 'memphisseniorcarehomes.com': 'yxahwpnfgl' } }));
+  fs.writeFileSync(path.join(root, 'data/clarity_projects.json'), JSON.stringify({ enabled: true, projects: { 'memphisseniorcarehomes.com': 'yxahwpnfgl' } }));
   fs.writeFileSync(path.join(root, 'data/site.json'), JSON.stringify({ siteUrl: 'https://memphisseniorcarehomes.com' }));
   const tag = '<script data-clarity-loader src="/assets/clarity-loader.js" defer></script>';
   const pages = {
@@ -71,6 +71,10 @@ test('the installer removes old blanket tags, preserves real conversion tags, an
   const after = Object.keys(pages).map(read);
   run();
   assert.deepEqual(Object.keys(pages).map(read), after);
+  // Switched off, the same pages lose every tag, the form page included.
+  fs.writeFileSync(path.join(root, 'data/clarity_projects.json'), JSON.stringify({ enabled: false, projects: { 'memphisseniorcarehomes.com': 'yxahwpnfgl' } }));
+  run();
+  for (const file of Object.keys(pages)) assert.doesNotMatch(read(file), /data-clarity-loader/, file);
 });
 
 test('the senior wizard prevents native form submission even if its matcher cannot load', () => {
