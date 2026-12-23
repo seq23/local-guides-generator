@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { duePages, unwrapDeadLinks, deadLinks, openQuestions, entryProblems, outboundLinks, stalled, ORDER } from '../../scripts/automation/refresh_lane.mjs';
+import { duePages, unwrapDeadLinks, deadLinks, openQuestions, entryProblems, outboundLinks, stalled, noModelStreak, ORDER } from '../../scripts/automation/refresh_lane.mjs';
 
 const require = createRequire(import.meta.url);
 const blocks = require('../../scripts/search_intelligence/render_blocks.js');
@@ -89,4 +89,13 @@ test('completed reviews with no eligible edit do not count as blocked work', () 
   const blocked = { ...reviewed, blocked: 1 };
   assert.equal(stalled([blocked, blocked, reviewed]), false);
   assert.equal(stalled([blocked, blocked, blocked]), true);
+});
+
+test('days the free models were all out are a note, never a stall; a model that answers and is refused still stalls', () => {
+  const out = { due: 88, checked: 3, refreshed: 0, blocked: 3, no_model: 3 };
+  assert.equal(stalled([out, out, out]), false);
+  assert.equal(stalled([{ ...out, no_model: 1 }, { ...out, no_model: 1 }, { ...out, no_model: 1 }]), true);
+  assert.equal(stalled([{ ...out, no_model: 0 }, { ...out, no_model: 0 }, { ...out, no_model: 0 }]), true);
+  assert.equal(noModelStreak([{ due: 1, refreshed: 1, blocked: 0 }, out, out]), 2);
+  assert.equal(noModelStreak([out, { ...out, refreshed: 1 }]), 0);
 });
