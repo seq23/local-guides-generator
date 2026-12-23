@@ -395,7 +395,7 @@ async function states(url, kind, answer, run, { width = 390, clock = false } = {
     await page.route('**/api/request-assistance', (route) => { posts.push(route.request().postData()); return answer(route, posts.length); });
     await page.goto(origin + url);
     const sel = formSelector(kind);
-    const panel = page.locator(`${sel} + .fs-panel`);
+    const panel = page.locator(`${sel} ~ .fs-panel`);
     assert.equal(await panel.count(), 1, 'the sent panel is on the page');
     assert.equal(await panel.isVisible(), false, 'and nobody sees it before sending');
     const button = page.locator(`${sel} button[type="submit"]`);
@@ -407,6 +407,18 @@ async function states(url, kind, answer, run, { width = 390, clock = false } = {
 }
 
 const json = (status, body) => (route) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+
+// The page scrolls smoothly (styles.css), so a position is read once it has stopped moving.
+async function restingY(locator) {
+  let last = null;
+  for (let i = 0; i < 40; i += 1) {
+    const { y } = await locator.boundingBox();
+    if (y === last) break;
+    last = y;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  return last;
+}
 
 for (const t of STATE_PAGES) {
   test(`${t.url}: says it is sending, sends once, says it worked, and offers the way back`, async () => {
@@ -431,7 +443,7 @@ for (const t of STATE_PAGES) {
       assert.equal((await panel.locator('p').textContent()).trim(), 'A person will read it. To delete it, email hello@theindustryguides.com.');
       assert.equal(await panel.locator('svg').isVisible(), true);
       assert.equal(await panel.evaluate((p) => p === document.activeElement), true, 'focus moves to the answer');
-      const box = await panel.boundingBox();
+      const box = { y: await restingY(panel) };
       assert.ok(box.y >= 0 && box.y < 800, `the answer is on screen, not at ${box.y}`);
       assert.equal(new URL(page.url()).search, '');
       await panel.getByRole('button', { name: 'Send another request' }).click();
@@ -600,7 +612,7 @@ test('the Memphis questions say they are sending, send once, and end on a marked
   release();
   await w.form.getByText('We have your request.').waitFor();
   assert.equal(await w.form.locator('.si-done-icon').isVisible(), true);
-  const icon = await w.form.locator('.si-done-icon').boundingBox();
+  const icon = { y: await restingY(w.form.locator('.si-done-icon')) };
   assert.ok(icon.y >= 0 && icon.y < 800, `the done screen is in view, not at ${icon.y}`);
 }));
 
