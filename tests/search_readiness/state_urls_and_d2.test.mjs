@@ -109,3 +109,13 @@ test('senior stateLocalFacts renders distinct state tables, numbered steps, and 
     }
   }
 });
+
+test('next-steps: the three paths are a list, and a local answer stays one paragraph', () => {
+  const { renderNextStepsAnswerHtml } = require('../../scripts/lib/next_steps_answer.js');
+  const generic = renderNextStepsAnswerHtml(true, 'Atlanta, GA', '');
+  assert.match(generic, /<p data-next-steps-answer="true" data-citation-summary-answer="true">In Atlanta, GA, three paths lead out of this page\.<\/p><ul data-next-steps-paths="true">/);
+  assert.equal((generic.match(/<li>/g) || []).length, 3);
+  assert.match(renderNextStepsAnswerHtml(false, 'USCIS Exam Guides', ''), />Three paths lead out of this page\.</);
+  const local = renderNextStepsAnswerHtml(true, 'Atlanta, GA', 'In Atlanta, GA, two providers are listed.');
+  assert.equal(local, '<p data-next-steps-answer="true" data-citation-summary-answer="true">In Atlanta, GA, two providers are listed.</p>');
+});

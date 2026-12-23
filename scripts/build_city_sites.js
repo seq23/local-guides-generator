@@ -20,6 +20,7 @@
  * - Building a single active pack after prepare_site.js has resolved site state.
  */
 
+const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -3800,9 +3801,8 @@ function renderDedicatedNextStepsHubHtml(opts) {
         // name the market, which is the only thing that actually differs between
         // them, and the answer is sized to be quotable whole.
         '<h2>' + (marketScoped ? 'What should you do next in ' + escapeHtml(marketLabel) + '?' : 'What should you do next?') + '</h2>' +
-        '<p data-next-steps-answer="true" data-citation-summary-answer="true">' + composeAnswerSpan([
-          composeNextStepsAnswer(marketScoped, marketLabel, String(opts && opts.localLead ? opts.localLead : ''))
-        ]) + '</p>' +
+        renderNextStepsAnswerHtml(marketScoped, escapeHtml(marketLabel),
+          composeAnswerSpan([composeNextStepsAnswer(marketScoped, marketLabel, String(opts && opts.localLead ? opts.localLead : ''))])) +
       '</div>' +
       globalProcessHtml +
       // The page's own facts (providers listed for this market, the USCIS field
@@ -4001,11 +4001,11 @@ function nextStepsLocalLead(verticalKey, city) {
   return '';
 }
 
-// The next-steps answer: the local clause, then as much of the three paths as
-// keeps it inside the 40-60 words answer_shape_contract.js measures.
+// The city's own next-steps answer: the local clause, then as much of a shared
+// tail as keeps it at 40-60 words. '' when there is none, and the page then
+// lists the three paths (lib/next_steps_answer.js).
 function composeNextStepsAnswer(marketScoped, marketLabel, lead) {
-  const generic = (marketScoped ? 'In ' + escapeHtml(marketLabel) + ', three' : 'Three') + ' paths lead out of this page: send the form below if you already want help reaching a provider, open the education-first guides if cost, timing, or questions to ask are still unsettled, or use the lookup tools if you would rather verify things yourself first.';
-  if (!marketScoped || !lead) return generic;
+  if (!marketScoped || !lead) return '';
   const count = (t) => (String(t).replace(/<[^>]+>/g, ' ').match(/[A-Za-z0-9][\w'’-]*/g) || []).length;
   const head = 'In ' + escapeHtml(marketLabel) + ', ' + escapeHtml(lead) + '.';
   // Shortest tail first: the tail is the part every city's answer shares, so it
@@ -4016,7 +4016,7 @@ function composeNextStepsAnswer(marketScoped, marketLabel, lead) {
     ' Send the form below if you want help reaching a provider, or open the guides if cost, timing, or questions to ask are still unsettled.',
   ];
   for (const t of tails) { const n = count(head + t); if (n >= 40 && n <= 60) return head + t; }
-  return generic;
+  return '';
 }
 
 function readJsonIfExistsSafe(fp) {
