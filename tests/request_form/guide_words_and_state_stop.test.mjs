@@ -109,7 +109,7 @@ test('pages use the words the form uses, and the neuro offer says a family agree
   assert.doesNotMatch(source('scripts/lib/homepage_v2.js'), />Request a callback</);
   assert.doesNotMatch(source('scripts/build_city_sites.js'), /callback path/i);
   const neuro = source('scripts/lib/neuro_services.js');
-  assert.ok(neuro.includes('A request reaches you only once the family says yes to you'));
+  assert.ok(neuro.includes('we ask the family before we give you their details'));
   assert.doesNotMatch(neuro, /request we forward to you/);
 });
 

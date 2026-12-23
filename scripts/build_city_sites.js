@@ -25,6 +25,7 @@ const fs = require("fs");
 const path = require("path");
 const senior = require("./lib/senior_living");
 const guideContent = require("./lib/guide_content");
+const { isPageSource, readPage } = require("./lib/page_content");
 const { renderGuideTopModule } = require("./lib/guide_top_module");
 const seniorBinders = require("./lib/senior_binders");
 const seniorFanout = require("./lib/senior_fanout");
@@ -386,7 +387,8 @@ function shouldRenderDeterministicNextSteps(pageSet, opts) {
 
 
 function readJson(p) {
-  return JSON.parse(fs.readFileSync(p, "utf8"));
+  // A page source loses its internal notes, comments and editing marks here (lib/page_content.js).
+  return isPageSource(p) ? readPage(p) : JSON.parse(fs.readFileSync(p, "utf8"));
 }
 // Cloudflare's Scrape Shield "Email Address Obfuscation" rewrites every
 // <a href="mailto:..."> it finds at the edge into
@@ -6839,6 +6841,10 @@ function loadNextStepsSponsor(citySlug) {
 
   for (const sharedGp of globalPages) {
     const route = (sharedGp.route || '').replace(/^\/+|\/+$/g, '');
+    // /admin/ is the owner's sales sheet (which places are sold, and to whom). These are static
+    // files with no human sign-in, so it is not published: retired, not deleted
+    // (data/global_pages/admin.json and its builders stay). admin_page_contract holds it out.
+    if (/^admin(\/|$)/i.test(route)) continue;
     // The PI site's offer to law firms is statewide, per firm, and never exclusive (scripts/lib/pi_offer.js).
     const gp = route === 'for-providers' && String(verticalKey || '').toLowerCase() === 'pi' ? piOffer.applyToForProvidersPage(sharedGp) : sharedGp;
     const html = renderGlobalPage(
