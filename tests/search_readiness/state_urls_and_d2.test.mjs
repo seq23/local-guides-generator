@@ -128,6 +128,17 @@ test('the oral surgery guide lists its imaging types, sedation levels and second
   }
 });
 
+test('the crown routes, the two estimate kinds and what needle depth decides are lists', () => {
+  for (const [file, opening] of [
+    ['dentistry_global_pages/guides_dental-crowns.json', 'are also a real fork.</p>'],
+    ['neuro_global_pages/guides_neuropsych-testing-cost-by-state.json', 'or an hourly estimate.</p>'],
+    ['trt_global_pages/guides_trt_what-is-hair-microneedling.json', 'depth is what determines:</p>'],
+  ]) {
+    const html = require(`../../data/page_sets/examples/${file}`).main_html;
+    assert.match(html.split(opening)[1] ?? '', /^\s*<ul>\s*<li>[^<]+<\/li>\s*<li>/, `${file}: a list follows the sentence that announces it`);
+  }
+});
+
 test('ranked roads and shortage counties are lists, not one running sentence', () => {
   const facts = require('../../scripts/lib/city_local_facts.js');
   const houston = require('../../data/page_sets/examples/cities_pi_v1.json').find((c) => c.slug === 'houston-tx');
