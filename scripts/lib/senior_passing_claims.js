@@ -38,14 +38,14 @@ function claimsPassing(sentence) {
 /** Visible words of an HTML page: text, meta descriptions and structured data. */
 function pageText(html) {
   return String(html)
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ')
     .replace(/<meta\b[^>]*\bcontent="([^"]*)"[^>]*>/gi, ' $1.\n')
-    .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (m, j) => ` ${j.replace(/",\s*"/g, '.\n').replace(/[{}[\]"]/g, ' ')}\n`)
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script\b[^>]*>/gi, (m, j) => ` ${j.replace(/",\s*"/g, '.\n').replace(/[{}[\]"]/g, ' ')}\n`)
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
     .replace(/<\/(p|li|h\d|div|td|th|summary|button|label|option|a|title|section)>/gi, '.\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&#39;|&#x27;|&rsquo;|’/g, "'")
+    .replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ');
 }
 

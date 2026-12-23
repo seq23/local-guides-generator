@@ -79,7 +79,7 @@ test('a request still reaches the owner when the confirmation email cannot be se
   const w = makeWorld({ production: true });
   const real = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
-    if (String(url).startsWith('https://api.resend.com') && JSON.parse(init.body).to.includes(PII.email)) return new Response('{}', { status: 500 });
+    if (new URL(String(url)).hostname === 'api.resend.com' && JSON.parse(init.body).to.includes(PII.email)) return new Response('{}', { status: 500 });
     return real(url, init);
   };
   const r = await w.submit();
@@ -94,7 +94,7 @@ test('a request is still saved and shown as received when Airtable is down', asy
   const real = globalThis.fetch;
   let tried = 0;
   globalThis.fetch = async (url, init) => {
-    if (String(url).includes('api.airtable.com')) { tried += 1; throw new Error('airtable down'); }
+    if (new URL(String(url)).hostname === 'api.airtable.com') { tried += 1; throw new Error('airtable down'); }
     return real(url, init);
   };
   const r = await w.submit();
