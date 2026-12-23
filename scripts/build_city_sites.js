@@ -5457,7 +5457,6 @@ function renderGlobalPage(baseTemplate, footerHtml, connectionBubbleTemplate, pr
     .split("%%SENIOR_AREA_GRID%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaGridHtml() : "")
     .split("%%SENIOR_AREA_LINKS%%").join(senior.isSeniorLiving(verticalKey) ? senior.areaLinksHtml() : "")
     .split("%%SENIOR_HOSPITAL_LIST%%").join(senior.isSeniorLiving(verticalKey) ? senior.hospitalListHtml() : "")
-    .split("%%SENIOR_SEARCHES%%").join(senior.isSeniorLiving(verticalKey) ? seniorFanout.searchesHtml((globalPage.route || '/').replace(/^\/*/, '/').replace(/\/*$/, '/')) : "")
     .split("%%CRISIS_LINE%%").join(siteTerms.termsCrisisSection(verticalKey))
     .split("%%BRAND_NAME%%").join(brandName)
     .split("%%PARENT_COMPANY%%").join(escapeHtml(PARENT_COMPANY))
