@@ -96,7 +96,7 @@ const CITY_CONTENT_DIR = path.join(DATA_DIR, "city_content");
 const templateText = require("./lib/template_text");
 const cityLocalFacts = require("./lib/city_local_facts");
 const { linkNamedSources } = require("./lib/guide_source_links");
-const { textOf, removeElements } = require("./lib/html_text");
+const { textOf, removeElements, elementRanges } = require("./lib/html_text");
 const PI_STATE_ATTORNEY_SELECTION_DEFAULTS_PATH = path.join(DATA_DIR, "pi_state_attorney_selection_defaults.json");
 const PI_CITY_ATTORNEY_SELECTION_OVERRIDES_PATH = path.join(DATA_DIR, "pi_city_attorney_selection_overrides.json");
 const US_STATES_PATH = path.join(DATA_DIR, "us_states.json");
@@ -4803,6 +4803,16 @@ function reorderMainSections(html, mode) {
   const blockRe = /<(section|details)\b[\s\S]*?<\/\1>/gi;
   const blocks = mainInner.match(blockRe) || [];
   if (!blocks.length) return html;
+  // Only sections are moved, but a page's own script is not a section: the
+  // request form's submit script sits after the last one, and rebuilding <main>
+  // from blocks alone threw it away (every PI state next-steps page, April to
+  // December 2026). Code scripts left between blocks are re-seated after
+  // </main>, where they run the same and are not page content
+  // (lib/lastmod_ledger.js). Data blocks (ld+json) are left as they were.
+  const between = mainInner.replace(blockRe, '');
+  const looseScripts = elementRanges(between, (name, a) => name === 'script' && !/^application\//i.test(a.type || ''))
+    .map(([start, end]) => between.slice(start, end))
+    .join('\n');
 
   const used = new Set();
   function take(predicate) {
@@ -4895,7 +4905,8 @@ function reorderMainSections(html, mode) {
   }
 
   const newMain = mainMatch[0].replace(mainInner, '\n' + ordered.join('\n\n') + '\n');
-  return html.replace(mainMatch[0], newMain);
+  const out = html.replace(mainMatch[0], newMain);
+  return looseScripts ? out.replace(/<\/main>/i, () => '</main>\n' + looseScripts) : out;
 }
 
 function renderPage(baseTemplate, footerHtml, connectionBubbleTemplate, primaryConversionTemplate, inlineConversionTemplate, page, city, siteUrl, brandName, pageSet, sponsorsByStack, sponsor, listings, ads, verticalKey) {
