@@ -499,13 +499,12 @@ function render(ctx) {
             Object.entries(hidden).map(([k, v]) => '<input type="hidden" name="' + k + '" value="' + esc(v) + '" />').join('') +
             '<input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
             '<label class="hp-consent"><input name="consent" type="checkbox" required /><span><strong>Email or call me about this request.</strong> I understand this site gives general information, not medical or legal advice.</span></label>' +
-            '<button type="submit" class="hp-btn hp-btn--light">Start your request</button>' +
+            '<button type="submit" class="hp-btn hp-btn--light">Send my request</button>' +
             '<span class="hp-status" role="status" aria-live="polite"></span>' +
           '</form>' +
           '<p class="hp-band-note" data-home-neutrality="true">' + esc(cfg.neutrality || NEUTRALITY) + ' Prefer the full form? <a href="/request-assistance/?' + 'pt=' + encodeURIComponent(pt) + '&amp;src=%2F&amp;intent=direct_match&amp;button=home_callback_band&amp;vertical=' + encodeURIComponent(ctx.verticalParam) + '&amp;page_kind=global&amp;page_slug=home">Use the request page</a>.</p>' +
         '</div>' +
-      '</section>' +
-      '<script>(function(){var f=document.querySelector(\'[data-home-callback-form="true"]\');if(!f||!window.fetch)return;var s=f.querySelector(".hp-status"),b=f.querySelector("button");f.addEventListener("submit",function(e){e.preventDefault();if(s)s.textContent="";if(b)b.disabled=true;var p={};new FormData(f).forEach(function(v,k){p[k]=String(v||"")});fetch("/api/request-assistance",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(p)}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){var e=new Error("x");e.show=j&&j.message;throw e});if(s)s.textContent="We have your request. A person will read it. To delete it, email hello@theindustryguides.com.";f.reset()}).catch(function(e){if(s)s.textContent=(e&&e.show)||"Could not submit right now. Please try again later or email hello@theindustryguides.com."}).then(function(){if(b)b.disabled=false})})})();</script>'
+      '</section>'
     );
   }
 

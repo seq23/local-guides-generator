@@ -7,7 +7,10 @@
  * posted it raw, the server refused it, and no test read the built page.
  *
  * Reads dist/ (the pack that was just built). For each <form>:
- *   - a lead form must have its submit script on the same page, plus the bot-check asset;
+ *   - a lead form must have the script that sends it on the same page, plus the bot-check asset;
+ *   - that script must be the one with a sending, a sent and a not-sent state (a person once
+ *     pressed Send, saw nothing change and could not tell whether it had worked), with its
+ *     styles; the request page form must also keep its page script and its form styles;
  *   - a GET form (search, calculator, state picker) needs none;
  *   - any other POST form fails until it is given a rule here.
  * Also: every local script it loads exists, every /api/ action has a function, and
@@ -22,12 +25,27 @@ const { removeElements, scriptBodies } = require('../lib/html_text');
 const repoRoot = path.resolve(__dirname, '..', '..');
 const distRoot = process.env.LKG_DIST_DIR ? path.resolve(process.env.LKG_DIST_DIR) : path.join(repoRoot, 'dist');
 
+const SENDER = '/assets/form-states.js';
+const SENDER_CSS = '/assets/form-states.css';
+const ACTION = '/api/request-assistance';
 const RULES = [
-  { name: 'request page form', match: (f) => f.id === 'request-assistance-form', inline: ["getElementById('request-assistance-form')", '/api/request-assistance'] },
-  { name: 'homepage callback form', match: (f) => 'data-home-callback-form' in f, inline: ['data-home-callback-form="true"', '/api/request-assistance'] },
+  { name: 'request page form', match: (f) => f.id === 'request-assistance-form', src: SENDER, action: ACTION, css: SENDER_CSS,
+    // Where the visitor came from and the ?pt= lock still live in the page's own script.
+    inline: ["getElementById('provider_type')"], shell: 'request-assistance-shell' },
+  { name: 'homepage callback form', match: (f) => 'data-home-callback-form' in f, src: SENDER, action: ACTION, css: SENDER_CSS },
   { name: 'senior intake', match: (f) => f.id === 'senior-intake', src: '/assets/senior-intake.js' }
 ];
 const GUARD = '/assets/lead-guard.js';
+// What the built script must hold to count as having the three states.
+const STATES = {
+  [SENDER]: ['Sending\\u2026', 'We have your request', 'Your request did not go through', 'AbortController'],
+  '/assets/senior-intake.js': ['Sending\\u2026', 'si-done-icon', 'AbortController']
+};
+
+/** Which state markers a built script lacks ('' for a script with no list). */
+function missingStates(src, text) {
+  return (STATES[src] || []).filter((m) => !text.includes(m));
+}
 
 function attrs(tag) {
   const out = {};
@@ -45,6 +63,7 @@ function checkPage(html, { hasFile, apiNames }) {
     else if (!attribs.type || /javascript|module/i.test(attribs.type)) inline.push(text);
   }
   const markup = removeElements(clean, 'script');
+  const styles = [...markup.matchAll(/<link\b[^>]*>/gi)].map((m) => attrs(m[0])).filter((l) => l.rel === 'stylesheet').map((l) => String(l.href || '').split('?')[0]);
   const problems = [];
   let leadForms = 0;
   for (const src of sources) {
@@ -61,7 +80,10 @@ function checkPage(html, { hasFile, apiNames }) {
     }
     leadForms += 1;
     if (rule.src && !sources.includes(rule.src)) problems.push(`${rule.name}: ${rule.src} is not loaded`);
-    if (rule.inline && !inline.some((s) => rule.inline.every((needle) => s.includes(needle)))) problems.push(`${rule.name}: its submit script is missing`);
+    if (rule.inline && !inline.some((s) => rule.inline.every((needle) => s.includes(needle)))) problems.push(`${rule.name}: its page script is missing`);
+    if (rule.action && (form.action !== rule.action || String(form.method || '').toLowerCase() !== 'post')) problems.push(`${rule.name}: it must post to ${rule.action}, or ${SENDER} does not send it`);
+    if (rule.css && !styles.includes(rule.css)) problems.push(`${rule.name}: ${rule.css} is not linked`);
+    if (rule.shell && !(new RegExp(`class="[^"]*\\b${rule.shell}\\b`).test(markup) && clean.includes(`.${rule.shell} .ra-form-grid`))) problems.push(`${rule.name}: the page is missing the form's styles`);
     if (!sources.includes(GUARD)) problems.push(`${rule.name}: ${GUARD} (bot check) is not loaded`);
   }
   const ids = new Set([...markup.matchAll(/\sid\s*=\s*"([^"]+)"/gi)].map((m) => m[1]));
@@ -90,6 +112,10 @@ function main() {
   const apiNames = new Set(fs.readdirSync(path.join(repoRoot, 'functions', 'api')).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3)));
   const hasFile = (src) => fs.existsSync(path.join(distRoot, src));
   const bad = [];
+  for (const src of Object.keys(STATES)) {
+    if (!hasFile(src)) continue; // a page that loads it and does not find it fails below
+    for (const m of missingStates(src, fs.readFileSync(path.join(distRoot, src), 'utf8'))) bad.push(`${src}: lacks ${m}, so a send shows no state`);
+  }
   let pages = 0;
   let forms = 0;
   for (const file of walk(distRoot, [])) {
@@ -103,5 +129,5 @@ function main() {
   console.log(`PASS: form submit script contract (${forms} lead forms on ${pages} pages)`);
 }
 
-module.exports = { checkPage };
+module.exports = { checkPage, missingStates };
 if (require.main === module) main();

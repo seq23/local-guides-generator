@@ -173,3 +173,16 @@ test('a preview host uses the test widget key and the keys match assets/lead-gua
   const asset = fs.readFileSync(new URL('../../assets/lead-guard.js', import.meta.url), 'utf8');
   assert.ok(asset.includes(`'${LIVE_SITEKEY}'`) && asset.includes(`'${TEST_SITEKEY}'`));
 });
+
+test('the words shown in the page for a refusal are the ones the check page uses', () => {
+  const src = fs.readFileSync(new URL('../../assets/form-states.js', import.meta.url), 'utf8');
+  const lib = fs.readFileSync(new URL('../../lib/plain_form.mjs', import.meta.url), 'utf8');
+  const pairs = (code, from) => {
+    const block = code.slice(code.indexOf(from));
+    return Object.fromEntries([...block.slice(0, block.indexOf('};')).matchAll(/^\s*(\w+): '([^']*)',?$/gm)].map((m) => [m[1], m[2]]));
+  };
+  const shown = pairs(src, 'var WORDS = {');
+  const server = pairs(lib, 'const MESSAGES = {');
+  assert.ok(Object.keys(shown).length >= 6, 'the page words were not found');
+  for (const [code, words] of Object.entries(shown)) assert.equal(words, server[code], code);
+});

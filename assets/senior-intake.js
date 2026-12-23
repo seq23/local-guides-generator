@@ -144,7 +144,8 @@
       var idx = Math.max(0, f.indexOf(s.step));
       var pct = Math.round(((idx + 1) / f.length) * 100);
       root.innerHTML = '';
-      var card = h('div', { class: 'si-card' },
+      var card = h('div', { class: o.done ? 'si-card si-done' : 'si-card' },
+        o.done ? checkMark() : null,
         o.noProgress ? null : h('div', { class: 'si-progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct) }, h('span', { style: 'width:' + pct + '%' })),
         s.history.length && !o.noBack ? h('button', { type: 'button', class: 'si-back', on: { click: back } }, '← Back') : null,
         h('h2', { class: 'si-title', tabindex: '-1' }, title),
@@ -154,6 +155,14 @@
       root.appendChild(card);
       var t = card.querySelector('.si-title');
       if (t && o.focus !== false) try { t.focus({ preventScroll: true }); } catch (e) { /* old browsers */ }
+      if (o.done && card.scrollIntoView) card.scrollIntoView({ block: 'center' });
+    }
+
+    // The mark on a screen that only a saved send can reach (form-states.js draws the same one).
+    function checkMark() {
+      var mark = h('span', { class: 'si-done-icon', 'aria-hidden': 'true' });
+      mark.innerHTML = '<svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="22" fill="#15803d"/><path d="M13 25l7.5 7.5L35.5 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      return mark;
     }
 
     function choices(key, options, next, multi) {
@@ -214,19 +223,63 @@
       return h('div', { class: 'si-hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', id: 'si-website' })));
     }
 
+    // lead-guard may hold the post for the human check, so it carries an abort signal: a send
+    // we have called unanswered never leaves later, and nothing is sent again by itself.
+    var WAIT_MS = 20000;
     function post(payload, done) {
       var body = {};
       Object.keys(attribution).forEach(function (k) { body[k] = attribution[k]; });
       Object.keys(payload).forEach(function (k) { body[k] = payload[k]; });
       var hp = root.querySelector('#si-website');
       body.website = hp ? hp.value : '';
-      return fetch('/api/senior-lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      var abort = window.AbortController ? new AbortController() : null;
+      var timer = null;
+      var askedForTick = false;
+      var over = false;
+      function answer(res) { if (over) return; over = true; clearTimeout(timer); done(res); }
+      function wait() {
+        timer = setTimeout(function () {
+          // The human check is showing a box to tick: that wait is on the visitor, once.
+          var box = document.querySelector('.lead-guard');
+          if (!askedForTick && box && box.offsetHeight > 0) {
+            askedForTick = true;
+            box.scrollIntoView({ block: 'nearest' });
+            wait();
+            return;
+          }
+          answer({ ok: false, error: 'timeout' });
+          if (abort) abort.abort();
+        }, WAIT_MS);
+      }
+      wait();
+      return fetch('/api/senior-lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: abort ? abort.signal : null })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'server_error' }; }); })
-        .then(done)
-        .catch(function () { done({ ok: false, error: 'network' }); });
+        .then(answer)
+        .catch(function () { answer({ ok: false, error: 'network' }); });
+    }
+
+    // One press, one post. The button says it is sending until an answer (or none) comes back,
+    // and Back waits with it, so the step cannot be drawn again and sent a second time.
+    function send(btn, err, payload, saved) {
+      var label = btn.textContent;
+      var backBtn = root.querySelector('.si-back');
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Sending\u2026';
+      err.textContent = '';
+      if (backBtn) backBtn.disabled = true;
+      post(payload, function (res) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.textContent = label;
+        if (backBtn) backBtn.disabled = false;
+        if (sent(res)) saved(res);
+        else err.textContent = failWords(res);
+      });
     }
 
     var ERRORS = {
+      timeout: 'No answer came back, so we cannot confirm it arrived. Everything you typed is still here. Please try again, or email hello@theindustryguides.com.',
       consent: 'Please tick the box so our team may read your answers and contact you.',
       consent_health: 'Please tick the box saying you have permission to share these details.',
       contact_required: 'Please give a phone number or an email address.',
@@ -326,15 +379,10 @@
         var err = h('p', { class: 'si-error', role: 'alert' });
         var btn = nextBtn('Send me the ones that fit', function () {
           set('name', name.value.trim()); set('phone', phone.value.trim()); set('email', email.value.trim()); set('senior_first_name', senior.value.trim());
-          btn.disabled = true;
           var p = familyPayload();
           p.name = s.a.name; p.phone = s.a.phone; p.email = s.a.email; p.senior_first_name = s.a.senior_first_name;
           p.consent_contact = !!s.a.consent_contact;
-          post(p, function (res) {
-            btn.disabled = false;
-            if (sent(res)) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
-            else err.textContent = failWords(res);
-          });
+          send(btn, err, p, function (res) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); });
         });
         shell('Where should we write back?', 'A phone number or an email is enough.', h('div', null,
           field('Your name', name), field('Phone', phone), field('Email', email),
@@ -356,12 +404,7 @@
           set('name', name.value.trim()); set('phone', phone.value.trim()); set('email', email.value.trim());
           var p = familyPayload();
           p.name = s.a.name; p.phone = s.a.phone; p.email = s.a.email; p.consent_contact = !!s.a.consent_contact;
-          btn.disabled = true;
-          post(p, function (res) {
-            btn.disabled = false;
-            if (sent(res)) { storeClear(); s.step = 'offramp_done'; s.history = []; render(); }
-            else err.textContent = failWords(res);
-          });
+          send(btn, err, p, function () { storeClear(); s.step = 'offramp_done'; s.history = []; render(); });
         });
         shell('Here is where to start', why, h('div', null, resourcesList(),
           h('h3', null, 'Want a person to talk it through with you?'),
@@ -370,11 +413,11 @@
           honeypot(), err, btn), { noProgress: true });
       },
       offramp_done: function () {
-        shell('Thank you', 'We have your request. These free public services can help right away:', resourcesList(), { noBack: true, noProgress: true });
+        shell('Thank you', 'We have your request. These free public services can help right away:', resourcesList(), { noBack: true, noProgress: true, done: true });
       },
       thanks: function () {
         shell('We have your request', 'A person on our team at The Industry Guides reads it. Nothing you told us is shared with any community. You can still call any community on the list yourself.',
-          h('p', { class: 'si-help' }, 'Reference: ' + ((s.result && s.result.lead_id) || '')), { noBack: true, noProgress: true });
+          h('p', { class: 'si-help' }, 'Reference: ' + ((s.result && s.result.lead_id) || '')), { noBack: true, noProgress: true, done: true });
       },
       pro_tier: function () {
         shell('Care level', 'How many daily tasks (bathing, dressing, transferring, medications, mobility, eating) does the patient need help with?', choices('care_tier', [
@@ -396,12 +439,7 @@
         var err = h('p', { class: 'si-error', role: 'alert' });
         var btn = nextBtn('Send me the ones that fit', function () {
           set('email', email.value.trim());
-          btn.disabled = true;
-          post({ kind: 'professional', care_tier: s.a.care_tier, memory_care: s.a.memory_care, payer: s.a.payer, discharge_date: s.a.discharge_date || '', email: s.a.email, consent_contact: !!s.a.consent_contact, consent_health: !!s.a.consent_health, zip: root.getAttribute('data-zip') || '' }, function (res) {
-            btn.disabled = false;
-            if (sent(res)) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); }
-            else err.textContent = failWords(res);
-          });
+          send(btn, err, { kind: 'professional', care_tier: s.a.care_tier, memory_care: s.a.memory_care, payer: s.a.payer, discharge_date: s.a.discharge_date || '', email: s.a.email, consent_contact: !!s.a.consent_contact, consent_health: !!s.a.consent_health, zip: root.getAttribute('data-zip') || '' }, function (res) { s.result = res; storeClear(); s.history = []; s.step = res.status === 'unsellable' ? 'offramp_done' : 'thanks'; render(); });
         });
         shell('Your work email', 'We write back to you. No patient or family names are collected here.', h('div', null,
           field('Work email', email),
