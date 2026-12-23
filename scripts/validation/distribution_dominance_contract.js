@@ -19,9 +19,9 @@ function run() {
   const root = path.join(__dirname, '..', '..');
   const dist = path.join(root, 'dist');
   const manifestPath = path.join(dist, 'distribution-manifest.json');
-  const summaryPath = path.join(dist, 'distribution-summary.txt');
+  const summaryPath = path.join(root, 'dist-ops', 'distribution-summary.txt');
   if (!fs.existsSync(manifestPath)) fail('missing dist/distribution-manifest.json');
-  if (!fs.existsSync(summaryPath)) fail('missing dist/distribution-summary.txt');
+  if (!fs.existsSync(summaryPath)) fail('missing dist-ops/distribution-summary.txt');
   const manifest = readJson(manifestPath);
   const pages = Array.isArray(manifest.pages) ? manifest.pages : [];
   if (!pages.length) fail('distribution-manifest.json pages[] missing/empty');

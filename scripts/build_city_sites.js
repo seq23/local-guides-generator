@@ -6463,7 +6463,7 @@ function renderCitationSummaryZoneHtml(opts) {
         guideEntry && guideEntry.mistake ? 'The common mistake: ' + escapeHtml(guideEntry.mistake) : '',
         description,
         '<strong>' + title + '</strong> is a guide for ' + guideLabel + '.',
-        'Use it when the question is narrow enough that a city or state hub is too broad.'
+        'Use it when you have one question and a city or state page is too general.'
       ]);
     // Each curated sentence is printed once in the opening. The lede, the key
     // points and the opening FAQ all printed `mistake` (and the last two `good`),
@@ -6680,6 +6680,8 @@ function loadNextStepsSponsor(citySlug) {
 // Clean dist
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  // The last pack's staff files must not satisfy this pack's checks.
+  fs.rmSync(path.join(REPO_ROOT, "dist-ops"), { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   // Copy assets (static)
@@ -6688,22 +6690,10 @@ function loadNextStepsSponsor(citySlug) {
   fs.cpSync(assetsSrc, assetsDst, { recursive: true });
   if (senior.isSeniorLiving(verticalKey)) { senior.copySeatFile(OUT_DIR); senior.publishFacilities(OUT_DIR); }
   // Copy sponsor assets into public assets/sponsors/<slug>/
-  try {
-    const sponsorIntakeDir = path.join(DATA_DIR, "sponsor_intake", "sponsors");
-    const sponsorPublicRoot = path.join(assetsDst, "sponsors");
-    if (fs.existsSync(sponsorIntakeDir)) {
-      fs.mkdirSync(sponsorPublicRoot, { recursive: true });
-      for (const entry of fs.readdirSync(sponsorIntakeDir, { withFileTypes: true })) {
-        if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
-        const srcAssets = path.join(sponsorIntakeDir, entry.name, "assets");
-        if (!fs.existsSync(srcAssets)) continue;
-        const dstAssets = path.join(sponsorPublicRoot, entry.name);
-        fs.mkdirSync(dstAssets, { recursive: true });
-        // Instructions for whoever drops the files in stay in the source folder.
-        fs.cpSync(srcAssets, dstAssets, { recursive: true, filter: (from) => !/\.(txt|md)$/i.test(from) });
-      }
-    }
-  } catch (e) {}
+  require("./helpers/sponsor_catalog").publishSponsorAssets(
+    path.join(DATA_DIR, "sponsor_intake", "sponsors"),
+    path.join(assetsDst, "sponsors")
+  );
   // Build global pages
   // Global pages are industry-agnostic by default. Packs may override only selected routes
   // (home/faq/methodology + guides_*), while core policy pages remain shared.

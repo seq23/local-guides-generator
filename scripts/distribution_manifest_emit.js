@@ -161,7 +161,10 @@ function run() {
   if (!underexposed.length) summaryLines.push('- none');
   summaryLines.push('');
   summaryLines.push('Next bottleneck: external submissions + recrawl cadence after deploy.');
-  fs.writeFileSync(path.join(dist, 'distribution-summary.txt'), summaryLines.join('\n') + '\n');
+  // A staff working file: beside dist/, never in it.
+  const opsDir = path.join(dist, '..', 'dist-ops');
+  fs.mkdirSync(opsDir, { recursive: true });
+  fs.writeFileSync(path.join(opsDir, 'distribution-summary.txt'), summaryLines.join('\n') + '\n');
 
   console.log(`distribution_manifest_emit: wrote distribution-manifest.json + distribution-summary.txt (${records.length} pages)`);
 }
