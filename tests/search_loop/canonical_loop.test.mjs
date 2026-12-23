@@ -29,7 +29,9 @@ process.env.SEARCH_LOOP_ENGINE_DIR = ENGINE_DIR;
 
 const L = await import(path.join(REPO, 'scripts/search_loop/canonical_loop.mjs'));
 const E = await L.loadEngine(ENGINE_DIR);
-const RAW = JSON.parse(fs.readFileSync(path.join(TMP, 'search-loop.config.json'), 'utf8'));
+const LIVE = JSON.parse(fs.readFileSync(path.join(TMP, 'search-loop.config.json'), 'utf8'));
+// The engine tests run with no site frozen; the freeze itself is tested on the live config.
+const RAW = { ...LIVE, sites: LIVE.sites.map(({ frozen, ...s }) => s) };
 const { sites, problems } = L.siteConfigs(E, RAW, TMP);
 const PI = sites.find((s) => s.site === 'theaccidentguides.com');
 
@@ -193,4 +195,62 @@ test('a download action keeps the lead health probe on its separate form page', 
   assert.equal(r.lead_paths_ok, 1);
   assert.ok(seen.includes(fixture.lead.page_url));
   assert.ok(!seen.includes(fixture.action.url));
+});
+
+test('five guide sites are frozen with a dated reason and a way back; Memphis still runs', () => {
+  const live = L.siteConfigs(E, LIVE, TMP);
+  assert.deepEqual(live.problems, []);
+  assert.deepEqual(live.sites.filter((s) => !s.frozen).map((s) => s.site), ['memphisseniorcarehomes.com']);
+  for (const s of live.sites.filter((x) => x.frozen)) assert.match(s.frozen, /2026-12-23.*Back on: delete this line/);
+});
+
+test('a frozen site gets no new guide from the velocity list', async () => {
+  process.env.MISSING_GUIDES_FILE = path.join(TMP, 'missing-frozen.json');
+  fs.writeFileSync(process.env.MISSING_GUIDES_FILE, JSON.stringify({ items: [{ query: 'how long does a dental crown take to fit', vertical: 'dentistry' }] }));
+  let calls = 0;
+  const chatImpl = async () => { calls++; return { ok: false, reason: 'test model' }; };
+  const run = (list) => L.missingGuides(E, list, RAW, { mode: 'normal', notes: [], publish: false, fetchImpl: okFetch, chatImpl });
+  const live = L.siteConfigs(E, LIVE, TMP).sites;
+  const notes = [];
+  const r = await L.missingGuides(E, live, LIVE, { mode: 'normal', notes, publish: false, fetchImpl: okFetch, chatImpl });
+  assert.equal(calls, 0, 'no draft is asked for');
+  assert.equal(r.built, 0);
+  assert.ok(notes.some((n) => /dentistryguides\.com.*no new page built \(frozen/.test(n)));
+  // The control: the same list on the same site with no freeze reaches the draft.
+  await run(sites);
+  assert.ok(calls > 0, 'the unfrozen control asks for a draft');
+  delete process.env.MISSING_GUIDES_FILE;
+});
+
+test('a frozen site has no guide rewritten or restored; the same site unfrozen does', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const frozen of ['off for a test', undefined]) {
+    const host = frozen ? 'fixture-frozen.example' : 'fixture-open.example';
+    const base = `https://${host}`;
+    const dir = `data/page_sets/examples/${host}`;
+    const si = path.join(TMP, 'data/search_intelligence', host);
+    const site = { ...sites.find((s) => s.site === 'dentistryguides.com'), site: host, base_url: base, frozen,
+      output: { dir, format: 'html-file', url_prefix: '/guides/' }, ledger_dir: `data/search-loop/${host}` };
+    const put = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(value)); };
+    const guide = (name) => ({ route: `/guides/${name}/`, title: name, main_html: '<p>now</p>' });
+    for (const name of ['family', 'near', 'undone']) put(path.join(TMP, dir, `${name}.json`), guide(name));
+    put(path.join(si, 'demand_families.json'), { families: [{ family: 'f', status: 'not_strengthened', page_kind: 'guide', page: '/guides/family/', queries: [{ query: 'root canal cost' }] }] });
+    put(path.join(si, 'gsc_search_analytics_export.json'), { collected_at: today, by_page: [{ page: `${base}/guides/near/`, position: 12, impressions: 9, clicks: 0 }], rows: [{ page: `${base}/guides/near/`, query: 'crown cost', impressions: 9 }] });
+    put(path.join(TMP, `data/search-loop/${host}/snapshots/h1.json`), { ...guide('undone'), main_html: '<p>before</p>' });
+    put(path.join(TMP, `data/search-loop/${host}/pages.json`), { pages: [{ slug: 'undone', query: 'q', route: '/guides/undone/', url: `${base}/guides/undone/`, rel: `${dir}/undone.json`, status: 'live', published_at: today, checks: {},
+      strengthen: { at: '2026-01-01', before_hash: 'h1', had_strengthening: true } }] });
+    let calls = 0;
+    const chatImpl = async () => { calls++; return { ok: false, reason: 'test model' }; };
+    const fetchImpl = async (url, options = {}) => ({ status: options.method === 'POST' ? 400 : 200, ok: true, headers: { get: () => null }, text: async () => `<form ${site.lead.form_marker}></form>` });
+    const undo = { ...E, check: { ...E.check, decide: () => ['undo', 'strengthen'] } };
+    await L.checkRepair(undo, [site], { mode: 'normal', notes: [], fetchImpl, chatImpl });
+    const restored = fs.readFileSync(path.join(TMP, dir, 'undone.json'), 'utf8').includes('before');
+    if (frozen) {
+      assert.equal(calls, 0, 'no rewrite is asked for');
+      assert.equal(restored, false, 'no guide is restored');
+    } else {
+      assert.equal(calls, 3, 'the control asks for the checkpoint, family and near-page-one rewrites');
+      assert.equal(restored, true, 'the control restores');
+    }
+  }
 });

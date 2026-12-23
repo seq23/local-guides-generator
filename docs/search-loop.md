@@ -18,3 +18,10 @@ loop runs three stages for the six canonical sites, daily at 15:41 UTC after
 - **Throttle all sites:** `gh variable set SEARCH_LOOP_MODE --body slow -R seq23/search-loop` (normal | slow | off).
 - **Proof run:** a pull request touching the loop drafts, gates and builds one fixture topic (`tests/search_loop/fixtures/proof-missing-guides.json`) and commits nothing.
 - **Retired 1 Nov 2026:** the velocity candidate-promotion lane (`ingestion_sync.yml`, `promote_reference.yml`, `complete_promoted_guides.yml` and their scripts/validators) and the 11 Oct publishing freeze.
+
+## Frozen sites
+
+Since 2026-12-23 only memphisseniorcarehomes.com is being tested (30 days). The other five carry
+`"frozen"` in `search-loop.config.json`: the loop builds no new guide on them and rewrites or restores
+none. Checks, the lead-path probe and the weekly report still run, and `rotating_refresh.yml` still
+records their search data. Back on for a site: delete its `"frozen"` line.

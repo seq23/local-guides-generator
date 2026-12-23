@@ -21,8 +21,9 @@
  *    /request-assistance/; its script is never blocked by a CSP;
  *  - /_seat.json publishes only {active, end}; /data/facilities.json is the
  *    committed directory;
- *  - /for-providers/ lists exactly the three products at their prices;
- *  - the referral disclosure in every footer and beside every directory;
+ *  - /for-providers/ says how to correct a listing or be added, and offers no
+ *    price, product or payment;
+ *  - the no-payment disclosure in every footer and beside every directory;
  *  - page-specific content on every city page (intro, directory, local
  *    section; its MIN_CITY_WORDS target only warns, owner rule no-petty-tests,
  *    lib/soft_limit.js; none at all fails), and a directory ItemList whose
@@ -78,7 +79,6 @@ const MIN_NEARBY_AREAS = 3;
 // The 600-word thin-page target, as a soft floor 10% under the thinnest city page
 // built on 11 Dec 2026 (602 words), so today is silent and only a real drift warns.
 const MIN_CITY_WORDS = 540;
-const PRICES = ['$249/month', '$800', "One month's rent"];
 const AI_AGENTS = ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
 const problems = [];
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -162,7 +162,7 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
   for (const f of walk(DIST)) {
     if (!f.endsWith('.html') || /admin\//.test(f)) continue;
     const h = read(f);
-    if (h.includes('<footer') && !h.includes('data-senior-disclosure="true"')) problems.push(`${path.relative(DIST, f)} footer lacks the referral disclosure`);
+    if (h.includes('<footer') && !h.includes('data-senior-disclosure="true"')) problems.push(`${path.relative(DIST, f)} footer lacks the no-payment disclosure`);
     const tok = h.match(/%%[A-Z][A-Z0-9_:]*%%/);
     if (tok) problems.push(`${path.relative(DIST, f)} ships the unfilled template token ${tok[0]}`);
     if (/http-equiv=["']Content-Security-Policy/i.test(h)) problems.push(`${path.relative(DIST, f)} sets a CSP meta tag that could block /assets/senior-intake.js`);
@@ -179,9 +179,9 @@ if (/senior_living_v1\.json$/.test(String(site.pageSetFile || '')) && fs.existsS
   const pub = path.join(DIST, 'data', 'facilities.json');
   if (!fs.existsSync(pub) || read(pub) !== read(path.join(ROOT, 'data', 'listings', 'senior-living', 'facilities.json'))) problems.push('/data/facilities.json is missing or differs from the committed directory');
   const fp = page('for-providers') || '';
-  const products = (fp.match(/data-senior-product="/g) || []).length;
-  if (products !== 3) problems.push(`/for-providers/ lists ${products} products; exactly 3`);
-  for (const p of PRICES) if (!fp.includes(p.replace(/'/g, '&#39;')) && !fp.includes(p)) problems.push(`/for-providers/ lacks the price "${p}"`);
+  if (!fp.includes('data-offer="senior-listing-help"')) problems.push('/for-providers/ lacks the way to correct a listing or be added');
+  const main = (fp.match(/<main[\s\S]*<\/main>/) || [fp])[0];
+  if (/data-senior-product=|data-stripe|checkout\.stripe|\$\s?\d/.test(main)) problems.push('/for-providers/ shows a price, product or payment; nothing is sold on this site');
   const robots = fs.existsSync(path.join(DIST, 'robots.txt')) ? read(path.join(DIST, 'robots.txt')) : '';
   for (const a of AI_AGENTS) if (!new RegExp(`User-agent: ${a}\\s*\\nAllow: /`).test(robots)) problems.push(`robots.txt does not Allow ${a}`);
   if (!/^Sitemap: https:\/\/memphisseniorcarehomes\.com\/sitemap\.xml/m.test(robots)) problems.push('robots.txt lacks the Sitemap line');

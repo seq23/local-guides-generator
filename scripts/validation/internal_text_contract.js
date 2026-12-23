@@ -32,11 +32,22 @@ function walk(dir, out = []) {
   return out;
 }
 
-function offerProblems(html) {
+// The senior site sells nothing, so its /for-providers/ must carry no price (23 Dec 2026).
+// A site.json that cannot be read counts as a selling site, which demands the priced heading.
+function sellsNothing(repoRoot) {
+  try {
+    return /senior_living_v1\.json$/.test(String(JSON.parse(fs.readFileSync(path.join(repoRoot, 'data', 'site.json'), 'utf8')).pageSetFile || ''));
+  } catch (_) { return false; }
+}
+
+function offerProblems(html, free) {
   const bad = [];
   const main = html.slice(html.search(/<main\b/i));
   const first = (main.match(/<section\b[\s\S]*?<\/section>/i) || [''])[0];
-  if (!/<h1\b[^>]*>[^<]*\$\d[\d,]* a month/i.test(first)) bad.push('the first block does not carry an H1 with the monthly price');
+  if (free) {
+    if (!/<h1\b/i.test(first)) bad.push('the first block does not carry an H1');
+    if (/\$\s?\d/.test(textOf(main))) bad.push('carries a price, on a site that sells nothing');
+  } else if (!/<h1\b[^>]*>[^<]*\$\d[\d,]* a month/i.test(first)) bad.push('the first block does not carry an H1 with the monthly price');
   if (/data-distribution-priority-block|data-fanout-query-cluster|Not sure where to begin\?/i.test(main)) bad.push('carries a browse-these-pages block');
   return bad;
 }
@@ -60,7 +71,7 @@ function run(ctx) {
     }
     if (rel === path.join('for-providers', 'index.html')) {
       offerSeen = true;
-      for (const p of offerProblems(html)) bad.push(`${rel}: ${p}`);
+      for (const p of offerProblems(html, sellsNothing(repoRoot))) bad.push(`${rel}: ${p}`);
     }
   }
   if (!offerSeen) bad.push('for-providers/index.html was not built');

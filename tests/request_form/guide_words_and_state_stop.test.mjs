@@ -74,7 +74,7 @@ test('published privacy, contact and form sentences', () => {
   const five = read('data/global_pages/privacy.json');
   const senior = read('data/page_sets/examples/senior_living_global_pages/privacy.json');
   for (const s of ['We give your details to a provider only if you say yes to that provider first.', 'We don\'t have an automatic delete date yet.', 'Effective December 23, 2026']) assert.ok(five.includes(s), s);
-  for (const s of ['Nobody outside our team and the companies that run our website, database and email, until you confirm.', 'with up to five communities that may fit', 'We don\'t have an automatic delete date yet.', 'Effective December 23, 2026']) assert.ok(senior.includes(s), s);
+  for (const s of ['We do not share it with any community, and we do not sell it.', 'No community receives your name, contact details or care needs from us.', 'We do not have an automatic delete date yet.', 'Effective December 23, 2026']) assert.ok(senior.includes(s), s);
   const form = read('data/global_pages/request-assistance.json');
   for (const s of ['Your request is saved and read by our team. We ask you before we give your details to a provider.', 'Email or call me about this request.']) assert.ok(form.includes(s), s);
 });
@@ -113,6 +113,23 @@ test('pages use the words the form uses, and the neuro offer says a family agree
   assert.doesNotMatch(neuro, /request we forward to you/);
 });
 
+test('the senior site sells nothing: its provider page needs no price and must show none', () => {
+  const contract = require('../../scripts/validation/internal_text_contract.js');
+  const check = (pageSetFile, main) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'free-site-'));
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'dist', 'for-providers'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'site.json'), JSON.stringify({ pageSetFile }));
+    fs.writeFileSync(path.join(root, 'dist', 'for-providers', 'index.html'), main);
+    try { contract.run({ repoRoot: root }); } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  };
+  const senior = 'data/page_sets/examples/senior_living_v1.json';
+  const free = '<main><section><h1>Correct a listing or add your community</h1></section></main>';
+  check(senior, free);
+  assert.throws(() => check(senior, free.replace('</section>', '<p>$249 a month</p></section>')), /carries a price/);
+  assert.throws(() => check('data/page_sets/examples/pi_v1.json', free), /monthly price/);
+});
+
 test('only the privacy page, in that one sentence, may name who stores a request', () => {
   const contract = require('../../scripts/validation/internal_text_contract.js');
   const said = 'Companies that run our website, database and email store or carry it for us: Cloudflare, Airtable, Resend and our email provider.';
@@ -135,4 +152,19 @@ test('only the privacy page, in that one sentence, may name who stores a request
   assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>Posted to /api/request-assistance by hand.</p></main>` }), /system name/);
   // Every other rule still reads that page.
   assert.throws(() => check({ 'privacy/index.html': `<main><p>${said}</p><p>Primary action</p></main>` }), /page layout label/);
+});
+
+test('the two ZIP-limited request pages say the ZIP is required and why, never optional', async () => {
+  const fs = await import('node:fs');
+  const { createRequire } = await import('node:module');
+  const { requireZip } = createRequire(import.meta.url)('../../scripts/lib/site_lead_form.js');
+  const page = JSON.parse(fs.readFileSync(new URL('../../data/global_pages/request-assistance.json', import.meta.url))).main_html;
+  for (const site of ['neuro', 'trt']) {
+    const html = requireZip(page, site);
+    assert.doesNotMatch(html, /optional ZIP|ZIP code \(optional\)|ZIP context|phone number or ZIP code only if/i, site);
+    assert.match(html, /Required: we can't serve some states yet/, site);
+    assert.match(html, /name="zip" required/, site);
+  }
+  // The other four take any ZIP or none, and keep saying so.
+  for (const site of ['pi', 'dentistry', 'uscis_medical', 'senior_living']) assert.equal(requireZip(page, site), page, site);
 });
