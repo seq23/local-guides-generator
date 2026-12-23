@@ -72,7 +72,7 @@ function statusNoteHtml(city, shown, h, x) {
   if (!flagged.length) return '';
   const { esc } = h;
   return flagged.map((r) => '<p data-status-note="true"><strong>Licence status:</strong> Tennessee lists ' + esc(h.titleCaseName(r.f.name)) + ' in ' + esc(r.f.city) +
-    ' as "' + esc(r.status) + '". Ask the community and the state what that means for a new resident before you sign.</p>').join('') + x.src('tn_aclf');
+    ' as "' + esc(r.status) + '". Ask what that means for a new resident before you sign.</p>').join('') + x.src('tn_aclf');
 }
 
 // Licensed or state-listed residences near the page that the table above does
@@ -114,7 +114,7 @@ function cmsWarningHtml(n, h) {
   if (n.abuse_icon !== 'Y' && !(n.abuse_icon === 'N' && date)) unread.push('the abuse icon');
   const lines = warnings.map((w) => '<strong data-cms-warning="flag">Federal warning: ' + esc(w) + '</strong>' + dated);
   if (unread.length) lines.push('<strong data-cms-warning="unknown">Not checked: we could not read ' + unread.join(' or ') + ' for this home.</strong>');
-  if (!lines.length) lines.push('No Special Focus or abuse flag in the CMS file of ' + date + '.');
+  if (!lines.length) lines.push('No Special Focus or abuse flag (CMS file of ' + date + ').');
   if (n.ccn) lines.push('<a href="' + careCompareUrl(n.ccn) + '" rel="nofollow noopener" target="_blank">' + esc(h.titleCaseName(n.name)) + ' on Medicare Care Compare</a>');
   return lines.map((line) => '<br>' + line).join('');
 }
@@ -124,7 +124,7 @@ function nursingHtml(city, page, h, x) {
   if (!rows.length) return '';
   const { esc } = h;
   return '<h3>Rehab after hospital: nursing homes near ' + esc(placeName(city)) + '</h3>' +
-    '<p>These are homes close to ' + esc(placeName(city)) + ', nearest first by straight-line distance. That is why they are listed: it is not a recommendation. Under each home is what CMS records for two federal warnings, Special Focus status and the abuse icon. Star ratings, inspection results and fines are not shown here, so open Care Compare before you choose.</p>' +
+    '<p>Nearest first by distance from ' + esc(placeName(city)) + ', not a recommendation. Only Special Focus and abuse warnings are shown; open Care Compare for star ratings, inspections and fines.</p>' +
     '<ul data-facts-list="nursing">' + rows.map((n) =>
     '<li data-ccn="' + esc(n.ccn || '') + '"><strong>' + esc(h.titleCaseName(n.name)) + '</strong>, ' + esc(n.city) + ', ' + n.miles.toFixed(1) + ' miles' + (n.beds ? ', ' + n.beds + ' certified beds' : '') + (n.phone ? ', ' + x.tel(n.phone) : '') + cmsWarningHtml(n, h) + '</li>').join('') +
     '</ul>' + x.src(...rows.map((n) => n.source));
@@ -167,7 +167,7 @@ function adultDayHtml(city, page, h, x) {
 // Who helps for free, what Medicaid covers and the statewide price, in one short
 // block: these are the same for every town in a state, so they stay brief and the
 // guides carry the detail.
-function payingHtml(page, h, x) {
+function payingHtml(city, page, h, x) {
   const county = x.facts.counties[page.county];
   if (!county) return '';
   const { esc } = h;
@@ -187,7 +187,7 @@ function payingHtml(page, h, x) {
   if (month && year) {
     items.push('<li data-facts-price="' + state + '">' + names[state] + ' median, assisted living: ' + usd(month) + ' a month, ' + usd(year) + ' a year (' + p.year + ' survey, not a quote).</li>');
   }
-  return '<h3>Paying for care</h3><ul data-facts-list="help">' + items.join('') + '</ul>' +
+  return '<h3>Paying for care near ' + esc(placeName(city)) + '</h3><ul data-facts-list="help">' + items.join('') + '</ul>' +
     x.src(aging.source, ...(medicaid ? [medicaid.source, medicaid.link_source].filter(Boolean) : []), ...(month && year ? [p.source] : []));
 }
 
@@ -204,18 +204,18 @@ function localFactsHtml(city, shown, h) {
   const { esc } = h;
   const open = '<section class="section senior-facts" data-senior-facts="true" data-facts-read="' + esc(x.facts.read) + '"><h2>Local facts for ' + esc(placeName(city)) + ', read ' + longDate(x.facts.read) + '</h2>';
   const who = city.kind === 'care_type' ? 'community' : 'community or nursing home';
-  const unknown = '<p data-unknown="true">We do not know who has a room today or what each ' + who + ' charges. Ask about both when you call.</p>';
+  const unknown = '<p data-unknown="true">Near ' + esc(placeName(city)) + ', we do not know which ' + who + ' has a room today or what each charges.</p>';
   if (!page) return open + unknown + '<p>We could not confirm local facts for this page.</p></section>';
   const others = otherCommunitiesHtml(otherCommunities(city, page, shown, x), h, x);
   let parts;
   if (city.kind === 'care_type' && city.care_type === 'memory_care') {
     parts = [others, hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x)];
   } else if (city.kind === 'care_type') {
-    parts = [others, payingHtml(page, h, x)];
+    parts = [others, payingHtml(city, page, h, x)];
   } else if (city.kind === 'hospital') {
-    parts = [others, nursingHtml(city, page, h, x), payingHtml(page, h, x)];
+    parts = [others, nursingHtml(city, page, h, x), payingHtml(city, page, h, x)];
   } else {
-    parts = [others, nursingHtml(city, page, h, x), hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x), payingHtml(page, h, x)];
+    parts = [others, nursingHtml(city, page, h, x), hospitalsHtml(city, page, h, x), adultDayHtml(city, page, h, x), payingHtml(city, page, h, x)];
   }
   const base = city.kind === 'care_type' ? '<p>Rehab homes, hospitals and county help for this town are on the <a href="/' + esc(city.base_slug) + '/">' + esc(city.marketLabel) + ' page</a>.</p>' : '';
   return open + statusNoteHtml(city, shown, h, x) + unknown + parts.join('') + base + '</section>';

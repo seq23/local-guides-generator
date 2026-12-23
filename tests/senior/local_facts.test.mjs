@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const { removeElements } = require('../../scripts/lib/html_text');
 const lib = require('../../scripts/lib/senior_living');
 const localFacts = require('../../scripts/lib/senior_local_facts');
 const contract = require('../../scripts/validation/senior_local_facts_contract');
@@ -106,7 +107,7 @@ test('the built-page check catches a page that drops the facts, a source, the fo
   const sourceLines = [...good.matchAll(/<p class="muted small" data-fact-source="true">.*?<\/p>/g)];
   const without = (m) => good.slice(0, m.index) + good.slice(m.index + m[0].length);
   fails(without(sourceLines[0]), /no source under the licence status note/);
-  fails(without(sourceLines.at(-1)), /no source under "Paying for care"/);
+  fails(without(sourceLines.at(-1)), /no source under "Paying for care near /);
   fails(good.replaceAll('data-facts-price=', 'data-x='), /no state price/);
   fails(good + '<p>The median in Tennessee at $67,140.</p>', /\$67,140 as the Tennessee median/);
   // A tag around the figure does not hide it.
@@ -124,7 +125,7 @@ test('the built-page check catches a page that drops the facts, a source, the fo
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;'), titleCaseName: String };
 const warningFor = (n) => localFacts.cmsWarningHtml(n, helpers);
 const flagged = (n) => n.sff === 'SFF' || n.sff === 'SFF Candidate' || n.abuse_icon === 'Y';
-const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+const visible = (html) => removeElements(html, 'script', ' ');
 
 test('every nursing home in the data shows its own CMS warnings, with the date and a Care Compare link', () => {
   for (const n of real.nursing_homes) {
@@ -158,7 +159,7 @@ test('on every page each named home carries its warnings, and the list is not of
     assert.deepEqual(contract.checkWarnings(c.slug, html, real), [], c.slug);
     if (!html.includes('data-facts-list="nursing"')) continue;
     rows += html.split('<li data-ccn=').length - 1;
-    assert.match(html, /nearest first by straight-line distance\. That is why they are listed: it is not a recommendation\./, c.slug);
+    assert.match(html, /Nearest first by distance from [^<]+, not a recommendation\./, c.slug);
   }
   assert.ok(rows > 0);
 });
@@ -186,7 +187,7 @@ test('the data check refuses a home with no CMS number, an unknown value or an o
 
 test('every facts block says we do not know who has a room or what each charges', () => {
   for (const c of repo.cities) {
-    const lines = page(c.slug).match(/data-unknown="true">We do not know who has a room today or what each community( or nursing home)? charges\. Ask about both when you call\./g);
+    const lines = page(c.slug).match(/data-unknown="true">Near [^<]+, we do not know which community( or nursing home)? has a room today or what each charges\./g);
     assert.equal(lines && lines.length, 1, c.slug);
   }
   const good = '<form id="senior-intake"></form>' + page('bartlett-tn');

@@ -140,7 +140,7 @@ function wrongMedians(html, median) {
 function checkWarnings(label, html, facts) {
   const problems = [];
   const bad = (why) => problems.push(`${label}: ${why}`);
-  const plain = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#x27;|&apos;/g, "'").replace(/\s+/g, ' ').toLowerCase();
+  const plain = (s) => s.replace(/&#0?39;|&#x27;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();
   const byCcn = new Map(facts.nursing_homes.map((n) => [n.ccn, n]));
   const rest = html.replace(/<li data-ccn="([^"]*)">([\s\S]*?)<\/li>/g, (whole, ccn, body) => {
     const n = byCcn.get(ccn);
