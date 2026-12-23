@@ -539,6 +539,7 @@ test('every request form on every site: box beside its words, 44px to tap, 16px 
               tap: label.getBoundingClientRect().height,
               small,
               gap: zip && note ? note.getBoundingClientRect().top - zip.getBoundingClientRect().bottom : null,
+              zipStar: zip && zip.required && form.id === 'request-assistance-form' ? zip.closest('label').textContent.includes('*') : null,
               sideways: document.documentElement.scrollWidth > window.innerWidth
             };
           }, formSelector(t.kind));
@@ -550,6 +551,7 @@ test('every request form on every site: box beside its words, 44px to tap, 16px 
           assert.deepEqual(m.small, [], `${where}: fields under 16px`);
           if (m.gap !== null) assert.ok(m.gap >= 8, `${where}: ${m.gap}px under the ZIP field`);
           assert.equal(m.sideways, false, `${where}: sideways scroll`);
+          assert.notEqual(m.zipStar, false, `${where}: a required ZIP with no asterisk on its title`);
           checked += 1;
         } finally { await context.close(); }
       }
