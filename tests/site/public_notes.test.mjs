@@ -3,6 +3,8 @@
 // no code keeps.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,6 +18,7 @@ const notesContract = require('../../scripts/validation/internal_text_contract.j
 const adminContract = require('../../scripts/validation/admin_page_contract.js');
 const { publishSponsorAssets } = require('../../scripts/helpers/sponsor_catalog.js');
 const { elementRanges } = require('../../scripts/lib/html_text.js');
+const { shadowed } = require('../../scripts/lib/redirect_shadow.js');
 
 const NOTE = 'Ask the office about the Tuesday list before writing this section';
 
@@ -162,6 +165,105 @@ test('the repo\'s own training sponsor is not published in a production build', 
 
 test('a build that was not read is not a pass', () => {
   assert.throws(() => withRoot({ 'data/x': '' }, (repoRoot) => adminContract.run({ repoRoot })), /dist\/index\.html is missing/);
+});
+
+// --- Addresses that were taken down ----------------------------------------
+
+// Every address the two clean-up changes removed from the built sites.
+const REMOVED = [
+  '/admin', '/admin/', '/admin/index.html',
+  '/distribution-readme.txt', '/distribution-checklist.txt', '/distribution-summary.txt',
+  '/assets/sponsors/acme-law/PLACE_ASSETS_HERE.txt', '/assets/sponsors/acme-law/directory-cta.jpg',
+  '/assets/sponsors/acme-law/hero.jpg', '/assets/sponsors/acme-law/logo.png',
+];
+
+const emit = (files) => withRoot({ 'dist/index.html': '<p>Home</p>', ...files }, (cwd) => {
+  const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/redirects_emit.js')], { cwd, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  return fs.readFileSync(path.join(cwd, 'dist/_redirects'), 'utf8').split('\n');
+});
+
+const ruleFor = (lines, address) => lines.map((l) => l.split(' ')).find(([from]) => from === address
+  || (from.endsWith('/*') && address.startsWith(from.slice(0, -1))));
+
+test('every address that was taken down is sent home in one hop with a 302', () => {
+  const lines = emit({});
+  for (const address of REMOVED) assert.deepEqual(ruleFor(lines, address)?.slice(1), ['/', '302'], address);
+});
+
+test('no rule is written over something the build publishes again', () => {
+  const lines = emit({ 'dist/admin/index.html': '<p>A real page</p>', 'dist/assets/sponsors/acme-law/logo.png': 'x' });
+  for (const address of ['/admin', '/admin/', '/admin/index.html', '/assets/sponsors/acme-law/logo.png']) {
+    assert.equal(ruleFor(lines, address), undefined, address);
+  }
+  assert.ok(ruleFor(lines, '/distribution-readme.txt'));
+});
+
+test('a redirect line that would hide a live page or file is named', () => {
+  const files = { 'index.html': 'x', 'guides/a/index.html': 'x', 'about.html': 'x', 'notes.txt': 'x' };
+  withRoot(files, (dist) => {
+    for (const line of ['/guides/a / 302', '/guides/a/ /b/ 301', '/about /b/ 301', '/notes.txt / 302', '/guides/* / 302', '/* / 302', '/ /b/ 301', '/guides/:x / 302', '/guides/a /']) {
+      assert.equal(shadowed(dist, [line]).length, 1, line);
+    }
+    assert.deepEqual(shadowed(dist, ['# a comment', '/gone / 302', '/gone/* / 302', '/notes.txt /notes.txt 200', '/guides/a /guides/a/ 200']), []);
+  });
+});
+
+test('the built-site redirect check refuses a rule over a live page', () => {
+  const json = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  const rows = json(json('data/site.json').pageSetFile).legacyRedirects || [];
+  const files = { 'live/index.html': 'x' };
+  const lines = [];
+  for (const { from, to } of rows) {
+    files[`${to.replace(/^\/+/, '')}index.html`] = 'x';
+    for (const source of [from.replace(/\/+$/, ''), `${from.replace(/\/+$/, '')}/`]) lines.push(`${source} ${to} 301`);
+  }
+  const check = (extra) => withRoot({ ...files, _redirects: [...lines, ...extra].join('\n') }, (dist) => spawnSync(process.execPath,
+    ['scripts/validation/legacy_redirects_contract.js'], { cwd: ROOT, env: { ...process.env, LKG_DIST_DIR: dist }, encoding: 'utf8' }));
+  const clean = check([]);
+  assert.equal(clean.status, 0, clean.stderr);
+  const hidden = check(['/live/ / 302']);
+  assert.equal(hidden.status, 1, hidden.stdout);
+  assert.match(hidden.stderr, /\/live\/: is a live page/);
+});
+
+async function liveAdminCheck(handler) {
+  const server = http.createServer(handler);
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  try {
+    return await new Promise((resolve) => {
+      const p = spawn(process.execPath, ['scripts/ops/live_check.mjs', '--admin-only', '--host', 'uscisexam.com', '--admin-origin', origin, '--timeout-ms', '3000'], { cwd: ROOT });
+      let out = '';
+      p.stdout.on('data', (d) => { out += d; });
+      p.stderr.on('data', (d) => { out += d; });
+      p.on('close', (status) => resolve({ status, out }));
+    });
+  } finally { server.close(); }
+}
+
+const send = (res, status, body, headers = {}) => { res.writeHead(status, headers); res.end(body); };
+
+test('live check: the operator page at the plain address is a failure', async () => {
+  const r = await liveAdminCheck((req, res) => (req.url === '/admin/' ? send(res, 200, '<div data-admin-shell="1">x</div>') : send(res, 200, '<p>Home</p>')));
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /OPERATOR_PAGE_SERVED/);
+});
+
+test('live check: a redirect home or a 404 passes', async () => {
+  for (const handler of [
+    (req, res) => (req.url === '/admin/' ? send(res, 302, '', { location: '/' }) : send(res, 200, '<p>Home</p>')),
+    (req, res) => send(res, 404, 'Not found'),
+  ]) {
+    const r = await liveAdminCheck(handler);
+    assert.equal(r.status, 0, r.out);
+  }
+});
+
+test('live check: an address that cannot be read is not a pass', async () => {
+  const r = await liveAdminCheck((req, res) => send(res, 500, 'error'));
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /OPERATOR_PAGE_UNKNOWN/);
 });
 
 // --- Requests ---------------------------------------------------------------

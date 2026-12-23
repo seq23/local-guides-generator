@@ -12,6 +12,8 @@
 //    301, in both the bare and trailing-slash form.
 // 2. Every target is a page this build produced, and none is the homepage.
 // 3. No `from` path is itself a live page.
+// 4. No 3xx line at all, whoever wrote it, sits on a page (a 302, on any
+//    published file): Pages follows the rule and the page is gone.
 //
 // Zero entries across all five page sets is a failure: the list exists, and a
 // validator that finds nothing to check has checked nothing.
@@ -19,9 +21,10 @@
 const fs = require('fs');
 const path = require('path');
 const { existsExactCase } = require('../lib/state_routes');
+const { shadowed } = require('../lib/redirect_shadow');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
-const distRoot = path.join(repoRoot, 'dist');
+const distRoot = process.env.LKG_DIST_DIR ? path.resolve(process.env.LKG_DIST_DIR) : path.join(repoRoot, 'dist');
 const pageSetsDir = path.join(repoRoot, 'data', 'page_sets', 'examples');
 
 function fail(lines) {
@@ -58,5 +61,6 @@ for (const row of rows) {
     if (!lines.has(`${variant} ${to} 301`)) problems.push(`missing in dist/_redirects: "${variant} ${to} 301"`);
   }
 }
+problems.push(...shadowed(distRoot, [...lines]));
 if (problems.length) fail(problems);
 console.log(`OK: legacy redirects contract (${rows.length} for ${path.basename(pageSetFile)}; ${totalEntries} across ${packFiles.length} page sets).`);

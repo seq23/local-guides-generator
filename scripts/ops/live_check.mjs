@@ -26,6 +26,10 @@
  *                           says OK in live mode for every product on sale; anything
  *                           else fails with NAMED STOP [CHECKOUT_NOT_CONFIGURED]
  *                           (lib/senior/checkout_health.mjs; added 18 Dec 2026)
+ *   - /admin/, the plain address with no query tag: a redirect home or a 404,
+ *                           never the operator page (NAMED STOP [OPERATOR_PAGE_SERVED]).
+ *                           Pages can keep serving a file for a week after it leaves
+ *                           the build, so only the live address can prove it is gone.
  *
  * What it deliberately does not do. It never writes, never deploys and never
  * calls a model (the repo's zero-paid policy: see CLAUDE.md). A 401/403/429
@@ -37,6 +41,7 @@
  *
  * Usage: node scripts/ops/live_check.mjs [--host <host>] [--timeout-ms 15000]
  *        node scripts/ops/live_check.mjs --checkout-only [--checkout-origin <origin>] [--checkout-retry-ms 30000]
+ *        node scripts/ops/live_check.mjs --admin-only [--host <host>] [--admin-origin <origin>]
  *   (--checkout-only runs just the checkout check; --checkout-origin points it at another
  *   origin, which the test uses to prove the exit code against a local server.)
  */
@@ -57,6 +62,9 @@ if (!hosts.length && !checkoutOnly) {
   console.error('live_check: no hosts to check (distribution.config.json indexnow.hosts).');
   process.exit(1);
 }
+
+const adminOnly = args.includes('--admin-only');
+const adminOrigin = (() => { const i = args.indexOf('--admin-origin'); return i >= 0 ? args[i + 1] : ''; })();
 
 const failures = [];
 const notes = [];
@@ -106,10 +114,20 @@ async function checkCheckout(host, origin) {
   if (why) fail(host, '/api/senior-checkout-health', `NAMED STOP [CHECKOUT_NOT_CONFIGURED]: ${why}`);
 }
 
+// The plain address only: a query tag is a different cache key and hid this once.
+async function checkOperatorPage(host, origin) {
+  checks += 1;
+  const r = await get(`${origin}/admin/`);
+  if (/data-admin-[a-z-]+=/i.test(r.body || '')) fail(host, '/admin/', 'NAMED STOP [OPERATOR_PAGE_SERVED]: the plain address still shows the operator page');
+  else if (r.status !== 200 && r.status !== 404) fail(host, '/admin/', `NAMED STOP [OPERATOR_PAGE_UNKNOWN]: could not be read (${r.status || r.error})`);
+}
+
 const locs = (xml) => [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 
 async function checkHost(host) {
   const base = `https://${host}`;
+
+  await checkOperatorPage(host, base);
 
   // The canonical host must answer for itself, not hand the reader somewhere else.
   checks += 1;
@@ -204,6 +222,8 @@ async function checkHost(host) {
 
 if (checkoutOnly) {
   await checkCheckout('checkout', checkoutOrigin || `https://${CHECKOUT_HOSTS[0]}`);
+} else if (adminOnly) {
+  for (const host of hosts) await checkOperatorPage(host, adminOrigin || `https://${host}`);
 } else for (const host of hosts) {
   // Sequential on purpose: six hosts is small, and a burst of parallel requests
   // against our own edge is the kind of thing that produces a flake and then a
@@ -219,4 +239,5 @@ if (failures.length) {
   failures.forEach((f) => console.error(`  - ${f}`));
   process.exit(1);
 }
-console.log(`✅ LIVE CHECK PASS — ${checkoutOnly ? 'checkout only' : `${hosts.length} host(s)`}, ${checks} checks: ${checkoutOnly ? 'every product on sale can open a live checkout.' : 'checkout health, crawl files, icons, og image, IndexNow key, sitemaps non-empty and on-host, homepage Organization + WebSite.'}`);
+const passed = checkoutOnly ? 'every product on sale can open a live checkout.' : adminOnly ? 'the plain /admin/ address shows no operator page.' : null;
+console.log(`✅ LIVE CHECK PASS — ${checkoutOnly ? 'checkout only' : `${hosts.length} host(s)`}, ${checks} checks: ${passed || 'no operator page, checkout health, crawl files, icons, og image, IndexNow key, sitemaps non-empty and on-host, homepage Organization + WebSite.'}`);

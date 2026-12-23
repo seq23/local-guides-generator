@@ -11,11 +11,37 @@
  * the homepage, or if a `from` path would shadow a live page. Guarded after the build by
  * scripts/validation/legacy_redirects_contract.js.
  *
+ * Plus one 302 to the home page for each public address that was taken down (REMOVED_ADDRESSES).
+ * Pages can keep serving a file for up to a week after it leaves the build
+ * (developers.cloudflare.com/pages/configuration/serving-pages/), and a redirect is followed
+ * whether or not a file answers (.../pages/configuration/redirects/). _redirects cannot say 404.
+ *
  * Works on Cloudflare Pages + Netlify-style redirects.
  */
 const fs = require("fs");
 const path = require("path");
 const { existsExactCase } = require("./lib/state_routes");
+const { shadowed } = require("./lib/redirect_shadow");
+
+// Taken down from all six sites on 23 Dec 2026. The splat is last: static rules go first.
+const REMOVED_ADDRESSES = [
+  "/distribution-readme.txt",
+  "/distribution-checklist.txt",
+  "/distribution-summary.txt",
+  "/assets/sponsors/acme-law/PLACE_ASSETS_HERE.txt",
+  "/assets/sponsors/acme-law/directory-cta.jpg",
+  "/assets/sponsors/acme-law/hero.jpg",
+  "/assets/sponsors/acme-law/logo.png",
+  "/admin",
+  "/admin/",
+  "/admin/*"
+];
+
+// 302, so a real page can live at one of these later. A build that publishes something there
+// again (a page, or the example sponsor images in a training build) gets no rule over it.
+function removedAddressRedirects(distDir) {
+  return REMOVED_ADDRESSES.map((from) => from + " / 302").filter((line) => shadowed(distDir, [line]).length === 0);
+}
 
 function ensureDir(p) { fs.mkdirSync(p, { recursive: true }); }
 
@@ -102,6 +128,8 @@ function main() {
     ...bookCompanionRewrites(distDir),
     ...(stateCase.length ? ["# Legacy uppercase state URLs -> lowercase canonical state routes (301)"].concat(stateCase) : []),
     ...(legacy.length ? ["# Retired URLs -> live page on the same topic (page set legacyRedirects)"].concat(legacy) : []),
+    "# Public addresses that were taken down -> home (302)",
+    ...removedAddressRedirects(distDir),
     ""
   ];
 
