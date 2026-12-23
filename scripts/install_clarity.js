@@ -4,6 +4,10 @@
  * Install Microsoft Clarity on eligible published pages in dist/.
  * All six publications record only form or checkout pages.
  *
+ * The switch is `enabled` in data/clarity_projects.json. Unless it is exactly
+ * true, this removes every Clarity tag from dist/ and writes an empty loader,
+ * so a page cached with the old tag records nothing either.
+ *
  * Purpose:
  * - The five domains built from this repo (theaccidentguides.com,
  *   dentistryguides.com, hormonesivhair.com, neuroevalguides.com,
@@ -80,10 +84,13 @@ if (!fs.existsSync(outDir)) {
   process.exit(1);
 }
 
+const enabled = cfg.enabled === true;
+
 // One loader for every page. It picks the project by host so a shared build
 // cannot report one domain's sessions under another domain's project.
 const LOADER_REL = 'assets/clarity-loader.js';
 const loaderJs = `(function(w,d,m){var h=(w.location.hostname||"").toLowerCase().replace(/^www\\./,"");var id=m[h];if(!id)return;w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};var s=d.createElement("script");s.async=1;s.src="https://www.clarity.ms/tag/"+id;var f=d.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f)})(window,document,${jsonForScript(projects)})`;
+const offJs = '/* Clarity is switched off: see data/clarity_projects.json. */';
 const snippet = `<script ${MARKER} src="/${LOADER_REL}" defer></script>`;
 
 let upgraded = 0;
@@ -99,9 +106,9 @@ function walk(dir) {
     if (entry.isDirectory()) { if (!skipDirs.has(entry.name)) walk(abs); continue; }
     if (!entry.name.endsWith('.html')) continue;
     const rel = path.relative(outDir, abs).split(path.sep).join('/');
-    if (skipFiles.has(rel) || skipFiles.has(entry.name)) { skipped += 1; continue; }
+    if (enabled && (skipFiles.has(rel) || skipFiles.has(entry.name))) { skipped += 1; continue; }
     const html = fs.readFileSync(abs, 'utf8');
-    if (!clarityEligible(html, siteUrl)) {
+    if (!enabled || !clarityEligible(html, siteUrl)) {
       // Also clean a previously tagged tree. Re-running the installer must not
       // leave yesterday's blanket tag on an informational page.
       const next = removeElements(html, (name, attrs) => name === 'script' && 'data-clarity-loader' in attrs);
@@ -134,9 +141,9 @@ function walk(dir) {
 for (const base of new Set([ROOT, outDir])) {
   const loaderAbs = path.join(base, LOADER_REL);
   fs.mkdirSync(path.dirname(loaderAbs), { recursive: true });
-  fs.writeFileSync(loaderAbs, loaderJs + '\n');
+  fs.writeFileSync(loaderAbs, (enabled ? loaderJs : offJs) + '\n');
 }
 
 walk(outDir);
 
-console.log(`clarity: installed on ${touched} page(s); upgraded ${upgraded} from the inline loader; ${already} already correct; ${skipped} skipped; ${removed} ineligible tags removed`);
+console.log(`clarity: ${enabled ? 'on' : 'switched off'}; installed on ${touched} page(s); upgraded ${upgraded} from the inline loader; ${already} already correct; ${skipped} skipped; ${removed} ineligible tags removed`);
