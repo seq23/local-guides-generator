@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-23..2026-12-20",
-  "gsc_collected_at": "2026-12-23T16:48:04+00:00",
+  "gsc_window": "2026-11-24..2026-12-21",
+  "gsc_collected_at": "2026-12-24T01:05:06+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -29,7 +29,7 @@
     {
       "rank": 3,
       "family": "cost @ /",
-      "impressions": 6,
+      "impressions": 5,
       "status": "no_page"
     }
   ],
@@ -220,8 +220,8 @@
         {
           "route": "/",
           "family_impressions": 118,
-          "page_impressions": 133,
-          "page_position": 77.2
+          "page_impressions": 132,
+          "page_position": 77.1
         }
       ],
       "rank": 1,
@@ -373,17 +373,17 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 6,
+      "impressions": 5,
       "best_position": 61,
-      "weighted_position": 72.8,
+      "weighted_position": 69.8,
       "top_query": "uscis medical exam cost",
       "query_count": 3,
       "queries": [
         {
           "query": "uscis medical exam cost",
           "route": "/",
-          "impressions": 4,
-          "position": 78
+          "impressions": 3,
+          "position": 74.7
         },
         {
           "query": "i 693 cost",
@@ -401,9 +401,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 6,
-          "page_impressions": 133,
-          "page_position": 77.2
+          "family_impressions": 5,
+          "page_impressions": 132,
+          "page_position": 77.1
         }
       ],
       "rank": 3,
