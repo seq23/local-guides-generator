@@ -1992,6 +1992,8 @@ function stripDirectoryBlocks(html) {
   return out;
 }
 
+const LEGAL_ROUTES = new Set(['privacy', 'terms', 'disclaimer']);
+
 function renderStateLookupCta(city, verticalKey) {
   // Each profession has its own board. Shared state defaults include dental
   // registries and must not override the pack-specific verification sources.
@@ -5898,7 +5900,13 @@ if (route === 'admin') {
       ],
       cityLinks: []
     });
-    if (mainHtml.includes('<section class="hero"')) {
+    // Legal pages answer first (walk 23 Dec 2026: the "Start here" box pushed the privacy answer off a
+    // phone's first screen); their routing links go after the text instead.
+    if (LEGAL_ROUTES.has(route)) {
+      // Their text sits in bordered panels that a later `.section { padding: 0 }` left with no inner
+      // margin, so the words touched the border; `legal-text` gives them room (styles.css).
+      mainHtml = mainHtml.split('<section class="section">').join('<section class="section legal-text">') + '\n' + genericDistributionHtml;
+    } else if (mainHtml.includes('<section class="hero"')) {
       mainHtml = mainHtml.replace(/(<section class="hero"[\s\S]*?<\/section>)/, '$1\n' + genericDistributionHtml);
     } else {
       mainHtml = genericDistributionHtml + '\n' + mainHtml;
