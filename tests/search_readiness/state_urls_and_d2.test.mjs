@@ -171,3 +171,14 @@ test('a PI city FAQ that names several things lists them, in the same words as i
   const cards = getCityFaqItems(require('../../data/page_sets/examples/pi_v1.json'), {});
   assert.deepEqual(cards.find((x) => x.a.startsWith('Compare written'))?.list, faq[0].list);
 });
+
+test('town page alternatives are lists, and the two repaired guides list their comparisons', () => {
+  const marion = senior.cityLocalHtml(pages.find((c) => c.slug === 'marion-ar'));
+  assert.match(marion, /Closest licensed communities:<\/strong><\/p><ul><li>/);
+  assert.match(marion, /Nearby areas:<\/strong><\/p><ul><li>/);
+  assert.doesNotMatch(marion, / · /);
+  const pep = require('../../data/page_sets/examples/trt_global_pages/guides_trt_beauty-peptide-costs-and-bundles.json').main_html;
+  assert.match(pep, /<p>Red flags include:<\/p><ul><li>/);
+  const choose = require('../../data/page_sets/examples/senior_living_global_pages/guides_how-to-choose-a-senior-care-home-memphis.json').main_html;
+  assert.match(choose.split('id="levels"')[1], /<table>[\s\S]*Nursing home/);
+});

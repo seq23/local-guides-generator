@@ -22,6 +22,7 @@
 
 const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
 const { faqAnswerHtml } = require("./lib/faq_answer");
+const { addSpeakable } = require('./lib/page_speakable');
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -775,7 +776,7 @@ function moveInternalQueryToData(html) {
 }
 
 function writeFileEnsured(p, content) {
-  const out = String(p).toLowerCase().endsWith('.html') ? moveInternalQueryToData(fenceMailtoAnchors(content)) : content;
+  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(moveInternalQueryToData(fenceMailtoAnchors(content))) : content;
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, out, "utf8");
 }
@@ -7241,7 +7242,7 @@ function loadNextStepsSponsor(citySlug) {
         (stateFacts && stateFacts.html ? '<section class="section" data-pi-state-fars="true">' + stateFacts.html + '</section>' : '') +
         '<section class="section answer-block" data-pi-best-lawyer-answer="true" data-pi-how-to-choose="true" data-citation-summary-type="state-home">' +
         '<h2>How should you compare ' + escapeHtml(stateName) + ' firms?</h2>' +
-        '<p>Check the license first, then compare <a href="/guides/personal-injury-fees-explained/">written fees</a> and <a href="/guides/questions-to-ask-a-personal-injury-lawyer/">who handles the case</a>. No firm is ranked or endorsed.</p></section>' +
+        '<ol class="neutral-list"><li>Check the license first.</li><li>Then compare <a href="/guides/personal-injury-fees-explained/">written fees</a>.</li><li>Compare <a href="/guides/questions-to-ask-a-personal-injury-lawyer/">who handles the case</a>.</li></ol><p>No firm is ranked or endorsed.</p></section>' +
         renderStateCityGridHtml(stateName, cityLinks) +
         '%%AD:pi_state_mid%%' +
         '<section class="section" id="state-directory" data-pi-state-directory="true"><h2>Directory Listings (Firms listed for ' + escapeHtml(stateName) + ')</h2><div class="grid">' + directoryCards + '</div></section>' +
