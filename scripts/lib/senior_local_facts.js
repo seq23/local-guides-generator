@@ -71,7 +71,7 @@ function helpers(h) {
 // table, or the line in "Also nearby"), never as a note about a place 34 miles off.
 function statusNoteHtml(city, shown, h, x) {
   const own = (f) => city.kind !== 'hospital' && String(f.city || '').toLowerCase() === String(city.licensed_city || city.city || '').toLowerCase();
-  const flagged = shown.map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
+  const flagged = shown.filter(own).map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
   if (!flagged.length) return '';
   const { esc } = h;
   return flagged.map((r) => '<p data-status-note="true"><strong>Licence status:</strong> Tennessee lists ' + esc(h.titleCaseName(r.f.name)) + ' in ' + esc(r.f.city) +
