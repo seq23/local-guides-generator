@@ -1992,6 +1992,8 @@ function stripDirectoryBlocks(html) {
   return out;
 }
 
+const LEGAL_ROUTES = new Set(['privacy', 'terms', 'disclaimer']);
+
 function renderStateLookupCta(city, verticalKey) {
   // Each profession has its own board. Shared state defaults include dental
   // registries and must not override the pack-specific verification sources.
@@ -2017,8 +2019,6 @@ function renderStateLookupCta(city, verticalKey) {
     '</div>'
   );
 }
-
-const LEGAL_ROUTES = new Set(['privacy', 'terms', 'disclaimer']);
 
 function stripPiOnlyDisallowedBlocks(html) {
   let out = String(html || "");
