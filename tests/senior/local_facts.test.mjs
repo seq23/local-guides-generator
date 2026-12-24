@@ -58,6 +58,32 @@ test('American House Bartlett is shown with the status Tennessee gives it', () =
   assert.match(html, /data-status-note="true"><strong>Licence status:<\/strong> Tennessee lists American House Bartlett/);
 });
 
+test('the American House status note is beside its own row, never on a page about a place far from it', () => {
+  const own = page('bartlett-tn');
+  // The row's name cell carries the status, so a phone shows it without a sideways swipe.
+  assert.match(own, /<strong>American House Bartlett<\/strong><br><span class="muted">[^<]*<\/span><br><strong data-licence-status="flag">State status: Licensed - On Probation/);
+  const far = ['memphis-va-medical-center', 'regional-one-health'].filter((slug) => repo.cities.some((c) => c.slug === slug));
+  assert.ok(far.length >= 1, 'a far page exists to test');
+  for (const slug of far) {
+    const html = page(slug);
+    assert.doesNotMatch(html, /data-status-note="true"/, slug);
+  }
+  // A town page still says it in words, for the town the community is in.
+  assert.equal((own.match(/data-status-note="true"/g) || []).length, 1);
+});
+
+test('the VA page does not print Medicare\'s 3-day stay or fast-appeal questions as if they were the VA\'s', () => {
+  const va = page('memphis-va-medical-center');
+  assert.match(va, /data-senior-discharge="true"/);
+  assert.doesNotMatch(va, /3-day stay/);
+  assert.doesNotMatch(va, /fast appeal/);
+  assert.doesNotMatch(va, /skilled-nursing-facility-care|fast-appeals/);
+  // Another hospital keeps the Medicare questions.
+  const other = page('methodist-north-hospital');
+  assert.match(other, /3-day stay/);
+  assert.match(other, /fast appeal/);
+});
+
 test('every list of local facts names its source and the day it was read', () => {
   for (const c of repo.cities) {
     const block = page(c.slug).split('data-senior-facts="true"')[1];
