@@ -208,9 +208,14 @@ function makeServer(packDir) {
   const hosts = new Set();
   const own = { bytes: 0, requests: 0 };
   const posts = [];
+  const beacons = [];
   const handler = async (route) => {
     const req = route.request();
     const url = new URL(req.url());
+    if (req.method() === 'POST' && url.origin === ORIGIN && url.pathname === '/api/senior-event') {
+      beacons.push(url.pathname); // the anonymous screen-number beacon; never a form, answered here and stored nowhere
+      return route.fulfill({ status: 204 });
+    }
     if (req.method() !== 'GET' && req.method() !== 'HEAD') {
       posts.push(`${req.method()} ${url.host}${url.pathname}`);
       return route.abort();
@@ -234,7 +239,7 @@ function makeServer(packDir) {
     own.bytes += body.length;
     return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body });
   };
-  return { handler, hosts, own, posts };
+  return { handler, hosts, own, posts, beacons };
 }
 
 // a link on the page lands on a file the build made
@@ -366,6 +371,11 @@ test('the walk refuses a site that sends a form, and a link that lands nowhere',
   await page.goto(ORIGIN + '/');
   await page.evaluate(() => fetch('/api/x', { method: 'POST', body: 'x' }).catch(() => {}));
   assert.equal(server.posts.length, 1, 'a POST must be seen and refused');
+  await page.evaluate(() => fetch('/api/senior-event', { method: 'POST', body: '{}' }).catch(() => {}));
+  assert.equal(server.posts.length, 1, 'the anonymous page-view beacon is not a form');
+  assert.equal(server.beacons.length, 1, 'the beacon is seen and counted apart');
+  await page.evaluate(() => fetch('/api/senior-lead', { method: 'POST', body: '{}' }).catch(() => {}));
+  assert.equal(server.posts.length, 2, 'a lead form to a path beside the beacon is still a form sent');
   await context.close();
   fs.rmSync(dir, { recursive: true });
 });

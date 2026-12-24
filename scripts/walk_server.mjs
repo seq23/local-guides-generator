@@ -20,6 +20,13 @@ const ROOT = path.resolve(dir);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jsonl': 'application/x-ndjson', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
 http.createServer((req, res) => {
+  // The one POST a walk allows: the anonymous screen-number beacon the Memphis intake sends on each page view (no answers, no contact details).
+  // It is answered here and stored nowhere. Every other POST is a form being sent, and is refused.
+  if (req.method === 'POST' && req.url === '/api/senior-event') {
+    console.error('WALK_SERVER_BEACON POST /api/senior-event: answered 204, stored nowhere');
+    res.writeHead(204);
+    return res.end();
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     console.error(`WALK_SERVER_REFUSED ${req.method} ${req.url}: a walk never sends a form`);
     res.writeHead(405, { allow: 'GET, HEAD' });
