@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const { addSpeakable } = createRequire(import.meta.url)('../../scripts/lib/page_speakable.js');
 
 const page = (body, ld) => `<html><head><script type="application/ld+json">${JSON.stringify(ld)}</script></head><body><main>${body}</main></body></html>`;
-const ldOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const ldOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script\b[^>]*>/i)[1]);
 
 test('a page with a definition and an FAQ marks both as read-aloud', () => {
   const out = addSpeakable(page('<p data-next-steps-definition="true">A.</p><div class="faq-accordion"></div>', [{ '@type': 'Organization' }, { '@type': 'WebPage', name: 'x </script>' }]));

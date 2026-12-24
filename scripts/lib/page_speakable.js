@@ -19,7 +19,7 @@ const CANDIDATES = [
   ['.faq-accordion', /\sclass="(?:[^"]* )?faq-accordion(?: [^"]*)?"/],
   ['.for-providers-hero p.muted', /\sclass="(?:[^"]* )?for-providers-hero(?: [^"]*)?"/]
 ];
-const JSON_LD = /(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g;
+const JSON_LD = /(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script\b[^>]*>)/gi;
 const PAGE_TYPES = ['WebPage', 'CollectionPage'];
 
 function nodesOf(data) {
@@ -31,7 +31,8 @@ function nodesOf(data) {
 function addSpeakable(html) {
   const doc = String(html);
   if (doc.includes('SpeakableSpecification')) return doc;
-  const body = doc.replace(/<head\b[\s\S]*?<\/head>/i, '').replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  // Only what a reader sees counts: every candidate lives inside <main>.
+  const body = (doc.match(/<main\b[^>]*>([\s\S]*?)<\/main\b[^>]*>/i) || ['', ''])[1];
   const cssSelector = CANDIDATES.filter(([, present]) => present.test(body)).map(([selector]) => selector);
   if (!cssSelector.length) return doc;
 
