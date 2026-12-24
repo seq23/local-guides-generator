@@ -240,7 +240,7 @@ function dischargeListHtml(city, h) {
   // A VA stay is not a Medicare stay: the 3-day inpatient rule and the Medicare fast appeal
   // are Medicare's, so the VA page asks the questions that hold for any hospital and cites only
   // the Medicare page that is true everywhere (assisted living is not paid for).
-  const va = false;
+  const va = !!(hosp && hosp.va);
   const stay = va
     ? '<li>Is my parent admitted or under observation, and what does that change for what the VA pays after discharge?</li>'
     : '<li>Is my parent an inpatient or under observation? Medicare does not count observation time toward the 3-day stay for skilled nursing cover.</li>';
