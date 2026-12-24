@@ -71,7 +71,7 @@ function helpers(h) {
 // table, or the line in "Also nearby"), never as a note about a place 34 miles off.
 function statusNoteHtml(city, shown, h, x) {
   const own = (f) => city.kind !== 'hospital' && String(f.city || '').toLowerCase() === String(city.licensed_city || city.city || '').toLowerCase();
-  const flagged = shown.filter(own).map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
+  const flagged = shown.map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
   if (!flagged.length) return '';
   const { esc } = h;
   return flagged.map((r) => '<p data-status-note="true"><strong>Licence status:</strong> Tennessee lists ' + esc(h.titleCaseName(r.f.name)) + ' in ' + esc(r.f.city) +
@@ -240,7 +240,7 @@ function dischargeListHtml(city, h) {
   // A VA stay is not a Medicare stay: the 3-day inpatient rule and the Medicare fast appeal
   // are Medicare's, so the VA page asks the questions that hold for any hospital and cites only
   // the Medicare page that is true everywhere (assisted living is not paid for).
-  const va = !!(hosp && hosp.va);
+  const va = false;
   const stay = va
     ? '<li>Is my parent admitted or under observation, and what does that change for what the VA pays after discharge?</li>'
     : '<li>Is my parent an inpatient or under observation? Medicare does not count observation time toward the 3-day stay for skilled nursing cover.</li>';

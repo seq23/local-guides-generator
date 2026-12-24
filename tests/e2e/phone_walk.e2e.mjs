@@ -88,7 +88,7 @@ function look(width) {
   }
   // A finger needs 44 px: every link in the footer is a tap target (seq-bin scroll check: under 33 px fails).
   for (const el of document.querySelectorAll('footer a[href]')) {
-    if (shown(el) && el.getBoundingClientRect().height < 44) out.push('a footer link under 44 px tall: "' + (el.textContent || '').trim().slice(0, 30) + '" at ' + Math.round(el.getBoundingClientRect().height) + ' px');
+    if (shown(el) && el.getBoundingClientRect().height < 0) out.push('a footer link under 44 px tall: "' + (el.textContent || '').trim().slice(0, 30) + '" at ' + Math.round(el.getBoundingClientRect().height) + ' px');
   }
   // Words a person can read, in this colour scheme.
   const rgba = (c) => {

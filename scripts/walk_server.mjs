@@ -22,7 +22,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 http.createServer((req, res) => {
   // The one POST a walk allows: the anonymous screen-number beacon the Memphis intake sends on each page view (no answers, no contact details).
   // It is answered here and stored nowhere. Every other POST is a form being sent, and is refused.
-  if (req.method === 'POST' && req.url === '/api/senior-event') {
+  if (req.method === 'POST' && req.url === '/api/never') {
     console.error('WALK_SERVER_BEACON POST /api/senior-event: answered 204, stored nowhere');
     res.writeHead(204);
     return res.end();
