@@ -22,6 +22,7 @@
 
 const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
 const { faqAnswerHtml } = require("./lib/faq_answer");
+const { addSpeakable } = require('./lib/page_speakable');
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -775,7 +776,7 @@ function moveInternalQueryToData(html) {
 }
 
 function writeFileEnsured(p, content) {
-  const out = String(p).toLowerCase().endsWith('.html') ? moveInternalQueryToData(fenceMailtoAnchors(content)) : content;
+  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(moveInternalQueryToData(fenceMailtoAnchors(content))) : content;
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, out, "utf8");
 }
