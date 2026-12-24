@@ -86,6 +86,10 @@ function look(width) {
   for (const el of document.querySelectorAll('button, input[type=submit]')) {
     if (shown(el) && el.getBoundingClientRect().height < 40) out.push('a button under 40 px tall: "' + (el.textContent || el.value || '').trim().slice(0, 30) + '" at ' + Math.round(el.getBoundingClientRect().height) + ' px');
   }
+  // A finger needs 44 px: every link in the footer is a tap target (seq-bin scroll check: under 33 px fails).
+  for (const el of document.querySelectorAll('footer a[href]')) {
+    if (shown(el) && el.getBoundingClientRect().height < 44) out.push('a footer link under 44 px tall: "' + (el.textContent || '').trim().slice(0, 30) + '" at ' + Math.round(el.getBoundingClientRect().height) + ' px');
+  }
   // Words a person can read, in this colour scheme.
   const rgba = (c) => {
     let m = /^rgba?\(([^)]+)\)$/.exec(c);
@@ -334,6 +338,7 @@ test('the walk reports each fault it looks for, and nothing on a sound page', as
     'small field text': ['<input style="font-size:12px;height:44px">', /under 16 px makes a phone zoom/],
     'short field': ['<input style="font-size:16px;height:20px">', /under 40 px tall/],
     'short button': ['<button style="height:20px;font-size:16px">Go</button>', /button under 40 px/],
+    'short footer link': ['<footer><a href="/x/" style="display:inline-block;line-height:17px">About</a></footer>', /footer link under 44 px/],
     'pale words': ['<p style="color:#ccc">faint words nobody can read</p>', /hard to read/],
     'second heading one': ['<h1>another</h1>', /2 h1 headings/],
   };
