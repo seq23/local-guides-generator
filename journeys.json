@@ -1,0 +1,147 @@
+{
+  "_read_me": "The phone walk of the six guide sites (job 4 of the Christmas blitz). One journey per site, walked on a phone (390x844) in Chromium and WebKit by seq-bin's journeys tool: home, a state page, a town page (it lists the providers), an article, the request form filled and stopped before Send. Every page it reaches is also scrolled (SCROLL_JUMP) and watched (WALK_ERROR). The form is NEVER sent: the walker refuses to press Send, and scripts/walk_server.mjs answers any POST with 405. 320 px, dark mode, links, speed and the privacy words are in tests/e2e/phone_walk.e2e.mjs. Run by .github/workflows/phone-walk.yml against each built pack.",
+  "sites": {
+    "dentistry": "https://dentistryguides.com",
+    "accident": "https://theaccidentguides.com",
+    "trt": "https://hormonesivhair.com",
+    "neuro": "https://neuroevalguides.com",
+    "uscis": "https://uscisexam.com",
+    "senior": "https://memphisseniorcarehomes.com"
+  },
+  "buy_paths": [],
+  "allow_errors": [
+    { "name": "challenges.cloudflare.com", "reason": "Cloudflare's bot check; it refuses a host it has no key for, such as the local test server, and says so in the console. The live site has the key." },
+    { "name": "fonts.googleapis.com", "reason": "Google Fonts, named on the privacy page; a slow reply from Google is not the site's fault." },
+    { "name": "fonts.gstatic.com", "reason": "Google Fonts files, named on the privacy page; a slow reply from Google is not the site's fault." }
+  ],
+  "journeys": [
+    {
+      "id": "walk-dentistry",
+      "site": "dentistry",
+      "who": "An adult daughter on her phone at 11 pm, looking for a dentist for her mother who has Medicare, in Atlanta",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "Dental work, explained" },
+        { "go": "/states/ca/" },
+        { "see": "California" },
+        { "go": "/atlanta-ga/" },
+        { "see": "Atlanta" },
+        { "go": "/guides/medicare-dental-coverage/" },
+        { "see": "What Medicare Covers in Dentistry" },
+        { "go": "/request-assistance/" },
+        { "see": "Provider type" },
+        { "fill": { "you@yourmail.com": "TEST-walk@example.com", "Phone (optional)": "901-555-0142", "ZIP code (optional)": "38117" } },
+        { "tap": "checkbox=Email or call me about this request" },
+        { "stop_before": "Send my request" }
+      ]
+    },
+    {
+      "id": "walk-accident",
+      "site": "accident",
+      "who": "An adult daughter on her phone at 11 pm, looking for a lawyer for her mother hurt in a crash, in Denver",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "After an injury" },
+        { "go": "/states/al/" },
+        { "see": "Alabama" },
+        { "go": "/denver-co/" },
+        { "see": "Denver" },
+        { "go": "/guides/spinal-cord-injury/" },
+        { "see": "spinal cord" },
+        { "go": "/request-assistance/" },
+        { "see": "Provider type" },
+        { "fill": { "you@yourmail.com": "TEST-walk@example.com", "Phone (optional)": "901-555-0142", "ZIP code (optional)": "38117" } },
+        { "tap": "checkbox=Email or call me about this request" },
+        { "stop_before": "Send my request" }
+      ]
+    },
+    {
+      "id": "walk-trt",
+      "site": "trt",
+      "who": "An adult daughter on her phone at 11 pm, reading about hormone therapy for her mother, in Honolulu",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "Hormone therapy for men and women" },
+        { "go": "/states/al/" },
+        { "see": "Alabama" },
+        { "go": "/honolulu-hi/" },
+        { "see": "Honolulu" },
+        { "go": "/guides/peptide-clinic-near-me/" },
+        { "see": "Peptide Clinic" },
+        { "go": "/request-assistance/" },
+        { "see": "Provider type" },
+        { "fill": { "you@yourmail.com": "TEST-walk@example.com", "Phone (optional)": "901-555-0142", "ZIP code": "38117" } },
+        { "tap": "checkbox=Email or call me about this request" },
+        { "stop_before": "Send my request" }
+      ]
+    },
+    {
+      "id": "walk-neuro",
+      "site": "neuro",
+      "who": "An adult daughter on her phone at 11 pm, looking for an evaluation for her mother's memory, in Honolulu",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "ADHD and autism" },
+        { "go": "/states/al/" },
+        { "see": "Alabama" },
+        { "go": "/honolulu-hi/" },
+        { "see": "Honolulu" },
+        { "go": "/guides/neuropsych-testing-cost-by-state/" },
+        { "see": "Neuropsych Testing Cost" },
+        { "go": "/request-assistance/" },
+        { "see": "Provider type" },
+        { "fill": { "you@yourmail.com": "TEST-walk@example.com", "Phone (optional)": "901-555-0142", "ZIP code": "38117" } },
+        { "tap": "checkbox=Email or call me about this request" },
+        { "stop_before": "Send my request" }
+      ]
+    },
+    {
+      "id": "walk-uscis",
+      "site": "uscis",
+      "who": "An adult daughter on her phone at 11 pm, finding a USCIS medical exam doctor for her mother, in Hartford",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "The USCIS medical exam" },
+        { "go": "/states/al/" },
+        { "see": "Alabama" },
+        { "go": "/hartford-ct/" },
+        { "see": "Hartford" },
+        { "go": "/guides/uscis-vaccination-requirements/" },
+        { "see": "vaccination" },
+        { "go": "/request-assistance/" },
+        { "see": "Provider type" },
+        { "fill": { "you@yourmail.com": "TEST-walk@example.com", "Phone (optional)": "901-555-0142", "ZIP code (optional)": "38117" } },
+        { "tap": "checkbox=Email or call me about this request" },
+        { "stop_before": "Send my request" }
+      ]
+    },
+    {
+      "id": "walk-senior",
+      "site": "senior",
+      "who": "An adult daughter on her phone at 11 pm, looking for assisted living near Memphis for her mother, who is in a hospital now",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "Assisted living and memory care near Memphis" },
+        { "go": "/states/ms/" },
+        { "see": "Mississippi" },
+        { "go": "/bartlett-tn/" },
+        { "see": "Bartlett" },
+        { "go": "/guides/when-the-money-runs-out-tenncare-choices/" },
+        { "see": "TennCare" },
+        { "go": "/regional-one-health/" },
+        { "see": "What to ask before discharge" },
+        { "tap": "My parent" },
+        { "fill": { "ZIP code": "38117" } },
+        { "tap": "Anywhere in the Memphis area" },
+        { "tap": "Bathing" },
+        { "stop_before": "Next" }
+      ]
+    }
+  ]
+}

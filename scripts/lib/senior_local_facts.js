@@ -65,10 +65,13 @@ function helpers(h) {
   return { facts, src, tel, communities: byId(facts.communities), nursing: byId(facts.nursing_homes), hospitals: byId(facts.hospitals), adult: byId(facts.adult_day) };
 }
 
-// Communities with a status that is not plainly licensed, said in words above
-// every other fact.
+// A community with a status that is not plainly licensed, said in words above
+// every other fact, on the page of its own town only. On a page for another town
+// or a hospital the status sits beside the community's own row (name cell of the
+// table, or the line in "Also nearby"), never as a note about a place 34 miles off.
 function statusNoteHtml(city, shown, h, x) {
-  const flagged = shown.map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
+  const own = (f) => city.kind !== 'hospital' && String(f.city || '').toLowerCase() === String(city.licensed_city || city.city || '').toLowerCase();
+  const flagged = shown.filter(own).map((f) => ({ f, status: statusFor(f) })).filter((r) => r.status && !PLAIN_STATUS.includes(r.status));
   if (!flagged.length) return '';
   const { esc } = h;
   return flagged.map((r) => '<p data-status-note="true"><strong>Licence status:</strong> Tennessee lists ' + esc(h.titleCaseName(r.f.name)) + ' in ' + esc(r.f.city) +
@@ -234,19 +237,32 @@ function dischargeListHtml(city, h) {
   const { esc } = h;
   const hosp = x.facts.hospitals.find((r) => r.page === city.slug);
   const link = (url, text) => '<a href="' + url + '" rel="nofollow noopener" target="_blank">' + text + '</a>';
+  // A VA stay is not a Medicare stay: the 3-day inpatient rule and the Medicare fast appeal
+  // are Medicare's, so the VA page asks the questions that hold for any hospital and cites only
+  // the Medicare page that is true everywhere (assisted living is not paid for).
+  const va = !!(hosp && hosp.va);
+  const stay = va
+    ? '<li>Is my parent admitted or under observation, and what does that change for what the VA pays after discharge?</li>'
+    : '<li>Is my parent an inpatient or under observation? Medicare does not count observation time toward the 3-day stay for skilled nursing cover.</li>';
+  const tooSoon = va
+    ? '<li>If this is too soon, who do we ask to look at the discharge date again?</li>'
+    : '<li>If this is too soon, how do we ask for a fast appeal?</li>';
+  const sources = va
+    ? link(LTC_URL, 'long-term care')
+    : link(SNF_URL, 'skilled nursing') + ', ' + link(APPEAL_URL, 'fast appeals') + ', ' + link(LTC_URL, 'long-term care');
   return '<section class="section senior-discharge" data-senior-discharge="true">' +
     '<h2>What to ask before discharge from ' + esc(city.hospital_name) + '</h2>' +
     (hosp ? '<p><strong>Who to ask:</strong> ' + dischargeText(hosp, h, x) + ' <span class="muted">(' + hospitalSourceHtml(hosp, h) + ')</span></p>' : '') +
     '<ol>' +
-    '<li>Is my parent an inpatient or under observation? Medicare does not count observation time toward the 3-day stay for skilled nursing cover.</li>' +
+    stay +
     '<li>What day is discharge, and who is the case manager?</li>' +
     '<li>Is rehab needed first, and who takes our insurance?</li>' +
     '<li>Will you send the discharge summary, medication changes, orders and TB result to the communities we choose?</li>' +
-    '<li>If this is too soon, how do we ask for a fast appeal?</li>' +
+    tooSoon +
     '<li>If home comes first, what equipment and home health are ordered?</li>' +
     '</ol>' +
     '<p>Medicare does not pay the monthly fee for assisted living.</p>' +
-    '<p class="muted small" data-fact-source="true">Read ' + longDate(MEDICARE_READ) + ', Medicare.gov: ' + link(SNF_URL, 'skilled nursing') + ', ' + link(APPEAL_URL, 'fast appeals') + ', ' + link(LTC_URL, 'long-term care') + '.</p>' +
+    '<p class="muted small" data-fact-source="true">Read ' + longDate(MEDICARE_READ) + ', Medicare.gov: ' + sources + '.</p>' +
     '</section>';
 }
 

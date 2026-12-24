@@ -29,6 +29,11 @@
 footer .hp-footer-nav { margin-top: 8px; }
 footer .hp-footer-line { margin: 12px 0 0; font-size: 14px; }
 
+/* A finger needs 44 px: every footer link (the nav links and the contact address) is a 44 px tall row. */
+footer .footer-nav a,
+footer .footer-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+footer .footer-nav { gap: 0 1.1rem; }
+
 @media (max-width: 860px) {
   .site-header.hp-header .hp-nav { margin-left: 0; gap: 2px 18px; }
 }

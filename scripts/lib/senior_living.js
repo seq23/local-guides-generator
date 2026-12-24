@@ -179,7 +179,7 @@ function directoryTableHtml(city) {
     const site = f.website ? '<a href="' + esc(f.website) + '" rel="nofollow noopener" target="_blank">Website</a>' : '<span class="muted">No website listed</span>';
     const dist = f.miles == null ? '' : f.miles.toFixed(1) + ' mi';
     return '<tr data-facility-license="' + esc(f.license_number) + '">' +
-      '<td><strong>' + esc(titleCaseName(f.name)) + '</strong><br><span class="muted">' + esc(f.address) + ', ' + esc(f.city) + ', ' + esc(f.state) + ' ' + esc(f.zip) + '</span></td>' +
+      '<td><strong>' + esc(titleCaseName(f.name)) + '</strong><br><span class="muted">' + esc(f.address) + ', ' + esc(f.city) + ', ' + esc(f.state) + ' ' + esc(f.zip) + '</span>' + localFacts.statusCellHtml(f, factHelpers) + '</td>' +
       '<td><a href="' + telHref(f.phone) + '">' + esc(f.phone) + '</a></td>' +
       '<td>' + (f.memory_care ? (typeof f.secured_beds === 'number' ? 'Yes (' + esc(f.secured_beds) + ' secured beds)' : 'Yes (licensed dementia unit)') : 'No') + '</td>' +
       // A Mississippi row has no licence number, so its cell was the same
@@ -188,7 +188,7 @@ function directoryTableHtml(city) {
       // Readiness q1 slot test). The type is named once, under the table.
       (f.license_number_kind === 'registry_key'
         ? '<td>MSDH</td>'
-        : '<td>' + esc(f.license_type) + '<br><span class="muted">Licence ' + esc(f.license_number) + '</span>' + localFacts.statusCellHtml(f, factHelpers) + '</td>') +
+        : '<td>' + esc(f.license_type) + '<br><span class="muted">Licence ' + esc(f.license_number) + '</span></td>') +
       '<td>' + site + '</td>' +
       '<td>' + esc(dist) + '</td>' +
       '</tr>';

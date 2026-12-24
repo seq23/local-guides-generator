@@ -1,0 +1,130 @@
+name: Phone walk
+
+# The phone walk of all six guide sites (23 Dec 2026), on the built files served from this runner,
+# never on a live site: nothing is sent, nothing is stored. Each site is walked twice:
+#   1. seq-bin's journeys tool (journeys.json): home, state, town, article, a form filled to Send and
+#      stopped, the scroll check, console/request errors, dead ends; Chromium and WebKit, filmstrips kept.
+#   2. tests/e2e/phone_walk.e2e.mjs: every page at 320 and 390 px, light and dark; contrast, field size,
+#      links, privacy words against what the page fetches, speed; the form filled and never sent.
+# The filmstrip artifacts are what the coordinator opens (walk-scroll-standard).
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'journeys.json'
+      - 'scripts/walk_server.mjs'
+      - 'tests/e2e/phone_walk.e2e.mjs'
+      - '.github/workflows/phone-walk.yml'
+      - 'templates/**'
+      - 'assets/**'
+      - 'scripts/lib/senior_local_facts.js'
+      - 'scripts/lib/senior_living.js'
+
+permissions:
+  contents: read
+
+env:
+  # seq-bin at the commit that has the scroll check (tag v1 does not).
+  JOURNEYS_REF: c456e07cce2722e27b532127c6ce4a4d611a4350
+
+jobs:
+  build:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - name: Build all six sites
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+        run: node scripts/build_all_packs.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 3
+
+  walk:
+    needs: build
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { pack: dentistry_v1, site: dentistry, port: 4101 }
+          - { pack: pi_v1, site: accident, port: 4102 }
+          - { pack: trt_v1, site: trt, port: 4103 }
+          - { pack: neuro_v1, site: neuro, port: 4104 }
+          - { pack: uscis_medical_v1, site: uscis, port: 4105 }
+          - { pack: senior_living_v1, site: senior, port: 4106 }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: packs
+          path: ${{ runner.temp }}/packs
+      - uses: actions/checkout@v6
+        with:
+          repository: seq23/seq-bin
+          ref: ${{ env.JOURNEYS_REF }}
+          path: .journeys-tool
+          sparse-checkout: journeys-lib
+      - name: Install the journeys tool and both browsers
+        run: |
+          npm ci --prefix .journeys-tool/journeys-lib
+          npx --prefix .journeys-tool/journeys-lib playwright install --with-deps chromium webkit
+          npx playwright install chromium
+
+      - name: Start the built site on this runner (GET only; a form sent would be refused and shown)
+        run: |
+          node scripts/walk_server.mjs "${{ runner.temp }}/packs/${{ matrix.pack }}" ${{ matrix.port }} > "${{ runner.temp }}/server.log" 2>&1 &
+          echo $! > "${{ runner.temp }}/server.pid"
+          for i in $(seq 1 30); do curl -fsS "http://127.0.0.1:${{ matrix.port }}/" > /dev/null && exit 0; sleep 1; done
+          cat "${{ runner.temp }}/server.log"; exit 1
+
+      - name: Journeys, Chromium and WebKit, scroll check, dead ends
+        run: |
+          node .journeys-tool/journeys-lib/journeys.mjs --file journeys.json --out journeys-out \
+            --base ${{ matrix.site }}=http://127.0.0.1:${{ matrix.port }} \
+            --only walk-${{ matrix.site }} --dead-ends
+
+      - name: Every page at 320 and 390 px, light and dark
+        if: ${{ !cancelled() }}
+        env:
+          LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+          SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          node --test --test-name-pattern="^${{ matrix.pack }} |reports each fault|refuses a site" tests/e2e/phone_walk.e2e.mjs
+
+      - name: A form that was sent would be in the server log
+        if: ${{ !cancelled() }}
+        run: |
+          ! grep -n "WALK_SERVER_REFUSED" "${{ runner.temp }}/server.log"
+
+      - name: Stop the server
+        if: ${{ always() }}
+        run: kill "$(cat "${{ runner.temp }}/server.pid")" || true
+
+      - name: Keep the report and the filmstrips
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: walk-${{ matrix.site }}
+          path: |
+            journeys-out
+            ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 14
