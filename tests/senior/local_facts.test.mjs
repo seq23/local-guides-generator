@@ -224,7 +224,7 @@ test('American House Bartlett is never put forward without its probation', () =>
   const bare = /American House Bartlett(?! \(Tennessee lists its licence as)/i;
   let seen = 0;
   for (const c of repo.cities) {
-    const list = page(c.slug).match(/<p><strong>Closest licensed communities:<\/strong>[\s\S]*?<\/p>/)?.[0] || '';
+    const list = page(c.slug).match(/<p><strong>Closest licensed communities:<\/strong><\/p><ul>[\s\S]*?<\/ul>/)?.[0] || '';
     const next = lib.nextStepsLocalHtml(c);
     const steps = next.match(/<ol data-next-steps-steps="true">[\s\S]*?<\/ol>/)?.[0] || '';
     for (const part of [lib.cityIntroHtml(c), lib.nextStepsLead(c), lib.nextStepsAnswerLead(c), list, steps]) {

@@ -273,16 +273,22 @@ function cityLocalHtml(city) {
   return areaLocalHtml(city) + nearbyHtml(city);
 }
 
+// A labelled set of alternatives is a list, never one running sentence (Search
+// Readiness d2, 24 Dec 2026: the town pages ran them together with ";" and "·").
+function labelledList(label, items, after) {
+  return '<p><strong>' + label + ':</strong></p><ul>' + items.map((x) => '<li>' + x + '</li>').join('') + '</ul>' + (after ? '<p>' + after + '</p>' : '');
+}
+
 function areaLocalHtml(city) {
   const list = facilitiesForPage(city);
   const near = list.filter((f) => f.miles != null).slice(0, 3);
   const hosp = nearestHospitals(city)[0];
   const mc = list.filter((f) => f.memory_care);
   const small = list.filter((f) => typeof f.total_beds === 'number' && f.total_beds <= 30);
-  const nearestTxt = near.map((f) => esc(shownName(f)) + ' (' + f.miles.toFixed(1) + ' miles, ' + esc(f.phone) + ')').join('; ');
+  const nearestTxt = near.map((f) => esc(shownName(f)) + ' (' + f.miles.toFixed(1) + ' miles, ' + esc(f.phone) + ')');
   return '<section class="section senior-local" data-senior-local="true" data-decision-routing-block="true">' +
     '<h2>What families near ' + esc(city.city) + ' should know</h2>' +
-    '<p><strong>Closest licensed communities:</strong> ' + nearestTxt + '. Distances are straight-line; allow for traffic on ' + esc(city.roads || 'Poplar Avenue, I-240, US-78 and I-55') + ' when you plan regular visits.</p>' +
+    labelledList('Closest licensed communities', nearestTxt, 'Distances are straight-line; allow for traffic on ' + esc(city.roads || 'Poplar Avenue, I-240, US-78 and I-55') + ' when you plan regular visits.') +
     '<p><strong>Memory care:</strong> ' + mc.length + ' of the ' + list.length + ' communities listed here report a secured memory care unit to the state' + (mc.length ? ', the nearest being ' + esc(shownName(mc[0])) + (mc[0].miles != null ? ' at ' + mc[0].miles.toFixed(1) + ' miles' : '') : '') + '. If your parent wanders or cannot be left alone safely, start with those. <a href="/guides/memory-care-when-is-it-time/">How to tell when it is time</a>.</p>' +
     '<p><strong>Small residences:</strong> ' + (small.length ? small.length + ' of the communities listed are licensed for 30 or fewer residents, which some parents find easier to settle into than a large building.' : 'every community listed here is licensed for more than 30 residents; ask about smaller wings or neighbourhoods inside them if your parent prefers a quieter setting.') + '</p>' +
     (hosp ? '<p><strong>Nearest major hospital with a page here:</strong> ' + esc(hosp.hospital_name) + ', about ' + hosp.miles.toFixed(1) + ' miles away' + (hosp.miles > 15 ? ' (a closer local hospital may serve ' + esc(city.city) + '; this site covers the Memphis-area hospitals)' : '') + '. If your parent is being discharged there, see <a href="/' + hosp.slug + '/">communities near ' + esc(hosp.hospital_name) + '</a> and <a href="/guides/hospital-discharge-to-assisted-living-memphis/">what to have ready in 72 hours</a>.</p>' : '') +
@@ -470,7 +476,8 @@ function hospitalLocalHtml(city) {
     (mc.length ? 'The nearest with secured memory care is ' + esc(shownName(mc[0])) + ' (' + mc[0].miles.toFixed(1) + ' miles). ' : '') +
     'A community close to the hospital keeps follow-up appointments short in the first weeks, when they are most frequent.</p>' +
     '<p><strong>If rehab comes first:</strong> a skilled nursing stay after the hospital gives you a few weeks to tour. Use the <a href="/guides/questions-to-ask-on-a-tour/">tour questions</a>, check each licence (<a href="/guides/tennessee-assisted-living-inspection-records/">how</a>) and plan the money (<a href="/guides/how-families-pay-for-assisted-living/">how families pay</a>).</p>' +
-    '<p><strong>If you would rather be near home:</strong> families often choose a community near where they live rather than near the hospital. The closest city pages are ' + nearCities.map((c) => '<a href="/' + c.slug + '/">' + esc(c.marketLabel) + '</a>').join(', ') + '. Short answers to common questions are on the <a href="/faq/">FAQ</a>.</p>' +
+    '<p><strong>If you would rather be near home:</strong> families often choose a community near where they live rather than near the hospital.</p>' +
+    labelledList('The closest city pages', nearCities.map((c) => '<a href="/' + c.slug + '/">' + esc(c.marketLabel) + '</a>'), 'Short answers to common questions are on the <a href="/faq/">FAQ</a>.') +
     '</section>';
 }
 
@@ -629,7 +636,7 @@ function careTypeLocalHtml(city) {
     const ms = list.filter((f) => f.state === 'MS');
     return '<section class="section senior-local" data-senior-local="true" data-decision-routing-block="true" data-senior-care-type="memory_care">' +
       '<h2>Choosing memory care near ' + esc(city.city) + '</h2>' +
-      (largest.length ? '<p><strong>Largest secured units nearby:</strong> ' + largest.map((f) => esc(shownName(f)) + ' (' + f.secured_beds + ' secured beds, ' + f.miles.toFixed(1) + ' miles)').join('; ') + '. A larger unit is more likely to have an opening, but ask how many residents share each staff member on the night shift.</p>' : '') +
+      (largest.length ? labelledList('Largest secured units nearby', largest.map((f) => esc(shownName(f)) + ' (' + f.secured_beds + ' secured beds, ' + f.miles.toFixed(1) + ' miles)'), 'A larger unit is more likely to have an opening, but ask how many residents share each staff member on the night shift.') : '') +
       (wing ? '<p><strong>Memory care is usually a wing:</strong> at ' + esc(shownName(wing)) + ', ' + wing.secured_beds + ' of its ' + wing.total_beds + ' licensed beds are secured. If your parent starts in assisted living there, ask whether a move into the secured unit later needs a new assessment and a new contract.</p>' : '') +
       (ms.length ? '<p><strong>In Mississippi:</strong> ' + plural(ms.length, 'community', 'communities') + ' listed here ' + (ms.length === 1 ? 'is a Personal Care Home' : 'are Personal Care Homes') + ' with a licensed Alzheimer\'s/Dementia Care Unit. The state directory does not publish the size of the unit, so ask each one how many secured beds it has.</p>' : '') +
       '<p><strong>When it is time:</strong> a diagnosis alone is not the trigger; wandering, getting lost or not being safe alone is. <a href="/guides/memory-care-when-is-it-time/">How to tell when it is time</a>, and <a href="/guides/activities-of-daily-living-care-levels/">how the care assessment sets the level</a>.</p>' +
@@ -647,7 +654,7 @@ function careTypeLocalHtml(city) {
   return '<section class="section senior-local" data-senior-local="true" data-decision-routing-block="true" data-senior-care-type="assisted_living">' +
     '<h2>Choosing assisted living near ' + esc(city.city) + '</h2>' +
     (sizes.length ? '<p><strong>Size:</strong> the communities listed here are licensed for between ' + min + ' and ' + max + ' residents. ' + (small.length ? small.map((f) => esc(shownName(f)) + ' (' + f.total_beds + ')').join(', ') + (small.length === 1 ? ' is' : ' are') + ' licensed for 30 or fewer, which some parents find easier to settle into.' : 'None is licensed for 30 or fewer residents; ask about smaller wings if your parent prefers a quieter setting.') + '</p>' : '') +
-    (withMc.length ? '<p><strong>If memory loss may progress:</strong> a community that also runs a secured unit lets your parent move within the same building later. Nearest with one: ' + withMc.map((f) => esc(shownName(f)) + ' (' + f.miles.toFixed(1) + ' miles)').join('; ') + '. See ' + (sibLink || linkBase) + '.</p>' : '') +
+    (withMc.length ? '<p><strong>If memory loss may progress:</strong> a community that also runs a secured unit lets your parent move within the same building later.</p>' + labelledList('Nearest with one', withMc.map((f) => esc(shownName(f)) + ' (' + f.miles.toFixed(1) + ' miles)'), 'See ' + (sibLink || linkBase) + '.') : '') +
     (flagged.length ? '<p><strong>Licence status:</strong> the Tennessee bed report lists ' + flagged.map((f) => esc(titleCaseName(f.name)) + ' as &ldquo;' + esc(f.license_status) + '&rdquo;').join('; ') + '. Ask the community why and read its survey record before you sign: <a href="/guides/tennessee-assisted-living-inspection-records/">how to read a Tennessee inspection record</a>.</p>' : '<p><strong>Licence status:</strong> every Tennessee community listed here shows a plain &ldquo;Licensed&rdquo; status in the state bed report. Still read the latest survey before you sign: <a href="/guides/tennessee-assisted-living-inspection-records/">how to read a Tennessee inspection record</a>.</p>') +
     '<p><strong>Which level of care:</strong> assisted living fits a parent who needs help with bathing, dressing, meals or medications but is safe on their own. <a href="/guides/levels-of-care-tennessee/">Levels of care explained</a> and <a href="/guides/activities-of-daily-living-care-levels/">how the assessment sets the price</a>.</p>' +
     money + hospP +
@@ -696,7 +703,7 @@ function nearbyHtml(city) {
   rows.push([city.kind === 'hospital' ? 'Other hospitals nearby' : 'Hospitals nearby', hospitals.slice(0, 3).map((p) => linkTo(p, true))]);
   return '<section class="section senior-nearby" data-senior-nearby="true">' +
     '<h2>Nearby pages</h2>' +
-    rows.filter((r) => r[1].length).map((r) => '<p><strong>' + esc(r[0]) + ':</strong> ' + r[1].join(' · ') + '</p>').join('') +
+    rows.filter((r) => r[1].length).map((r) => labelledList(esc(r[0]), r[1])).join('') +
     '<p class="muted small">Distances are straight-line. Every page lists the licensed communities nearest to it.</p>' +
     '</section>';
 }
