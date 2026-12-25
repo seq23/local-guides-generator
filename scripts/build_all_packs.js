@@ -249,12 +249,20 @@ for (const pageSetFile of PACKS) {
   // in CI while passing locally: a different pack was left standing.
   //
   // validate_core already covers 72 checks per pack; this closes the other 27.
-  run('node', ['scripts/validation/run_validator_tier.js', 'hard_fail'], {
-    PAGE_SET_FILE: pageSetFile,
-    LKG_VALIDATE_DIST: '1',
-    LKG_ENV: process.env.LKG_ENV || 'baseline',
-    ...(REFRESH_LEDGER ? { LKG_LEDGER_REFRESH: '1' } : {}),
-  });
+  //
+  // LKG_BROWSER_BUILD=1 is for a browser-test job that only needs the built pages
+  // (search readiness h5, 25 Dec 2026): the tier is ~27 of each pack's ~30 seconds,
+  // and Validate's `validate` job runs it on every pull request. Nothing that
+  // blocks a merge on the validators or deploys may set it
+  // (tests/workflows/merge_gate.test.mjs).
+  if (process.env.LKG_BROWSER_BUILD !== '1') {
+    run('node', ['scripts/validation/run_validator_tier.js', 'hard_fail'], {
+      PAGE_SET_FILE: pageSetFile,
+      LKG_VALIDATE_DIST: '1',
+      LKG_ENV: process.env.LKG_ENV || 'baseline',
+      ...(REFRESH_LEDGER ? { LKG_LEDGER_REFRESH: '1' } : {}),
+    });
+  }
 
   // Kept for tests/e2e/request_forms.e2e.mjs, which fills every pack's forms in a browser.
   if (process.env.LKG_KEEP_PACK_DISTS) {
@@ -262,4 +270,6 @@ for (const pageSetFile of PACKS) {
   }
 }
 
-info('\nALL PACKS: BUILD + VALIDATION PASS');
+info(process.env.LKG_BROWSER_BUILD === '1'
+  ? '\nALL PACKS: BUILD PASS (hard-fail validators not run: browser-test build)'
+  : '\nALL PACKS: BUILD + VALIDATION PASS');

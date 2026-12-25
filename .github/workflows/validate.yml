@@ -77,6 +77,11 @@ jobs:
       - name: Town page filter audit self-test
         # Town-swapped twins are flagged, a page of its own facts passes, zero pages is a named stop.
         run: node scripts/town_page_filter_audit.js --self-test
+      - name: Merge gate pins
+        # The browser jobs build without validators only while this job runs them all, and
+        # the phone walk runs on the pull request, before the merge.
+        run: node --test tests/workflows/merge_gate.test.mjs
+
       - name: Workflow token permissions
         # Every workflow declares least-privilege GITHUB_TOKEN permissions.
         run: node --test tests/workflows/workflow_permissions.test.mjs
@@ -175,6 +180,8 @@ jobs:
       - name: Build all six sites while the browser installs
         env:
           LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
+          # Build only: the `validate` job beside this one runs the validators on the same commit.
+          LKG_BROWSER_BUILD: '1'
         run: |
           npx playwright install --with-deps chromium &
           browser=$!

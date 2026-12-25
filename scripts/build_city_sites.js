@@ -2973,6 +2973,9 @@ function cityKeyPoints(verticalKey, city) {
   // the answer above already names the nearest secured unit and the key point
   // made it the same sentence four times.
   if (senior.isSeniorLiving(vk)) { const f = city.kind === 'hospital' ? null : senior.cityFaqItem(city); return f ? [escapeHtml(f.a)] : []; }
+  // Listed names are their own bullets (d2), and keep two cities' pages apart.
+  const names = firstListedNames(verticalKey, city);
+  if (names.length >= 2) return names.map((n) => 'On our list here: ' + escapeHtml(n));
   const lead = nextStepsLocalLead(verticalKey, city);
   // Not when the answer above already opens with the same lead.
   if (!lead || cityLocalAnswer(verticalKey, city).includes(escapeHtml(lead))) return [];
@@ -3820,6 +3823,9 @@ function renderDedicatedNextStepsHubHtml(opts) {
         '<h2>' + (marketScoped ? 'What should you do next in ' + escapeHtml(marketLabel) + '?' : 'What should you do next?') + '</h2>' +
         renderNextStepsAnswerHtml(marketScoped, escapeHtml(marketLabel),
           composeAnswerSpan([composeNextStepsAnswer(marketScoped, marketLabel, String(opts && opts.localLead ? opts.localLead : ''))])) +
+        (opts && opts.localNames && opts.localNames.length
+          ? '<p>First on our alphabetical list for ' + escapeHtml(marketLabel) + ':</p><ul data-next-steps-first-listed="true">' + opts.localNames.map((n) => '<li>' + escapeHtml(n) + '</li>').join('') + '</ul>'
+          : '') +
       '</div>' +
       globalProcessHtml +
       // The page's own facts (providers listed for this market, the USCIS field
@@ -3982,6 +3988,20 @@ function joinNames(names) {
   if (names.length <= 1) return names.join('');
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 }
+// Names are shown as a list, never packed into a sentence (Search Readiness d2).
+// They stay near the top of the next-steps page: without them two cities' pages
+// read as one (cross_page_similarity_contract.js).
+function firstListedNames(verticalKey, city) {
+  const vk = String(verticalKey || '').toLowerCase();
+  if (!(vk.includes('uscis') || vk === 'trt' || vk === 'neuro')) return [];
+  const lists = loadExampleProviderLists(verticalKey, String((city && city.slug) || '')) || [];
+  return [...new Set(lists.flatMap((l) => l.providers.map((p) => p.name)))]
+    .sort((x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' })).slice(0, 3);
+}
+function namedOnPage(count, noun) {
+  return (count === 1 ? 'the one ' + noun + ' on our list is' : 'the ' + count + ' ' + noun + 's on our list are') +
+    ' named on this page' + (noun === 'provider' ? ', in alphabetical order with no ranking' : '');
+}
 function nextStepsLocalLead(verticalKey, city) {
   const slug = String((city && city.slug) || '');
   const vk = String(verticalKey || '').toLowerCase();
@@ -3989,12 +4009,11 @@ function nextStepsLocalLead(verticalKey, city) {
   if (vk === 'senior_living' || vk === 'senior-living') return senior.nextStepsAnswerLead(city) || senior.nextStepsLead(city);
   if (vk.includes('uscis')) {
     const lists = loadExampleProviderLists(verticalKey, slug) || [];
-    const names = [...new Set(lists.flatMap((l) => l.providers.map((p) => p.name)))]
-      .sort((x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' })).slice(0, 3);
+    const count = new Set(lists.flatMap((l) => l.providers.map((p) => p.name))).size;
     const fo = uscisFieldOffices(slug);
     const office = fo && fo.row.field_offices[0] ? fo.row.field_offices[0].office_name + ' Field Office' : '';
     const bits = [];
-    if (names.length) bits.push('the civil surgeons on our list are ' + joinNames(names));
+    if (count) bits.push(namedOnPage(count, 'civil surgeon'));
     if (office) bits.push('green card interviews for these ZIP codes are held at the ' + office);
     return bits.join(', and ');
   }
@@ -4007,13 +4026,12 @@ function nextStepsLocalLead(verticalKey, city) {
     return 'our ' + String((sf && sf.state_name) || st.toUpperCase()) + ' directory lists ' + firms.length + ' personal injury firm' + (firms.length === 1 ? '' : 's') +
       ' here, among them ' + joinNames(firms.slice(0, 2)) + ', and every lawyer can be checked in the state licence and discipline records';
   }
-  // Hormone and neuro sites: the providers this city's page lists, by name
-  // (alphabetical, no ranking), so the answer is this city's (Search Readiness q1, 7 Nov 2026).
+  // Hormone and neuro sites: how many providers this city's page lists, so the
+  // answer is this city's (Search Readiness q1, 7 Nov 2026).
   if (vk === 'trt' || vk === 'neuro') {
     const lists = loadExampleProviderLists(verticalKey, slug) || [];
-    const names = [...new Set(lists.flatMap((l) => l.providers.map((p) => p.name)))]
-      .sort((x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' }));
-    if (names.length >= 2) return 'the ' + names.length + ' providers on our list include ' + joinNames(names.slice(0, 3));
+    const count = new Set(lists.flatMap((l) => l.providers.map((p) => p.name))).size;
+    if (count >= 2) return namedOnPage(count, 'provider');
   }
   return '';
 }
@@ -5261,6 +5279,7 @@ function stripForbiddenInlineBlocks(html) {
       requestAssistanceHtml: extractRequestAssistanceHtml(pageSet, verticalKey),
       localHtml: renderNextStepsLocalHtml(verticalKey, city),
       localLead: nextStepsLocalLead(verticalKey, city),
+      localNames: firstListedNames(verticalKey, city),
       localDefinition: cityLocalAnswer(verticalKey, city),
       seniorLiving: senior.isSeniorLiving(verticalKey)
     });
@@ -6442,10 +6461,12 @@ function renderCitationSummaryZoneHtml(opts) {
       '<section class="section citation-summary answer-block" data-citation-summary="true" data-short-answer="true" data-citation-summary-type="city-home">' +
       '<h2 id="citation-summary">How do you compare ' + verticalLabel + ' options in ' + marketLabel + '?</h2>' +
       '<p data-citation-summary-lede="true" data-citation-summary-answer="true">' + (local || composeAnswerSpan([
-        'When people compare ' + verticalLabel + ' options in <strong>' + marketLabel + '</strong>, four things narrow the field fastest: fit for the specific situation, verification that the provider is authorized to do the work, how clearly the process and paperwork are explained, and what follow-up is included.',
+        'When people compare ' + verticalLabel + ' options in <strong>' + marketLabel + '</strong>, four things narrow the field fastest, listed below.',
         'Convenience and price alone rarely settle the choice.',
-        'Costs, timelines, and verification steps vary by market.'
+        'Costs, timelines, and verification steps vary by market.',
+        'Ask each provider about all four before you compare prices.'
       ])) + '</p>' +
+      (local ? '' : '<ul data-citation-factors="true"><li>Fit for the specific situation</li><li>Verification that the provider is authorized to do the work</li><li>How clearly the process and paperwork are explained</li><li>What follow-up is included</li></ul>') +
       (keyPoints.length
         ? '<ul data-citation-key-points="true">' + keyPoints.map((k) => '<li>' + k + '</li>').join('') + '</ul>'
         : '<ul class="visually-hidden" data-citation-key-points="true"><li>Use an official verification source when licensing, credentials, or lookup requirements need to be confirmed.</li></ul>') +
