@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-24..2026-12-21",
+  "gsc_window": "2026-11-25..2026-12-22",
   "totals": {
     "clicks": 4,
-    "impressions": 1365,
+    "impressions": 1377,
     "ctr": 0.0029,
-    "position": 53.1
+    "position": 53
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 306,
+      "family_impressions": 311,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 334,
+      "impressions": 338,
       "clicks": 0,
-      "position": 71.3,
+      "position": 71.5,
       "strengthened": true
     },
     {
@@ -30,11 +30,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 6,
+      "impressions": 7,
       "clicks": 0,
-      "position": 58,
+      "position": 57.3,
       "strengthened": true
     },
     {
@@ -44,11 +44,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 13,
+      "impressions": 15,
       "clicks": 0,
-      "position": 58.6,
+      "position": 60.1,
       "strengthened": true
     },
     {
@@ -58,11 +58,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 1,
+      "impressions": 2,
       "clicks": 0,
-      "position": 95,
+      "position": 96,
       "strengthened": true
     },
     {
@@ -72,11 +72,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 55,
+      "impressions": 53,
       "clicks": 0,
-      "position": 17.8,
+      "position": 18.1,
       "strengthened": true
     },
     {
@@ -86,11 +86,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 7,
+      "impressions": 9,
       "clicks": 0,
-      "position": 50.7,
+      "position": 48.4,
       "strengthened": true
     },
     {
@@ -100,11 +100,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 25,
+      "impressions": 2,
       "clicks": 0,
-      "position": 41.1,
+      "position": 37.5,
       "strengthened": true
     },
     {
@@ -114,11 +114,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 187,
+      "family_impressions": 186,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 2,
+      "impressions": 3,
       "clicks": 0,
-      "position": 14.5,
+      "position": 11,
       "strengthened": true
     },
     {
@@ -131,7 +131,7 @@
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json",
       "impressions": 92,
       "clicks": 0,
-      "position": 41.1,
+      "position": 40.2,
       "strengthened": false
     },
     {
@@ -142,9 +142,9 @@
       ],
       "family_impressions": 2,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json",
-      "impressions": 25,
+      "impressions": 21,
       "clicks": 0,
-      "position": 10.8,
+      "position": 12,
       "strengthened": false
     }
   ],
@@ -155,17 +155,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 16,
-      "Discovered - currently not indexed": 4,
-      "Duplicate, Google chose different canonical than user": 1,
-      "Submitted and indexed": 45,
-      "URL is unknown to Google": 1
+      "Discovered - currently not indexed": 2,
+      "Submitted and indexed": 46,
+      "URL is unknown to Google": 3
     },
     "buckets": {
       "crawled_not_indexed": 16,
-      "discovered_not_indexed": 4,
-      "indexed": 45,
-      "other": 1,
-      "unknown": 1
+      "discovered_not_indexed": 2,
+      "indexed": 46,
+      "unknown": 3
     }
   }
 }
