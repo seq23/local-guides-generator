@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-24..2026-12-21",
-  "gsc_collected_at": "2026-12-24T19:56:01+00:00",
+  "gsc_window": "2026-11-25..2026-12-22",
+  "gsc_collected_at": "2026-12-25T19:47:45+00:00",
   "measurement_rule": "Every target carries a source (gsc_export | measured_demand) and a positive measured number. Anything unmeasured is dropped with its reason.",
-  "target_count": 122,
+  "target_count": 128,
   "targets_by_source": {
-    "gsc_export": 122
+    "gsc_export": 128
   },
   "dropped_count": 0,
   "dropped": [],
@@ -15,13 +15,13 @@
       "query": "neuropsychological testing cost",
       "normalized_query": "neuropsychological testing cost",
       "source": "gsc_export",
-      "impressions": 36,
+      "impressions": 37,
       "clicks": 0,
-      "average_position": 57.2,
+      "average_position": 57.3,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 36,
-        "window": "2026-11-24..2026-12-21"
+        "value": 37,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -31,11 +31,11 @@
       "source": "gsc_export",
       "impressions": 30,
       "clicks": 0,
-      "average_position": 64,
+      "average_position": 63.7,
       "measurement": {
         "metric": "impressions_28d",
         "value": 30,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -43,13 +43,13 @@
       "query": "hospital vs private neuropsych testing",
       "normalized_query": "hospital vs private neuropsych testing",
       "source": "gsc_export",
-      "impressions": 27,
+      "impressions": 28,
       "clicks": 0,
-      "average_position": 7.9,
+      "average_position": 8.1,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 27,
-        "window": "2026-11-24..2026-12-21"
+        "value": 28,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -57,41 +57,55 @@
       "query": "psychiatric evaluation cost connecticut",
       "normalized_query": "psychiatric evaluation cost connecticut",
       "source": "gsc_export",
-      "impressions": 24,
+      "impressions": 22,
       "clicks": 0,
-      "average_position": 39.8,
+      "average_position": 37.2,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 24,
-        "window": "2026-11-24..2026-12-21"
+        "value": 22,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
-    },
-    {
-      "query": "how do comprehensive psychiatric evaluations compare across providers? (city: anchorage, state: alaska)",
-      "normalized_query": "how do comprehensive psychiatric evaluations compare across providers city anchorage state alaska",
-      "source": "gsc_export",
-      "impressions": 15,
-      "clicks": 0,
-      "average_position": 1.1,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 15,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/states/ak/"
     },
     {
       "query": "neuropsychological evaluation results",
       "normalized_query": "neuropsychological evaluation results",
       "source": "gsc_export",
+      "impressions": 15,
+      "clicks": 0,
+      "average_position": 85.4,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 15,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "how do comprehensive psychiatric evaluations compare across providers? (city: anchorage, state: alaska)",
+      "normalized_query": "how do comprehensive psychiatric evaluations compare across providers city anchorage state alaska",
+      "source": "gsc_export",
       "impressions": 14,
       "clicks": 0,
-      "average_position": 84.7,
+      "average_position": 1,
       "measurement": {
         "metric": "impressions_28d",
         "value": 14,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/states/ak/"
+    },
+    {
+      "query": "neuropsychological evaluation process",
+      "normalized_query": "neuropsychological evaluation process",
+      "source": "gsc_export",
+      "impressions": 12,
+      "clicks": 0,
+      "average_position": 83.2,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 12,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -105,23 +119,9 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 11,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
-    },
-    {
-      "query": "neuropsychological evaluation process",
-      "normalized_query": "neuropsychological evaluation process",
-      "source": "gsc_export",
-      "impressions": 11,
-      "clicks": 0,
-      "average_position": 81.8,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 11,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/guides/neuropsych-testing-overview/"
     },
     {
       "query": "autism neuropsychological testing",
@@ -133,7 +133,35 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 10,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "neuropsychological evaluation autoimmune conditions arkansas",
+      "normalized_query": "neuropsychological evaluation autoimmune conditions arkansas",
+      "source": "gsc_export",
+      "impressions": 9,
+      "clicks": 0,
+      "average_position": 78.4,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 9,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/states/ar/"
+    },
+    {
+      "query": "neuropsychological test results interpretation",
+      "normalized_query": "neuropsychological test results interpretation",
+      "source": "gsc_export",
+      "impressions": 9,
+      "clicks": 0,
+      "average_position": 90.6,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 9,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -147,7 +175,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 8,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/va/"
     },
@@ -161,35 +189,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 8,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
     {
-      "query": "neuropsychological evaluation autoimmune conditions arkansas",
-      "normalized_query": "neuropsychological evaluation autoimmune conditions arkansas",
+      "query": "neuropsychological evaluation feedback session",
+      "normalized_query": "neuropsychological evaluation feedback session",
       "source": "gsc_export",
       "impressions": 8,
       "clicks": 0,
-      "average_position": 81.2,
+      "average_position": 89,
       "measurement": {
         "metric": "impressions_28d",
         "value": 8,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/states/ar/"
-    },
-    {
-      "query": "neuropsychological test results interpretation",
-      "normalized_query": "neuropsychological test results interpretation",
-      "source": "gsc_export",
-      "impressions": 8,
-      "clicks": 0,
-      "average_position": 89.4,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 8,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -203,7 +217,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 8,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -217,9 +231,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 7,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
+    },
+    {
+      "query": "neuro psych exam",
+      "normalized_query": "neuro psych exam",
+      "source": "gsc_export",
+      "impressions": 7,
+      "clicks": 0,
+      "average_position": 37.3,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 7,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-overview/"
     },
     {
       "query": "neuropsych assessment cost",
@@ -231,23 +259,9 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 7,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
-    },
-    {
-      "query": "neuropsychological evaluation feedback session",
-      "normalized_query": "neuropsychological evaluation feedback session",
-      "source": "gsc_export",
-      "impressions": 7,
-      "clicks": 0,
-      "average_position": 88.9,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 7,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/guides/neuropsych-testing-overview/"
     },
     {
       "query": "what happens during a neuropsychological evaluation",
@@ -259,49 +273,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 7,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
-    },
-    {
-      "query": "neuro psych exam",
-      "normalized_query": "neuro psych exam",
-      "source": "gsc_export",
-      "impressions": 6,
-      "clicks": 0,
-      "average_position": 42,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 6,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/guides/neuropsych-testing-overview/"
-    },
-    {
-      "query": "virtual adhd assessment connecticut",
-      "normalized_query": "virtual adhd assessment connecticut",
-      "source": "gsc_export",
-      "impressions": 6,
-      "clicks": 0,
-      "average_position": 42.8,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 6,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/states/ct/"
     },
     {
       "query": "what should i consider when selecting a neuropsychologist for adhd assessments?",
       "normalized_query": "what should i consider when selecting a neuropsychologist for adhd assessments",
       "source": "gsc_export",
-      "impressions": 6,
+      "impressions": 7,
       "clicks": 0,
-      "average_position": 3.3,
+      "average_position": 3.4,
       "measurement": {
         "metric": "impressions_28d",
-        "value": 6,
-        "window": "2026-11-24..2026-12-21"
+        "value": 7,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/"
     },
@@ -315,7 +301,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/autism-therapy-red-flags-and-green-flags/"
     },
@@ -329,9 +315,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
+    },
+    {
+      "query": "how much does neuropsychological testing cost",
+      "normalized_query": "how much does neuropsychological testing cost",
+      "source": "gsc_export",
+      "impressions": 5,
+      "clicks": 0,
+      "average_position": 60,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 5,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
     {
       "query": "neurodevelopmental evaluations",
@@ -343,7 +343,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/"
     },
@@ -357,7 +357,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -371,7 +371,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -385,7 +385,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -399,9 +399,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
+    },
+    {
+      "query": "virtual adhd assessment connecticut",
+      "normalized_query": "virtual adhd assessment connecticut",
+      "source": "gsc_export",
+      "impressions": 5,
+      "clicks": 0,
+      "average_position": 40.2,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 5,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/states/ct/"
     },
     {
       "query": "what happens during neuropsychological testing",
@@ -413,9 +427,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 5,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "96133 cpt code reimbursement",
+      "normalized_query": "96133 cpt code reimbursement",
+      "source": "gsc_export",
+      "impressions": 4,
+      "clicks": 0,
+      "average_position": 3,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 4,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
     {
       "query": "eeg referral behavioral health wyoming",
@@ -427,7 +455,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/wy/"
     },
@@ -441,7 +469,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -455,7 +483,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -469,7 +497,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 4,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -483,7 +511,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -497,7 +525,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/de/"
     },
@@ -511,7 +539,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ak/"
     },
@@ -525,7 +553,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/sc/"
     },
@@ -539,7 +567,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/wy/"
     },
@@ -553,7 +581,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -567,7 +595,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -581,7 +609,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 3,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -595,7 +623,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -609,7 +637,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -623,7 +651,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/sd/"
     },
@@ -637,7 +665,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -651,7 +679,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -665,7 +693,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -679,7 +707,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -693,7 +721,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -707,23 +735,9 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/"
-    },
-    {
-      "query": "neuropsych evaluation cost",
-      "normalized_query": "neuropsych evaluation cost",
-      "source": "gsc_export",
-      "impressions": 2,
-      "clicks": 0,
-      "average_position": 38.5,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 2,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
     {
       "query": "neuropsych report",
@@ -735,7 +749,21 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "neuropsych testing autism",
+      "normalized_query": "neuropsych testing autism",
+      "source": "gsc_export",
+      "impressions": 2,
+      "clicks": 0,
+      "average_position": 93,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 2,
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -749,7 +777,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -763,7 +791,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/sd/"
     },
@@ -777,7 +805,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -791,7 +819,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -805,7 +833,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -819,7 +847,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -833,7 +861,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -847,7 +875,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/how-to-choose-a-neuro-evaluation-provider/"
     },
@@ -861,7 +889,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 2,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/wy/"
     },
@@ -875,7 +903,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -889,7 +917,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ak/"
     },
@@ -903,7 +931,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -917,7 +945,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -931,9 +959,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "autism testing rhode island",
+      "normalized_query": "autism testing rhode island",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 55,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/states/ri/"
     },
     {
       "query": "autism testing ri",
@@ -945,7 +987,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -959,7 +1001,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -973,7 +1015,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -987,7 +1029,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -1001,7 +1043,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -1015,7 +1057,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1029,7 +1071,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1043,7 +1085,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -1057,7 +1099,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/wi/"
     },
@@ -1071,7 +1113,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1085,9 +1127,37 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/mt/"
+    },
+    {
+      "query": "how do comprehensive psychiatric evaluations compare across providers? (city: boise, state: idaho)",
+      "normalized_query": "how do comprehensive psychiatric evaluations compare across providers city boise state idaho",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 5,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/states/id/"
+    },
+    {
+      "query": "how much do cognitive evaluations cost for residents at our maine nursing home?",
+      "normalized_query": "how much do cognitive evaluations cost for residents at our maine nursing home",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 1,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
     {
       "query": "how much do learning disability evaluations cost for districts?",
@@ -1099,7 +1169,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/school-district-vs-private-vs-ssa-evaluation/"
     },
@@ -1113,7 +1183,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -1127,7 +1197,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1141,7 +1211,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
     },
@@ -1155,7 +1225,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
     },
@@ -1169,21 +1239,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
-      },
-      "owner_route": "/guides/neuropsych-testing-cost-by-state/"
-    },
-    {
-      "query": "how much does neuropsychological testing cost",
-      "normalized_query": "how much does neuropsychological testing cost",
-      "source": "gsc_export",
-      "impressions": 1,
-      "clicks": 0,
-      "average_position": 58,
-      "measurement": {
-        "metric": "impressions_28d",
-        "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1197,7 +1253,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
     },
@@ -1211,7 +1267,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/az/"
     },
@@ -1225,9 +1281,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
+    },
+    {
+      "query": "how to understand neuropsychological test results",
+      "normalized_query": "how to understand neuropsychological test results",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 97,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-overview/"
     },
     {
       "query": "in home eeg for older adults wyoming",
@@ -1239,7 +1309,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/wy/"
     },
@@ -1253,7 +1323,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1267,7 +1337,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -1281,7 +1351,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/"
     },
@@ -1295,7 +1365,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -1309,7 +1379,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1323,9 +1393,23 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
+    },
+    {
+      "query": "neuropsych evaluation cost",
+      "normalized_query": "neuropsych evaluation cost",
+      "source": "gsc_export",
+      "impressions": 1,
+      "clicks": 0,
+      "average_position": 66,
+      "measurement": {
+        "metric": "impressions_28d",
+        "value": 1,
+        "window": "2026-11-25..2026-12-22"
+      },
+      "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
     {
       "query": "neuropsych evaluation ct",
@@ -1337,7 +1421,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1351,7 +1435,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -1365,7 +1449,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1379,7 +1463,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1393,7 +1477,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1407,7 +1491,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1421,7 +1505,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1435,7 +1519,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1449,7 +1533,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-overview/"
     },
@@ -1463,7 +1547,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -1477,7 +1561,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/"
     },
@@ -1491,7 +1575,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ma/"
     },
@@ -1505,7 +1589,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1519,7 +1603,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/il/"
     },
@@ -1533,7 +1617,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/sd/"
     },
@@ -1547,7 +1631,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1561,7 +1645,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1575,7 +1659,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-cost-by-state/"
     },
@@ -1589,7 +1673,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/sd/"
     },
@@ -1603,7 +1687,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/huntsville-adhd-testing-prices/"
     },
@@ -1617,7 +1701,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1631,7 +1715,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -1645,7 +1729,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -1659,7 +1743,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     },
@@ -1673,7 +1757,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/hospital-vs-private-neuropsych-testing/"
     },
@@ -1687,7 +1771,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/guides/neuropsych-testing-children-vs-adults/"
     },
@@ -1701,7 +1785,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ct/"
     },
@@ -1715,7 +1799,7 @@
       "measurement": {
         "metric": "impressions_28d",
         "value": 1,
-        "window": "2026-11-24..2026-12-21"
+        "window": "2026-11-25..2026-12-22"
       },
       "owner_route": "/states/ri/"
     }
