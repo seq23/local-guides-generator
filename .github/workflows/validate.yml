@@ -78,8 +78,8 @@ jobs:
         # Town-swapped twins are flagged, a page of its own facts passes, zero pages is a named stop.
         run: node scripts/town_page_filter_audit.js --self-test
       - name: Merge gate pins
-        # The browser jobs build without validators only while this job runs them all; the
-        # long phone walk runs on main after merge (search readiness h5).
+        # The browser jobs build without validators only while this job runs them all, and
+        # the phone walk runs on the pull request, before the merge.
         run: node --test tests/workflows/merge_gate.test.mjs
 
       - name: Workflow token permissions

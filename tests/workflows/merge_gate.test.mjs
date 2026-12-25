@@ -1,4 +1,4 @@
-// Search readiness h5: the pull-request gate stays short without losing a check.
+// The pull-request gate stays short without losing a check, the phone walk included.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,9 +19,8 @@ test('the validate job builds with the validators on; only the browser build ski
   assert.deepEqual(skipping, ['phone-walk.yml', 'validate.yml'], 'no deploy or publish workflow may skip the validators');
 });
 
-test('the phone walk runs after a merge and by hand, never on the pull request', () => {
+test('the phone walk runs on the pull request, before the merge, and by hand', () => {
   const triggers = read('phone-walk.yml').split(/^jobs:/m)[0];
-  assert.match(triggers, /^  push:\n    branches: \[main\]/m);
+  assert.match(triggers, /^  pull_request:\n    branches: \[main\]/m);
   assert.match(triggers, /^  workflow_dispatch:/m);
-  assert.doesNotMatch(triggers, /^  pull_request:/m);
 });

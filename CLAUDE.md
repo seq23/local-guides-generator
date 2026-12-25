@@ -63,5 +63,4 @@ prove it negatively (break it, watch it fail, restore it). `npm run validate:all
 runs; `.github/workflows/validate.yml` is the merge gate, three jobs side by side (`validate`,
 `forms-browser`, `senior`) so each stays under five minutes; each is stopped at twelve.
 `forms-browser` only builds (`LKG_BROWSER_BUILD=1`); `validate` is the job that runs the validators.
-The phone walk (`phone-walk.yml`, about 15 minutes) runs on `main` after a merge; dispatch it on a
-branch to walk it first.
+The phone walk (`phone-walk.yml`, about 15 minutes) runs on the pull request, before the merge.

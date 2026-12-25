@@ -8,13 +8,12 @@ name: Phone walk
 #      links, privacy words against what the page fetches, speed; the form filled and never sent.
 # The filmstrip artifacts are what the coordinator opens (walk-scroll-standard).
 #
-# It takes about 15 minutes, so it runs on main AFTER a merge, not on the pull request (search
-# readiness h5, 25 Dec 2026: the merge gate stays under five minutes, long suites run after merge).
-# To walk a branch before merging: gh workflow run phone-walk.yml --ref <branch>.
+# It runs on every pull request that changes a page, before the merge (owner rule, 19 Dec 2026: every
+# site is walked on every PR). It is about 15 minutes, so save time by making it faster, never by moving it.
 
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     branches: [main]
     paths:
       - 'journeys.json'
@@ -47,7 +46,7 @@ jobs:
       - name: Build all six sites
         env:
           LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
-          LKG_BROWSER_BUILD: '1' # Validate runs the validators on the same push
+          LKG_BROWSER_BUILD: '1' # Validate runs the validators on the same commit
         run: node scripts/build_all_packs.js
       - uses: actions/upload-artifact@v4
         with:
