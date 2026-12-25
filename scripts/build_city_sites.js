@@ -2973,6 +2973,9 @@ function cityKeyPoints(verticalKey, city) {
   // the answer above already names the nearest secured unit and the key point
   // made it the same sentence four times.
   if (senior.isSeniorLiving(vk)) { const f = city.kind === 'hospital' ? null : senior.cityFaqItem(city); return f ? [escapeHtml(f.a)] : []; }
+  // Listed names are their own bullets (d2), and keep two cities' pages apart.
+  const names = firstListedNames(verticalKey, city);
+  if (names.length >= 2) return names.map((n) => 'On our list here: ' + escapeHtml(n));
   const lead = nextStepsLocalLead(verticalKey, city);
   // Not when the answer above already opens with the same lead.
   if (!lead || cityLocalAnswer(verticalKey, city).includes(escapeHtml(lead))) return [];
@@ -3820,6 +3823,9 @@ function renderDedicatedNextStepsHubHtml(opts) {
         '<h2>' + (marketScoped ? 'What should you do next in ' + escapeHtml(marketLabel) + '?' : 'What should you do next?') + '</h2>' +
         renderNextStepsAnswerHtml(marketScoped, escapeHtml(marketLabel),
           composeAnswerSpan([composeNextStepsAnswer(marketScoped, marketLabel, String(opts && opts.localLead ? opts.localLead : ''))])) +
+        (opts && opts.localNames && opts.localNames.length
+          ? '<p>First on our alphabetical list for ' + escapeHtml(marketLabel) + ':</p><ul data-next-steps-first-listed="true">' + opts.localNames.map((n) => '<li>' + escapeHtml(n) + '</li>').join('') + '</ul>'
+          : '') +
       '</div>' +
       globalProcessHtml +
       // The page's own facts (providers listed for this market, the USCIS field
@@ -3982,11 +3988,19 @@ function joinNames(names) {
   if (names.length <= 1) return names.join('');
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 }
-// The page lists these names just below, as a list; repeating them in a running
-// sentence hid the list from readers and answer engines (Search Readiness d2).
+// Names are shown as a list, never packed into a sentence (Search Readiness d2).
+// They stay near the top of the next-steps page: without them two cities' pages
+// read as one (cross_page_similarity_contract.js).
+function firstListedNames(verticalKey, city) {
+  const vk = String(verticalKey || '').toLowerCase();
+  if (!(vk.includes('uscis') || vk === 'trt' || vk === 'neuro')) return [];
+  const lists = loadExampleProviderLists(verticalKey, String((city && city.slug) || '')) || [];
+  return [...new Set(lists.flatMap((l) => l.providers.map((p) => p.name)))]
+    .sort((x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' })).slice(0, 3);
+}
 function namedOnPage(count, noun) {
   return (count === 1 ? 'the one ' + noun + ' on our list is' : 'the ' + count + ' ' + noun + 's on our list are') +
-    ' named on this page, in alphabetical order with no ranking';
+    ' named on this page' + (noun === 'provider' ? ', in alphabetical order with no ranking' : '');
 }
 function nextStepsLocalLead(verticalKey, city) {
   const slug = String((city && city.slug) || '');
@@ -5265,6 +5279,7 @@ function stripForbiddenInlineBlocks(html) {
       requestAssistanceHtml: extractRequestAssistanceHtml(pageSet, verticalKey),
       localHtml: renderNextStepsLocalHtml(verticalKey, city),
       localLead: nextStepsLocalLead(verticalKey, city),
+      localNames: firstListedNames(verticalKey, city),
       localDefinition: cityLocalAnswer(verticalKey, city),
       seniorLiving: senior.isSeniorLiving(verticalKey)
     });
