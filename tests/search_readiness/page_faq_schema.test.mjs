@@ -27,7 +27,7 @@ test('b5: a question already in the FAQPage is not repeated', () => {
 });
 
 test('the question headings keep every page on its recorded lastmod', () => {
-  const before = '<main><h2>What this page recommends</h2><h2 class="c">View your next steps for Ohio</h2><h2>In Akron, OH</h2><details class="accordion" id="state-faq"></details></main>';
-  const after = '<main><h2>Where should you start?</h2><h2 class="c">What are your next steps in Ohio?</h2><h2 data-local-heading="true">What is listed for Akron, OH?</h2><details class="accordion" id="state-faq" open></details></main>';
+  const before = '<main><h2>What this page recommends</h2><h2 class="c">View your next steps for Ohio</h2><details class="accordion" id="state-faq"></details></main>';
+  const after = '<main><h2>Where should you start?</h2><h2 class="c">What are your next steps in Ohio?</h2><details class="accordion" id="state-faq" open></details></main>';
   assert.equal(ledger.contentHash(after), ledger.contentHash(before));
 });

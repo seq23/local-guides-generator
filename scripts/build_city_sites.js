@@ -4116,7 +4116,7 @@ function renderNextStepsLocalHtml(verticalKey, city) {
     if (cc && cc.cost_comparison_table) factsHtml = renderCityCostComparisonTable(cc.cost_comparison_table).replace('<section class="city-supplement city-supplement-structured"', '<section class="section city-supplement-structured"');
   }
   if (!parts.length) return factsHtml;
-  return '<section class="section" data-next-steps-local="true"><div class="card"><h2 data-local-heading="true">What is listed for ' + escapeHtml(market) + '?</h2>' + parts.join('') + '</div></section>' + factsHtml;
+  return '<section class="section" data-next-steps-local="true"><div class="card"><h2>In ' + escapeHtml(market) + '</h2>' + parts.join('') + '</div></section>' + factsHtml;
 }
 
 function getServicePluralForVertical(verticalKey) {
