@@ -9,7 +9,9 @@ name: Phone walk
 # The filmstrip artifacts are what the coordinator opens (walk-scroll-standard).
 #
 # It runs on every pull request that changes a page, before the merge (owner rule, 19 Dec 2026: every
-# site is walked on every PR). It is about 15 minutes, so save time by making it faster, never by moving it.
+# site is walked on every PR). Keep it quick by running more of it side by side, never by moving it.
+# Each site is walked by three jobs at once (search readiness h5): `pages` (journeys, dead ends, every
+# page at 320 and 390 px), and the scroll check once per browser.
 
 on:
   workflow_dispatch:
@@ -61,6 +63,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        pack: [dentistry_v1, pi_v1, trt_v1, neuro_v1, uscis_medical_v1, senior_living_v1]
+        part: [pages, chromium, webkit]
         include:
           - { pack: dentistry_v1, site: dentistry, port: 4101 }
           - { pack: pi_v1, site: accident, port: 4102 }
@@ -68,6 +72,9 @@ jobs:
           - { pack: neuro_v1, site: neuro, port: 4104 }
           - { pack: uscis_medical_v1, site: uscis, port: 4105 }
           - { pack: senior_living_v1, site: senior, port: 4106 }
+          - { part: pages, flags: '--no-scroll --dead-ends', browsers: chromium }
+          - { part: chromium, flags: '--browsers chromium', browsers: chromium }
+          - { part: webkit, flags: '--browsers webkit', browsers: chromium webkit } # journeys are walked in Chromium
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -85,11 +92,14 @@ jobs:
           ref: ${{ env.JOURNEYS_REF }}
           path: .journeys-tool
           sparse-checkout: journeys-lib
-      - name: Install the journeys tool and both browsers
+      - name: Install the journeys tool and its browsers
         run: |
           npm ci --prefix .journeys-tool/journeys-lib
-          npx --prefix .journeys-tool/journeys-lib playwright install --with-deps chromium webkit
-          npx playwright install chromium
+          npx --prefix .journeys-tool/journeys-lib playwright install --with-deps ${{ matrix.browsers }}
+
+      - name: Install the browser for the every-page test
+        if: matrix.part == 'pages'
+        run: npx playwright install chromium
 
       - name: Start the built site on this runner (GET only; a form sent would be refused and shown)
         run: |
@@ -98,14 +108,14 @@ jobs:
           for i in $(seq 1 30); do curl -fsS "http://127.0.0.1:${{ matrix.port }}/" > /dev/null && exit 0; sleep 1; done
           cat "${{ runner.temp }}/server.log"; exit 1
 
-      - name: Journeys, Chromium and WebKit, scroll check, dead ends
+      - name: Journeys, then dead ends or one browser's scroll check
         run: |
           node .journeys-tool/journeys-lib/journeys.mjs --file journeys.json --out journeys-out \
             --base ${{ matrix.site }}=http://127.0.0.1:${{ matrix.port }} \
-            --only walk-${{ matrix.site }} --dead-ends
+            --only walk-${{ matrix.site }} ${{ matrix.flags }}
 
       - name: Every page at 320 and 390 px, light and dark
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'pages' }}
         env:
           LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
           SHOTS_DIR: ${{ runner.temp }}/shots
@@ -126,7 +136,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: walk-${{ matrix.site }}
+          name: walk-${{ matrix.site }}-${{ matrix.part }}
           path: |
             journeys-out
             ${{ runner.temp }}/shots
