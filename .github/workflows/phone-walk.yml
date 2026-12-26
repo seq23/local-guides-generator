@@ -10,8 +10,8 @@ name: Phone walk
 #
 # It runs on every pull request that changes a page, before the merge (owner rule, 19 Dec 2026: every
 # site is walked on every PR). Keep it quick by running more of it side by side, never by moving it.
-# Each site is walked by three jobs at once (search readiness h5): `pages` (journeys, dead ends, every
-# page at 320 and 390 px), and the scroll check once per browser.
+# Each site is walked by seven jobs at once (search readiness h5): the dead-end crawl in thirds (every
+# page at 320 and 390 px rides with the first), and the scroll check by browser and screen size.
 
 on:
   workflow_dispatch:
@@ -31,8 +31,8 @@ permissions:
   contents: read
 
 env:
-  # seq-bin at the commit that has the scroll check (tag v1 does not).
-  JOURNEYS_REF: c456e07cce2722e27b532127c6ce4a4d611a4350
+  # seq-bin at the commit that has the scroll check, --viewports and --shard (tag v1 does not).
+  JOURNEYS_REF: 2c3e0517d616452d474ad23ed4d53712f0e01843
 
 jobs:
   build:
@@ -64,7 +64,7 @@ jobs:
       fail-fast: false
       matrix:
         pack: [dentistry_v1, pi_v1, trt_v1, neuro_v1, uscis_medical_v1, senior_living_v1]
-        part: [pages, chromium, webkit]
+        part: [pages-1, pages-2, pages-3, chromium-phone, chromium-wide, webkit-phone, webkit-wide]
         include:
           - { pack: dentistry_v1, site: dentistry, port: 4101 }
           - { pack: pi_v1, site: accident, port: 4102 }
@@ -72,9 +72,14 @@ jobs:
           - { pack: neuro_v1, site: neuro, port: 4104 }
           - { pack: uscis_medical_v1, site: uscis, port: 4105 }
           - { pack: senior_living_v1, site: senior, port: 4106 }
-          - { part: pages, flags: '--no-scroll --dead-ends', browsers: chromium }
-          - { part: chromium, flags: '--browsers chromium', browsers: chromium }
-          - { part: webkit, flags: '--browsers webkit', browsers: chromium webkit } # journeys are walked in Chromium
+          # The dead-end crawl in thirds, then the scroll check by browser and screen. Journeys are walked in Chromium.
+          - { part: pages-1, flags: '--no-scroll --dead-ends --shard 1/3', browsers: chromium }
+          - { part: pages-2, flags: '--no-scroll --dead-ends --shard 2/3', browsers: chromium }
+          - { part: pages-3, flags: '--no-scroll --dead-ends --shard 3/3', browsers: chromium }
+          - { part: chromium-phone, flags: '--browsers chromium --viewports phone,small', browsers: chromium }
+          - { part: chromium-wide, flags: '--browsers chromium --viewports tablet,desktop', browsers: chromium }
+          - { part: webkit-phone, flags: '--browsers webkit --viewports phone,small', browsers: chromium webkit }
+          - { part: webkit-wide, flags: '--browsers webkit --viewports tablet,desktop', browsers: chromium webkit }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -98,7 +103,7 @@ jobs:
           npx --prefix .journeys-tool/journeys-lib playwright install --with-deps ${{ matrix.browsers }}
 
       - name: Install the browser for the every-page test
-        if: matrix.part == 'pages'
+        if: matrix.part == 'pages-1'
         run: npx playwright install chromium
 
       - name: Start the built site on this runner (GET only; a form sent would be refused and shown)
@@ -115,7 +120,7 @@ jobs:
             --only walk-${{ matrix.site }} ${{ matrix.flags }}
 
       - name: Every page at 320 and 390 px, light and dark
-        if: ${{ !cancelled() && matrix.part == 'pages' }}
+        if: ${{ !cancelled() && matrix.part == 'pages-1' }}
         env:
           LKG_KEEP_PACK_DISTS: ${{ runner.temp }}/packs
           SHOTS_DIR: ${{ runner.temp }}/shots
