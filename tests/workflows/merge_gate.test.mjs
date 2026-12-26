@@ -24,3 +24,16 @@ test('the phone walk runs on the pull request, before the merge, and by hand', (
   assert.match(triggers, /^  pull_request:\n    branches: \[main\]/m);
   assert.match(triggers, /^  workflow_dispatch:/m);
 });
+
+test('the phone walk split keeps every check: dead ends, every page, and a scroll check in both browsers', () => {
+  const walk = jobs(read('phone-walk.yml')).walk;
+  assert.match(walk, /^ {8}pack: \[dentistry_v1, pi_v1, trt_v1, neuro_v1, uscis_medical_v1, senior_living_v1\]$/m);
+  assert.match(walk, /^ {8}part: \[pages-1, pages-2, pages-3, chromium-phone, chromium-wide, webkit-phone, webkit-wide\]$/m);
+  for (const n of [1, 2, 3]) assert.match(walk, new RegExp(`part: pages-${n}, flags: '--no-scroll --dead-ends --shard ${n}/3'`));
+  for (const browser of ['chromium', 'webkit']) {
+    assert.match(walk, new RegExp(`part: ${browser}-phone, flags: '--browsers ${browser} --viewports phone,small'`));
+    assert.match(walk, new RegExp(`part: ${browser}-wide, flags: '--browsers ${browser} --viewports tablet,desktop'`));
+  }
+  assert.match(walk, /journeys\.mjs[^\n]*\n[^\n]*\n\s*--only walk-\$\{\{ matrix\.site \}\} \$\{\{ matrix\.flags \}\}/);
+  assert.match(walk, /if: \$\{\{ !cancelled\(\) && matrix\.part == 'pages-1' \}\}[\s\S]*phone_walk\.e2e\.mjs/);
+});
