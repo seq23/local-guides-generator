@@ -157,6 +157,12 @@ function hashableBody(html) {
     // like the freshness line: seating it, or a reviewer later replacing the
     // editorial-desk wording, is not an editorial change to the page body.
     .replace(BYLINE_RE, '')
+    // Turning label headings into questions, and opening the state FAQ, is the
+    // same template change on every page, not an editorial refresh of any of
+    // them (Search Readiness b3, 26 Dec 2026): hash the earlier wording.
+    .replace(/<h2>Where should you start\?<\/h2>/g, '<h2>What this page recommends</h2>')
+    .replace(/(<h2\b[^>]*>)What are your next steps in ([^<?]*)\?<\/h2>/g, '$1View your next steps for $2</h2>')
+    .replace(/<details class="accordion" id="state-faq" open>/g, '<details class="accordion" id="state-faq">')
     .replace(MODIFIED_TIME, '<time data-page-modified="true" datetime="<<BUILD_TIMESTAMP>>"><<BUILD_TIMESTAMP>></time>')
     .replace(
       /<form id="senior-intake" aria-label="Senior care matching" (data-vertical="senior-living" data-city="[^"]*" data-zip="[^"]*")><\/form>/g,
