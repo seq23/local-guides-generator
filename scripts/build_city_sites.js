@@ -23,6 +23,7 @@
 const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
 const { faqAnswerHtml } = require("./lib/faq_answer");
 const { addSpeakable } = require('./lib/page_speakable');
+const { addVisibleFaq } = require('./lib/page_faq_schema');
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -776,7 +777,7 @@ function moveInternalQueryToData(html) {
 }
 
 function writeFileEnsured(p, content) {
-  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(moveInternalQueryToData(fenceMailtoAnchors(content))) : content;
+  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(addVisibleFaq(moveInternalQueryToData(fenceMailtoAnchors(content)))) : content;
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, out, "utf8");
 }
@@ -1765,7 +1766,7 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'city-primary') {
     return {
       eyebrow: 'Start here',
-      heading: 'View your next steps for ' + escapeHtml(marketShort),
+      heading: 'What are your next steps in ' + escapeHtml(marketShort) + '?',
       body: 'Use the dedicated next-steps path once you understand the basics for ' + escapeHtml(marketShort) + '.',
       button: 'View Your Next Steps',
       variant: 'primary'
@@ -1785,7 +1786,7 @@ function conversionCopyForContextBase(pageType, verticalKey, ctx) {
   if (pageType === 'state-primary') {
     return {
       eyebrow: 'Start here',
-      heading: 'View your next steps for ' + escapeHtml(marketLabel || 'this state'),
+      heading: 'What are your next steps in ' + escapeHtml(marketLabel || 'this state') + '?',
       // Short and named for the state: the 16-word routing sentence was the
       // same on every state hub (Search Readiness q1, 24 Nov 2026).
       body: 'The ' + escapeHtml(marketLabel || 'state') + ' checklist and request form, on one page.',
@@ -2547,23 +2548,6 @@ function foldFaqPages(ld) {
   return ld.filter((n, i) => i === first || !(n && n['@type'] === 'FAQPage')).map((n, i) => (i === first ? { ...n, mainEntity } : n));
 }
 
-function buildAnswerFaqSchema(question, answer) {
-  const q = String(question || '').trim();
-  const a = String(answer || '').replace(/\s+/g, ' ').trim();
-  if (!q || !a) return null;
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a }
-      }
-    ]
-  };
-}
-
 function buildPiDirectoryItemListSchema(opts) {
   const areaName = opts && opts.areaName ? String(opts.areaName) : "";
   const pageName = opts && opts.pageName ? String(opts.pageName) : "";
@@ -2718,21 +2702,12 @@ function renderHeadJsonLd(siteUrl, brandName, city, route, title, description, p
       listings: listings
     });
     if (schema) ld.push(schema);
-  const answerSchema = buildAnswerFaqSchema(title, `${title}. ${description}`.trim());
-  if (answerSchema) ld.push(answerSchema);
   }
 
   // Non-PI: Resource ItemList + FAQPage schema on city home pages (pack-controlled)
   const schemaCfg = (pageSet && pageSet.schema) ? pageSet.schema : {};
   const itemListEnabled = schemaCfg && schemaCfg.itemListEnabled === true;
   const faqEnabled = schemaCfg && schemaCfg.faqEnabled === true;
-
-  if (cleanRoute === "" && city) {
-    const answerQuestion = title;
-    const answerText = `${title}. ${description}`.trim();
-    const answerSchema = buildAnswerFaqSchema(answerQuestion, answerText);
-    if (answerSchema) ld.push(answerSchema);
-  }
 
   if (!isPersonalInjury(verticalKey) && cleanRoute === "" && city) {
     if (itemListEnabled) {
@@ -2826,11 +2801,11 @@ function renderHeadJsonLdGlobal(siteUrl, brandName, route, title, description, p
   ];
   // The homepage's FAQPage carries the six questions its "questions people ask
   // first" section shows (homeV2.selectHomeFaq, the same selection the page
-  // renders); every other global page keeps its one-question answer FAQ.
+  // renders). Every other page's FAQPage comes from the FAQ cards it shows
+  // (lib/page_faq_schema.js).
   const homeFaq = (cleanRoute === '' && homeV2.siteFor(verticalKey) && !isStarterTrainingPack(pageSet))
     ? homeV2.selectHomeFaq(verticalKey, getGlobalFaqItems(pageSet)) : null;
-  const answerSchema = homeFaq ? buildFaqSchema(homeFaq) : buildAnswerFaqSchema(title, `${title}. ${description}`.trim());
-  if (answerSchema) ld.push(answerSchema);
+  if (homeFaq) ld.push(buildFaqSchema(homeFaq));
 
   if (/^guides\/.+/.test(cleanRoute)) {
     ld.push(buildArticleSchemaGlobal(siteUrl, brandName, route, title, description, {
@@ -4141,7 +4116,7 @@ function renderNextStepsLocalHtml(verticalKey, city) {
     if (cc && cc.cost_comparison_table) factsHtml = renderCityCostComparisonTable(cc.cost_comparison_table).replace('<section class="city-supplement city-supplement-structured"', '<section class="section city-supplement-structured"');
   }
   if (!parts.length) return factsHtml;
-  return '<section class="section" data-next-steps-local="true"><div class="card"><h2>In ' + escapeHtml(market) + '</h2>' + parts.join('') + '</div></section>' + factsHtml;
+  return '<section class="section" data-next-steps-local="true"><div class="card"><h2 data-local-heading="true">What is listed for ' + escapeHtml(market) + '?</h2>' + parts.join('') + '</div></section>' + factsHtml;
 }
 
 function getServicePluralForVertical(verticalKey) {
@@ -7239,7 +7214,7 @@ function loadNextStepsSponsor(citySlug) {
         }
       ];
       const stateFaqAccordion = (
-        '<details class="accordion" id="state-faq">' +
+        '<details class="accordion" id="state-faq" open>' +
         '<summary>FAQs <span class="accordion-meta">Optional quick answers</span></summary>' +
         '<div class="accordion-panel">' +
         '<div class="faq-accordion" data-faq-accordion="state">' + renderFaqCardsHtml(stateFaqItems) + '</div>' +

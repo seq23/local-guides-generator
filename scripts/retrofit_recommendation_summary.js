@@ -252,7 +252,7 @@ function buildBlock(html, rec) {
   // nothing - never a placeholder.
   if (!rec && !points.length) return null;
   return `<div class="section info-panel recommendation-summary" ${MARK} id="recommendation-summary">`
-    + `<h2>What this page recommends</h2>`
+    + `<h2>Where should you start?</h2>`
     + (rec ? `<p class="recommendation-summary__answer">${esc(rec)}</p>` : '')
     + (points.length ? `<ul class="recommendation-summary__points">${points.join('')}</ul>` : '')
     + `</div>`;
