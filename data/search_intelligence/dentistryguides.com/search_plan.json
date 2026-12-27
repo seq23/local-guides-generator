@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-26..2026-12-23",
+  "gsc_window": "2026-11-27..2026-12-24",
   "totals": {
     "clicks": 4,
-    "impressions": 1387,
+    "impressions": 1378,
     "ctr": 0.0029,
-    "position": 53.3
+    "position": 53.6
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,49 +16,46 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 314,
+      "family_impressions": 313,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 342,
+      "impressions": 345,
       "clicks": 0,
-      "position": 72.1,
+      "position": 72.6,
       "strengthened": true
     },
     {
       "route": "/states/fl/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 17,
+      "impressions": 19,
       "clicks": 0,
-      "position": 61.5,
+      "position": 63.1,
       "strengthened": true
     },
     {
       "route": "/states/va/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 8,
+      "impressions": 10,
       "clicks": 0,
-      "position": 62.2,
+      "position": 50.8,
       "strengthened": true
     },
     {
       "route": "/states/tx/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 2,
       "clicks": 0,
@@ -69,10 +66,9 @@
       "route": "/states/nc/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 2,
       "clicks": 0,
@@ -83,42 +79,26 @@
       "route": "/states/oh/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 9,
+      "impressions": 10,
       "clicks": 0,
-      "position": 48.4,
+      "position": 47.9,
       "strengthened": true
     },
     {
       "route": "/states/ca/",
       "family": "choose a provider @ /states/{STATE}/",
       "basis": [
-        "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 183,
+      "family_impressions": 178,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 3,
       "clicks": 0,
       "position": 58.3,
-      "strengthened": true
-    },
-    {
-      "route": "/states/wa/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 183,
-      "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 3,
-      "clicks": 0,
-      "position": 11,
       "strengthened": true
     },
     {
@@ -127,11 +107,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 88,
+      "family_impressions": 86,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json",
-      "impressions": 94,
+      "impressions": 93,
       "clicks": 0,
-      "position": 40.6,
+      "position": 40.8,
       "strengthened": false
     },
     {
@@ -155,13 +135,15 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 16,
-      "Discovered - currently not indexed": 5,
-      "Submitted and indexed": 46
+      "Discovered - currently not indexed": 2,
+      "Submitted and indexed": 46,
+      "URL is unknown to Google": 3
     },
     "buckets": {
       "crawled_not_indexed": 16,
-      "discovered_not_indexed": 5,
-      "indexed": 46
+      "discovered_not_indexed": 2,
+      "indexed": 46,
+      "unknown": 3
     }
   }
 }
