@@ -73,11 +73,17 @@ function milesBetween(aLat, aLng, bLat, bLng) {
 // communities are the ones within NEIGHBORHOOD_MILES of its centre.
 const MIN_ROWS = 10;
 const NEIGHBORHOOD_MILES = 4;
-function facilitiesForPage(city) {
+// Every directory row the page's list is chosen from, nearest first. A count or a
+// "nearest" claim reads this: the list itself is cut to MIN_ROWS, own town first.
+function directoryRows(city) {
   let all = loadFacilities().facilities || [];
   if (city.kind === 'care_type' && city.care_type === 'memory_care') all = all.filter((f) => f.memory_care);
   const withDist = all.map((f) => ({ ...f, miles: milesBetween(city.lat, city.lng, f.lat, f.lng) }));
-  withDist.sort((a, b) => (a.miles == null ? 1e9 : a.miles) - (b.miles == null ? 1e9 : b.miles));
+  return withDist.sort((a, b) => (a.miles == null ? 1e9 : a.miles) - (b.miles == null ? 1e9 : b.miles));
+}
+
+function facilitiesForPage(city) {
+  const withDist = directoryRows(city);
   if (city.kind === 'hospital') return withDist.slice(0, MIN_ROWS);
   const own = String(city.licensed_city || city.city || '').toLowerCase();
   const inCity = city.neighborhood_of
@@ -316,6 +322,11 @@ function careTypeKeep(city) {
   if (isAssistedLivingPage(city)) return (f) => !f.memory_care;
   return () => true;
 }
+// What a careTypeKeep() count counts, so a part of the directory never reads as all of it.
+function keptNoun(city, n) {
+  const kind = isMemoryCarePage(city) ? 'memory care ' : (isAssistedLivingPage(city) ? 'assisted-living-only ' : '');
+  return 'licensed ' + kind + (n === 1 ? 'community' : 'communities');
+}
 function nextStepsLocalHtml(city) {
   if (!city || city.lat == null || city.lng == null) return '';
   const keep = careTypeKeep(city);
@@ -355,10 +366,10 @@ function nextStepsLocalHtml(city) {
   const beds = all.reduce((n, f) => n + (typeof f.total_beds === 'number' ? f.total_beds : 0), 0);
   const secured = all.reduce((n, f) => n + (typeof f.secured_beds === 'number' ? f.secured_beds : 0), 0);
   const within = all.length
-    ? '<p data-next-steps-local-count="true">Within 10 miles of ' + place + ': ' + all.length + ' licensed communit' + (all.length === 1 ? 'y' : 'ies') +
+    ? '<p data-next-steps-local-count="true">Within 10 miles of ' + place + ': ' + all.length + ' ' + keptNoun(city, all.length) +
       (beds ? ' with ' + beds + ' licensed beds' : '') + (secured ? ', ' + secured + ' of them secured memory care beds' : ', none reporting secured memory care beds') +
       (city.kind === 'hospital' ? '' : (inTown.length ? '; ' + inTown.length + ' of the communities are in ' + esc(city.city) + ' itself' : '; none is in ' + esc(city.city) + ' itself')) + '.</p>'
-    : '<p data-next-steps-local-count="true">No licensed community in our directory is within 10 miles of ' + place + '; the nearest are listed above.</p>';
+    : '<p data-next-steps-local-count="true">No ' + keptNoun(city, 1) + ' in our directory is within 10 miles of ' + place + '; the nearest are listed above.</p>';
   const src = doc.source && doc.source.registry_index
     ? '<p class="muted" data-next-steps-local-source="true">Source: <a href="' + esc(doc.source.registry_index) + '">Tennessee licensure reports</a>' +
       (doc.source.ms_registry ? ', <a href="' + esc(doc.source.ms_registry) + '">Mississippi facility search</a>' : '') +
@@ -403,7 +414,7 @@ function nextStepsLead(city) {
       .filter((f) => f.miles != null && !f.memory_care).sort((a, b) => a.miles - b.miles);
     if (al.length) return 'the closest licensed assisted living community without a secured memory unit is ' + shownName(al[0]) + ', ' + al[0].miles.toFixed(1) + ' miles away';
   }
-  const list = facilitiesForPage(city).filter((f) => f.miles != null).sort((a, b) => a.miles - b.miles);
+  const list = directoryRows(city).filter((f) => f.miles != null);
   if (!list.length) return '';
   const f = list[0];
   const mc = list.find((x) => x.memory_care);
@@ -424,8 +435,8 @@ function areaFactsSentence(city) {
   const beds = all.reduce((n, f) => n + (typeof f.total_beds === 'number' ? f.total_beds : 0), 0);
   const hosp = city.kind === 'hospital' ? null : nearestHospitals(city)[0];
   const count = all.length
-    ? 'Within 10 miles there ' + (all.length === 1 ? 'is 1 licensed community' : 'are ' + all.length + ' licensed communities') + (beds ? ' with ' + beds + ' licensed beds' : '')
-    : 'No licensed community in our directory is within 10 miles';
+    ? 'Within 10 miles there ' + (all.length === 1 ? 'is 1 ' : 'are ' + all.length + ' ') + keptNoun(city, all.length) + (beds ? ' with ' + beds + ' licensed beds' : '')
+    : 'No ' + keptNoun(city, 1) + ' in our directory is within 10 miles';
   const h = hosp && hosp.miles != null ? '; the nearest hospital, ' + (hosp.hospital_name || hosp.city) + ', is ' + hosp.miles.toFixed(1) + ' miles away' : '';
   return count + h + '.';
 }
@@ -451,14 +462,14 @@ function nextStepsAnswerLead(city) {
     if (mc) bits.push('if memory care is needed later, the nearest secured unit is at ' + shownName(mc) + ', ' + mc.miles.toFixed(1) + ' miles away');
   } else {
     const big = inRadius.filter((f) => typeof f.total_beds === 'number').sort((a, b) => b.total_beds - a.total_beds || a.miles - b.miles)[0];
-    if (big) bits.push('the largest licensed community within ' + ANSWER_RADIUS_MILES + ' miles is ' + shownName(big) + ', licensed for ' + big.total_beds + ' residents');
+    if (big) bits.push('the largest ' + keptNoun(city, 1) + ' within ' + ANSWER_RADIUS_MILES + ' miles is ' + shownName(big) + ', licensed for ' + big.total_beds + ' residents');
   }
-  if (inRadius.length) bits.push(inRadius.length + ' licensed communit' + (inRadius.length === 1 ? 'y is' : 'ies are') + ' within ' + ANSWER_RADIUS_MILES + ' miles');
+  if (inRadius.length) bits.push(inRadius.length + ' ' + keptNoun(city, inRadius.length) + (inRadius.length === 1 ? ' is' : ' are') + ' within ' + ANSWER_RADIUS_MILES + ' miles');
   else {
     // A remote place: nothing inside the radius, so name the next-nearest option.
     const kept = near.filter(keep);
     const second = kept[1];
-    bits.push('no licensed community is within ' + ANSWER_RADIUS_MILES + ' miles' +
+    bits.push('no ' + keptNoun(city, 1) + ' is within ' + ANSWER_RADIUS_MILES + ' miles' +
       (second ? ', and the next-nearest after the closest is ' + shownName(second) + ', ' + second.miles.toFixed(1) + ' miles away' : ''));
   }
   return bits.join(', and ');
@@ -733,8 +744,9 @@ function hospitalListHtml() {
 // shared city FAQ, so the FAQPage schema carries it too).
 function cityFaqItem(city) {
   const list = facilitiesForPage(city);
-  const near = list[0];
-  const mc = list.find((f) => f.memory_care);
+  const directory = directoryRows(city).filter((f) => f.miles != null);
+  const near = directory[0];
+  const mc = directory.find((f) => f.memory_care);
   const at = (f) => shownName(f) + ' (' + f.address + ', ' + f.city + ', ' + f.miles.toFixed(1) + ' miles, ' + f.phone + ')';
   if (!near) return null;
   if (city.kind === 'hospital') {
@@ -783,14 +795,26 @@ function cityFaqItems(city) {
         'If your parent is being discharged, ask the case manager which communities can assess them before the discharge date.']) });
     }
   }
-  const near = facilitiesForPage(city).filter((f) => f.miles != null && f.miles <= 10);
-  const mc = near.filter((f) => f.memory_care);
-  items.push({ q: 'How many licensed communities are within 10 miles of ' + (city.city || city.hospital_name) + '?', a: fill([
-    near.length
-      ? 'Our directory has ' + plural(near.length, 'licensed community', 'licensed communities') + ' within 10 miles of ' + (city.city || city.hospital_name) + ', with ' + sumBeds(near, 'total_beds') + ' licensed beds between them; ' + mc.length + ' report secured memory care.'
-      : 'Our directory has no licensed community within 10 miles of ' + (city.city || city.hospital_name) + ', so plan for a longer drive when you visit.',
-    'A licensed bed is not the same as an open one, so ask each community about current openings.',
-    'Every community listed on this page comes with its address and phone number.']) });
+  // The count is of the whole directory, never of the rows the list shows; a
+  // page with no coordinates has no count to give, so it is not asked.
+  if (city.lat != null && city.lng != null) {
+    const place = city.city || city.hospital_name;
+    const within = (rows) => rows.filter((f) => f.miles != null && f.miles <= 10);
+    const near = within(directoryRows(city));
+    const listed = within(facilitiesForPage(city)).length;
+    const mcPage = isMemoryCarePage(city);
+    const noun = (n) => (mcPage ? 'licensed memory care ' : 'licensed ') + (n === 1 ? 'community' : 'communities');
+    const mc = near.filter((f) => f.memory_care);
+    items.push({ q: 'How many ' + (mcPage ? 'memory care' : 'licensed') + ' communities are within 10 miles of ' + place + '?', a: fill([
+      near.length
+        ? 'Our directory has ' + near.length + ' ' + noun(near.length) + ' within 10 miles of ' + place + ', with ' + sumBeds(near, 'total_beds') + ' licensed beds between them' + (mcPage ? ', all care levels counted.' : '; ' + mc.length + ' report secured memory care.')
+        : 'Our directory has no ' + noun(1) + ' within 10 miles of ' + place + ', so plan for a longer drive when you visit.',
+      listed < near.length
+        ? 'This page lists ' + listed + ' of those ' + near.length + ', with address and phone number.'
+        : (near.length ? 'This page lists every one of them, with address and phone number.' : 'This page lists the nearest ones, with address and phone number.'),
+      'A licensed bed is not the same as an open one, so ask each community about current openings.',
+      'Ask each one what is open now.']) });
+  }
   return items.filter((x) => count(x.a) >= 40);
 }
 

@@ -264,7 +264,9 @@ function uscisCityNextSteps(city) {
       'Designations change, so search by your own ' + place + ' ZIP code before you book.',
       'This is not a ranking.') : null,
     o ? item('Which USCIS field office covers ' + place + '?',
-      'USCIS assigns ' + place + ' ZIP codes to the ' + o.office_name + ' field office; our record counts ' + n(r.zip_codes_in_city) + ' ZIP ' + plural(r.zip_codes_in_city, 'code', 'codes') + ' for the city.',
+      r.field_offices.length > 1
+        ? 'USCIS splits ' + place + ': of its ' + n(r.zip_codes_in_city) + ' ZIP codes, ' + r.field_offices.map((x) => n(x.zip_codes_assigned) + ' go to the ' + x.office_name + ' field office').join(' and ') + '.'
+        : 'USCIS assigns ' + place + ' ZIP codes to the ' + o.office_name + ' field office; our record counts ' + n(r.zip_codes_in_city) + ' ZIP ' + plural(r.zip_codes_in_city, 'code', 'codes') + ' for the city.',
       'The field office holds interviews and does not perform the medical exam.',
       'Check your appointment notice, because it names the office for your case.') : null,
     item('Who can do my Form I-693 exam in ' + place + '?',
