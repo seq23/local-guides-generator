@@ -195,7 +195,11 @@ function piState(abbr, sname, builtSlugs) {
   // The state's own words carry the answer, so it needs only the shortest
   // shared tail (composeNextStepsAnswer picks the shortest that fits 40-60).
   const un = (t) => String(t).replace(/&amp;/g, '&');
-  const lead = roads ? 'the roads with the most fatal crashes in ' + y1 + ' were ' + un(roads) + (month ? ', and the worst month was ' + un(month) : '') + (roads0 ? '; in ' + y0 + ' they were ' + un(roads0) : '') : (month ? 'the worst month for fatal crashes in ' + y1 + ' was ' + un(month) : '');
+  // One road, never the ranking: the three roads and the year before are the
+  // lists below, and repeating them here as one sentence fails d2 (came back
+  // 27 Dec 2026). "No road recorded more" stays true when two roads tie.
+  const top = (s1.top_trafficways || []).find((x) => x && x[0] && x[1] > 1);
+  const lead = top ? 'no road recorded more fatal crashes in ' + y1 + ' than ' + String(top[0]).replace(/\s+/g, ' ') + ', with ' + n(top[1]) + (month ? ', and the worst month was ' + un(month) : '') : (month ? 'the worst month for fatal crashes in ' + y1 + ' was ' + un(month) : '');
   // Questions only this state's census answers: the /states/<ST>/ hub FAQ
   // (visible and FAQPage schema), in place of the fee and checklist questions
   // every state hub printed word for word (Search Readiness q1, 24 Nov 2026).

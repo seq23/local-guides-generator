@@ -50,6 +50,21 @@ test('USCIS: a state split between offices names each, and an office across the 
   assert.doesNotMatch(ct.html, /\bNone\b|0 counties/);
 });
 
+// Search Readiness d2 came back on /states/ms/next-steps/ (27 Dec 2026): the
+// answer paragraph ran two years of road rankings together as one sentence.
+test('PI state next-steps answer names one road; the ranking stays a list', () => {
+  const fars = require('../../data/research/pi/fars_city_fatal_crashes.json');
+  const [y1, y0] = fars.years.map(String);
+  for (const [name, years] of Object.entries(fars.states)) {
+    if (!years[y1]) continue;
+    const { lead, html } = piState('XX', name);
+    const roads = [y1, y0].flatMap((y) => ((years[y] && years[y].top_trafficways) || []).filter((r) => r[1] > 1).slice(0, 3))
+      .map(([road, k]) => `${road.replace(/\s+/g, ' ')} (${k})`);
+    assert.ok(roads.filter((r) => lead.includes(r)).length === 0 && !lead.includes(';'), `${name} lead lists roads: ${lead}`);
+    if (roads.length) assert.match(html, /<ul><li>/, `${name} roads are not a list`);
+  }
+});
+
 test('PI state hub FAQ is the state\'s own census, never the shared fee questions', () => {
   const a = piState('UT', 'Utah'); const b = piState('MT', 'Montana');
   assert.ok(a.faq.length >= 2 && b.faq.length >= 2);
