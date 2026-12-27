@@ -760,6 +760,40 @@ function cityFaqItem(city) {
   return { q: 'Which licensed community is closest to the centre of ' + city.city + '?', a: at(near) + '. ' + (own ? city.city + ' has ' + plural(own, 'licensed community', 'licensed communities') + ' of its own.' : 'No licensed assisted living community has ' + aAn(city.city) + ' address, so every one listed is in a nearby town.') + (mc && mc !== near ? ' The nearest with secured memory care is ' + at(mc) + '.' : '') };
 }
 
+// A town page asked one question (Search Readiness b5, 27 Dec 2026). The page's
+// own question plus two more from its own directory and hospital distances, each
+// 40-60 words; a question the data cannot answer at that length is left out.
+function cityFaqItems(city) {
+  const own = cityFaqItem(city);
+  if (!own) return [];
+  const count = (t) => (String(t).match(/[A-Za-z0-9][\w'’.,-]*/g) || []).length;
+  const fill = (sentences) => sentences.filter(Boolean).reduce((out, s) => {
+    const next = out ? out + ' ' + s : s;
+    return count(next) <= 60 ? next : out;
+  }, '');
+  const items = [{ q: own.q, a: count(own.a) >= 40 ? own.a : fill([own.a.trim(),
+    'Call to confirm openings and the monthly rate at your parent’s care level.',
+    'Ask when the state last inspected it.']) }];
+  if (city.kind !== 'hospital') {
+    const hospitals = nearestHospitals(city).slice(0, 2);
+    if (hospitals.length === 2) {
+      items.push({ q: 'Which hospital is closest to ' + city.city + '?', a: fill([
+        hospitals[0].hospital_name + ' is the closest general hospital we list, about ' + hospitals[0].miles.toFixed(1) + ' miles from the centre of ' + city.city + ' in a straight line.',
+        'The next is ' + hospitals[1].hospital_name + ', about ' + hospitals[1].miles.toFixed(1) + ' miles.',
+        'If your parent is being discharged, ask the case manager which communities can assess them before the discharge date.']) });
+    }
+  }
+  const near = facilitiesForPage(city).filter((f) => f.miles != null && f.miles <= 10);
+  const mc = near.filter((f) => f.memory_care);
+  items.push({ q: 'How many licensed communities are within 10 miles of ' + (city.city || city.hospital_name) + '?', a: fill([
+    near.length
+      ? 'Our directory has ' + plural(near.length, 'licensed community', 'licensed communities') + ' within 10 miles of ' + (city.city || city.hospital_name) + ', with ' + sumBeds(near, 'total_beds') + ' licensed beds between them; ' + mc.length + ' report secured memory care.'
+      : 'Our directory has no licensed community within 10 miles of ' + (city.city || city.hospital_name) + ', so plan for a longer drive when you visit.',
+    'A licensed bed is not the same as an open one, so ask each community about current openings.',
+    'Every community listed on this page comes with its address and phone number.']) });
+  return items.filter((x) => count(x.a) >= 40);
+}
+
 // The longest title Google shows in full is about 65 characters (Search
 // Readiness item b1). `%%PAGE_TOPIC%% %%PLACE_PHRASE%%` is the title, so the
 // topic gets whatever the place phrase leaves. Both labels are true of these
@@ -970,6 +1004,7 @@ module.exports.areaGridHtml = areaGridHtml;
 module.exports.areaLinksHtml = areaLinksHtml;
 module.exports.hospitalListHtml = hospitalListHtml;
 module.exports.cityFaqItem = cityFaqItem;
+module.exports.cityFaqItems = cityFaqItems;
 module.exports.pageTopicTokens = pageTopicTokens;
 module.exports.topicFor = topicFor;
 module.exports.stateLocalFacts = stateLocalFacts;
