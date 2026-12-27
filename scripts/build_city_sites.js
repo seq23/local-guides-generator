@@ -24,6 +24,8 @@ const { renderNextStepsAnswerHtml } = require('./lib/next_steps_answer.js');
 const { faqAnswerHtml } = require("./lib/faq_answer");
 const { addSpeakable } = require('./lib/page_speakable');
 const { addVisibleFaq } = require('./lib/page_faq_schema');
+const dataFaq = require('./lib/data_faq');
+const { answerFirst } = require('./lib/answer_first');
 const { stateRoute, stateAbbrFromRoute, normalizeStateRoute } = require('./lib/state_routes');
 const fs = require("fs");
 const path = require("path");
@@ -777,7 +779,7 @@ function moveInternalQueryToData(html) {
 }
 
 function writeFileEnsured(p, content) {
-  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(addVisibleFaq(moveInternalQueryToData(fenceMailtoAnchors(content)))) : content;
+  const out = String(p).toLowerCase().endsWith('.html') ? addSpeakable(addVisibleFaq(moveInternalQueryToData(fenceMailtoAnchors(answerFirst(content))))) : content;
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, out, "utf8");
 }
@@ -2979,8 +2981,7 @@ function getCityFaqItems(pageSet, city) {
   // senior-living: the page's own fact-bearing question leads (nearest community,
   // secured beds, licensed capacity), so no two pages share an FAQ set.
   if (senior.isSeniorLiving(pageSet && pageSet.vertical)) {
-    const own = senior.cityFaqItem(city);
-    if (own) clean.unshift(own);
+    clean.unshift(...senior.cityFaqItems(city));
   }
   // HARD LAW: 10–12 only
   return ensureMinFaqItems(clean, 10, { kind: "city", city }).slice(0, 12);
@@ -5252,7 +5253,8 @@ function stripForbiddenInlineBlocks(html) {
       compareHref: buildTrackedHref('/guides/', { intent: 'decision_hub', button: 'next_steps_page_compare', vertical: verticalKey, page_kind: 'next_steps', page_slug: city.slug + '-next-steps', market: city.slug }),
       toolsHref: buildTrackedHref('/faq/', { intent: 'self_serve', button: 'next_steps_page_tools', vertical: verticalKey, page_kind: 'next_steps', page_slug: city.slug + '-next-steps', market: city.slug }),
       requestAssistanceHtml: extractRequestAssistanceHtml(pageSet, verticalKey),
-      localHtml: renderNextStepsLocalHtml(verticalKey, city),
+      localHtml: renderNextStepsLocalHtml(verticalKey, city) +
+        dataFaq.renderDataFaqHtml(dataFaq.cityNextSteps(verticalKey, city), city.marketLabel || city.slug, 'div'),
       localLead: nextStepsLocalLead(verticalKey, city),
       localNames: firstListedNames(verticalKey, city),
       localDefinition: cityLocalAnswer(verticalKey, city),
@@ -6974,7 +6976,8 @@ function loadNextStepsSponsor(citySlug) {
       const description = 'Use this state hub to narrow into covered cities, provider examples, official verification resources, and next steps in ' + stateName + '.';
       const cityLinks = stateInfo.cities.slice().sort((a,b)=>String(a.marketLabel||a.slug).localeCompare(String(b.marketLabel||b.slug))).map((c) => ({ href: '/' + c.slug + '/', label: c.linkLabel || c.marketLabel || c.slug }));
       const stateFacts = cityLocalFacts.forState(verticalKey, ab, stateName, stateInfo.cities);
-      const stateLead = renderCitationSummaryZoneHtml({ kind: 'state-home', title, description, stateName, verticalLabel: verticalLabelFor(verticalKey), localAnswer: stateFacts ? stateFacts.answer : '', hrefs: { guides: '/guides/', faq: '/faq/', methodology: '/methodology/' } }) + (stateFacts ? stateFacts.html : '');
+      const stateLead = renderCitationSummaryZoneHtml({ kind: 'state-home', title, description, stateName, verticalLabel: verticalLabelFor(verticalKey), localAnswer: stateFacts ? stateFacts.answer : '', hrefs: { guides: '/guides/', faq: '/faq/', methodology: '/methodology/' } }) + (stateFacts ? stateFacts.html : '') +
+        dataFaq.renderDataFaqHtml(dataFaq.stateHub(verticalKey, ab, stateName), stateName, 'section');
       // A state hub carries what is true of that state and nothing every hub
       // prints: the four national guide titles, the "lighter support path" links
       // and the hero's routing sentence were the same on all 50 and are in the
@@ -7107,7 +7110,8 @@ function loadNextStepsSponsor(citySlug) {
         // 10 Nov 2026): without them the 50 pages were one page with 50 names.
         localDefinition: stateFacts ? stateFacts.answer : '',
         localLead: stateFacts ? stateFacts.lead : '',
-        localHtml: stateFacts ? stateFacts.html : ''
+        localHtml: (stateFacts ? stateFacts.html : '') +
+          dataFaq.renderDataFaqHtml(dataFaq.stateNextSteps(verticalKey, stateName), stateName, 'div')
       });
 
       const mapped = replaceAll(baseTemplate, {
@@ -7206,7 +7210,8 @@ function loadNextStepsSponsor(citySlug) {
       // checklist answers all 50 hubs printed, which the national guides own.
       const stateFacts = cityLocalFacts.piState(ab, stateName, new Set(cities.map((c) => String(c.slug || '')).filter((slug) => slug && !isFoldedRoute(slug))));
       const disciplineUrl = disciplineLinks[ab] ? String(disciplineLinks[ab]) : '';
-      const stateFaqItems = [
+      const hubFaq = dataFaq.stateHub(verticalKey, ab, stateName);
+      const stateFaqItems = hubFaq.length ? hubFaq : [
         ...((stateFacts && stateFacts.faq) || []),
         {
           q: `How do I check a lawyer's licence and discipline in ${String(stateName)}?`,
