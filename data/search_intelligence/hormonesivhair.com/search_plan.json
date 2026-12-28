@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "hormonesivhair.com",
-  "gsc_window": "2026-11-27..2026-12-24",
+  "gsc_window": "2026-11-28..2026-12-25",
   "totals": {
     "clicks": 0,
-    "impressions": 739,
+    "impressions": 771,
     "ctr": 0,
-    "position": 58.5
+    "position": 57.1
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -17,11 +17,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 60,
+      "impressions": 74,
       "clicks": 0,
-      "position": 74.8,
+      "position": 75.4,
       "strengthened": false
     },
     {
@@ -31,11 +31,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 24,
+      "impressions": 28,
       "clicks": 0,
-      "position": 77.8,
+      "position": 77.6,
       "strengthened": false
     },
     {
@@ -45,25 +45,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 33,
+      "impressions": 34,
       "clicks": 0,
-      "position": 78.2,
-      "strengthened": false
-    },
-    {
-      "route": "/states/va/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 389,
-      "source": "data/page_sets/examples/trt_v1.json",
-      "impressions": 25,
-      "clicks": 0,
-      "position": 71.1,
+      "position": 78.4,
       "strengthened": false
     },
     {
@@ -73,11 +59,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 5,
       "clicks": 0,
       "position": 4.6,
+      "strengthened": false
+    },
+    {
+      "route": "/states/va/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 391,
+      "source": "data/page_sets/examples/trt_v1.json",
+      "impressions": 18,
+      "clicks": 0,
+      "position": 74.2,
       "strengthened": false
     },
     {
@@ -87,7 +87,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 1,
       "clicks": 0,
@@ -101,7 +101,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 3,
       "clicks": 0,
@@ -115,7 +115,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 389,
+      "family_impressions": 391,
       "source": "data/page_sets/examples/trt_v1.json",
       "impressions": 2,
       "clicks": 0,
@@ -128,11 +128,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 145,
+      "family_impressions": 148,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_does-insurance-cover-testosterone-therapy.json",
-      "impressions": 162,
+      "impressions": 165,
       "clicks": 0,
-      "position": 81.6,
+      "position": 81.7,
       "strengthened": false
     },
     {
@@ -143,9 +143,9 @@
       ],
       "family_impressions": 5,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_hormone-therapy-cost-what-is-published.json",
-      "impressions": 14,
+      "impressions": 13,
       "clicks": 0,
-      "position": 16.1,
+      "position": 16.5,
       "strengthened": false
     },
     {
@@ -169,9 +169,9 @@
       ],
       "family_impressions": 1,
       "source": "data/page_sets/examples/trt_global_pages/guides_trt_who-is-a-good-candidate-for-trt.json",
-      "impressions": 10,
+      "impressions": 11,
       "clicks": 0,
-      "position": 9.7,
+      "position": 9.6,
       "strengthened": true
     }
   ],
@@ -179,8 +179,8 @@
     "/states/wy/",
     "/states/sd/",
     "/states/il/",
-    "/states/va/",
     "/states/wa/",
+    "/states/va/",
     "/states/ct/",
     "/states/nm/",
     "/states/id/",
@@ -190,16 +190,16 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 64,
+      "Crawled - currently not indexed": 65,
       "Discovered - currently not indexed": 17,
-      "Submitted and indexed": 81,
-      "URL is unknown to Google": 43
+      "Submitted and indexed": 82,
+      "URL is unknown to Google": 41
     },
     "buckets": {
-      "crawled_not_indexed": 64,
+      "crawled_not_indexed": 65,
       "discovered_not_indexed": 17,
-      "indexed": 81,
-      "unknown": 43
+      "indexed": 82,
+      "unknown": 41
     }
   }
 }
