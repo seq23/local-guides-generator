@@ -2930,8 +2930,8 @@ function cityLocalAnswer(verticalKey, city) {
     const lead = nextStepsLocalLead(verticalKey, city);
     if (lead) {
       const a = cityLocalFacts.fit([
-        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Any civil surgeon is a USCIS-designated doctor; confirm the designation in the USCIS locator before you book, and ask what the quoted fee covers.',
-        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Confirm any civil surgeon in the USCIS locator before you book, and ask what the quoted fee covers.',
+        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. The medical exam is handled by a USCIS-designated civil surgeon. Before booking your appointment, use the USCIS locator to verify the doctor’s current designation.',
+        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Before you book your medical exam, use the USCIS locator to verify the doctor’s civil surgeon designation.',
       ]);
       if (a) return a;
     }
@@ -3653,10 +3653,8 @@ function renderNextStepsDefinitionHtml(marketScoped, marketLabel, seniorLiving, 
       (marketScoped ? escapeHtml(marketLabel) : 'the Memphis area') + '.</p>';
   }
   return '<p class="muted" data-next-steps-definition="true">' + subject +
-    ' is where you take the next step after reading:' +
-    ' the request form, the guides on cost and timing, and the self-serve' +
-    ' lookup tools, so you can send us a request, keep comparing, or check' +
-    ' the details yourself.</p>';
+    ' is a starting point for deciding whether you are ready to contact a provider.' +
+    ' If you still have a question about your situation, the local information on this page can help you identify what to verify before making that decision.</p>';
 }
 
 function renderGlobalNextStepsProcessHtml(verticalKey, compareHref, toolsHref) {
@@ -4023,8 +4021,8 @@ function composeNextStepsAnswer(marketScoped, marketLabel, lead) {
   // gets only the words the 40-word floor needs (Search Readiness q1, 7 Nov 2026).
   const tails = [
     ' Send the form below and we will read your request.',
-    ' Send the form below if you want help reaching a provider, or open the guides first.',
-    ' Send the form below if you want help reaching a provider, or open the guides if cost, timing, or questions to ask are still unsettled.',
+    ' Send the form below if you want help reaching a provider. We will read your request.',
+    ' Send the form below if you want help reaching a provider. We will read your request and ask before sharing your details.',
   ];
   for (const t of tails) { const n = count(head + t); if (n >= 40 && n <= 60) return head + t; }
   return '';
