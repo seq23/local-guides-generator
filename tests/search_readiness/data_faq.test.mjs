@@ -65,6 +65,17 @@ test('Memphis town pages ask three questions of 40-60 words', () => {
   }
 });
 
+test('Lakeland and Cordova memory-care next-steps pages can render local FAQs', () => {
+  for (const slug of ['memory-care-lakeland-tn', 'memory-care-cordova-tn']) {
+    const city = senior.loadPages().find((page) => page.slug === slug);
+    const items = faq.cityNextSteps('senior_living', city);
+    assert.equal(items.length, 3, slug);
+    wellShaped(items, slug);
+    assert.match(faq.renderDataFaqHtml(items, city.city, 'div'), /class="faq-accordion"/);
+    assert.doesNotMatch(items.find((item) => item.q.includes('10 miles')).a, /This page lists .*with address/);
+  }
+});
+
 test('the disclaimer follows the answer and keeps its words', () => {
   const answer = '<section class="section" data-citation-summary="true"><p>The answer.</p></section>';
   for (const line of ['Published by The Accident Guides. Educational only. No rankings or endorsements.', 'Educational framework only. Not medical or legal advice.']) {
