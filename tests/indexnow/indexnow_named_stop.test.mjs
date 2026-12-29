@@ -17,16 +17,20 @@ const SCRIPT = path.join(ROOT, 'distribution_scripts', 'indexnow_submit.sh');
 const KEY = 'a'.repeat(64);
 const HOST = 'new-site.example';
 
-function serve({ submitStatus, submitBody = '', keyStatus = 200, keyBody = KEY + '\n', keyType = 'text/plain; charset=utf-8' }) {
+function serve({ submitStatus, submitBody = '', keyStatus = 200, keyBody = KEY + '\n', keyType = 'text/plain; charset=utf-8', keyMissesFirst = 0 }) {
+  const seen = [];
   const server = http.createServer((req, res) => {
     if (req.method === 'POST' && req.url === '/indexnow') {
+      seen.push('post');
       req.resume();
       req.on('end', () => { res.writeHead(submitStatus, { 'Content-Type': 'application/json' }); res.end(submitBody); });
       return;
     }
-    if (req.url === `/${KEY}.txt`) { res.writeHead(keyStatus, { 'Content-Type': keyType }); res.end(keyBody); return; }
+    if (req.url === `/${KEY}.txt` && seen.filter((s) => s === 'key-miss').length < keyMissesFirst) { seen.push('key-miss'); res.writeHead(404); res.end(); return; }
+    if (req.url === `/${KEY}.txt`) { seen.push('key'); res.writeHead(keyStatus, { 'Content-Type': keyType }); res.end(keyBody); return; }
     res.writeHead(404); res.end();
   });
+  server.seen = seen;
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
@@ -41,7 +45,8 @@ async function run(opts) {
     // spawnSync would block the event loop the fixture server runs on.
     import('node:child_process').then(({ spawn }) => {
       const child = spawn('bash', [SCRIPT, '--host', HOST, '--key', KEY, '--file', 'urls.txt', '--report', 'reports/r.json'], {
-        cwd, env: { ...process.env, INDEXNOW_ENDPOINT: `${base}/indexnow`, INDEXNOW_KEY_BASE_URL: base, GITHUB_STEP_SUMMARY: summary },
+        cwd, env: { ...process.env, INDEXNOW_ENDPOINT: `${base}/indexnow`, INDEXNOW_KEY_BASE_URL: base, GITHUB_STEP_SUMMARY: summary,
+          INDEXNOW_KEY_WAIT_SECONDS: opts.wait ?? '0', INDEXNOW_KEY_POLL_SECONDS: '0.05' },
       });
       let out = ''; child.stdout.on('data', (d) => { out += d; }); child.stderr.on('data', (d) => { out += d; });
       child.on('close', (status) => resolve({ status, out }));
@@ -50,7 +55,7 @@ async function run(opts) {
   server.close();
   const report = JSON.parse(fs.readFileSync(path.join(cwd, 'reports', 'r.json'), 'utf8'));
   const sum = fs.existsSync(summary) ? fs.readFileSync(summary, 'utf8') : '';
-  return { ...r, report, sum };
+  return { ...r, report, sum, seen: server.seen };
 }
 
 const FORBIDDEN = '{"errorCode":"UserForbiddedToAccessSite","message":"User is unauthorized to access the site."}';
@@ -101,4 +106,19 @@ test('200 is a plain success with no named stop', async () => {
   assert.equal(r.status, 0, r.out);
   assert.equal(r.report.status, 'success');
   assert.equal(r.report.namedStops.length, 0);
+});
+
+// 13 Oct 2026: the new host was submitted before its first deploy finished.
+test('key file not live yet: nothing is posted, and the job fails', async () => {
+  const r = await run({ submitStatus: 202, keyStatus: 404, keyBody: 'not found' });
+  assert.equal(r.status, 1, r.out);
+  assert.ok(!r.seen.includes('post'), `posted anyway: ${r.seen}`);
+  assert.match(r.out, /INDEXNOW_KEY_NOT_LIVE new-site\.example/);
+  assert.equal(r.report.status, 'failed');
+});
+
+test('key file goes live during the wait: the submit happens only after it', async () => {
+  const r = await run({ submitStatus: 200, keyMissesFirst: 3, wait: '10' });
+  assert.equal(r.status, 0, r.out);
+  assert.deepEqual(r.seen, ['key-miss', 'key-miss', 'key-miss', 'key', 'post']);
 });
