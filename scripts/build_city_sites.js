@@ -2930,8 +2930,8 @@ function cityLocalAnswer(verticalKey, city) {
     const lead = nextStepsLocalLead(verticalKey, city);
     if (lead) {
       const a = cityLocalFacts.fit([
-        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Use the USCIS locator to confirm that the doctor is designated as a civil surgeon.',
-        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Use the USCIS locator to confirm the doctor’s designation.',
+        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. The medical exam is handled by a USCIS-designated civil surgeon. Before booking your appointment, use the USCIS locator to verify the doctor’s current designation.',
+        'In ' + escapeHtml(city.marketLabel) + ', ' + escapeHtml(lead) + '. Before you book your medical exam, use the USCIS locator to verify the doctor’s civil surgeon designation.',
       ]);
       if (a) return a;
     }
