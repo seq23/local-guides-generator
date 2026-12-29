@@ -72,55 +72,31 @@ npm run retrofit:recommendation-summary   # dry run, reports coverage and skips
 ## The citation probe
 
 ```bash
-npm run probe:queries      # recompile the query set from data/community/query_compiler/
-npm run probe:citations    # grounded run; needs OPENROUTER_API_KEY
+npm run probe:queries      # recompile the existing target queries
+node scripts/citation_probe_queries_emit.js --check   # verify the committed fixture
 ```
 
-- `data/signals/citation_probe_config.json` lists the five production hosts this
-  generator publishes to. `local-guides-generator.pages.dev` is deliberately
-  absent: it is the starter pack's training sandbox, and counting a citation of
-  it would inflate the number.
-- `data/signals/citation_probe_queries.json` is compiled from
-  `data/community/query_compiler/`, so the probe measures the same queries the
-  pages were written against rather than a list invented for the probe.
-- Results accumulate in `data/signals/llm_citation_observations.json`, one run
-  per entry with a timestamp, so a trend can be read rather than a single run
-  being treated as a verdict.
-- Without a key the probe exits 0 and records that it was skipped. A measurement
-  tool that fails the build when it cannot measure gets removed.
+- `data/signals/citation_probe_config.json` lists all six canonical production
+  hosts. `local-guides-generator.pages.dev` is the starter pack training sandbox,
+  not a production site.
+- The fixture is compiled from `data/community/query_compiler/` and the
+  source-backed `data/fanout/senior_living_query_universe.json`. It interleaves
+  the six packs so the existing 25-query sample includes Memphis. The
+  fixture and sample composition changed; compare historic results with
+  that difference in mind.
+- `data/signals/llm_citation_observations.json` and the status receipt record
+  observations or named stops. The free knowledge-mode signal is an unprompted
+  brand/domain mention only, not evidence of a live web citation.
 
-### Not yet wired into CI, and why
+### Zero-spend and retrieval boundary (owner policy, 11 Oct 2026)
 
-`OPENROUTER_API_KEY` **does not exist on this repository**. `gh secret list`
-returns only `GSC_SERVICE_ACCOUNT_JSON`, `GSC_SITE_URL`, `INDEXNOW_HOSTS` and
-`INDEXNOW_KEY`. The secret was set on 2026-08-26 across six sibling repos —
-`sprylabs-hpc-site`, `approvalprep`, `p-n-p`, `WPP-llm`,
-`authority-backlink-network`, `local-guides-citation-velocity` and
-`horse-legal-guide-velocity` — and this repo was missed.
-
-A scheduled step added now would run every day and record `skipped (no_api_key)`
-every day, which is worse than no step: it looks like a measurement and is not
-one. So the probe is committed and runnable, and the workflow step is not.
-
-To enable it:
-
-```bash
-gh secret set OPENROUTER_API_KEY -R seq23/local-guides-generator
-```
-
-Then add to `.github/workflows/rotating_refresh.yml`, after the existing step:
-
-```yaml
-      - name: LLM citation probe
-        continue-on-error: true
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          CITATION_PROBE_MODE: grounded
-        run: node scripts/llm_citation_probe.mjs --limit 30
-```
-
-`continue-on-error: true` is required: an upstream provider outage must not turn
-the daily refresh red.
+The probe is **dispatch-only**: `.github/workflows/citation_probe.yml` has a
+`confirm_paid` input which defaults to false and is required even for the
+allowed $0 knowledge-mode model panel. Grounded web requests, paid fallback
+and scheduled probes are refused by the zero-paid router and validation.
+Do not add a probe step to Rotating Refresh; no paid or grounded run is
+authorized. A human can separately check fresh ChatGPT Search responses for
+verifiable citations without invoking the probe workflow.
 
 ## Freshness dates
 
