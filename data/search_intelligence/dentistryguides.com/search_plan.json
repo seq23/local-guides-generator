@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-11-28..2026-12-25",
+  "gsc_window": "2026-11-29..2026-12-26",
   "totals": {
-    "clicks": 4,
-    "impressions": 1361,
-    "ctr": 0.0029,
-    "position": 53.9
+    "clicks": 3,
+    "impressions": 1362,
+    "ctr": 0.0022,
+    "position": 54
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 315,
+      "family_impressions": 314,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
       "impressions": 348,
       "clicks": 0,
-      "position": 73,
+      "position": 73.8,
       "strengthened": true
     },
     {
@@ -29,11 +29,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 171,
+      "family_impressions": 169,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 22,
+      "impressions": 24,
       "clicks": 0,
-      "position": 63.6,
+      "position": 64.6,
       "strengthened": true
     },
     {
@@ -42,24 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 171,
+      "family_impressions": 169,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 12,
+      "impressions": 13,
       "clicks": 0,
-      "position": 56.8,
-      "strengthened": true
-    },
-    {
-      "route": "/states/tx/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "top_demand"
-      ],
-      "family_impressions": 171,
-      "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 3,
-      "clicks": 0,
-      "position": 96.7,
+      "position": 57.5,
       "strengthened": true
     },
     {
@@ -68,11 +55,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 171,
+      "family_impressions": 169,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 4,
+      "impressions": 6,
       "clicks": 0,
-      "position": 85.2,
+      "position": 85.7,
+      "strengthened": true
+    },
+    {
+      "route": "/states/tx/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 169,
+      "source": "data/page_sets/examples/dentistry_v1.json",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 96.7,
       "strengthened": true
     },
     {
@@ -81,11 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 171,
+      "family_impressions": 169,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 11,
+      "impressions": 12,
       "clicks": 0,
-      "position": 52.1,
+      "position": 55.8,
       "strengthened": true
     },
     {
@@ -94,11 +94,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 171,
+      "family_impressions": 169,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 4,
+      "impressions": 5,
       "clicks": 0,
-      "position": 68.5,
+      "position": 74.8,
       "strengthened": true
     },
     {
@@ -107,11 +107,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 84,
+      "family_impressions": 78,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-procedure-cost-comparison.json",
-      "impressions": 90,
+      "impressions": 83,
       "clicks": 0,
-      "position": 41.6,
+      "position": 43.2,
       "strengthened": false
     },
     {
@@ -135,15 +135,13 @@
   "coverage": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 16,
-      "Discovered - currently not indexed": 1,
-      "Submitted and indexed": 48,
-      "URL is unknown to Google": 2
+      "Discovered - currently not indexed": 3,
+      "Submitted and indexed": 48
     },
     "buckets": {
       "crawled_not_indexed": 16,
-      "discovered_not_indexed": 1,
-      "indexed": 48,
-      "unknown": 2
+      "discovered_not_indexed": 3,
+      "indexed": 48
     }
   }
 }
