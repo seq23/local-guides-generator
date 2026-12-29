@@ -775,7 +775,7 @@ function cityFaqItem(city) {
 // A town page asked one question (Search Readiness b5, 27 Dec 2026). The page's
 // own question plus two more from its own directory and hospital distances, each
 // 40-60 words; a question the data cannot answer at that length is left out.
-function cityFaqItems(city) {
+function cityFaqItems(city, { nextSteps = false } = {}) {
   const own = cityFaqItem(city);
   if (!own) return [];
   const count = (t) => (String(t).match(/[A-Za-z0-9][\w'’.,-]*/g) || []).length;
@@ -809,11 +809,12 @@ function cityFaqItems(city) {
       near.length
         ? 'Our directory has ' + near.length + ' ' + noun(near.length) + ' within 10 miles of ' + place + ', with ' + sumBeds(near, 'total_beds') + ' licensed beds between them' + (mcPage ? ', all care levels counted.' : '; ' + mc.length + ' report secured memory care.')
         : 'Our directory has no ' + noun(1) + ' within 10 miles of ' + place + ', so plan for a longer drive when you visit.',
-      listed < near.length
+      nextSteps
+        ? 'The comparison table shows a shortlist. Use the directory to see the wider area.'
+        : listed < near.length
         ? 'This page lists ' + listed + ' of those ' + near.length + ', with address and phone number.'
         : (near.length ? 'This page lists every one of them, with address and phone number.' : 'This page lists the nearest ones, with address and phone number.'),
-      'A licensed bed is not the same as an open one, so ask each community about current openings.',
-      'Ask each one what is open now.']) });
+      'A licensed bed is not the same as an open one, so ask each community about current openings.']) });
   }
   return items.filter((x) => count(x.a) >= 40);
 }

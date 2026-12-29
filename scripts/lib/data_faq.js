@@ -12,6 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const senior = require('./senior_living');
 
 const DATA = path.join(__dirname, '..', '..', 'data');
 const MIN_ITEMS = 3;
@@ -304,6 +305,7 @@ function stateNextSteps(verticalKey, sname) {
 function cityNextSteps(verticalKey, city) {
   const vk = vkey(verticalKey);
   if (!city || !city.slug) return [];
+  if (senior.isSeniorLiving(verticalKey)) return senior.cityFaqItems(city, { nextSteps: true });
   if (vk === 'pi') return piCityNextSteps(city);
   if (vk === 'dentistry') return dentistryCityNextSteps(city);
   if (vk === 'uscis') return uscisCityNextSteps(city);
