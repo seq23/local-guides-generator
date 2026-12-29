@@ -814,8 +814,7 @@ function cityFaqItems(city, { nextSteps = false } = {}) {
         : listed < near.length
         ? 'This page lists ' + listed + ' of those ' + near.length + ', with address and phone number.'
         : (near.length ? 'This page lists every one of them, with address and phone number.' : 'This page lists the nearest ones, with address and phone number.'),
-      'A licensed bed is not the same as an open one, so ask each community about current openings.',
-      'Ask each one what is open now.']) });
+      'A licensed bed is not the same as an open one, so ask each community about current openings.']) });
   }
   return items.filter((x) => count(x.a) >= 40);
 }
