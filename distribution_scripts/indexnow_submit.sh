@@ -34,7 +34,7 @@ if [[ -z "$KEY" ]]; then
 fi
 
 python3 - <<'PY' "$URL_FILE" "$HOST" "$KEY" "$ALLOW_MIXED" "$DRY_RUN" "$REPORT_FILE"
-import json, pathlib, sys, urllib.parse, urllib.request, urllib.error, datetime, os
+import json, pathlib, sys, urllib.parse, urllib.request, urllib.error, datetime, os, time
 url_file = pathlib.Path(sys.argv[1])
 forced_host = sys.argv[2].strip()
 key = sys.argv[3].strip()
@@ -99,12 +99,32 @@ def live_key_verifies(host):
     if raw not in (key.encode(), key.encode()+b'\n'): return False, f'{url} body is not exactly the key'
     return True, f'{url} -> 200 exact key'
 
+def wait_for_live_key(host):
+    """Nothing is posted until the engine can read the key. Cloudflare Pages
+    deploys the same push this job runs on, so a new host can be minutes behind
+    it: on 13 Oct 2026 memphisseniorcarehomes.com was submitted before its first
+    deploy had finished, got 202 (key validation pending) and 403 ever since."""
+    deadline=time.monotonic()+float(os.environ.get('INDEXNOW_KEY_WAIT_SECONDS') or 240)
+    interval=float(os.environ.get('INDEXNOW_KEY_POLL_SECONDS') or 15)
+    while True:
+        ok, why = live_key_verifies(host)
+        if ok or time.monotonic() >= deadline: return ok, why
+        print(f'IndexNow waiting for the live key file: host={host}', flush=True)
+        time.sleep(interval)
+
 def submit(host, host_urls):
     report['hosts'][host]={'urlCount':len(host_urls),'status':'dry-run' if dry_run else 'pending','keyLocation':f'https://{host}/{key}.txt' if key else ''}
     if dry_run:
         return
     if not verify_key(host):
         report['hosts'][host]['status']='failed'
+        return
+    ready, why = wait_for_live_key(host)
+    if not ready:
+        why=why.replace(key,'<key>')
+        report['hosts'][host]['status']='failed'
+        report['failures'].append({'host':host,'error':'live key file not ready; nothing was submitted','liveKeyCheck':why})
+        print(f'INDEXNOW_KEY_NOT_LIVE {host} -- nothing was submitted: {why}')
         return
     payload={'host':host,'key':key,'keyLocation':f'https://{host}/{key}.txt','urlList':host_urls}
     body=json.dumps(payload).encode('utf-8')
