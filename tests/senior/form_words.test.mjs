@@ -101,8 +101,11 @@ async function send(f) {
 const UNTRUE = /communit(y|ies) (that may fit )?(can|may|will) (now )?(receive|contact|reply|call|reach)|have them contact|pay us a|introduc|after you confirm|sent you an email|check your email|(reply|write|call|answer|get back)[^.]{0,30}within|business day|same day/i;
 
 test('a family asks for the ones that fit: one box, a move date, saved as received', async () => {
+  const tomorrow = new Date();
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const move = tomorrow.toISOString().slice(0, 10);
   const f = await openForm();
-  await toResults(f, { move: '2026-10-16' });
+  await toResults(f, { move });
   assert.match(f.text(), /Send me the ones that fit/);
   await f.press('Send me the ones that fit');
   assert.equal(f.boxes().length, 1, 'only the consent to be read and contacted is asked for');
@@ -115,7 +118,7 @@ test('a family asks for the ones that fit: one box, a move date, saved as receiv
   assert.match(f.text(), /Nothing you told us is shared with any community/);
   assert.equal(f.posted[0].consent_health, undefined);
   const lead = f.world.db.q('SELECT * FROM leads')[0];
-  assert.deepEqual([lead.status, lead.discharge_date, lead.budget_band, lead.consent_contact, lead.consent_health], ['received', '2026-10-16', '3000_4500', 1, 0]);
+  assert.deepEqual([lead.status, lead.discharge_date, lead.budget_band, lead.consent_contact, lead.consent_health], ['received', move, '3000_4500', 1, 0]);
   for (const screen of f.screens) assert.doesNotMatch(screen, UNTRUE);
 });
 
