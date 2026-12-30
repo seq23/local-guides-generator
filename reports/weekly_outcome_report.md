@@ -1,17 +1,18 @@
-# Weekly outcome report — 2026-12-23
+# Weekly outcome report — 2026-12-30
 
-Week over week against 2026-12-16.
+Week over week against 2026-12-23.
 
 | Site | Clicks | Δ | Impressions | Δ | Avg position | Coverage |
 |---|---:|---:|---:|---:|---:|---|
-| uscisexam.com | 0 | — | 153 | -12% | 76.0 | OK |
-| theaccidentguides.com | 0 | — | 5259 | -5% | 60.3 | OK |
-| dentistryguides.com | 5 | -17% | 1348 | +3% | 53.4 | OK |
-| hormonesivhair.com | 0 | — | 632 | +1% | 65.5 | OK |
-| neuroevalguides.com | 14 | +0% | 1048 | +11% | 25.5 | OK |
-| memphisseniorcarehomes.com | 17 | -6% | 27790 | +50% | 59.0 | OK |
+| uscisexam.com | 0 | — | 118 | -23% | 74.4 | OK |
+| theaccidentguides.com | 1 | — | 4497 | -14% | 62.3 | OK |
+| dentistryguides.com | 3 | -40% | 1408 | +4% | 52.5 | OK |
+| hormonesivhair.com | 0 | — | 846 | +34% | 55.1 | OK |
+| neuroevalguides.com | 11 | -21% | 1054 | +1% | 29.4 | OK |
+| memphisseniorcarehomes.com | 20 | +18% | 40304 | +45% | 59.9 | OK |
 
-## No site is red this week
+## 1 site(s) need attention
 
-Every site has a fresh measurement, index coverage is OK, and no site lost clicks or impressions beyond the thresholds.
+### dentistryguides.com
+- clicks 5 -> 3 (-40%)
 

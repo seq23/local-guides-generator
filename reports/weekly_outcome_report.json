@@ -1,6 +1,6 @@
 {
   "schema": "weekly-outcome-report-v1",
-  "run_at": "2026-12-23T20:08:10.152Z",
+  "run_at": "2026-12-30T20:26:33.575Z",
   "thresholds": {
     "clicks_drop_pct": 30,
     "impressions_drop_pct": 40,
@@ -10,93 +10,97 @@
     {
       "host": "uscisexam.com",
       "clicks": 0,
-      "impressions": 153,
-      "position": 76,
+      "impressions": 118,
+      "position": 74.4,
       "coverage": "OK",
-      "collected_at": "2026-12-23T16:48:04+00:00",
+      "collected_at": "2026-12-30T14:09:17+00:00",
       "red": false,
       "why": [],
-      "window": "2026-11-23..2026-12-20",
+      "window": "2026-11-30..2026-12-27",
       "prev_clicks": 0,
-      "prev_impressions": 174,
+      "prev_impressions": 153,
       "d_clicks": null,
-      "d_impressions": -12.068965517241379
+      "d_impressions": -22.875816993464053
     },
     {
       "host": "theaccidentguides.com",
-      "clicks": 0,
-      "impressions": 5259,
-      "position": 60.3,
+      "clicks": 1,
+      "impressions": 4497,
+      "position": 62.3,
       "coverage": "OK",
-      "collected_at": "2026-12-23T15:15:01+00:00",
+      "collected_at": "2026-12-30T13:35:43+00:00",
       "red": false,
       "why": [],
-      "window": "2026-11-23..2026-12-20",
+      "window": "2026-11-30..2026-12-27",
       "prev_clicks": 0,
-      "prev_impressions": 5534,
+      "prev_impressions": 5259,
       "d_clicks": null,
-      "d_impressions": -4.9692808095410195
+      "d_impressions": -14.489446662863662
     },
     {
       "host": "dentistryguides.com",
-      "clicks": 5,
-      "impressions": 1348,
-      "position": 53.4,
+      "clicks": 3,
+      "impressions": 1408,
+      "position": 52.5,
       "coverage": "OK",
-      "collected_at": "2026-12-23T15:28:19+00:00",
-      "red": false,
-      "why": [],
-      "window": "2026-11-23..2026-12-20",
-      "prev_clicks": 6,
-      "prev_impressions": 1311,
-      "d_clicks": -16.666666666666664,
-      "d_impressions": 2.822273073989321
+      "collected_at": "2026-12-30T13:44:05+00:00",
+      "red": true,
+      "why": [
+        "clicks 5 -> 3 (-40%)"
+      ],
+      "window": "2026-11-30..2026-12-27",
+      "prev_clicks": 5,
+      "prev_impressions": 1348,
+      "d_clicks": -40,
+      "d_impressions": 4.451038575667656
     },
     {
       "host": "hormonesivhair.com",
       "clicks": 0,
-      "impressions": 632,
-      "position": 65.5,
+      "impressions": 846,
+      "position": 55.1,
       "coverage": "OK",
-      "collected_at": "2026-12-23T16:03:48+00:00",
+      "collected_at": "2026-12-30T13:59:51+00:00",
       "red": false,
       "why": [],
-      "window": "2026-11-23..2026-12-20",
+      "window": "2026-11-30..2026-12-27",
       "prev_clicks": 0,
-      "prev_impressions": 623,
+      "prev_impressions": 632,
       "d_clicks": null,
-      "d_impressions": 1.4446227929373996
+      "d_impressions": 33.860759493670884
     },
     {
       "host": "neuroevalguides.com",
-      "clicks": 14,
-      "impressions": 1048,
-      "position": 25.5,
+      "clicks": 11,
+      "impressions": 1054,
+      "position": 29.4,
       "coverage": "OK",
-      "collected_at": "2026-12-23T15:45:20+00:00",
+      "collected_at": "2026-12-30T13:51:04+00:00",
       "red": false,
       "why": [],
-      "window": "2026-11-23..2026-12-20",
+      "window": "2026-11-30..2026-12-27",
       "prev_clicks": 14,
-      "prev_impressions": 940,
-      "d_clicks": 0,
-      "d_impressions": 11.48936170212766
+      "prev_impressions": 1048,
+      "d_clicks": -21.428571428571427,
+      "d_impressions": 0.5725190839694656
     },
     {
       "host": "memphisseniorcarehomes.com",
-      "clicks": 17,
-      "impressions": 27790,
-      "position": 59,
+      "clicks": 20,
+      "impressions": 40304,
+      "position": 59.9,
       "coverage": "OK",
-      "collected_at": "2026-12-22T20:42:10+00:00",
+      "collected_at": "2026-12-30T14:17:39+00:00",
       "red": false,
       "why": [],
-      "window": "2026-11-22..2026-12-19",
-      "prev_clicks": 18,
-      "prev_impressions": 18511,
-      "d_clicks": -5.555555555555555,
-      "d_impressions": 50.12695154232618
+      "window": "2026-11-30..2026-12-27",
+      "prev_clicks": 17,
+      "prev_impressions": 27790,
+      "d_clicks": 17.647058823529413,
+      "d_impressions": 45.03058654192155
     }
   ],
-  "red": []
+  "red": [
+    "dentistryguides.com"
+  ]
 }
