@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-29..2026-12-26",
-  "gsc_collected_at": "2026-12-29T14:10:38+00:00",
+  "gsc_window": "2026-11-30..2026-12-27",
+  "gsc_collected_at": "2026-12-30T14:09:17+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,13 +17,13 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 98,
+      "impressions": 89,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 15,
+      "impressions": 12,
       "status": "no_page"
     },
     {
@@ -41,11 +41,11 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 98,
+      "impressions": 89,
       "best_position": 53,
       "weighted_position": 77.2,
       "top_query": "uscis medical exam",
-      "query_count": 26,
+      "query_count": 22,
       "queries": [
         {
           "query": "uscis medical exam",
@@ -56,14 +56,14 @@
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 14,
-          "position": 69.3
+          "impressions": 12,
+          "position": 69.1
         },
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 11,
-          "position": 83.5
+          "impressions": 10,
+          "position": 83.1
         },
         {
           "query": "uscis medical exam requirements",
@@ -74,14 +74,8 @@
         {
           "query": "immigration medical exam form",
           "route": "/",
-          "impressions": 6,
-          "position": 76.7
-        },
-        {
-          "query": "i-693 medical exam",
-          "route": "/",
-          "impressions": 4,
-          "position": 81.5
+          "impressions": 5,
+          "position": 78
         },
         {
           "query": "how long does the i-693 exam take",
@@ -100,6 +94,12 @@
           "route": "/",
           "impressions": 3,
           "position": 78.3
+        },
+        {
+          "query": "i-693 medical exam",
+          "route": "/",
+          "impressions": 3,
+          "position": 79
         },
         {
           "query": "uscis immigration medical exam form",
@@ -144,12 +144,6 @@
           "position": 57
         },
         {
-          "query": "form i-693",
-          "route": "/",
-          "impressions": 1,
-          "position": 74
-        },
-        {
           "query": "i 693 civil surgeon",
           "route": "/",
           "impressions": 1,
@@ -180,35 +174,17 @@
           "position": 53
         },
         {
-          "query": "uscis medical exam form",
-          "route": "/",
-          "impressions": 1,
-          "position": 83
-        },
-        {
           "query": "uscis medical exam what to expect",
           "route": "/",
           "impressions": 1,
           "position": 72
-        },
-        {
-          "query": "uscis medical examination form",
-          "route": "/",
-          "impressions": 1,
-          "position": 68
-        },
-        {
-          "query": "uscis medical form",
-          "route": "/",
-          "impressions": 1,
-          "position": 76
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 98,
-          "page_impressions": 110,
+          "family_impressions": 89,
+          "page_impressions": 101,
           "page_position": 76.6
         }
       ],
@@ -228,11 +204,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 15,
+      "impressions": 12,
       "best_position": 45.7,
-      "weighted_position": 69.8,
+      "weighted_position": 68.3,
       "top_query": "501 pennsylvania avenue greer sc 29650",
-      "query_count": 11,
+      "query_count": 9,
       "queries": [
         {
           "query": "501 pennsylvania avenue greer sc 29650",
@@ -245,12 +221,6 @@
           "route": "/states/wa/",
           "impressions": 2,
           "position": 82
-        },
-        {
-          "query": "uscis vermont",
-          "route": "/states/vt/",
-          "impressions": 2,
-          "position": 73
         },
         {
           "query": "501 pennsylvania ave greer sc",
@@ -277,12 +247,6 @@
           "position": 76
         },
         {
-          "query": "south carolina immigration office",
-          "route": "/states/sc/",
-          "impressions": 1,
-          "position": 81
-        },
-        {
           "query": "tukwila uscis office",
           "route": "/states/wa/",
           "impressions": 1,
@@ -304,9 +268,9 @@
       "pages": [
         {
           "route": "/states/sc/",
-          "family_impressions": 6,
-          "page_impressions": 7,
-          "page_position": 52.6
+          "family_impressions": 5,
+          "page_impressions": 6,
+          "page_position": 47.8
         },
         {
           "route": "/states/wa/",
@@ -315,16 +279,16 @@
           "page_position": 81
         },
         {
-          "route": "/states/vt/",
-          "family_impressions": 3,
-          "page_impressions": 5,
-          "page_position": 73.4
-        },
-        {
           "route": "/states/ri/",
           "family_impressions": 1,
           "page_impressions": 1,
           "page_position": 67
+        },
+        {
+          "route": "/states/vt/",
+          "family_impressions": 1,
+          "page_impressions": 3,
+          "page_position": 73.7
         }
       ],
       "rank": 2,
@@ -334,7 +298,7 @@
       "qualifies": true,
       "strengthened_pages": [],
       "status": "no_page",
-      "reason": "no state page in the family has >= 10 impressions (largest 6 on /states/sc/)"
+      "reason": "no state page in the family has >= 10 impressions (largest 5 on /states/sc/)"
     },
     {
       "family": "cost @ /",
@@ -372,7 +336,7 @@
         {
           "route": "/",
           "family_impressions": 4,
-          "page_impressions": 110,
+          "page_impressions": 101,
           "page_position": 76.6
         }
       ],
