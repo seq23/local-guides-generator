@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-11-30..2026-12-27",
-  "gsc_collected_at": "2026-12-30T14:09:17+00:00",
+  "gsc_window": "2026-12-01..2026-12-28",
+  "gsc_collected_at": "2026-12-31T14:10:38+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 89,
+      "impressions": 84,
       "status": "no_page"
     },
     {
@@ -41,23 +41,23 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 89,
+      "impressions": 84,
       "best_position": 53,
-      "weighted_position": 77.2,
+      "weighted_position": 76.8,
       "top_query": "uscis medical exam",
-      "query_count": 22,
+      "query_count": 23,
       "queries": [
         {
           "query": "uscis medical exam",
           "route": "/",
-          "impressions": 26,
-          "position": 83.5
+          "impressions": 22,
+          "position": 82.3
         },
         {
           "query": "form i-693 doctor",
           "route": "/",
-          "impressions": 12,
-          "position": 69.1
+          "impressions": 11,
+          "position": 69.2
         },
         {
           "query": "uscis immigration medical exam",
@@ -68,8 +68,8 @@
         {
           "query": "uscis medical exam requirements",
           "route": "/",
-          "impressions": 7,
-          "position": 65
+          "impressions": 6,
+          "position": 60.8
         },
         {
           "query": "immigration medical exam form",
@@ -178,14 +178,20 @@
           "route": "/",
           "impressions": 1,
           "position": 72
+        },
+        {
+          "query": "usmedicalexams",
+          "route": "/",
+          "impressions": 1,
+          "position": 96
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 89,
-          "page_impressions": 101,
-          "page_position": 76.6
+          "family_impressions": 84,
+          "page_impressions": 95,
+          "page_position": 76.3
         }
       ],
       "rank": 1,
@@ -336,8 +342,8 @@
         {
           "route": "/",
           "family_impressions": 4,
-          "page_impressions": 101,
-          "page_position": 76.6
+          "page_impressions": 95,
+          "page_position": 76.3
         }
       ],
       "rank": 3,
