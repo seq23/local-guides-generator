@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "neuroevalguides.com",
-  "gsc_window": "2026-11-30..2026-12-27",
+  "gsc_window": "2026-12-01..2026-12-28",
   "totals": {
-    "clicks": 11,
-    "impressions": 1054,
-    "ctr": 0.0104,
-    "position": 29.4
+    "clicks": 10,
+    "impressions": 1067,
+    "ctr": 0.0094,
+    "position": 30.5
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 155,
+      "family_impressions": 162,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-overview.json",
-      "impressions": 178,
+      "impressions": 186,
       "clicks": 0,
-      "position": 66.3,
+      "position": 67.4,
       "strengthened": false
     },
     {
@@ -30,25 +30,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 19,
+      "impressions": 30,
       "clicks": 0,
-      "position": 41.8,
-      "strengthened": true
-    },
-    {
-      "route": "/states/ct/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 132,
-      "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 13,
-      "clicks": 0,
-      "position": 21.9,
+      "position": 40.2,
       "strengthened": true
     },
     {
@@ -58,11 +44,25 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 19,
+      "impressions": 20,
       "clicks": 0,
-      "position": 61.7,
+      "position": 62.5,
+      "strengthened": true
+    },
+    {
+      "route": "/states/ct/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "ranking_page",
+        "top_demand"
+      ],
+      "family_impressions": 141,
+      "source": "data/page_sets/examples/neuro_v1.json",
+      "impressions": 14,
+      "clicks": 0,
+      "position": 20.7,
       "strengthened": true
     },
     {
@@ -72,7 +72,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
       "impressions": 1,
       "clicks": 0,
@@ -86,7 +86,7 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
       "impressions": 14,
       "clicks": 0,
@@ -100,11 +100,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 1,
+      "impressions": 3,
       "clicks": 0,
-      "position": 67,
+      "position": 25.7,
       "strengthened": true
     },
     {
@@ -114,11 +114,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 6,
+      "impressions": 7,
       "clicks": 0,
-      "position": 5.3,
+      "position": 5.1,
       "strengthened": true
     },
     {
@@ -128,25 +128,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
       "impressions": 7,
       "clicks": 0,
       "position": 7.4,
-      "strengthened": true
-    },
-    {
-      "route": "/states/id/",
-      "family": "choose a provider @ /states/{STATE}/",
-      "basis": [
-        "ranking_page",
-        "top_demand"
-      ],
-      "family_impressions": 132,
-      "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 5,
-      "clicks": 0,
-      "position": 7.2,
       "strengthened": true
     },
     {
@@ -156,11 +142,11 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 132,
+      "family_impressions": 141,
       "source": "data/page_sets/examples/neuro_v1.json",
-      "impressions": 2,
+      "impressions": 3,
       "clicks": 0,
-      "position": 2.5,
+      "position": 3.3,
       "strengthened": true
     },
     {
@@ -169,11 +155,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 107,
+      "family_impressions": 108,
       "source": "data/page_sets/examples/neuro_global_pages/guides_neuropsych-testing-cost-by-state.json",
-      "impressions": 274,
-      "clicks": 5,
-      "position": 26.8,
+      "impressions": 266,
+      "clicks": 4,
+      "position": 27.5,
       "strengthened": true
     },
     {
@@ -183,25 +169,12 @@
         "ranking_page",
         "top_demand"
       ],
-      "family_impressions": 26,
+      "family_impressions": 25,
       "source": "data/page_sets/examples/neuro_global_pages/guides_hospital-vs-private-neuropsych-testing.json",
-      "impressions": 82,
+      "impressions": 80,
       "clicks": 1,
-      "position": 9.2,
+      "position": 11.7,
       "strengthened": true
-    },
-    {
-      "route": "/guides/autism-therapy-red-flags-and-green-flags/",
-      "family": "red flags @ /guides/autism-therapy-red-flags-and-green-flags/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 5,
-      "source": "data/page_sets/examples/neuro_global_pages/guides_autism-therapy-red-flags-and-green-flags.json",
-      "impressions": 8,
-      "clicks": 1,
-      "position": 13.6,
-      "strengthened": false
     },
     {
       "route": "/guides/how-to-choose-a-neuro-evaluation-provider/",
@@ -209,11 +182,11 @@
       "basis": [
         "ranking_page"
       ],
-      "family_impressions": 2,
+      "family_impressions": 3,
       "source": "data/page_sets/examples/neuro_global_pages/guides_how-to-choose-a-neuro-evaluation-provider.json",
-      "impressions": 4,
+      "impressions": 5,
       "clicks": 0,
-      "position": 6.5,
+      "position": 6.8,
       "strengthened": false
     },
     {
@@ -232,22 +205,21 @@
   ],
   "not_yet_strengthened": [
     "/guides/neuropsych-testing-overview/",
-    "/guides/autism-therapy-red-flags-and-green-flags/",
     "/guides/how-to-choose-a-neuro-evaluation-provider/",
     "/guides/neuropsych-testing-children-vs-adults/"
   ],
   "coverage": {
     "by_coverage_state": {
-      "Crawled - currently not indexed": 57,
-      "Discovered - currently not indexed": 33,
-      "Submitted and indexed": 78,
-      "URL is unknown to Google": 29
+      "Crawled - currently not indexed": 55,
+      "Discovered - currently not indexed": 34,
+      "Submitted and indexed": 80,
+      "URL is unknown to Google": 28
     },
     "buckets": {
-      "crawled_not_indexed": 57,
-      "discovered_not_indexed": 33,
-      "indexed": 78,
-      "unknown": 29
+      "crawled_not_indexed": 55,
+      "discovered_not_indexed": 34,
+      "indexed": 80,
+      "unknown": 28
     }
   }
 }
