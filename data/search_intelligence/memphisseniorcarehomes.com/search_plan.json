@@ -1,28 +1,15 @@
 {
   "schema_version": "1.0",
   "host": "memphisseniorcarehomes.com",
-  "gsc_window": "2026-11-30..2026-12-27",
+  "gsc_window": "2026-12-01..2026-12-28",
   "totals": {
     "clicks": 20,
-    "impressions": 40304,
+    "impressions": 41551,
     "ctr": 0.0005,
-    "position": 59.9
+    "position": 60
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
-    {
-      "route": "/guides/when-the-money-runs-out-tenncare-choices/",
-      "family": "when to call @ /guides/when-the-money-runs-out-tenncare-choices/",
-      "basis": [
-        "ranking_page"
-      ],
-      "family_impressions": 41,
-      "source": "data/page_sets/examples/senior_living_global_pages/guides_when-the-money-runs-out-tenncare-choices.json",
-      "impressions": 96,
-      "clicks": 0,
-      "position": 14.3,
-      "strengthened": true
-    },
     {
       "route": "/guides/tennessee-assisted-living-inspection-records/",
       "family": "topic:tennessee-assisted-living-inspection-records @ /guides/tennessee-assisted-living-inspection-records/",
@@ -31,9 +18,9 @@
       ],
       "family_impressions": 1,
       "source": "data/page_sets/examples/senior_living_global_pages/guides_tennessee-assisted-living-inspection-records.json",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 1,
-      "position": 8.2,
+      "position": 8.7,
       "strengthened": false
     }
   ],
@@ -42,14 +29,12 @@
   ],
   "coverage": {
     "by_coverage_state": {
-      "Discovered - currently not indexed": 2,
-      "Submitted and indexed": 192,
-      "URL is unknown to Google": 1
+      "Discovered - currently not indexed": 3,
+      "Submitted and indexed": 192
     },
     "buckets": {
-      "discovered_not_indexed": 2,
-      "indexed": 192,
-      "unknown": 1
+      "discovered_not_indexed": 3,
+      "indexed": 192
     }
   }
 }
