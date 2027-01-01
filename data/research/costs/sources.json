@@ -132,23 +132,24 @@
       ],
       "what_it_gives": "Maximum annual pension rate (MAPR) with Aid and Attendance: $30,141 for a veteran with no dependents; $35,730 for a veteran with one dependent (spouse); $35,730 for two married veterans where one needs Aid and Attendance. Net worth limit: $169,593.",
       "limits": [
-        "MAPR is a cap on the combined pension, not a fixed benefit: the award is the MAPR minus countable income after unreimbursed medical expenses.",
+        "MAPR is a cap on the combined pension, not a fixed benefit: the award is the MAPR minus countable income. Only unreimbursed medical expenses above 5% of the basic MAPR lower countable income ($903 a year for a veteran with no spouse or child, $1,183 with one dependent).",
+        "Survivors Pension (surviving spouses) has its own, lower rates: https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/rates/",
         "Rates change every December 1 with the cost-of-living adjustment."
       ]
     },
     {
-      "id": "tenncare_aclf_room_board_2026",
+      "id": "tenncare_aclf_room_board_2027",
       "publisher": "Division of TennCare",
-      "title": "2026 ACLF Room and Board Memo (CHOICES)",
-      "vintage": "Memo dated December 15, 2025; figures for calendar 2026",
-      "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/ACLFRoomAndBoardMemo2026.pdf",
+      "title": "ACLF Rate Change and 2027 Maximum Room and Board Charges (CHOICES)",
+      "vintage": "Memo dated November 25, 2026; figures for calendar 2027",
+      "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/2027ACLFRoomBoardMemo.pdf",
       "pinned_distribution": "",
       "local_snapshot": "",
-      "pulled_by": "by hand, 2026-10-13",
+      "pulled_by": "by hand, 2027-01-01",
       "used_by": [
         "data/page_sets/examples/senior_living_global_pages/"
       ],
-      "what_it_gives": "CHOICES reimbursement for covered Assisted Care Living Facility services shall not exceed $1,497.77 per month (effective July 1, 2025), excluding room and board. The CHOICES personal needs allowance is 300% of the SSI federal benefit rate, $2,982 per month as of January 1, 2026. Maximum monthly room and board an ACLF may charge a CHOICES member in 2026: the lesser of $2,385.60 or what it charges non-CHOICES residents, unless the family elects a private room. Maximum total payment to the facility: $3,883.37 per month. For July 1 to December 31, 2025 the maximum total was $3,789.20.",
+      "what_it_gives": "CHOICES reimbursement for covered Assisted Care Living Facility services shall not exceed $1,497.77 per month (effective July 1, 2025), excluding room and board. The CHOICES personal needs allowance is 300% of the SSI federal benefit rate, $3,087 per month as of January 1, 2027. Maximum monthly room and board an ACLF may charge a CHOICES member in 2027: the lesser of $2,469.60 or what it charges non-CHOICES residents, unless the family elects a private room. Maximum total payment to the facility: $3,967.37 per month.",
       "limits": [
         "Applies only to residents enrolled in CHOICES whose person-centered support plan authorises ACLF services.",
         "Federal rules bar Medicaid from paying room and board as part of home and community based services."
@@ -158,18 +159,35 @@
       "id": "tenncare_choices_eligibility",
       "publisher": "Division of TennCare",
       "title": "CHOICES in Long-Term Services and Supports",
-      "vintage": "Page as read 2026-10-13; income limit for 2026",
+      "vintage": "Page as read 2027-01-01; it still showed the 2026 income limit, so the 2027 figure is cited to cms_ssi_standards_2027",
       "url": "https://www.tn.gov/tenncare/long-term-services-supports/choices.html",
       "pinned_distribution": "",
       "local_snapshot": "",
-      "pulled_by": "by hand, 2026-10-13",
+      "pulled_by": "by hand, 2027-01-01",
       "used_by": [
         "data/page_sets/examples/senior_living_global_pages/"
       ],
-      "what_it_gives": "Income cannot be more than $2,982 per month for 2026 (three times the SSI federal benefit, changes yearly; a Qualifying Income Trust may be an option above it). Countable resources cannot be more than $2,000; the home you live in does not count. Nothing given away or sold for less than its worth in the last five years.",
+      "what_it_gives": "Income limit is three times the SSI federal benefit and changes yearly (a Qualifying Income Trust may be an option above it). Countable resources cannot be more than $2,000; the home you live in does not count. Nothing given away or sold for less than its worth in the last five years.",
       "limits": [
         "Medical eligibility (nursing facility level of care, or at risk of it) is assessed separately.",
         "Group 3 enrollment is capped by appropriations."
+      ]
+    },
+    {
+      "id": "cms_ssi_standards_2027",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "CMCS Informational Bulletin: 2027 SSI and Spousal Impoverishment Standards",
+      "vintage": "Dated November 24, 2026; figures for calendar 2027",
+      "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+      "pinned_distribution": "",
+      "local_snapshot": "",
+      "pulled_by": "by hand, 2027-01-01",
+      "used_by": [
+        "data/page_sets/examples/senior_living_global_pages/"
+      ],
+      "what_it_gives": "SSI federal benefit rate $1,029 a month for an individual; special income level (300%) $3,087 a month; SSI resource standard $2,000 for an individual.",
+      "limits": [
+        "A federal standard; TennCare's own rules decide who qualifies for CHOICES."
       ]
     },
     {

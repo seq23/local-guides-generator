@@ -2471,3 +2471,8 @@ footer .footer-meta a, .site-footer .footer-meta a { color: rgba(255,255,255,0.9
 
 /* Legal pages: the text panel keeps an inner margin (walk 23 Dec 2026: words touched the border). */
 .section.legal-text { padding: 18px 20px; }
+
+/* Senior FAQ answers carry their own inner space; .faq-item alone has padding 0. */
+.senior-faq-item { padding: 16px 18px; }
+.senior-faq-item h3 { margin-top: 0; }
+.senior-faq-item p:last-child { margin-bottom: 0; }
