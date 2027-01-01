@@ -6,7 +6,8 @@
  * Source (always): the 12 guide routes the owner fixed (velocity links to them)
  * each exist in data/page_sets/examples/senior_living_global_pages with body
  * text and visible FAQ questions, the intake slot once, and no dollar figure
- * that data/research/costs/sources.json does not name. The /guides/ hub and
+ * that data/research/costs/sources.json does not name (the home page's figures
+ * answer to the same register). The /guides/ hub and
  * /faq/ exist, and /faq/ answers questions. The MIN_WORDS body, 6-10 FAQ and
  * FAQ_PAGE_ANSWERS /faq/ targets are our own copy, so they only warn (owner rule
  * no-petty-tests, lib/soft_limit.js); none of them at all still fails.
@@ -71,6 +72,13 @@ const problems = [];
 const pages = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')));
 const allowedMoney = new Set([...fs.readFileSync(path.join(ROOT, 'data', 'research', 'costs', 'sources.json'), 'utf8').matchAll(MONEY)].map((m) => m[0]));
 problems.push(...checkGuides(pages, allowedMoney));
+// The home page repeats the TennCare answer, so it answers to the same register: a
+// figure left behind when a year rolls over is no longer named there and fails.
+const home = fs.readFileSync(path.join(ROOT, 'data', 'page_sets', 'examples', 'senior_living_v1.json'), 'utf8');
+for (const m of home.matchAll(MONEY)) if (!allowedMoney.has(m[0])) problems.push(`home page: ${m[0]} is not named in data/research/costs/sources.json`);
+// /faq/ cards have no padding of their own; without this rule the answers touch the card edge.
+const css = fs.readFileSync(path.join(ROOT, 'assets', 'styles.css'), 'utf8');
+if (!/\.senior-faq-item\s*\{[^}]*padding:\s*[1-9]/.test(css)) problems.push('/faq/ answers have no inner space: assets/styles.css lost the .senior-faq-item padding');
 
 // Built output, when the active pack is senior-living.
 let built = 0;
