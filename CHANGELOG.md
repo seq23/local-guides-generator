@@ -1,5 +1,9 @@
 # Changelog
 
+# 2027-01-01
+
+- Revalidated core contracts and inventories (rotating focus: Memphis Senior Care Homes).
+- Updated Verification & Updates page and machine-readable snapshot.
 # 2026-12-31
 
 - Revalidated core contracts and inventories (rotating focus: USCIS Exam Guides).
