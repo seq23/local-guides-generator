@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "host": "uscisexam.com",
-  "gsc_window": "2026-12-01..2026-12-28",
-  "gsc_collected_at": "2026-12-31T14:10:38+00:00",
+  "gsc_window": "2026-12-02..2026-12-29",
+  "gsc_collected_at": "2027-01-01T14:08:56+00:00",
   "rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "thresholds": {
     "top_n": 5,
@@ -17,19 +17,19 @@
     {
       "rank": 1,
       "family": "hub @ /",
-      "impressions": 84,
+      "impressions": 83,
       "status": "no_page"
     },
     {
       "rank": 2,
       "family": "choose a provider @ /states/{STATE}/",
-      "impressions": 12,
+      "impressions": 11,
       "status": "no_page"
     },
     {
       "rank": 3,
       "family": "cost @ /",
-      "impressions": 4,
+      "impressions": 3,
       "status": "below_impression_floor"
     }
   ],
@@ -41,9 +41,9 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 84,
+      "impressions": 83,
       "best_position": 53,
-      "weighted_position": 76.8,
+      "weighted_position": 76.7,
       "top_query": "uscis medical exam",
       "query_count": 23,
       "queries": [
@@ -62,8 +62,8 @@
         {
           "query": "uscis immigration medical exam",
           "route": "/",
-          "impressions": 10,
-          "position": 83.1
+          "impressions": 9,
+          "position": 82.4
         },
         {
           "query": "uscis medical exam requirements",
@@ -189,9 +189,9 @@
       "pages": [
         {
           "route": "/",
-          "family_impressions": 84,
-          "page_impressions": 95,
-          "page_position": 76.3
+          "family_impressions": 83,
+          "page_impressions": 93,
+          "page_position": 76
         }
       ],
       "rank": 1,
@@ -210,11 +210,11 @@
       "page": "/states/{STATE}/",
       "page_kind": "state_hub",
       "page_intent": "choose_provider",
-      "impressions": 12,
+      "impressions": 11,
       "best_position": 45.7,
-      "weighted_position": 68.3,
+      "weighted_position": 66.7,
       "top_query": "501 pennsylvania avenue greer sc 29650",
-      "query_count": 9,
+      "query_count": 8,
       "queries": [
         {
           "query": "501 pennsylvania avenue greer sc 29650",
@@ -239,12 +239,6 @@
           "route": "/states/sc/",
           "impressions": 1,
           "position": 62
-        },
-        {
-          "query": "immigration office tukwila wa",
-          "route": "/states/wa/",
-          "impressions": 1,
-          "position": 86
         },
         {
           "query": "seattle uscis office",
@@ -280,9 +274,9 @@
         },
         {
           "route": "/states/wa/",
-          "family_impressions": 5,
-          "page_impressions": 2,
-          "page_position": 81
+          "family_impressions": 4,
+          "page_impressions": 1,
+          "page_position": 76
         },
         {
           "route": "/states/ri/",
@@ -313,18 +307,12 @@
       "page": "/",
       "page_kind": "hub",
       "page_intent": "hub",
-      "impressions": 4,
-      "best_position": 61,
-      "weighted_position": 68.8,
-      "top_query": "uscis medical exam cost",
+      "impressions": 3,
+      "best_position": 57,
+      "weighted_position": 60.7,
+      "top_query": "i 693 cost",
       "query_count": 3,
       "queries": [
-        {
-          "query": "uscis medical exam cost",
-          "route": "/",
-          "impressions": 2,
-          "position": 75
-        },
         {
           "query": "i 693 cost",
           "route": "/",
@@ -336,14 +324,20 @@
           "route": "/",
           "impressions": 1,
           "position": 64
+        },
+        {
+          "query": "uscis medical exam cost",
+          "route": "/",
+          "impressions": 1,
+          "position": 57
         }
       ],
       "pages": [
         {
           "route": "/",
-          "family_impressions": 4,
-          "page_impressions": 95,
-          "page_position": 76.3
+          "family_impressions": 3,
+          "page_impressions": 93,
+          "page_position": 76
         }
       ],
       "rank": 3,
@@ -351,7 +345,7 @@
       "qualifies": false,
       "strengthened_pages": [],
       "status": "below_impression_floor",
-      "reason": "4 impressions < 5"
+      "reason": "3 impressions < 5"
     }
   ]
 }
