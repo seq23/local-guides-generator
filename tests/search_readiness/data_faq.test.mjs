@@ -57,6 +57,18 @@ test('a page with no data gets no FAQ and no empty section', () => {
   assert.equal(faq.renderDataFaqHtml([], 'Nowhere', 'div'), '');
 });
 
+test('next-steps preparation FAQs render each document as a list item', () => {
+  for (const [vertical, city, expected] of [
+    ['pi', { slug: 'sacramento-ca', city: 'Sacramento' }, 'Police report number.'],
+    ['uscis_medical', { slug: 'orlando-fl', marketLabel: 'Orlando, FL' }, 'Vaccination records.'],
+  ]) {
+    const items = faq.cityNextSteps(vertical, city);
+    wellShaped(items, city.slug);
+    const html = faq.renderDataFaqHtml(items, city.slug, 'div');
+    assert.ok(html.includes('<li>' + expected + '</li>'), city.slug);
+  }
+});
+
 test('Memphis town pages ask three questions of 40-60 words', () => {
   for (const slug of ['marion-ar', 'oakland-tn', 'memory-care-southaven-ms', 'memory-care-somerville-tn']) {
     const items = senior.cityFaqItems(senior.loadPages().find((p) => p.slug === slug));

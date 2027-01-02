@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const senior = require('./senior_living');
+const { faqAnswerHtml } = require('./faq_answer');
 
 const DATA = path.join(__dirname, '..', '..', 'data');
 const MIN_ITEMS = 3;
@@ -43,6 +44,11 @@ function answer(sentences) {
 }
 
 const item = (q, ...sentences) => ({ q, a: answer(sentences) });
+function checklist(q, sentences, intro, list) {
+  const end = list.join(' ');
+  const a = answer([...sentences, intro + ' ' + end]);
+  return { q, a: a.endsWith(end) ? a : '', list };
+}
 const usable = (items) => {
   const out = items.filter((x) => x && x.a);
   return out.length >= MIN_ITEMS ? out.slice(0, 6) : [];
@@ -123,10 +129,10 @@ function piCityNextSteps(city) {
       'Yes. NHTSA FARS codes a crash to a city only when it happened inside the city limits.',
       e.county + ' as a whole recorded ' + n(county.fatal_crashes) + ' fatal crashes and ' + n(county.deaths) + ' deaths in ' + y1 + ', which includes the roads around ' + place + '.',
       'Check the location on your police report.') : null,
-    item('What should I have ready before contacting a ' + place + ' injury lawyer?',
-      'Have the crash date and location, the police report number, photographs, insurance claim numbers and your medical records.',
+    checklist('What should I have ready before contacting a ' + place + ' injury lawyer?', [
       lawyerCheck(e.state),
-      'Ask for the contingency fee percentage and the handling of case expenses in writing.'),
+      'Ask for the contingency fee percentage and the handling of case expenses in writing.',
+    ], 'Have these ready:', ['Crash date and location.', 'Police report number.', 'Photographs.', 'Insurance claim numbers.', 'Medical records.']),
   ]);
 }
 
@@ -273,9 +279,9 @@ function uscisCityNextSteps(city) {
     item('Who can do my Form I-693 exam in ' + place + '?',
       CIVIL, 'An ordinary primary-care doctor cannot sign the form unless USCIS has designated them.', LOCATOR,
       'Search by your ' + place + ' ZIP code.'),
-    item('What should I take to a ' + place + ' civil surgeon?',
-      'Take government photo identification, your vaccination records, your current Form I-693 and any records of past tuberculosis testing or treatment.',
-      'Ask the ' + place + ' office for an itemized quote covering the exam, lab tests, missing vaccines and how long the sealed envelope takes.'),
+    checklist('What should I take to a civil surgeon in ' + place + '?', [
+      'Ask the ' + place + ' office which records to bring and when the sealed envelope will be ready. Request an itemized quote for the exam, lab work and any missing vaccines.',
+    ], 'Bring these documents:', ['Government photo identification.', 'Vaccination records.', 'Current Form I-693.', 'Any records of past tuberculosis testing or treatment.']),
   ]);
 }
 
@@ -324,7 +330,7 @@ function renderDataFaqHtml(items, place, tag) {
   // there; a state hub rebuilds <main> from sections, so it is a <section>.
   const el = tag === 'div' ? 'div' : 'section';
   return '<' + el + ' class="' + (el === 'div' ? 'card' : 'section') + '" data-page-faq="true"><h2>What do people ask about ' + esc(place) + '?</h2><div class="faq-accordion">' +
-    items.map((x) => '<details class="faq-item">\n<summary>' + esc(x.q) + '</summary>\n<div class="faq-answer"><p>' + esc(x.a) + '</p></div>\n</details>').join('\n') +
+    items.map((x) => '<details class="faq-item">\n<summary>' + esc(x.q) + '</summary>\n<div class="faq-answer">' + faqAnswerHtml(x.a, x.list, esc) + '</div>\n</details>').join('\n') +
     '</div></' + el + '>';
 }
 
