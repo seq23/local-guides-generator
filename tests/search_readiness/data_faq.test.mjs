@@ -174,4 +174,53 @@ test('a city split between two field offices is not given to one', () => {
   const office = items.find((x) => /field office covers/.test(x.q));
   assert.ok(office, 'no field office question');
   assert.match(office.a, /33 go to the Charleston field office and 1 go(?:es)? to the Greer field office/);
+  assert.match(office.html, /<ul><li>33 go to the Charleston field office<\/li><li>and 1 goes to the Greer field office\.<\/li><\/ul>/);
+});
+
+test('data_faq renders ordered steps and bullet lists instead of running prose checklists (d2)', () => {
+  const { textOf, BASIC_ENTITIES } = require('../../scripts/lib/html_text.js');
+  const plain = (h) => textOf(h, { decode: { named: BASIC_ENTITIES } }).trim();
+
+  // Every city in PI, USCIS and Dentistry gets valid 40-60 word structured FAQs whose plain HTML matches item.a.
+  for (const [vk, file] of [
+    ['pi', 'cities_pi_v1.json'],
+    ['uscis_medical', 'cities_uscis_medical_v1.json'],
+    ['dentistry', 'cities_dentistry_v1.json'],
+  ]) {
+    const cities = require('../../data/page_sets/examples/' + file);
+    for (const city of cities) {
+      const items = faq.cityNextSteps(vk, city);
+      wellShaped(items, `${vk} ${city.slug}`);
+      for (const x of items) {
+        if (x.html) assert.equal(plain(x.html), x.a, `${vk} ${city.slug}: plain(html) drifted from a`);
+      }
+    }
+  }
+
+  // Sacramento PI next-steps and Orlando USCIS next-steps structure their checklists and booking steps.
+  const sac = faq.cityNextSteps('pi', { slug: 'sacramento-ca', city: 'Sacramento', state: 'CA' });
+  const sacPrep = sac.find((x) => /have ready before contacting/.test(x.q));
+  assert.ok(sacPrep, 'Sacramento missing pre-consultation question');
+  assert.match(sacPrep.html, /<ol><li>[\s\S]*<\/li><\/ol>/);
+  assert.match(faq.renderDataFaqHtml(sac, 'Sacramento, CA', 'div'), /<div class="faq-answer"><p>[^<]+:<\/p><ol><li>/);
+
+  const orl = faq.cityNextSteps('uscis_medical', { slug: 'orlando-fl', marketLabel: 'Orlando, FL' });
+  const orlWho = orl.find((x) => /Who can do my Form I-693/.test(x.q));
+  const orlTake = orl.find((x) => /What should I take to an Orlando civil surgeon\?/.test(x.q));
+  assert.ok(orlWho && orlTake, 'Orlando missing booking or documents FAQ');
+  assert.match(orlWho.html, /<ol><li>[\s\S]*<\/li><\/ol>/);
+  assert.match(orlTake.html, /<ul><li>[\s\S]*<\/li><\/ul>/);
+
+  // State hubs and PI state next-steps also render lists/steps and stay 40-60 words across all 50 states.
+  for (const [, v] of Object.entries(states)) {
+    const sname = String(v.name || v);
+    const stNs = faq.stateNextSteps('pi', sname);
+    wellShaped(stNs, `pi state next-steps ${sname}`);
+    for (const x of stNs) {
+      if (x.html) assert.equal(plain(x.html), x.a, `pi state next-steps ${sname} parity`);
+    }
+  }
+  const wa = faq.stateHub('uscis_medical', 'WA', 'Washington');
+  assert.match(wa.find((x) => /field offices serve/.test(x.q)).html, /<ul><li>/);
+  assert.match(wa.find((x) => /anywhere in Washington/.test(x.q)).html, /<ol><li>/);
 });

@@ -1,14 +1,19 @@
 'use strict';
 /**
  * The visible FAQ of the pages that had none: state hubs and next-steps pages
- * (Search Readiness b5 and q1, 27 Dec 2026). Three to six questions, each
- * answer 40-60 words, every figure read from the research files already in this
- * repo and each answer naming where the figure came from.
+ * (Search Readiness b5, d2 and q1). Three to six questions, each answer 40-60
+ * words, every figure read from the research files already in this repo and each
+ * answer naming where the figure came from.
+ *
+ * Answers that walk through steps in order, compare two or more options, or list
+ * three or more items declare structured <ol>/<ul> blocks (`structuredItem`) as
+ * one source of truth: both the visible HTML and the 40-60 word plain-text
+ * answer (`a`, matching `page_faq_schema.js` JSON-LD extraction) derive from
+ * those blocks, so multi-item checklists and sequences never render as running
+ * prose (Search Readiness d2).
  *
  * A question with no data for the page is left out, and a page with fewer than
  * three answers gets no FAQ: nothing is padded with filler to reach the count.
- * The markup is the shared .faq-item card, so page_faq_schema.js writes the
- * FAQPage and page_speakable.js marks it without either knowing about this file.
  */
 const fs = require('fs');
 const path = require('path');
@@ -31,18 +36,63 @@ const n = (x) => Number(x || 0).toLocaleString('en-US');
 const usd = (x) => '$' + Number(x).toFixed(2);
 const words = (t) => (String(t).match(/[A-Za-z0-9$][\w'’.,$-]*/g) || []).length;
 const plural = (k, one, many) => (Number(k) === 1 ? one : many);
+const aOrAn = (w) => {
+  const s = String(w || '').trim();
+  if (/^(?:eu|uni|use|ut)/i.test(s)) return 'a ' + s;
+  return (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s;
+};
 
 /** The sentences joined in order, adding the next only while the answer stays within 60 words. */
 function answer(sentences) {
   let out = '';
   for (const s of sentences.filter(Boolean)) {
-    const next = out ? out + ' ' + s : s;
+    const next = (out ? out + ' ' + s : s).replace(/\s+/g, ' ').trim();
     if (words(next) <= 60) out = next;
   }
   return words(out) >= 40 ? out : '';
 }
 
-const item = (q, ...sentences) => ({ q, a: answer(sentences) });
+function blocksToPlain(blocks) {
+  const parts = [];
+  for (const b of (blocks || [])) {
+    if (!b) continue;
+    if (typeof b === 'string') { if (b.trim()) parts.push(b.trim()); continue; }
+    if (b.lead && b.lead.trim()) parts.push(b.lead.trim());
+    const items = (b.ol || b.ul || []).map((x) => String(x || '').trim()).filter(Boolean);
+    if (items.length) parts.push(items.join(' '));
+  }
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function blocksToHtml(blocks) {
+  const out = [];
+  for (const b of (blocks || [])) {
+    if (!b) continue;
+    if (typeof b === 'string') { if (b.trim()) out.push('<p>' + esc(b.trim()) + '</p>'); continue; }
+    if (b.lead && b.lead.trim()) out.push('<p>' + esc(b.lead.trim()) + '</p>');
+    const tag = Array.isArray(b.ol) ? 'ol' : (Array.isArray(b.ul) ? 'ul' : '');
+    const items = (b.ol || b.ul || []).map((x) => String(x || '').trim()).filter(Boolean);
+    if (tag && items.length) out.push('<' + tag + '>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</' + tag + '>');
+  }
+  return out.join('');
+}
+
+const item = (q, ...sentences) => {
+  const a = answer(sentences);
+  return { q, a, html: a ? '<p>' + esc(a) + '</p>' : '' };
+};
+
+/** Picks the first block-array variant whose plain text lands in 40-60 words. */
+function structuredItem(q, ...variants) {
+  for (const blocks of variants) {
+    if (!Array.isArray(blocks)) continue;
+    const a = blocksToPlain(blocks);
+    const wc = words(a);
+    if (wc >= 40 && wc <= 60) return { q, a, html: blocksToHtml(blocks) };
+  }
+  return { q, a: '', html: '' };
+}
+
 const usable = (items) => {
   const out = items.filter((x) => x && x.a);
   return out.length >= MIN_ITEMS ? out.slice(0, 6) : [];
@@ -50,7 +100,6 @@ const usable = (items) => {
 
 // ---- personal injury (NHTSA FARS) ----------------------------------------
 function fars() { return readJson('research/pi/fars_city_fatal_crashes.json') || {}; }
-const lawyerCheck = (sname) => 'Before signing with any firm, look the lawyer up in the official ' + sname + ' attorney licence and discipline records.';
 const FARS_LIMIT = 'These are counts of fatal crashes only, from the NHTSA Fatality Analysis Reporting System, not injury crashes or rates.';
 
 function piYears(entry) {
@@ -64,26 +113,39 @@ function piStateHub(sname) {
   if (!s) return [];
   const ranked = Object.entries(f.states).filter(([, v]) => v && v[y1]).sort((a, b) => b[1][y1].fatal_crashes - a[1][y1].fatal_crashes);
   const pos = ranked.findIndex(([k]) => k === sname) + 1;
-  const roads = (s.top_trafficways || []).filter((r) => r && r[1] > 1).slice(0, 3).map(([name, k]) => name.replace(/\s+/g, ' ') + ' (' + k + ')').join(', ');
+  const roadList = (s.top_trafficways || []).filter((r) => r && r[1] > 1).slice(0, 3)
+    .map(([name, k]) => name.replace(/\s+/g, ' ') + ' (' + n(k) + ' fatal ' + plural(k, 'crash', 'crashes') + ').');
+  const peakBullet = s.top_month
+    ? ['Peak month: ' + s.top_month[0] + ' (' + n(s.top_month[1]) + '); weekend fatal crashes: ' + n(s.on_weekends) + '.']
+    : ['Weekend fatal crashes across ' + sname + ': ' + n(s.on_weekends) + '.'];
   return usable([
     item('How many people died in crashes in ' + sname + ' in ' + y1 + '?',
       n(s.deaths) + ' people died in ' + n(s.fatal_crashes) + ' fatal crashes in ' + sname + ' in ' + y1 + (p ? ', against ' + n(p.deaths) + ' deaths in ' + n(p.fatal_crashes) + ' crashes in ' + y0 : '') + '.',
       n(s.pedestrian_first_harmful_event) + ' of the ' + y1 + ' crashes began with a pedestrian being struck and ' + n(s.pedalcyclist_first_harmful_event) + ' with a cyclist.',
       FARS_LIMIT),
-    roads ? item('Which ' + sname + ' roads had the most fatal crashes in ' + y1 + '?',
-      'The roads with the most fatal crashes in ' + sname + ' in ' + y1 + ' were ' + roads + '.',
-      s.top_month ? 'The worst month was ' + s.top_month[0] + ', with ' + n(s.top_month[1]) + ' fatal crashes.' : '',
-      n(s.on_weekends) + ' fatal crashes fell on a Saturday or Sunday.',
-      'The count comes from NHTSA FARS and ranks crashes, not how dangerous a road is per mile driven.') : null,
+    roadList.length ? structuredItem('Which ' + sname + ' roads had the most fatal crashes in ' + y1 + '?',
+      [
+        { lead: 'In ' + y1 + ', NHTSA FARS recorded the highest fatal-crash counts in ' + sname + ' on:', ul: [...roadList, ...peakBullet] },
+        'Counts from NHTSA FARS rank total fatal crashes across ' + sname + ' rather than danger per mile driven.',
+      ],
+      [
+        { lead: 'NHTSA FARS recorded the highest ' + y1 + ' fatal-crash counts in ' + sname + ' on:', ul: roadList },
+        'Counts from NHTSA FARS rank total fatal crashes across ' + sname + ' roads rather than danger per mile driven, with ' + n(s.on_weekends) + ' falling on weekends.',
+      ]) : null,
     pos ? item('How does ' + sname + ' compare with other states for fatal crashes?',
       sname + ' ranked ' + pos + ' of ' + ranked.length + ' by number of fatal crashes in ' + y1 + ', with ' + n(s.fatal_crashes) + ' in NHTSA FARS.',
       ranked[0] ? 'The highest count was ' + ranked[0][0] + ' with ' + n(ranked[0][1][y1].fatal_crashes) + '.' : '',
       n(s.in_dark_conditions) + ' of the ' + sname + ' crashes happened in the dark.',
       'A count is not a rate: states with more people and more miles driven record more crashes.') : null,
-    item('How do I check a lawyer’s licence and discipline in ' + sname + '?',
-      'Look the lawyer up in the official ' + sname + ' licensing and discipline lookup linked on this page; it shows current status and any public discipline.',
-      'Search the individual lawyer as well as the firm, and note the date you checked.',
-      'Fees and questions to ask a firm are covered in the personal injury guides.'),
+    structuredItem('How do I check a lawyer’s licence and discipline in ' + sname + '?',
+      [{
+        lead: 'Use three checks before hiring an injury lawyer in ' + sname + ':',
+        ol: [
+          'Open the official ' + sname + ' licensing lookup linked on this page to confirm active status and public discipline.',
+          'Search the individual lawyer as well as the firm, and note the date checked.',
+          'Review fee terms and consultation questions in our personal injury guides.',
+        ],
+      }]),
   ]);
 }
 
@@ -91,18 +153,36 @@ function piStateNextSteps(sname) {
   const { y1, y0, now: s, before: p } = piYears(fars().states && fars().states[sname]);
   if (!s) return [];
   return usable([
-    item('What should I write down after a crash in ' + sname + '?',
-      'Write down the date, the road, the light conditions, the insurance claim numbers and every medical and police record you have.',
-      'Road and time matter: ' + n(s.in_dark_conditions) + ' of ' + sname + '’s ' + n(s.fatal_crashes) + ' fatal crashes in ' + y1 + ' happened in the dark (NHTSA FARS).',
-      s.top_month ? 'The worst month was ' + s.top_month[0] + ', with ' + n(s.top_month[1]) + '.' : ''),
+    structuredItem('What should I write down after a crash in ' + sname + '?',
+      [{
+        lead: 'Record these details after a crash in ' + sname + ', where ' + n(s.in_dark_conditions) + ' of ' + n(s.fatal_crashes) + ' fatal crashes in ' + y1 + ' happened in the dark (NHTSA FARS):',
+        ul: [
+          'The crash date, road, and light or weather conditions.',
+          'Police report numbers, photographs, and insurance claim numbers.',
+          'Every medical visit and treatment record' + (s.top_month ? ' (peak crash month: ' + s.top_month[0] + ', with ' + n(s.top_month[1]) + ').' : '.'),
+        ],
+      }],
+      [{
+        lead: 'Record these details after a ' + sname + ' crash (' + n(s.in_dark_conditions) + ' of ' + n(s.fatal_crashes) + ' fatal crashes in ' + y1 + ' happened in the dark, NHTSA FARS):',
+        ul: [
+          'Crash date, road, and light conditions.',
+          'Police report numbers, photographs, and insurance claim numbers.',
+          'Medical visits and treatment records.',
+        ],
+      }]),
     item('How often are pedestrians and cyclists killed on ' + sname + ' roads?',
       'In ' + y1 + ', ' + n(s.pedestrian_first_harmful_event) + ' fatal crashes in ' + sname + ' began with a pedestrian being struck and ' + n(s.pedalcyclist_first_harmful_event) + ' with a cyclist, out of ' + n(s.fatal_crashes) + ' in all.',
       p ? 'In ' + y0 + ' the figures were ' + n(p.pedestrian_first_harmful_event) + ' and ' + n(p.pedalcyclist_first_harmful_event) + '.' : '',
       'The source is the NHTSA Fatality Analysis Reporting System.'),
-    item('How do I check a ' + sname + ' lawyer before I sign?',
-      lawyerCheck(sname),
-      'Ask for the fee agreement in writing, including the percentage, any step-up if the case goes to trial, and who pays case expenses if nothing is recovered.',
-      'Ask who will handle your file day to day.'),
+    structuredItem('How do I check a ' + sname + ' lawyer before I sign?',
+      [{
+        lead: 'Complete three checks before signing with any ' + sname + ' injury firm:',
+        ol: [
+          'Look the lawyer up in the official ' + sname + ' attorney licence and discipline records.',
+          'Get the fee agreement in writing, including contingency percentage, trial step-ups, and expense responsibility if nothing is recovered.',
+          'Confirm who handles your file day to day.',
+        ],
+      }]),
   ]);
 }
 
@@ -112,7 +192,7 @@ function piCityNextSteps(city) {
   const { y1, y0, now, before } = piYears(e.years);
   const c = now && now.city; const p = before && before.city; const county = now && now.county;
   if (!c || !c.fatal_crashes) return [];
-  const place = String(city.city || city.marketLabel || '').split(',')[0].trim();
+  const place = String(city.city || city.marketLabel || city.name || e.city || city.slug || '').split(',')[0].trim();
   return usable([
     item('When do fatal crashes happen in ' + place + '?',
       'Of the ' + n(c.fatal_crashes) + ' fatal crashes NHTSA FARS coded to ' + place + ' in ' + y1 + ', ' + n(c.in_dark_conditions) + ' happened in the dark and ' + n(c.on_weekends) + ' on a Saturday or Sunday.',
@@ -123,10 +203,15 @@ function piCityNextSteps(city) {
       'Yes. NHTSA FARS codes a crash to a city only when it happened inside the city limits.',
       e.county + ' as a whole recorded ' + n(county.fatal_crashes) + ' fatal crashes and ' + n(county.deaths) + ' deaths in ' + y1 + ', which includes the roads around ' + place + '.',
       'Check the location on your police report.') : null,
-    item('What should I have ready before contacting a ' + place + ' injury lawyer?',
-      'Have the crash date and location, the police report number, photographs, insurance claim numbers and your medical records.',
-      lawyerCheck(e.state),
-      'Ask for the contingency fee percentage and the handling of case expenses in writing.'),
+    structuredItem('What should I have ready before contacting a ' + place + ' injury lawyer?',
+      [{
+        lead: 'Complete three steps before signing with ' + aOrAn(place) + ' personal injury firm:',
+        ol: [
+          'Gather the crash date and location, police report number, photographs, insurance claim numbers, and medical records.',
+          'Look the lawyer up in the official ' + e.state + ' attorney licence and discipline records.',
+          'Request the contingency fee percentage and case-expense terms in writing.',
+        ],
+      }]),
   ]);
 }
 
@@ -157,7 +242,7 @@ function cmsStateQuestions(set, sname) {
 }
 
 function cmsCityQuestions(set, city, sname) {
-  const place = String(city.city || city.marketLabel || '').split(',')[0].trim();
+  const place = String(city.city || city.marketLabel || city.name || e.city || city.slug || '').split(',')[0].trim();
   const prov = readJson(set.file);
   const cc = prov && prov.cities && prov.cities[place.toUpperCase() + '|' + String(city.state || '').toUpperCase()];
   if (!cc || !cc.codes) return [];
@@ -179,22 +264,36 @@ function dentistryStateHub(abbr, sname) {
   const doc = readJson('research/dentistry/hrsa_dental_hpsa_by_state.json');
   const h = doc && doc.states && doc.states[abbr];
   if (!h || !h.designations) return [];
-  const top = (h.top_counties || []).slice(0, 3).map((c) => String(c.county).replace(/, [A-Z]{2}$/, '') + ' (' + c.max_score + ')').join(', ');
+  const topList = (h.top_counties || []).slice(0, 3)
+    .map((c) => String(c.county).replace(/, [A-Z]{2}$/, '') + ' (score ' + c.max_score + ' of 26).');
   return usable([
     item('How short of dentists is ' + sname + '?',
       'HRSA lists ' + n(h.designations) + ' dental shortage designations in ' + sname + ', covering about ' + n(Math.round(h.people_covered / 1000) * 1000) + ' people.',
       'It estimates ' + n(Math.round(h.dentists_needed)) + ' more full-time dentists are needed to remove them.',
       n(h.rural_or_partly_rural) + ' of the designations are rural or partly rural.',
       'The source is the dental health shortage file in the HRSA Data Warehouse.'),
-    top ? item('Which ' + sname + ' counties have the highest dental shortage scores?',
-      'The highest HRSA dental shortage scores in ' + sname + ' are in ' + top + '.',
-      'Scores run from 0 to 26, and a higher score means a greater shortage.',
-      n(h.counties_with_designation) + ' counties are touched by at least one designation.',
-      'A score describes the area, not any one dental office.') : null,
-    item('Where can I find lower-cost dental care in ' + sname + '?',
-      'Start with community health centres and dental school clinics, which often charge on a sliding scale.',
-      'HRSA lists ' + n(h.facilities) + ' clinics or facilities in ' + sname + ' with a dental shortage designation of their own.',
-      'Use HRSA’s HPSA Find tool to check your address, then call to confirm fees and eligibility.'),
+    topList.length ? structuredItem('Which ' + sname + ' counties have the highest dental shortage scores?',
+      [
+        { lead: 'HRSA touches ' + n(h.counties_with_designation) + ' ' + sname + ' counties with dental shortage designations (0 to 26, higher means greater shortage), led by:', ul: topList },
+        'Each HRSA score measures area-wide dental access across the county rather than any individual dental office.',
+      ],
+      [
+        { lead: 'HRSA touches ' + n(h.counties_with_designation) + ' ' + sname + ' counties with dental shortage designations (0 to 26, higher means greater shortage), led by:', ul: topList },
+        'Each HRSA shortage score measures area-wide dental access across the county rather than any single dental practice, from the HRSA Data Warehouse.',
+      ],
+      [
+        { lead: 'Highest HRSA dental shortage scores in ' + sname + ' (' + n(h.counties_with_designation) + ' counties touched, 0 to 26 scale):', ul: topList },
+        'A score describes area-wide dental supply rather than any individual office.',
+      ]) : null,
+    structuredItem('Where can I find lower-cost dental care in ' + sname + '?',
+      [{
+        lead: 'HRSA lists ' + n(h.facilities) + ' shortage-designated clinics or facilities in ' + sname + '; check lower-cost options in three steps:',
+        ol: [
+          'Start with community health centres and dental school clinics that charge on a sliding scale.',
+          'Search your address in HRSA’s HPSA Find tool to locate designated clinics nearby.',
+          'Call the office to confirm current fees and eligibility.',
+        ],
+      }]),
   ]);
 }
 
@@ -206,43 +305,97 @@ function dentistryCityNextSteps(city) {
   const free = named('free_low_cost'); const school = named('dental_school');
   const place = String(city.marketLabel || city.slug).split(',')[0].trim();
   return usable([
-    free.length ? item('Where can I get lower-cost dental care in ' + place + '?',
-      'Our ' + place + ' page lists ' + free.length + ' free or low-cost dental ' + plural(free.length, 'clinic', 'clinics') + ', including ' + free.slice(0, 2).join(' and ') + '.',
-      'Each was researched from the provider’s own pages.',
-      'Call first to confirm who qualifies, what the visit costs, which documents to bring and how soon an appointment is open.') : null,
-    school.length ? item('Is there a dental school clinic in ' + place + '?',
-      'Yes. Our ' + place + ' page lists ' + school.slice(0, 2).join(' and ') + '.',
-      'Students treat patients under faculty supervision, so visits usually take longer than at a private office.',
-      'Ask about current fees, waiting lists and which procedures the clinic accepts before you plan around it.') : null,
-    item('What should I ask a ' + place + ' dental office before booking?',
-      'Ask for an itemized written treatment plan with procedure codes, the total fee, what your insurance or discount plan covers and what follow-up visits cost.',
-      'Verify the dentist’s active licence in the state dental board lookup before you pay a deposit.'),
+    free.length ? structuredItem('Where can I get lower-cost dental care in ' + place + '?',
+      [{
+        lead: 'Our ' + place + ' page lists ' + free.length + ' free or low-cost dental ' + plural(free.length, 'clinic', 'clinics') + ' researched from provider pages, including ' + free.slice(0, 2).join(' and ') + '; call ahead to confirm:',
+        ul: [
+          'Who qualifies for sliding-scale or reduced-fee care.',
+          'What the initial visit costs and which documents to bring.',
+          'How soon an appointment is open.',
+        ],
+      }],
+      [{
+        lead: 'Our ' + place + ' page lists ' + free.length + ' free or low-cost dental ' + plural(free.length, 'clinic', 'clinics') + ', including ' + free[0] + '; call ahead to confirm:',
+        ul: [
+          'Who qualifies for sliding-scale or reduced-fee care.',
+          'What the initial visit costs and which documents to bring.',
+          'How soon an appointment is open.',
+        ],
+      }]) : null,
+    school.length ? structuredItem('Is there a dental school clinic in ' + place + '?',
+      [{
+        lead: 'Yes — our ' + place + ' page lists ' + school.slice(0, 2).join(' and ') + ', where supervised students treat patients during longer appointments; call ahead to check:',
+        ul: [
+          'Current teaching-clinic fees and payment rules.',
+          'Screening-visit waitlists and scheduling.',
+          'Which dental procedures the clinic accepts.',
+        ],
+      }],
+      [{
+        lead: 'Yes — our ' + place + ' page lists ' + school[0] + ', where supervised students treat patients during longer visits; call ahead to confirm:',
+        ul: [
+          'Current teaching-clinic fees and payment rules.',
+          'Screening-visit waitlists and scheduling.',
+          'Which dental procedures the clinic accepts.',
+        ],
+      }]) : null,
+    structuredItem('What should I ask a ' + place + ' dental office before booking?',
+      [{
+        lead: 'Verify the dentist’s active licence in the state dental board lookup before paying a deposit in ' + place + ', and ask for a written plan showing:',
+        ul: [
+          'Procedure codes and itemized fees for each stage.',
+          'Your total out-of-pocket fee after insurance or discount-plan coverage.',
+          'What any required follow-up visits cost.',
+        ],
+      }]),
   ]);
 }
 
 // ---- USCIS medical ---------------------------------------------------------
-const CIVIL = 'Form I-693 must be completed by a USCIS-designated civil surgeon, whom you choose and book yourself.';
-const LOCATOR = 'Confirm the doctor in the official USCIS Find a Civil Surgeon tool before you book.';
-
 function uscisStateHub(abbr, sname) {
   const doc = readJson('research/uscis_medical/field_office_states.json');
   const sj = doc && doc.states && doc.states[abbr];
   const offs = (sj && sj.field_offices) || [];
   if (!offs.length) return [];
-  const list = offs.slice(0, 3).map((o) => o.office_name + ' (' + n(o.zip_codes) + ')').join(', ');
   const main = offs[0];
+  const bulletsFor = (cap) => [
+    ...offs.slice(0, cap).map((o) => o.office_name + ': ' + n(o.zip_codes) + ' ZIP ' + plural(o.zip_codes, 'code', 'codes') + '.'),
+    ...(offs.length > cap ? [(offs.length - cap) + ' more ' + plural(offs.length - cap, 'office', 'offices') + ' (' + n(offs.slice(cap).reduce((t, o) => t + o.zip_codes, 0)) + ' ZIP codes).'] : []),
+  ];
+  const q1 = offs.length === 1
+    ? item('Which USCIS field offices serve ' + sname + '?',
+      'All ' + n(sj.zip_codes) + ' ' + sname + ' ZIP codes are assigned to the ' + main.office_name + ' field office in the official USCIS field office ZIP code list.',
+      'That assignment decides where green card interviews are scheduled rather than where medical exams happen.',
+      'Your own USCIS appointment notice names the exact office for your case.')
+    : structuredItem('Which USCIS field offices serve ' + sname + '?',
+      [
+        { lead: 'By ZIP code count, USCIS assigns ' + sname + '’s ' + n(sj.zip_codes) + ' ZIP codes across these interview field offices:', ul: bulletsFor(3) },
+        'Assignments come from the official USCIS field office ZIP code list, which decides where interviews are scheduled; your own appointment notice names the office for your case.',
+      ],
+      [
+        { lead: 'USCIS assigns ' + sname + '’s ' + n(sj.zip_codes) + ' ZIP codes across interview field offices:', ul: bulletsFor(3) },
+        'Assignments come from the official USCIS field office ZIP code list; check your appointment notice for your case.',
+      ],
+      [
+        { lead: 'USCIS assigns ' + sname + '’s ' + n(sj.zip_codes) + ' ZIP codes across field offices:', ul: bulletsFor(2) },
+        'Assignments come from the official USCIS field office ZIP code list; check your appointment notice for your case.',
+      ]);
   return usable([
-    item('Which USCIS field offices serve ' + sname + '?',
-      'By ZIP code count, ' + sname + '’s ' + n(sj.zip_codes) + ' ZIP codes are assigned to ' + list + (offs.length > 3 ? ' and ' + (offs.length - 3) + ' more' : '') + '.',
-      'The assignment comes from the USCIS field office ZIP code list and decides where interviews are held.',
-      'Your own appointment notice names the office for your case.'),
+    q1,
     item('Where is the ' + main.office_name + ' field office for ' + sname + ' applicants?',
       'The ' + main.office_name + ' field office is at ' + main.street + ', ' + main.office_city + ', ' + main.office_state + ' ' + main.office_zip + ', and covers ' + n(main.zip_codes) + ' ' + sname + ' ZIP codes.',
       'It holds interviews; it does not perform the immigration medical exam.',
-      'Go only with an appointment notice from USCIS.'),
-    item('Can I take the immigration medical exam anywhere in ' + sname + '?',
-      CIVIL, 'Your field office does not limit which ' + sname + ' civil surgeon you use.', LOCATOR,
-      'Ask what the quoted fee covers, including lab work and vaccines.'),
+      'Go only with an appointment notice from USCIS.',
+      'Source: official USCIS field office ZIP code assignment list.'),
+    structuredItem('Can I take the immigration medical exam anywhere in ' + sname + '?',
+      [{
+        lead: 'Yes — your field office does not limit which ' + sname + ' clinic you use, provided you follow three steps:',
+        ol: [
+          'Choose a USCIS-designated civil surgeon whom you book yourself.',
+          'Confirm active designation in the official USCIS Find a Civil Surgeon tool before booking.',
+          'Ask upfront what the quoted fee covers, including required labs and vaccines.',
+        ],
+      }]),
   ]);
 }
 
@@ -255,27 +408,69 @@ function uscisCityNextSteps(city) {
   const table = cc.cost_comparison_table;
   const rows = ((table && table.rows) || []).filter((x) => x && x.label && x.cells && x.cells[0]);
   const listings = (cc.civil_surgeon_locator && cc.civil_surgeon_locator.listings) || [];
-  return usable([
-    rows.length >= 2 ? item('What do civil surgeons near ' + place + ' advertise for the exam?',
-      rows.slice(0, 4).map((x) => x.label + ' near ' + place + ': ' + x.cells[0] + '.').join(' '),
-      'These are advertised ' + place + ' prices, not quotes.',
-      'Ask each ' + place + ' office for one all-in figure.') : null,
-    listings.length >= 2 ? item('Which civil surgeons are nearest central ' + place + '?',
-      'The USCIS locator lists ' + listings.slice(0, 2).map((x) => x.practice + ' (' + x.address + ', ' + x.miles_from_center + ' miles)').join(' and ') + ' among the nearest to central ' + place + '.',
-      'Designations change, so search by your own ' + place + ' ZIP code before you book.',
-      'This is not a ranking.') : null,
-    o ? item('Which USCIS field office covers ' + place + '?',
-      r.field_offices.length > 1
-        ? 'USCIS splits ' + place + ': of its ' + n(r.zip_codes_in_city) + ' ZIP codes, ' + r.field_offices.map((x) => n(x.zip_codes_assigned) + ' go to the ' + x.office_name + ' field office').join(' and ') + '.'
-        : 'USCIS assigns ' + place + ' ZIP codes to the ' + o.office_name + ' field office; our record counts ' + n(r.zip_codes_in_city) + ' ZIP ' + plural(r.zip_codes_in_city, 'code', 'codes') + ' for the city.',
+  const priceBullets = (k) => rows.slice(0, k).map((x) => x.label + ' near ' + place + ': ' + x.cells[0] + '.');
+  const locBullets = listings.slice(0, 2).map((x) => x.practice + ' (' + x.address + ', ' + x.miles_from_center + ' miles).');
+  const splitBullets = r && r.field_offices && r.field_offices.length > 1
+    ? r.field_offices.map((x, idx) => (idx > 0 && idx === r.field_offices.length - 1 ? 'and ' : '') +
+        n(x.zip_codes_assigned) + ' ' + plural(x.zip_codes_assigned, 'goes', 'go') + ' to the ' + x.office_name + ' field office' +
+        (idx === r.field_offices.length - 1 ? '.' : ''))
+    : [];
+  const fieldOfficeItem = !o ? null : (r.field_offices.length > 1
+    ? structuredItem('Which USCIS field office covers ' + place + '?',
+      [
+        { lead: 'USCIS splits ' + place + '’s ' + n(r.zip_codes_in_city) + ' ZIP codes across interview field offices (which do not perform medical exams):', ul: splitBullets },
+        'Check your USCIS appointment notice, because it names the exact office for your case.',
+      ],
+      [
+        { lead: 'Of ' + place + '’s ' + n(r.zip_codes_in_city) + ' ZIP codes in the USCIS interview assignment file:', ul: splitBullets },
+        'Field offices hold interviews rather than medical exams; check your appointment notice for your case.',
+      ])
+    : item('Which USCIS field office covers ' + place + '?',
+      'USCIS assigns ' + place + ' ZIP codes to the ' + o.office_name + ' field office; our record counts ' + n(r.zip_codes_in_city) + ' ZIP ' + plural(r.zip_codes_in_city, 'code', 'codes') + ' for the city.',
       'The field office holds interviews and does not perform the medical exam.',
-      'Check your appointment notice, because it names the office for your case.') : null,
-    item('Who can do my Form I-693 exam in ' + place + '?',
-      CIVIL, 'An ordinary primary-care doctor cannot sign the form unless USCIS has designated them.', LOCATOR,
-      'Search by your ' + place + ' ZIP code.'),
-    item('What should I take to a ' + place + ' civil surgeon?',
-      'Take government photo identification, your vaccination records, your current Form I-693 and any records of past tuberculosis testing or treatment.',
-      'Ask the ' + place + ' office for an itemized quote covering the exam, lab tests, missing vaccines and how long the sealed envelope takes.'),
+      'Check your appointment notice, because it names the office for your case.'));
+  return usable([
+    rows.length >= 2 ? structuredItem('What do civil surgeons near ' + place + ' advertise for the exam?',
+      [{
+        lead: 'Published listings near ' + place + ' advertise these figures (not personal quotes; ask each ' + place + ' office for one all-in written total):',
+        ul: priceBullets(4),
+      }],
+      [{
+        lead: 'Advertised exam figures near ' + place + ' (ask each ' + place + ' office for an all-in total):',
+        ul: priceBullets(3),
+      }],
+      [{
+        lead: 'Published listings near ' + place + ' advertise these base figures (ask each ' + place + ' office for one all-in written quote before booking):',
+        ul: priceBullets(2),
+      }]) : null,
+    listings.length >= 2 ? structuredItem('Which civil surgeons are nearest central ' + place + '?',
+      [{
+        lead: 'The official USCIS locator lists these practices nearest central ' + place + ' (not a ranking; search your own ' + place + ' ZIP code before booking):',
+        ul: locBullets,
+      }],
+      [{
+        lead: 'Nearest central ' + place + ' in the USCIS locator (not a ranking; verify by your ' + place + ' ZIP code):',
+        ul: locBullets,
+      }]) : null,
+    fieldOfficeItem,
+    structuredItem('Who can do my Form I-693 exam in ' + place + '?',
+      [{
+        lead: 'Only a USCIS-designated civil surgeon — not an undesignated primary-care doctor — can sign Form I-693 in ' + place + ':',
+        ol: [
+          'Search your ' + place + ' ZIP code in the official USCIS Find a Civil Surgeon tool.',
+          'Confirm the individual doctor holds an active civil surgeon designation before booking.',
+          'Book your appointment directly with that designated office.',
+        ],
+      }]),
+    structuredItem('What should I take to ' + aOrAn(place) + ' civil surgeon?',
+      [{
+        lead: 'Prepare for your ' + place + ' civil surgeon appointment with these required records and fee checks:',
+        ul: [
+          'Government-issued photo identification and your current Form I-693.',
+          'Vaccination records and any past tuberculosis testing or treatment records.',
+          'An itemized quote covering the exam, lab tests, missing vaccines, and sealed-envelope turnaround.',
+        ],
+      }]),
   ]);
 }
 
@@ -324,7 +519,7 @@ function renderDataFaqHtml(items, place, tag) {
   // there; a state hub rebuilds <main> from sections, so it is a <section>.
   const el = tag === 'div' ? 'div' : 'section';
   return '<' + el + ' class="' + (el === 'div' ? 'card' : 'section') + '" data-page-faq="true"><h2>What do people ask about ' + esc(place) + '?</h2><div class="faq-accordion">' +
-    items.map((x) => '<details class="faq-item">\n<summary>' + esc(x.q) + '</summary>\n<div class="faq-answer"><p>' + esc(x.a) + '</p></div>\n</details>').join('\n') +
+    items.map((x) => '<details class="faq-item">\n<summary>' + esc(x.q) + '</summary>\n<div class="faq-answer">' + (x.html || ('<p>' + esc(x.a) + '</p>')) + '</div>\n</details>').join('\n') +
     '</div></' + el + '>';
 }
 
