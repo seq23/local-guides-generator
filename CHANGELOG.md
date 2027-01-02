@@ -1,5 +1,9 @@
 # Changelog
 
+# 2027-01-02
+
+- Revalidated core contracts and inventories (rotating focus: The Accident Guides).
+- Updated Verification & Updates page and machine-readable snapshot.
 # 2027-01-01
 
 - Revalidated core contracts and inventories (rotating focus: Memphis Senior Care Homes).
