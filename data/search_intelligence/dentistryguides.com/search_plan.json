@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "host": "dentistryguides.com",
-  "gsc_window": "2026-12-02..2026-12-29",
+  "gsc_window": "2026-12-03..2026-12-30",
   "totals": {
     "clicks": 2,
-    "impressions": 1518,
+    "impressions": 1584,
     "ctr": 0.0013,
-    "position": 50.4
+    "position": 49.3
   },
   "strengthening_rule": "A family is (head term from demand_intents.json, landing page; state hubs collapse to /states/{STATE}/). It qualifies if (a) a page in it has >= 2 impressions at position <= 15, or (b) it is in the site's top 5 families by 28-day impressions with >= 5 impressions at impression-weighted position <= 95. A qualifying family is strengthened on its landing page when the page's intent matches (state hubs: every state page with >= 10 family impressions); otherwise it records the reason.",
   "strengthening_candidates": [
@@ -16,11 +16,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 324,
+      "family_impressions": 327,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_how-to-choose.json",
-      "impressions": 360,
+      "impressions": 363,
       "clicks": 0,
-      "position": 76.1,
+      "position": 76.6,
       "strengthened": true
     },
     {
@@ -29,7 +29,7 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
       "impressions": 27,
       "clicks": 0,
@@ -42,11 +42,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 12,
+      "impressions": 11,
       "clicks": 0,
-      "position": 69.9,
+      "position": 72,
       "strengthened": true
     },
     {
@@ -55,11 +55,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 9,
+      "impressions": 10,
       "clicks": 0,
-      "position": 70.4,
+      "position": 69.4,
       "strengthened": true
     },
     {
@@ -68,11 +68,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 14,
+      "impressions": 15,
       "clicks": 0,
-      "position": 57,
+      "position": 59.9,
       "strengthened": true
     },
     {
@@ -81,11 +81,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 9,
+      "impressions": 12,
       "clicks": 0,
-      "position": 71.6,
+      "position": 62.1,
       "strengthened": true
     },
     {
@@ -94,11 +94,24 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 165,
+      "family_impressions": 167,
       "source": "data/page_sets/examples/dentistry_v1.json",
-      "impressions": 9,
+      "impressions": 12,
       "clicks": 0,
-      "position": 86.6,
+      "position": 86.2,
+      "strengthened": true
+    },
+    {
+      "route": "/states/wa/",
+      "family": "choose a provider @ /states/{STATE}/",
+      "basis": [
+        "top_demand"
+      ],
+      "family_impressions": 167,
+      "source": "data/page_sets/examples/dentistry_v1.json",
+      "impressions": 15,
+      "clicks": 1,
+      "position": 23.1,
       "strengthened": true
     },
     {
@@ -107,11 +120,11 @@
       "basis": [
         "top_demand"
       ],
-      "family_impressions": 85,
+      "family_impressions": 101,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_dental-red-flags.json",
-      "impressions": 90,
+      "impressions": 106,
       "clicks": 0,
-      "position": 42,
+      "position": 41.3,
       "strengthened": false
     },
     {
@@ -122,9 +135,9 @@
       ],
       "family_impressions": 2,
       "source": "data/page_sets/examples/dentistry_global_pages/guides_ocala-dental-new-patient-specials-compared.json",
-      "impressions": 21,
+      "impressions": 20,
       "clicks": 0,
-      "position": 12.4,
+      "position": 12.8,
       "strengthened": false
     }
   ],
