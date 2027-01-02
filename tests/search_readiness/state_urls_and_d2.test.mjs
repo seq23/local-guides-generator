@@ -128,6 +128,14 @@ test('the oral surgery guide lists its imaging types, sedation levels and second
   }
 });
 
+test('the gum disease guide lists cost factors and red flags and orders the second-opinion steps', () => {
+  const html = require('../../data/page_sets/examples/dentistry_global_pages/guides_gum-disease-treatment.json').main_html;
+  for (const [id, tag] of [['cost', 'ul'], ['red-flags', 'ul'], ['second-opinion', 'ol']]) {
+    const section = html.split('id="' + id + '"')[1]?.split('<h2')[0];
+    assert.match(section ?? '', new RegExp('<' + tag + '>\\s*<li>'), id);
+  }
+});
+
 test('the crown routes, the two estimate kinds and what needle depth decides are lists', () => {
   for (const [file, opening] of [
     ['dentistry_global_pages/guides_dental-crowns.json', 'are also a real fork.</p>'],
