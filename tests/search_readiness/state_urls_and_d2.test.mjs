@@ -182,3 +182,19 @@ test('town page alternatives are lists, and the two repaired guides list their c
   const choose = require('../../data/page_sets/examples/senior_living_global_pages/guides_how-to-choose-a-senior-care-home-memphis.json').main_html;
   assert.match(choose.split('id="levels"')[1], /<table>[\s\S]*Nursing home/);
 });
+
+test('gum disease treatment guide structures every stage comparison, cost/risk list, and step sequence (d2)', () => {
+  const html = require('../../data/page_sets/examples/dentistry_global_pages/guides_gum-disease-treatment.json').main_html;
+  const reg = require('../../data/contracts/guide_enhancement_registry.json')['/guides/gum-disease-treatment/'];
+  assert.ok(reg && reg.definition && reg.good && reg.mistake, 'gum-disease-treatment missing curated opening registry entry');
+  const sectionOf = (id) => html.split(`id="${id}"`)[1]?.split('<h2')[0] ?? '';
+  for (const id of ['definition', 'cost', 'candidacy', 'questions', 'red-flags', 'maintenance', 'risk-factors']) {
+    assert.match(sectionOf(id), /<ul>\s*<li>[\s\S]*<\/li>\s*<\/ul>/, `${id} should render a bullet list`);
+  }
+  for (const id of ['recovery', 'staging', 'second-opinion']) {
+    assert.match(sectionOf(id), /<ol>\s*<li>[\s\S]*<\/li>\s*<\/ol>/, `${id} should render ordered steps`);
+  }
+  for (const id of ['staging', 'who-does-what', 'second-opinion']) {
+    assert.match(sectionOf(id), /<table>[\s\S]*<\/table>/, `${id} should render a comparison table`);
+  }
+});
